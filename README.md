@@ -19,11 +19,11 @@ Apple's proprietary assets were deliberately not copied or hot-linked.
 | Lint | `npm run lint` (ESLint 10 flat config — must exit 0) |
 | Typecheck (app) | `npm run typecheck` |
 | Typecheck (tests + configs) | `npm run typecheck:tests` |
-| Unit tests | `npm run test` (Vitest, jsdom — 16 files / 187 tests) |
+| Unit tests | `npm run test` (Vitest, jsdom — 17 files / 205 tests) |
 | Production build (single file → `dist/index.html`) | `npm run build` |
-| E2E suite (builds + serves `dist/` via `vite preview`) | `npm run test:e2e` (Playwright — 64 tests incl. 18 axe-core a11y scans) |
-| File-protocol smoke battery | `npm run test:smoke` (45 assertions over `dist/index.html`) |
-| Regenerate `public/sitemap.xml` (590 routes) | `npm run sitemap` |
+| E2E suite (builds + serves `dist/` via `vite preview`) | `npm run test:e2e` (Playwright — 78 tests incl. 23 axe-core a11y scans) |
+| File-protocol smoke battery | `npm run test:smoke` (47 assertions over `dist/index.html`) |
+| Regenerate `public/sitemap.xml` (616 routes) | `npm run sitemap` |
 | Clean gate order | `npm run lint && npm run typecheck && npm run typecheck:tests && npm run test && npm run build && npm run test:e2e && npm run test:smoke` |
 
 The Playwright E2E suite boots the production build (`npm run build` then `vite preview --host 127.0.0.1 --port 4173`),
@@ -43,9 +43,9 @@ npm run dev          # → http://localhost:5173
 
 ```bash
 npm run typecheck    # clean, no output
-npm run test         # 16 files / 187 tests passed
-npm run build        # dist/index.html (~512.55 kB single file)
-npm run test:e2e     # 64 passed (46 pins + 18 axe a11y scans)
+npm run test         # 17 files / 205 tests passed
+npm run build        # dist/index.html (~548.88 kB single file)
+npm run test:e2e     # 78 passed (55 pins + 23 axe a11y scans)
 ```
 
 Node.js ≥ 20 (verified on Node 24); npm is the package manager and `package-lock.json` is the lockfile.
@@ -91,6 +91,20 @@ cards + 26 promos total), value props and index-nav directory — the nine catal
 derive their prices from this clone's catalog where the reference's strings contradict it, the
 one video promo is modeled as a text promo with its caption — then the superset store below).
 
+The goto marketing family (session-15, D18) renders the reference's `/sg/shop/{...}` destinations
+the footer and the flyouts link to: `#/trade-in` (the Apple Trade In page — hero + the five
+device-type chips + the three-step bank-transfer process + the six-card quick-answers gallery +
+the five value cards incl. the two environment cards + the measured FAQ accordion: seven filter
+chips, six category groups, thirteen Q&A pairs with full answers), `#/financing` (h1 "Get 0%
+instalments for up to 24 months." + the six partner-bank cards + the important-information list
++ the Ready-Set-Shop CTAs + the two T&C footnotes), `#/personal-setup` (the two session-topic
+tabs — Setup Focus and Feature Focus, seven cards each + the already-purchased CTAs + the perks
+band's six shop links + the support closer), `#/shopping-help` (the "How can we help?" hub with
+the order-status CTA routing to the clone's working lookup + the eleven-category directory) and
+`#/refurbished` (the "Designed for an encore." hero + the six shop chips + the featured grid —
+three catalog-derived refurbished cards with 15% savings and product-page deep-links, the D10/D12
+superset play — + the why-refurbished cards + the holiday-returns note + the trade-in cross-sell).
+
 The nav-main marketing pages are the reference's `/sg/{x}/` family (session-13: `#/mac`,
 `#/ipad`, `#/iphone`, `#/watch`, `#/vision`, `#/home` each render their measured chapternav
 chips, the visible 80px-family h1, the "Explore the line-up." product gallery (tabbed on
@@ -118,6 +132,10 @@ src/lib/        pure, tested logic: catalog, cart reducer, router (hash), money,
                 marketing-pages (the six nav-main marketing pages' measured content model —
                 the line-up galleries, value props, content sections and directories; feeds
                 the marketing page markup and the sitemap info routes),
+                goto-pages (the five goto marketing pages' measured content models — Trade In,
+                Financing, Personal Setup, Shopping Help, Certified Refurbished; the
+                refurbished featured grid derives from the catalog; feeds the goto page
+                markup and the sitemap info routes),
                 content + the flyout content model (per-category structures measured off the live
                 reference; feeds nav flyouts, the mobile accordion menu and the sitemap route
                 enumeration), store-rails (the store index's seven measured editorial rails + the
@@ -132,13 +150,15 @@ src/context/    BagContext (in-memory only)
 src/components/ GlobalNav (desktop flyouts + mobile accordion menu), SearchPanel, Tile, EntertainmentGallery,
                 MarketingSections (the marketing pages' chapternav/line-up/value-props/
                 cards/accordion/directory/statement family),
+                GotoSections (the goto pages' hero/chips/steps/quick-answers/value-cards/
+                FAQ-accordion/bank-grid/topic-tabs/directory/featured family),
                 Footer, ProductArt (original SVG art), ErrorBoundary (page-level render guard),
                 BagLineRow + BagSummary (shared bag-line/summary rows),
                 StoreRails + StoreQuickLinks (the store index's measured editorial rails),
                 CategoryShelves (the category pages' measured shelf family, in StoreRails.tsx)
 src/pages/      one file per route
-tests/e2e/      Playwright suite (home, mobile-navigation, store-flow) + the file:// smoke battery
-scripts/        build-sitemap.mjs (generates public/sitemap.xml from the tested seam)
+tests/e2e/      Playwright suite (home, mobile-navigation, store-flow, marketing, goto) + the file:// smoke battery
+scripts/        build-sitemap.mjs (generates public/sitemap.xml from the tested seam), capture-screenshots.sh
 docs/           reference-investigation.md (evidence + deviations ledger), DEPLOYMENT.md, screenshots/
 ```
 
@@ -163,7 +183,7 @@ The app reads **no** environment variables. One optional variable drives the sit
 
 ## SEO
 
-`public/sitemap.xml` (590 routes) is generated from the tested `src/lib/sitemap.ts` seam — never a
+`public/sitemap.xml` (616 routes) is generated from the tested `src/lib/sitemap.ts` seam — never a
 hand-maintained list. `public/robots.txt` and `index.html` (OG/Twitter meta, JSON-LD WebSite+Organization)
 are part of the same deliverable — one `VITE_SITE_URL` value stamps both the sitemap's base and the
 robots.txt `Sitemap:` directive. Honest limitation: hash routing means search engines collapse every

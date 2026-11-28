@@ -1,4 +1,4 @@
-# apple-storefront-clone — Master Project Architecture Document (PAD) v2.3
+# apple-storefront-clone — Master Project Architecture Document (PAD) v2.4
 
 **Classification:** Internal Engineering Reference
 **Status:** DEFINITIVE, PRODUCTION-LOCKED BLUEPRINT
@@ -7,6 +7,41 @@
 **Audience:** Senior Engineers, Tech Leads, DevOps, and Onboarding Engineers
 **Rule:** Every architectural decision in this document traces to a specific rationale.
 Nothing is here "because it's popular."
+
+#### Revision Block — v2.4 (the session-15 goto marketing-family cycle)
+
+- `[FEAT]` **The goto marketing family (D18, S15-1..S15-12)**: the reference's `/sg/shop/{...}`
+  destinations the footer and the flyouts link to are now real pages instead of placeholder
+  info routes — `#/trade-in` (hero + five device-type chips + the three-step bank-transfer
+  process + the six-card quick-answers gallery + five value cards + the measured FAQ
+  accordion: seven filter chips, six category groups, thirteen Q&A pairs with full answers
+  captured by clicking every row), `#/financing` (h1 + six partner-bank cards + the
+  important-information list + Ready-Set-Shop CTAs + two T&C footnotes), `#/personal-setup`
+  (the Setup Focus / Feature Focus topic tabs, seven cards each + already-purchased CTAs +
+  the perks band's six shop links + the support closer), `#/shopping-help` (the hub with the
+  order CTA routing to the clone's working order-status lookup + the eleven-category
+  directory) and `#/refurbished` (hero + six shop chips + the featured grid — three
+  catalog-derived refurbished cards with 15% derived savings and product-page deep-links,
+  D10/D12 — + why cards + holiday returns + the trade-in cross-sell). New seam
+  `src/lib/goto-pages.ts` (typed per-page content models + `GOTO_INFO_LABELS` for the
+  INFO_TITLES derivation), new renderer family `src/components/GotoSections.tsx` +
+  `src/pages/GotoPage.tsx`, router `goto` route family (`GOTO_PAGE_IDS` + `routeHref.goto`),
+  five measured route titles, the footer/flyout re-routing (five labels leave the info set),
+  `goto-*` CSS in `@layer components`.
+- `[FIX]` **The S15-4 audit fixes**: the twelve `"Headphones& Speakers"`-class br-joins in the
+  accessories seam (six label+ariaLabel pairs + six INFO_LABELS mirrors — the missing space
+  BEFORE "&", the inverse class the S14-9 guard regex could not see) + the guard extension
+  (`[a-z]&`); **S15-9** — `aria-labelledby` only when the heading renders (the vision
+  foundation statements), `aria-controls` only while the target panel is mounted (the
+  GlobalNav convention); **S15-10** — the per-section-index id scheme extended to
+  LineupGallery/MarketingAccordion/MarketingDirectory.
+- `[FIG]` Gates this cycle: lint 0 errors (3 accepted warnings) · typecheck ×2 clean ·
+  unit **17 files / 205 tests** (+18: the goto seam spec + the router/title additions + the
+  guard) · build **548.88 kB / 143.92 kB gzip** (CSS 53,824 B / 777 rules) · e2e **78/78**
+  (55 pins + 23 axe scans — the five goto routes join the a11y tier) · 47/47 smoke, zero
+  console errors · sitemap **590 → 616 routes / 552 → 573 info pages** (five footer labels
+  left, the goto seam's 26 labels joined; idempotent). 41 screenshots (shots 35–41: the
+  five goto pages + the FAQ close-up + the mobile Trade In).
 
 #### Revision Block — v2.3 (the session-14 seam text-fidelity cycle)
 
@@ -751,12 +786,12 @@ apple-storefront-clone/
 │   │                             (each with *.test.ts except the 9-line slug module)
 ├── tests/
 │   └── e2e/                    ← home.spec.ts, mobile-navigation.spec.ts, store-flow.spec.ts,
-│   │                             marketing.spec.ts, a11y.spec.ts (the axe-core scan tier),
+│   │                             marketing.spec.ts, goto.spec.ts, a11y.spec.ts (the axe-core scan tier),
 │   │                             smoke.mjs (the 45-assertion file:// battery)
 ├── scripts/
 │   └── build-sitemap.mjs       ← regenerates public/sitemap.xml + public/robots.txt from the seam
 ├── public/
-│   ├── sitemap.xml             ← 590 routes, generated (npm run sitemap)
+│   ├── sitemap.xml             ← 616 routes, generated (npm run sitemap)
 │   └── robots.txt              ← generated alongside the sitemap (same VITE_SITE_URL)
 ├── docs/                       ← reference-investigation.md (parity dossier), DEPLOYMENT.md,
 │                                 REMEDIATION_PLAN.md (this cycle's audits), screenshots/,
@@ -957,14 +992,15 @@ credentials.
 
 | Category | Files | Tests | Location | Framework |
 |---|---|---|---|---|
-| Unit (seam) | 15 | 177 | `src/lib/*.test.ts` | Vitest 4 + jsdom |
+| Unit (seam) | 16 | 201 | `src/lib/*.test.ts` | Vitest 4 + jsdom |
 | Unit (component) | 1 | 4 | `src/components/ErrorBoundary.test.tsx` | Vitest 4 + jsdom (React `act`) |
 | E2E — desktop | 1 | 8 | `tests/e2e/home.spec.ts` | Playwright (1440×900) |
 | E2E — mobile nav | 1 | 11 | `tests/e2e/mobile-navigation.spec.ts` | Playwright (iPhone 13 viewport, touch) |
 | E2E — store flow | 1 | 18 | `tests/e2e/store-flow.spec.ts` | Playwright (1440×900) |
 | E2E — marketing | 1 | 9 | `tests/e2e/marketing.spec.ts` | Playwright (1440×900) |
-| E2E — a11y scans | 1 | 18 | `tests/e2e/a11y.spec.ts` | Playwright + @axe-core/playwright (WCAG 2 A+AA) |
-| File:// smoke battery | 1 | 45 assertions | `tests/e2e/smoke.mjs` | Playwright library |
+| E2E — goto | 1 | 9 | `tests/e2e/goto.spec.ts` | Playwright (1440×900 + 390×844) |
+| E2E — a11y scans | 1 | 23 | `tests/e2e/a11y.spec.ts` | Playwright + @axe-core/playwright (WCAG 2 A+AA) |
+| File:// smoke battery | 1 | 47 assertions | `tests/e2e/smoke.mjs` | Playwright library |
 
 ### 7.2 Test Patterns
 
@@ -981,10 +1017,10 @@ credentials.
 
 - [ ] `npm run lint` exit 0
 - [ ] `npm run typecheck` && `npm run typecheck:tests` clean
-- [ ] `npm run test` — 16 files / 187 tests
+- [ ] `npm run test` — 17 files / 205 tests
 - [ ] `npm run build` — single-file `dist/index.html`
-- [ ] `npm run test:e2e` — 64 passed (46 pins + 18 axe scans)
-- [ ] `npm run test:smoke` — 45 assertions, zero console errors
+- [ ] `npm run test:e2e` — 78 passed (55 pins + 23 axe scans)
+- [ ] `npm run test:smoke` — 47 assertions, zero console errors
 - [ ] Docs touched in the same commit; counts in lockstep
 
 ---
@@ -994,8 +1030,8 @@ credentials.
 ### 8.1 Production Build
 
 `npm run build` → `vite build` with `react()`, `@tailwindcss/vite`, and
-`viteSingleFile()` → **one artifact: `dist/index.html`** (measured 512.55 kB /
-135.12 kB gzip this cycle; CSS 49,567 bytes / 721 rules). No server bundle, no image
+`viteSingleFile()` → **one artifact: `dist/index.html`** (measured 548.88 kB /
+143.92 kB gzip this cycle; CSS 53,824 bytes / 777 rules). No server bundle, no image
 pipeline, no external requests.
 
 ### 8.2 Environment Variables

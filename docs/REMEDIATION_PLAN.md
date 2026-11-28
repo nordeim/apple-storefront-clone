@@ -1139,3 +1139,83 @@ Order is the execution order; TDD applies wherever a behavior is assertable. The
 - **D18 (this cycle's feature scope).** The seam text-fidelity close-out IS the cycle's parity work (the shipped marketing pages carry broken text — the highest-priority parity debt). The goto marketing pages (Trade In `/sg/shop/trade-in`, Financing `/sg/shop/browse/financing`, Personal Setup `/sg/shop/personal-setup` — all measured this cycle: Trade In = hero + value props + a 28-heading FAQ accordion; Financing = compact hero + partner banks + info list; Personal Setup = hero + session-topics grid + perks) are named the next-cycle candidate alongside the /sg/services/ Entertainment family and the Certified Refurbished grid. The footer's Trade In/Financing/Personal Setup links keep their info-page routing this cycle (the placeholder family remains honest for them).
 - **The seam's generator status.** The session-13 converter (.scratch/s13/convert.mjs) is gitignored and expired with the sandbox; the seam becomes hand-maintained measured data with its provenance comment corrected (F14). Every Phase-2 patch is verified against the live reference DOM at patch time — the measurement method is documented in the seam header.
 - **The design section's video captions.** The "Stream Wolfs…" + "PlayStation VR2…" paragraphs ARE in the reference's design section DOM (the video promo's caption), so they stay as measured paragraphs; the design section's CTA set is corrected to the reference's actual links (the truncated caption-link removed from the design section — it belongs to the Entertainment subsection).
+
+---
+
+# Remediation Plan — session 15 (the goto marketing family, S15-*)
+
+**Mode C audit → remediation (cycle 15).** Baseline: fresh clone @ `b4e6724` — every
+documented gate re-ran green byte-matching (lint 0 + 3 accepted · typechecks ×2 · 16/187
+unit · 512.55 kB / 135.12 kB gzip · 64/64 e2e · 45/45 smoke · 590-route sitemap idempotent ·
+PG 17 first-attempt ready · Playwright Chromium 1255 re-synced). Audit (read-only subagent,
+web-application methodology, `skills/` excluded): **0 CRITICAL / 0 HIGH / 1 MEDIUM / 2 LOW /
+3 INFO** — the session-14 changes verified clean end-to-end; the MEDIUM is a pre-existing
+br-join class the S14-9 guard regex cannot see. Mobile navigation re-confirmed working at
+390×844 (bar byte-equal: logo x=0 w=48, Search x=246, Bag x=294, Menu x=342, 48px bar;
+menu top=48 h=796 rgba(22,22,23,.98); 11 rows; accordion expansion + sub-link navigate →
+`#/mac` + title update + unmount; zero console errors — the mount/unmount pattern holds,
+no Tailwind v4 display-toggling defect).
+
+## Audit findings (session 15)
+
+| # | Severity | Finding |
+|---|---|---|
+| M-1 | MEDIUM | 6 chapternav labels in `accessories-category-pages.ts` are missing the space BEFORE "&" ("Headphones& Speakers", "Chargers& Adapters", "Health& Fitness" across iphone/watch/airpods/home) — 6 label+ariaLabel pairs + their 6 INFO_LABELS mirrors (12 strings, user-visible on 4 of 7 per-category grids + the derived info-page titles). The S14-9 guard regex `/&[A-Z]/` only catches the missing space AFTER "&"; the inverse class `[a-z]&` is unguarded. Verified by intra-file inconsistency (the same labels render correctly on sibling pages) |
+| L-1 | LOW | `MarketingSections.tsx`: `StatementSection` sets `aria-labelledby={marketing-statement-heading-${id}}` unconditionally but renders the `<h2 id>` only when `section.heading` is non-null — the vision foundation section (`heading: null`) ships a dangling idref; `LineupGallery`/`MarketingAccordion` buttons carry `aria-controls` for panels that are not mounted when inactive. axe-core stays green (the wcag2a/aa tags do not flag dangling idrefs) |
+| L-2 | LOW | The S14-1 per-section-index id scheme was not applied to LineupGallery/MarketingAccordion/MarketingDirectory (constant ids, safe today only because each page carries at most one of each kind) |
+| INFO-1/2/3 | INFO | `\u2019` escapes in accessories-page.ts (stylistic; raw UTF-8 in sibling seams) · NBSP/U+2060 artifacts verified intentional measured fidelity (slug-safe) · the duplicated CONTINUITY card verified documented-intentional |
+
+## The cycle's parity feature (D18 executed) — the goto marketing family
+
+The named next-cycle surface from session 14, measured in full this cycle from the live
+reference (captures under `.scratch/s15/`, agent-browser + structured DOM probes):
+
+| Page (reference) | Clone route | Measured structure |
+|---|---|---|
+| `/sg/shop/trade-in` ("Apple Trade In") | `#/trade-in` | logo-h1 hero + copy + footnote ◊ · "Select your device:" 5 external-partner chips · "Get credit via bank transfer." 3 steps (STEP 1-3) · "Quick answers about trading in online." 6 lazy gallery cards + "See all FAQs" CTA · "All the reasons to trade in with Apple. Including one very big 🌍ne." 5 value cards (3 h3 props + 2 environment cards with CTAs) · "More questions? More answers." 7 filter chips + 6 category groups × 13 FAQ accordion items (full answers captured by clicking every row) |
+| `/sg/shop/browse/financing` | `#/financing` | h1 "Get 0% instalments for up to 24 months." + call/chat/store intro · "Partner Banks" 6 bank cards (DBS/POSB, UOB, OCBC, HSBC, Standard Chartered = "0% interest for 12 or 24 months. Minimum spend: $500"; Trust Bank = "6, 9 or 12 months.^") · "Important Information" 4 bullets · "Ready. Set. Shop" 3 links · "Get help buying" CTA · * and ^ T&C footnotes (full text captured) |
+| `/sg/shop/personal-setup` | `#/personal-setup` | hero h2 + copy + "Explore session topics:" 2 chips · Setup Focus grid: intro + 7 topic cards (Specialists, Data Transfer, Switching, Unboxing, Pairing, Apple HomeView, Connected Home) · Feature Focus grid (tabbed): intro + 7 topic cards (Specialists, Hardware, Customisations, Gestures [Tap/Swipe/Scroll/Zoom], Photography, Productivity, Workshops) + closing copy · "Already purchased?" CTAs · "The perks of buying from Apple." + 6 Shop links · "Need technical support?" CTA |
+| `/sg/shop/help` | `#/shopping-help` | h1 "How can we help?" + copy · "Help yourself." + copy + "Go to your order" CTA · 11-category directory (Shipping & Pickup, Your Account, Payment & Security, Returns & Refunds, Viewing & Changing Orders, iPhone, Online Store Exclusives, Shopping Experience, Gifting, Questions & Answers, Policies) |
+| `/sg/shop/refurbished` | `#/refurbished` | hero "Designed for an encore." + copy (one-year warranty, testing, up to 15% savings) · "Shop Refurbished" 6 chips (Mac, iPad, Watch, HomePod, Apple TV, Accessories) · "Featured Products" grid (3 measured cards; the superset: clone-catalog-derived refurbished cards with clone prices + Buy deep-links, D10/D12) · "Why Refurbished" ("Tested, certified, guaranteed. Tick, tick and tick." + AppleCare+ + Savings cards) · "Holiday returns" copy · "Apple Trade In" cross-sell |
+
+Scope decision (D19): the /sg/services/ Entertainment family stays the next-cycle
+candidate (the clone's `#/entertainment` page already covers the family honestly today).
+
+## Remediation ToDo list (session 15 — S15-*)
+
+### Phase 1 — RED (tests before the code)
+
+| # | Item | TDD / regression evidence |
+|---|---|---|
+| S15-1 | Router seam: `GOTO_PAGE_IDS` + `{ name: "goto"; page }` route + `parseHash` cases (`#/trade-in`, `#/financing`, `#/personal-setup`, `#/shopping-help`, `#/refurbished` — single-segment, arg 404s like the marketing family) + `routeHref.goto` | `router.test.ts` additions RED (parse + href round-trip + hostile `#/trade-in/x` → 404) |
+| S15-2 | `route-title.ts`: the five measured titles ("Apple Trade In", "0% Interest Instalments for Apple Products", "Personal Setup - Online Personal Sessions", "Help", "Certified Refurbished Products") | `route-title.test.ts` additions RED |
+| S15-3 | The `src/lib/goto-pages.ts` seam: typed per-page content models + the spec | `goto-pages.test.ts` RED: structure pins (section sequences, card counts, the 13 FAQ pairs, the 6 banks, the 2×7 topics, the 11 categories, the 6 chips), href round-trips via parseHash, the text-fidelity guard tier (no br-joins, no cap-length cuts, no `[a-z]&`/`&[A-Z]` artifacts), the INFO-labels derivation pin |
+| S15-4 (M-1) | The 12 "&"-join fixes in `accessories-category-pages.ts` + the guard class extension (`[a-z]&` added to the S14-9 regex) | the guard test RED on the shipped artifacts first, GREEN only after the fixes |
+
+### Phase 2 — the implementation
+
+| # | Item |
+|---|---|
+| S15-5 | The router/route-title changes (parseHash, routeHref, titles) |
+| S15-6 | The `goto-pages.ts` seam (the five measured content models; every standalone CTA routes by the established families: clone store/product/goto routes where they exist, info routes otherwise (D11); FAQ answer copy is running text (link labels inline — D19's minor deviation); the refurbished featured grid derives from THIS clone's catalog with 15% savings + `?buy` deep-links (D10/D12)) |
+| S15-7 | The renderer: `src/pages/GotoPage.tsx` + the section family in `src/components/GotoSections.tsx` (hero, partner-chip row, steps, quick-answer gallery, value cards, FAQ accordion with filter chips, bank grid, info list, tabbed topic grids, directory, featured grid) + `goto-*` CSS in `@layer components` |
+| S15-8 | The re-routing in `site-content.ts`: the footer/flyout labels (Apple Trade In, Financing, Personal Setup, Certified Refurbished, Shopping Help) route to `routeHref.goto` — the five labels leave INFO_TITLES; `App.tsx` renders `GotoPage`; the sitemap seam enumerates the five goto routes |
+| S15-9 (L-1) | `MarketingSections.tsx`: `aria-labelledby` only when the heading exists; `aria-controls` only while the target panel is mounted (the GlobalNav convention) |
+| S15-10 (L-2) | The per-section-index id derivation extended to LineupGallery/MarketingAccordion/MarketingDirectory |
+| S15-11 | New e2e `goto.spec.ts`: the five routes render their measured h1s/section sequences; the FAQ accordion state machine (expand/aria-expanded/panel mount); the topic tabs switch; the refurbished featured cards deep-link the configurator; the footer links land on the five routes; mobile 390×844 no-overflow on the five routes |
+| S15-12 | `a11y.spec.ts`: the five goto routes join the axe-core scan set |
+
+### Phase 3 — verification + delivery
+
+- S15-13. Full gate (lint → typecheck ×2 → unit → build → e2e → smoke); sitemap regeneration + idempotency; live dev-server + built-artifact verification (the five routes render, the footer links land, the FAQ accordion + tabs work); mobile 390×844 verification.
+- S15-14. Screenshots: the five goto pages (desktop + mobile menu shots where affected) → `docs/screenshots/` via the capture script; verify content by DOM geometry where scrolled.
+- S15-15. Docs lockstep sweep: README/AGENTS/CLAUDE/PAD/SKILL/DEPLOYMENT counts; `docs/reference-investigation.md` (the D18 measurement row: the goto family; D19's FAQ-running-text note); worklog Task 127; `.env.example` re-verified.
+- S15-16. Atomic Conventional Commits on `main` → SSH-wrapper push.
+
+## Plan validation notes (session 15, against the codebase)
+
+- The five goto routes are single-segment hashes — the same parseHash shape as the marketing family (case labels + a set check), so the router grammar stays bounded (one head, no trailing arg). Every routeHref consumer follows the existing factory pattern; the sitemap seam adds one family (priority aligned with the marketing routes).
+- The five re-routed labels leave INFO_TITLES through the existing derivation (it seeds only from info-routed links) — no manual set surgery; the goto seam contributes its own info-routed labels via a `GOTO_INFO_LABELS` export following the marketing seam's pattern, so the sitemap's info set and the pages' links cannot drift apart.
+- The FAQ accordion mounts/unmounts panels via React state (the pinned mobile-nav contract) — never a JS-toggled display utility (the Tailwind v4 trap). The topic grids follow the LineupGallery tabs convention (`aria-expanded` on chips is NOT used; tablist semantics where the reference uses them).
+- Blast radius: `src/lib/router.ts`, `src/lib/route-title.ts`, `src/lib/goto-pages.ts` (new), `src/lib/site-content.ts`, `src/lib/sitemap.ts`, `src/pages/GotoPage.tsx` (new), `src/components/GotoSections.tsx` (new), `src/components/MarketingSections.tsx` (L-1/L-2), `src/lib/accessories-category-pages.ts` (M-1), `src/index.css` (goto-* component classes), `src/App.tsx` (one case), the specs (router, route-title, goto-pages, accessories-category-pages, site-content, sitemap, marketing-pages untouched) + the two new e2e specs. Zero config changes; zero dependency changes.
+- Count lockstep will move: unit +~20 (the goto seam spec + the router/title additions + the guard), e2e +~14 (the goto pins + the a11y additions), sitemap +5 goto routes −5 info routes + the goto seam's info labels (measured at gate time), build grows with the seam payload (measured at gate time). The S15-15 sweep covers all six docs in the same commits.

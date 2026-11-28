@@ -13,11 +13,11 @@ in-memory bag, Singapore checkout). The evidence dossier (measured tokens, devia
 | Lint | `npm run lint` (ESLint 10 flat config — must exit 0) |
 | Typecheck (app) | `npm run typecheck` |
 | Typecheck (tests + configs) | `npm run typecheck:tests` |
-| Unit tests | `npm run test` (Vitest/jsdom — **16 files / 187 tests**; update this count in README + PAD when it changes) |
-| Production build | `npm run build` (single file → `dist/index.html`, ~512.55 kB) |
-| E2E | `npm run test:e2e` (Playwright — **64 tests**: 46 pins + 18 axe-core a11y scans; builds and serves `dist/` itself) |
-| File:// smoke battery | `npm run test:smoke` (45 assertions over `dist/index.html`) |
-| Regenerate sitemap | `npm run sitemap` (writes `public/sitemap.xml` + `public/robots.txt` from the tested `src/lib/sitemap.ts` seam — **590 routes**) |
+| Unit tests | `npm run test` (Vitest/jsdom — **17 files / 205 tests**; update this count in README + PAD when it changes) |
+| Production build | `npm run build` (single file → `dist/index.html`, ~548.88 kB) |
+| E2E | `npm run test:e2e` (Playwright — **78 tests**: 55 pins + 23 axe-core a11y scans; builds and serves `dist/` itself) |
+| File:// smoke battery | `npm run test:smoke` (47 assertions over `dist/index.html`) |
+| Regenerate sitemap | `npm run sitemap` (writes `public/sitemap.xml` + `public/robots.txt` from the tested `src/lib/sitemap.ts` seam — **616 routes**) |
 | Clean gate order | lint → typecheck → typecheck:tests → test → build → test:e2e → test:smoke |
 
 Use `npm`; the lockfile is `package-lock.json`. Commit to `main` only (no feature branches);
@@ -76,5 +76,5 @@ shell wins — the `.env.example` `cp` flow works as documented). See `.env.exam
   (search → configurator → bag → checkout → confirmation → order lookup, incl. hostile routes rendered
   as text), and the axe-core WCAG 2 A+AA a11y scans (`a11y.spec.ts` — sixteen routes + mobile resting/menu-open
   states; two measured-reference exclusions documented in the spec header).
-- `tests/e2e/smoke.mjs` is the exhaustive file:// battery (45 assertions) kept as the parity net;
+- `tests/e2e/smoke.mjs` is the exhaustive file:// battery (47 assertions) kept as the parity net;
   it needs `npm run build` first and uses the same Playwright Chromium as the spec suite.
