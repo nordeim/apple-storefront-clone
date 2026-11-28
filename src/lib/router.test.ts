@@ -110,6 +110,26 @@ describe("parseHash", () => {
     expect(parseHash("#/store/mac")).toEqual({ name: "store", category: "mac" });
     expect(parseHash("#/store/mac/accessories")).toEqual({ name: "store", category: "mac", view: "accessories" });
   });
+
+  it("parses the five goto marketing pages as single-segment routes (S15-1, D18)", () => {
+    // The reference's /sg/shop/{...} goto destinations — top-level hash routes
+    // mirroring the reference's family (trade-in, financing, personal-setup,
+    // help, refurbished).
+    expect(parseHash("#/trade-in")).toEqual({ name: "goto", page: "trade-in" });
+    expect(parseHash("#/financing")).toEqual({ name: "goto", page: "financing" });
+    expect(parseHash("#/personal-setup")).toEqual({ name: "goto", page: "personal-setup" });
+    expect(parseHash("#/shopping-help")).toEqual({ name: "goto", page: "shopping-help" });
+    expect(parseHash("#/refurbished")).toEqual({ name: "goto", page: "refurbished" });
+    // the goto routes tolerate a query part like every head.
+    expect(parseHash("#/trade-in?x=1")).toEqual({ name: "goto", page: "trade-in" });
+  });
+
+  it("rejects trailing segments on the goto heads and unknown goto pages (S15-1)", () => {
+    expect(parseHash("#/trade-in/x")).toEqual({ name: "not-found" });
+    expect(parseHash("#/refurbished/mac")).toEqual({ name: "not-found" });
+    expect(parseHash("#/help")).toEqual({ name: "not-found" });
+    expect(parseHash("#/tradein")).toEqual({ name: "not-found" });
+  });
 });
 
 describe("routeHref factories", () => {
@@ -133,6 +153,14 @@ describe("routeHref factories", () => {
     expect(routeHref.marketing("vision")).toBe("#/vision");
     for (const c of ["mac", "ipad", "iphone", "watch", "vision", "home"] as const) {
       expect(parseHash(routeHref.marketing(c))).toEqual({ name: "marketing", category: c });
+    }
+  });
+
+  it("builds and round-trips the five goto marketing pages (S15-1)", () => {
+    expect(routeHref.goto("trade-in")).toBe("#/trade-in");
+    expect(routeHref.goto("refurbished")).toBe("#/refurbished");
+    for (const p of ["trade-in", "financing", "personal-setup", "shopping-help", "refurbished"] as const) {
+      expect(parseHash(routeHref.goto(p))).toEqual({ name: "goto", page: p });
     }
   });
 

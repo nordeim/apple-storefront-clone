@@ -210,3 +210,21 @@ agent-browser eval "window.scrollBy(0, 500); 'scrolled'" >/dev/null 2>&1
 sleep 1
 agent-browser screenshot "$OUT/34-desktop-vision-experiences.png" >/dev/null 2>&1
 echo "captured 34-desktop-vision-experiences"
+
+# ---------- session-15: the goto marketing family (D18) ----------
+# Shots 35-40 pin the five goto pages; 41 the mobile Trade In (the FAQ chips).
+capture_desktop "35-desktop-goto-trade-in" "/#/trade-in"
+# 36 — the FAQ family (scrolled to the accordion: filter chips + groups)
+agent-browser open "$BASE/#/trade-in" >/dev/null 2>&1
+agent-browser set viewport 1440 900 >/dev/null 2>&1
+sleep 2
+agent-browser eval "document.querySelector('#goto-faq').scrollIntoView({ block: 'start' }); 'ok'" >/dev/null 2>&1
+agent-browser eval "window.scrollBy(0, 90); 'scrolled'" >/dev/null 2>&1
+sleep 1
+agent-browser screenshot "$OUT/36-desktop-goto-trade-in-faq.png" >/dev/null 2>&1
+echo "captured 36-desktop-goto-trade-in-faq"
+capture_desktop "37-desktop-goto-financing" "/#/financing"
+capture_desktop "38-desktop-goto-personal-setup" "/#/personal-setup"
+capture_desktop "39-desktop-goto-shopping-help" "/#/shopping-help"
+capture_desktop "40-desktop-goto-refurbished" "/#/refurbished"
+capture_mobile "41-mobile-goto-trade-in" "/#/trade-in"

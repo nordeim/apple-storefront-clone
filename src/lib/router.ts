@@ -4,6 +4,7 @@ export type Route =
   | { name: "home" }
   | { name: "store"; category?: CategoryId; view?: "accessories" }
   | { name: "marketing"; category: MarketingCategoryId }
+  | { name: "goto"; page: GotoPageId }
   | { name: "product"; id: string }
   | { name: "bag" }
   | { name: "checkout" }
@@ -19,6 +20,12 @@ export type Route =
  * purpose: its marketing family lives at `#/store/airpods` (session-11 D14). */
 export const MARKETING_ROUTE_CATEGORIES = ["mac", "ipad", "iphone", "watch", "vision", "home"] as const;
 export type MarketingCategoryId = (typeof MARKETING_ROUTE_CATEGORIES)[number];
+
+/** The goto marketing pages (session-15 D18) — the reference's /sg/shop/{...}
+ * destinations the footer and the flyouts link to: trade-in, financing,
+ * personal-setup, help (shopping-help) and refurbished. */
+export const GOTO_PAGE_IDS = ["trade-in", "financing", "personal-setup", "shopping-help", "refurbished"] as const;
+export type GotoPageId = (typeof GOTO_PAGE_IDS)[number];
 
 /** The categories whose reference destination is a per-category accessories
  * grid (/sg/shop/{cat}/accessories) — every category except accessories
@@ -99,6 +106,14 @@ export function parseHash(hash: string): Route {
       // mirroring the reference's /sg/{x}/ shape. The case labels ARE the
       // marketing categories; the set check is defense-in-depth.
       return arg === undefined && MARKETING_ROUTE_SET.has(head) ? { name: "marketing", category: head } : NOT_FOUND;
+    case "trade-in":
+    case "financing":
+    case "personal-setup":
+    case "shopping-help":
+    case "refurbished":
+      // the five goto marketing pages (S15-1, D18) — the same single-segment
+      // shape as the marketing family; the set check is defense-in-depth.
+      return arg === undefined && GOTO_ROUTE_SET.has(head) ? { name: "goto", page: head } : NOT_FOUND;
     case "product":
       return arg !== undefined && getProduct(arg) ? { name: "product", id: arg } : NOT_FOUND;
     case "bag":
@@ -121,6 +136,7 @@ export function parseHash(hash: string): Route {
 }
 
 const MARKETING_ROUTE_SET: ReadonlySet<string> = new Set(MARKETING_ROUTE_CATEGORIES);
+const GOTO_ROUTE_SET: ReadonlySet<string> = new Set(GOTO_PAGE_IDS);
 
 export const routeHref = {
   home: "#/",
@@ -134,6 +150,10 @@ export const routeHref = {
   /** The nav-main marketing page (`#/mac` … `#/home`) — the reference's
    * /sg/{x}/ destination (session-13 D17). */
   marketing: (category: MarketingCategoryId) => `#/${category}`,
+  /** The goto marketing pages (`#/trade-in`, `#/financing`, `#/personal-setup`,
+   * `#/shopping-help`, `#/refurbished`) — the reference's /sg/shop/{...}
+   * destinations (session-15 D18). */
+  goto: (page: GotoPageId) => `#/${page}`,
   product: (id: string) => `#/product/${id}`,
   /** Product deep link that scrolls straight to the configurator (App/ProductPage consume the `?buy` hint). */
   productBuy: (id: string) => `#/product/${id}?buy`,

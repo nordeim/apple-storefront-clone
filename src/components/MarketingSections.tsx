@@ -67,10 +67,16 @@ const LineupTile = memo(function LineupTile({ tile }: { tile: MarketingLineupTil
 
 /** The "Explore the line-up." gallery — a tabbed filter gallery on Mac (the
  * WAI-ARIA tabs pattern the accessories family uses), a plain grid elsewhere. */
-export const LineupGallery = memo(function LineupGallery({ section }: { section: Extract<MarketingSection, { kind: "lineup" }> }) {
+export const LineupGallery = memo(function LineupGallery({
+  section,
+  id,
+}: {
+  section: Extract<MarketingSection, { kind: "lineup" }>;
+  id: number;
+}) {
   const [active, setActive] = useState(0);
   const multiTab = section.tabs.length > 1;
-  const headingId = "marketing-lineup-heading";
+  const headingId = `marketing-lineup-heading-${id}`;
   return (
     <section aria-labelledby={headingId} className="marketing-section">
       <div className="mx-auto max-w-[1024px] px-[22px]">
@@ -84,9 +90,12 @@ export const LineupGallery = memo(function LineupGallery({ section }: { section:
                 key={tab.chip}
                 type="button"
                 role="tab"
-                id={`marketing-tab-${i}`}
+                id={`marketing-tab-${id}-${i}`}
                 aria-selected={i === active}
-                aria-controls={`marketing-panel-${i}`}
+                // aria-controls only while the target panel is mounted (the
+                // GlobalNav convention — a dangling idref is a WCAG 4.1.2
+                // authoring error axe cannot see, S15-9)
+                aria-controls={i === active ? `marketing-panel-${id}-${i}` : undefined}
                 tabIndex={i === active ? 0 : -1}
                 className={`marketing-tab${i === active ? " marketing-tab-active" : ""}`}
                 onClick={() => setActive(i)}
@@ -95,12 +104,12 @@ export const LineupGallery = memo(function LineupGallery({ section }: { section:
                     e.preventDefault();
                     const next = (i + 1) % section.tabs.length;
                     setActive(next);
-                    document.getElementById(`marketing-tab-${next}`)?.focus();
+                    document.getElementById(`marketing-tab-${id}-${next}`)?.focus();
                   } else if (e.key === "ArrowLeft") {
                     e.preventDefault();
                     const prev = (i - 1 + section.tabs.length) % section.tabs.length;
                     setActive(prev);
-                    document.getElementById(`marketing-tab-${prev}`)?.focus();
+                    document.getElementById(`marketing-tab-${id}-${prev}`)?.focus();
                   }
                 }}
               >
@@ -113,8 +122,8 @@ export const LineupGallery = memo(function LineupGallery({ section }: { section:
           <div
             key={active}
             role="tabpanel"
-            id={`marketing-panel-${active}`}
-            aria-labelledby={`marketing-tab-${active}`}
+            id={`marketing-panel-${id}-${active}`}
+            aria-labelledby={`marketing-tab-${id}-${active}`}
             className="marketing-lineup"
           >
             <ul role="list" className="m-0 grid list-none gap-5 p-0">
@@ -226,12 +235,19 @@ export const MarketingCards = memo(function MarketingCards({
 /** The continuity accordion ("Unlock the world of Apple", "Significant
  * others") — the clone's footer-accordion conventions: independent toggles,
  * conditional mounting (never JS-toggled display utilities — the v4 trap). */
-export const MarketingAccordion = memo(function MarketingAccordion({ section }: { section: Extract<MarketingSection, { kind: "accordion" }> }) {
+export const MarketingAccordion = memo(function MarketingAccordion({
+  section,
+  id,
+}: {
+  section: Extract<MarketingSection, { kind: "accordion" }>;
+  id: number;
+}) {
   const [open, setOpen] = useState(0);
+  const headingId = `marketing-accordion-heading-${id}`;
   return (
-    <section aria-labelledby="marketing-accordion-heading" className="marketing-section">
+    <section aria-labelledby={headingId} className="marketing-section">
       <div className="mx-auto max-w-[1024px] px-[22px]">
-        <h2 id="marketing-accordion-heading" className="marketing-section-header">
+        <h2 id={headingId} className="marketing-section-header">
           {section.heading}
         </h2>
         <ul role="list" className="m-0 list-none p-0">
@@ -243,8 +259,10 @@ export const MarketingAccordion = memo(function MarketingAccordion({ section }: 
                   <button
                     type="button"
                     aria-expanded={expanded}
-                    aria-controls={`marketing-acc-panel-${i}`}
-                    id={`marketing-acc-row-${i}`}
+                    // aria-controls only while the panel is mounted (S15-9 —
+                    // the GlobalNav convention)
+                    aria-controls={expanded ? `marketing-acc-panel-${id}-${i}` : undefined}
+                    id={`marketing-acc-row-${id}-${i}`}
                     className="marketing-accordion-row"
                     onClick={() => setOpen(expanded ? -1 : i)}
                   >
@@ -255,7 +273,7 @@ export const MarketingAccordion = memo(function MarketingAccordion({ section }: 
                   </button>
                 </h3>
                 {expanded ? (
-                  <div id={`marketing-acc-panel-${i}`} role="region" aria-labelledby={`marketing-acc-row-${i}`} className="marketing-accordion-panel">
+                  <div id={`marketing-acc-panel-${id}-${i}`} role="region" aria-labelledby={`marketing-acc-row-${id}-${i}`} className="marketing-accordion-panel">
                     {item.copy ? <p className="marketing-card-copy">{item.copy}</p> : null}
                     {item.ctas.map((cta) => (
                       <a key={cta.href} href={cta.href} className="link-cta">
@@ -274,11 +292,18 @@ export const MarketingAccordion = memo(function MarketingAccordion({ section }: 
 });
 
 /** The closing links directory (the reference's "More from X" strip). */
-export const MarketingDirectory = memo(function MarketingDirectory({ section }: { section: Extract<MarketingSection, { kind: "directory" }> }) {
+export const MarketingDirectory = memo(function MarketingDirectory({
+  section,
+  id,
+}: {
+  section: Extract<MarketingSection, { kind: "directory" }>;
+  id: number;
+}) {
+  const headingId = `marketing-directory-heading-${id}`;
   return (
-    <section aria-labelledby="marketing-directory-heading" className="marketing-directory">
+    <section aria-labelledby={headingId} className="marketing-directory">
       <div className="mx-auto max-w-[1024px] px-[22px]">
-        <h2 id="marketing-directory-heading" className="marketing-directory-header">
+        <h2 id={headingId} className="marketing-directory-header">
           {section.heading}
         </h2>
         <ul role="list" className="m-0 grid list-none gap-x-8 gap-y-2 p-0 tablet:grid-cols-2 wide:grid-cols-3">
@@ -307,7 +332,13 @@ export const StatementSection = memo(function StatementSection({
   id: number;
 }) {
   return (
-    <section aria-labelledby={`marketing-statement-heading-${id}`} className="marketing-section marketing-statement">
+    <section
+      // aria-labelledby only when the heading actually renders — a null
+      // heading (the vision foundation statements) must not ship a dangling
+      // idref (S15-9)
+      aria-labelledby={section.heading ? `marketing-statement-heading-${id}` : undefined}
+      className="marketing-section marketing-statement"
+    >
       <div className="mx-auto max-w-[820px] px-[22px] text-center">
         {section.heading ? (
           <h2 id={`marketing-statement-heading-${id}`} className="marketing-statement-headline">
@@ -340,15 +371,15 @@ export function MarketingPageSections({ page }: { page: MarketingPage }) {
       {page.sections.map((section, i) => {
         switch (section.kind) {
           case "lineup":
-            return <LineupGallery key={i} section={section} />;
+            return <LineupGallery key={i} id={i} section={section} />;
           case "valueprops":
             return <ValueProps key={i} id={i} section={section} />;
           case "cards":
             return <MarketingCards key={i} id={i} section={section} />;
           case "accordion":
-            return <MarketingAccordion key={i} section={section} />;
+            return <MarketingAccordion key={i} id={i} section={section} />;
           case "directory":
-            return <MarketingDirectory key={i} section={section} />;
+            return <MarketingDirectory key={i} id={i} section={section} />;
           case "statement":
             return <StatementSection key={i} id={i} section={section} />;
         }

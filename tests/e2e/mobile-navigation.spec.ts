@@ -145,6 +145,10 @@ test.describe("mobile navigation (390×844, touch)", () => {
       "#/mac",
       "#/iphone",
       "#/vision",
+      // session-15: the goto marketing pages (the FAQ chips and topic tabs scroll)
+      "#/trade-in",
+      "#/personal-setup",
+      "#/refurbished",
     ]) {
       await page.goto(r);
       await page.waitForTimeout(200);

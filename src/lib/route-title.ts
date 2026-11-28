@@ -1,5 +1,5 @@
 import { getProduct, type CategoryId } from "./catalog";
-import type { MarketingCategoryId, Route } from "./router";
+import type { GotoPageId, MarketingCategoryId, Route } from "./router";
 import { INFO_TITLES } from "./site-content";
 
 const SITE = "Apple (Singapore)";
@@ -51,6 +51,19 @@ const MARKETING_PAGE_TITLES: Readonly<Record<MarketingCategoryId, string>> = {
   home: "Home",
 };
 
+/** The goto marketing pages' measured document titles (session-15 D18 — the
+ * reference's /sg/shop/{...} pages: "Apple Trade In - Apple (SG)", "0% Interest
+ * Instalments for Apple Products - Apple (SG)", "Personal Setup - Online
+ * Personal Sessions - Apple (SG)", "Help - Apple (SG)", "Certified Refurbished
+ * Products - Apple (SG)"). */
+const GOTO_PAGE_TITLES: Readonly<Record<GotoPageId, string>> = {
+  "trade-in": "Apple Trade In",
+  financing: "0% Interest Instalments for Apple Products",
+  "personal-setup": "Personal Setup - Online Personal Sessions",
+  "shopping-help": "Help",
+  refurbished: "Certified Refurbished Products",
+};
+
 export function routeTitle(route: Route): string {
   switch (route.name) {
     case "home":
@@ -62,6 +75,8 @@ export function routeTitle(route: Route): string {
       return `${route.category ? STORE_PAGE_TITLES[route.category] : "Store"} - ${SITE}`;
     case "marketing":
       return `${MARKETING_PAGE_TITLES[route.category]} - ${SITE}`;
+    case "goto":
+      return `${GOTO_PAGE_TITLES[route.page]} - ${SITE}`;
     case "product":
       return `${getProduct(route.id)?.name ?? "Product"} - ${SITE}`;
     case "bag":

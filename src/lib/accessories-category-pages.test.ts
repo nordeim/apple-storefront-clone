@@ -255,6 +255,14 @@ describe("ACCESSORIES_CATEGORY_PAGES text fidelity (the S14-9 guard)", () => {
     expect(offenders).toEqual([]);
   });
 
+  it("no label joins '&' to the PREVIOUS word without a space ('Headphones& Speakers', 'Chargers& Adapters' — the S15-4/M-1 class)", () => {
+    // The session-15 audit: the surviving br-join class glues the lowercase
+    // word to the LEFT of "&" — the inverse of the pattern above, which the
+    // S14-9 regex could not see.
+    const offenders = texts.filter((t) => /[a-z]& /.test(t) || /[a-z]&[A-Z]/.test(t));
+    expect(offenders).toEqual([]);
+  });
+
   it("no label carries a dropped word boundary ('OfficeAccessories', 'WatchStraps', 'ProEssentials', 'Mountsand'…)", () => {
     const joins = [
       "OfficeAccessories", "WatchStraps", "ProEssentials", "TVEssentials",

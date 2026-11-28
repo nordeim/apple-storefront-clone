@@ -4,6 +4,7 @@ import { ACCESSORIES_INFO_LABELS } from "./accessories-page";
 import { ACCESSORIES_CATEGORY_INFO_LABELS } from "./accessories-category-pages";
 import { AIRPODS_INFO_LABELS } from "./airpods-page";
 import { CATEGORY_RAIL_INFO_LABELS } from "./category-rails";
+import { GOTO_INFO_LABELS } from "./goto-pages";
 import { MARKETING_INFO_LABELS } from "./marketing-pages";
 import { RAIL_INFO_LABELS } from "./store-rails";
 import { slugify } from "./slug";
@@ -145,11 +146,22 @@ export function flyoutSections(link: NavLinkSpec): FlyoutSection[] {
         },
         {
           heading: "Quick Links",
-          links: ["Find a Store", "Order Status", "Apple Trade In", "Financing", "Personal Setup"].map(infoLink),
+          links: [
+            infoLink("Find a Store"),
+            infoLink("Order Status"),
+            // the reference's goto destinations (session-15 D18)
+            { label: "Apple Trade In", href: routeHref.goto("trade-in") },
+            { label: "Financing", href: routeHref.goto("financing") },
+            { label: "Personal Setup", href: routeHref.goto("personal-setup") },
+          ],
         },
         {
           heading: "Shop Special Stores",
-          links: ["Certified Refurbished", "Education", "Business"].map(infoLink),
+          links: [
+            { label: "Certified Refurbished", href: routeHref.goto("refurbished") },
+            infoLink("Education"),
+            infoLink("Business"),
+          ],
         },
       ];
     case "support":
@@ -195,7 +207,7 @@ export function flyoutSections(link: NavLinkSpec): FlyoutSection[] {
             // the reference's Shop Home Accessories link opens the Home
             // accessories grid (session-12 D16)
             { label: "Shop Home Accessories", href: routeHref.storeAccessories("home") },
-            infoLink("Personal Setup"),
+            { label: "Personal Setup", href: routeHref.goto("personal-setup") },
           ],
         },
         {
@@ -281,17 +293,17 @@ export function flyoutSections(link: NavLinkSpec): FlyoutSection[] {
           { label: `Shop ${label}`, href: routeHref.store(c) },
           infoLink("Apple Watch Straps"),
           { label: `${label} Accessories`, href: routeHref.storeAccessories(c) },
-          infoLink("Apple Trade In"),
-          infoLink("Financing"),
-          infoLink("Personal Setup"),
+          { label: "Apple Trade In", href: routeHref.goto("trade-in") },
+          { label: "Financing", href: routeHref.goto("financing") },
+          { label: "Personal Setup", href: routeHref.goto("personal-setup") },
         ]
       : c === "vision"
         ? [
             { label: `Shop ${label}`, href: routeHref.store(c) },
             { label: `${label} Accessories`, href: routeHref.storeAccessories(c) },
             infoLink("Book a Demo"),
-            infoLink("Financing"),
-            infoLink("Personal Setup"),
+            { label: "Financing", href: routeHref.goto("financing") },
+            { label: "Personal Setup", href: routeHref.goto("personal-setup") },
           ]
         : c === "airpods"
           ? [
@@ -303,9 +315,9 @@ export function flyoutSections(link: NavLinkSpec): FlyoutSection[] {
           : [
               { label: `Shop ${label}`, href: routeHref.store(c) },
               { label: `${label} Accessories`, href: routeHref.storeAccessories(c) },
-              infoLink("Apple Trade In"),
-              infoLink("Financing"),
-              infoLink("Personal Setup"),
+              { label: "Apple Trade In", href: routeHref.goto("trade-in") },
+              { label: "Financing", href: routeHref.goto("financing") },
+              { label: "Personal Setup", href: routeHref.goto("personal-setup") },
             ];
 
   const more: FlyoutLink[] =
@@ -417,18 +429,19 @@ export const FOOTER_GROUPS: readonly (readonly FooterSection[])[] = [
     {
       title: "Apple Store",
       links: [
-        "Find a Store",
-        "Genius Bar",
-        "Today at Apple",
-        "Group Reservations",
-        "Apple Camp",
-        "Apple Store App",
-        "Certified Refurbished",
-        "Apple Trade In",
-        "Financing",
-        "Order Status",
-        "Shopping Help",
-      ].map(info),
+        info("Find a Store"),
+        info("Genius Bar"),
+        info("Today at Apple"),
+        info("Group Reservations"),
+        info("Apple Camp"),
+        info("Apple Store App"),
+        // the reference's goto destinations (session-15 D18)
+        { label: "Certified Refurbished", href: routeHref.goto("refurbished") },
+        { label: "Apple Trade In", href: routeHref.goto("trade-in") },
+        { label: "Financing", href: routeHref.goto("financing") },
+        info("Order Status"),
+        { label: "Shopping Help", href: routeHref.goto("shopping-help") },
+      ],
     },
   ],
   [
@@ -471,6 +484,7 @@ export const INFO_TITLES: ReadonlyMap<string, string> = new Map([
     ...ACCESSORIES_INFO_LABELS,
     ...ACCESSORIES_CATEGORY_INFO_LABELS,
     ...MARKETING_INFO_LABELS,
+    ...GOTO_INFO_LABELS.map((label) => ({ label, href: routeHref.info(slugify(label)) })),
   ]
     .filter(isInfoRouted)
     .map((l) => [slugify(l.label), l.label] as const),

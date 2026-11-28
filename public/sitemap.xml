@@ -16,6 +16,11 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
+    <loc>http://localhost:5173/#/financing</loc>
+    <priority>0.6</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>http://localhost:5173/#/home</loc>
     <priority>0.9</priority>
     <changefreq>weekly</changefreq>
@@ -816,11 +821,6 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
-    <loc>http://localhost:5173/#/info/certified-refurbished</loc>
-    <priority>0.3</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
     <loc>http://localhost:5173/#/info/chargers-adapters</loc>
     <priority>0.3</priority>
     <changefreq>monthly</changefreq>
@@ -852,6 +852,11 @@
   </url>
   <url>
     <loc>http://localhost:5173/#/info/chargers-adapters-mac-accessories</loc>
+    <priority>0.3</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>http://localhost:5173/#/info/chat</loc>
     <priority>0.3</priority>
     <changefreq>monthly</changefreq>
   </url>
@@ -916,7 +921,17 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>http://localhost:5173/#/info/computer</loc>
+    <priority>0.3</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>http://localhost:5173/#/info/contact-apple</loc>
+    <priority>0.3</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>http://localhost:5173/#/info/contact-us</loc>
     <priority>0.3</priority>
     <changefreq>monthly</changefreq>
   </url>
@@ -1276,6 +1291,11 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>http://localhost:5173/#/info/gifting</loc>
+    <priority>0.3</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>http://localhost:5173/#/info/gifts-sweet-gifts</loc>
     <priority>0.3</priority>
     <changefreq>monthly</changefreq>
@@ -1521,6 +1541,11 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>http://localhost:5173/#/info/iphone</loc>
+    <priority>0.3</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>http://localhost:5173/#/info/iphone-16</loc>
     <priority>0.3</priority>
     <changefreq>monthly</changefreq>
@@ -1681,6 +1706,11 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>http://localhost:5173/#/info/learn-more-about-apple-s-plan-for-2030</loc>
+    <priority>0.3</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>http://localhost:5173/#/info/learn-more-about-developing-for-visionos</loc>
     <priority>0.3</priority>
     <changefreq>monthly</changefreq>
@@ -1692,6 +1722,11 @@
   </url>
   <url>
     <loc>http://localhost:5173/#/info/legal</loc>
+    <priority>0.3</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>http://localhost:5173/#/info/let-s-do-more-with-less</loc>
     <priority>0.3</priority>
     <changefreq>monthly</changefreq>
   </url>
@@ -2071,6 +2106,11 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>http://localhost:5173/#/info/online-store-exclusives</loc>
+    <priority>0.3</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>http://localhost:5173/#/info/order-status</loc>
     <priority>0.3</priority>
     <changefreq>monthly</changefreq>
@@ -2091,7 +2131,17 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>http://localhost:5173/#/info/payment-security</loc>
+    <priority>0.3</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>http://localhost:5173/#/info/personal-setup</loc>
+    <priority>0.3</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>http://localhost:5173/#/info/policies</loc>
     <priority>0.3</priority>
     <changefreq>monthly</changefreq>
   </url>
@@ -2166,6 +2216,11 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>http://localhost:5173/#/info/questions-answers</loc>
+    <priority>0.3</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>http://localhost:5173/#/info/rains-14-utility-sleeve-for-macbook-and-ipad</loc>
     <priority>0.3</priority>
     <changefreq>monthly</changefreq>
@@ -2181,12 +2236,27 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>http://localhost:5173/#/info/recycle-your-device</loc>
+    <priority>0.3</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>http://localhost:5173/#/info/recycling</loc>
+    <priority>0.3</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>http://localhost:5173/#/info/repair</loc>
     <priority>0.3</priority>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>http://localhost:5173/#/info/reserve-your-place-for-a-one-to-one-demo</loc>
+    <priority>0.3</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>http://localhost:5173/#/info/returns-refunds</loc>
     <priority>0.3</priority>
     <changefreq>monthly</changefreq>
   </url>
@@ -2227,6 +2297,11 @@
   </url>
   <url>
     <loc>http://localhost:5173/#/info/save-with-education-pricing-when-you-shop-on-the-education-store</loc>
+    <priority>0.3</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>http://localhost:5173/#/info/schedule-a-session</loc>
     <priority>0.3</priority>
     <changefreq>monthly</changefreq>
   </url>
@@ -2301,6 +2376,11 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>http://localhost:5173/#/info/shipping-pickup</loc>
+    <priority>0.3</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>http://localhost:5173/#/info/shop-airpods-5</loc>
     <priority>0.3</priority>
     <changefreq>monthly</changefreq>
@@ -2366,7 +2446,12 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
-    <loc>http://localhost:5173/#/info/shopping-help</loc>
+    <loc>http://localhost:5173/#/info/shopping-experience</loc>
+    <priority>0.3</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>http://localhost:5173/#/info/sign-in</loc>
     <priority>0.3</priority>
     <changefreq>monthly</changefreq>
   </url>
@@ -2432,6 +2517,11 @@
   </url>
   <url>
     <loc>http://localhost:5173/#/info/smart-home-accessories-home-accessories</loc>
+    <priority>0.3</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>http://localhost:5173/#/info/smartphone</loc>
     <priority>0.3</priority>
     <changefreq>monthly</changefreq>
   </url>
@@ -2507,6 +2597,11 @@
   </url>
   <url>
     <loc>http://localhost:5173/#/info/switching-from-android-to-iphone-is-super-simple</loc>
+    <priority>0.3</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>http://localhost:5173/#/info/tablet</loc>
     <priority>0.3</priority>
     <changefreq>monthly</changefreq>
   </url>
@@ -2666,6 +2761,11 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>http://localhost:5173/#/info/viewing-changing-orders</loc>
+    <priority>0.3</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>http://localhost:5173/#/info/visionos-27</loc>
     <priority>0.3</priority>
     <changefreq>monthly</changefreq>
@@ -2687,6 +2787,11 @@
   </url>
   <url>
     <loc>http://localhost:5173/#/info/wallet-pay</loc>
+    <priority>0.3</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>http://localhost:5173/#/info/watch</loc>
     <priority>0.3</priority>
     <changefreq>monthly</changefreq>
   </url>
@@ -2776,6 +2881,11 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>http://localhost:5173/#/info/your-account</loc>
+    <priority>0.3</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>http://localhost:5173/#/info/zeiss-optical-inserts</loc>
     <priority>0.3</priority>
     <changefreq>monthly</changefreq>
@@ -2794,6 +2904,11 @@
     <loc>http://localhost:5173/#/mac</loc>
     <priority>0.9</priority>
     <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>http://localhost:5173/#/personal-setup</loc>
+    <priority>0.6</priority>
+    <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>http://localhost:5173/#/product/airpods-pro-3</loc>
@@ -2854,6 +2969,16 @@
     <loc>http://localhost:5173/#/product/magsafe-charger</loc>
     <priority>0.7</priority>
     <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>http://localhost:5173/#/refurbished</loc>
+    <priority>0.6</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>http://localhost:5173/#/shopping-help</loc>
+    <priority>0.6</priority>
+    <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>http://localhost:5173/#/store</loc>
@@ -2937,6 +3062,11 @@
   </url>
   <url>
     <loc>http://localhost:5173/#/support</loc>
+    <priority>0.6</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>http://localhost:5173/#/trade-in</loc>
     <priority>0.6</priority>
     <changefreq>monthly</changefreq>
   </url>

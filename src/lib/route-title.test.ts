@@ -96,4 +96,15 @@ describe("routeTitle", () => {
     expect(routeTitle({ name: "marketing", category: "vision" })).toBe(`Apple Vision Pro - ${SITE}`);
     expect(routeTitle({ name: "marketing", category: "home" })).toBe(`Home - ${SITE}`);
   });
+
+  it("titles the five goto pages with the reference's measured document titles (S15-2, D18)", () => {
+    // The reference's /sg/shop/{...} document titles, measured live —
+    // "Help - Apple (SG)" for the shopping-help hub; the site suffix is the
+    // clone's own "Apple (Singapore)" as everywhere.
+    expect(routeTitle({ name: "goto", page: "trade-in" })).toBe(`Apple Trade In - ${SITE}`);
+    expect(routeTitle({ name: "goto", page: "financing" })).toBe(`0% Interest Instalments for Apple Products - ${SITE}`);
+    expect(routeTitle({ name: "goto", page: "personal-setup" })).toBe(`Personal Setup - Online Personal Sessions - ${SITE}`);
+    expect(routeTitle({ name: "goto", page: "shopping-help" })).toBe(`Help - ${SITE}`);
+    expect(routeTitle({ name: "goto", page: "refurbished" })).toBe(`Certified Refurbished Products - ${SITE}`);
+  });
 });

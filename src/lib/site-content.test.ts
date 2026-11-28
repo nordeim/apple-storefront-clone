@@ -13,7 +13,8 @@ const headings = (sections: FlyoutSection[]) => sections.map((s) => s.heading);
 
 /** The hash-route grammar every flyout href must satisfy — routeHref factories only. */
 // session-12: the store head gains the per-category accessories second segment
-const ROUTE_RE = /^#\/(store(\/[a-z0-9-]+)?(\/accessories)?|product\/[a-z0-9-]+|info\/[a-z0-9-]+|entertainment|support|bag|search\?.+)$/;
+// The goto family's single-segment routes (session-15 D18) join the grammar.
+const ROUTE_RE = /^#\/(store(\/[a-z0-9-]+)?(\/accessories)?|product\/[a-z0-9-]+|info\/[a-z0-9-]+|entertainment|support|bag|trade-in|financing|personal-setup|shopping-help|refurbished|search\?.+)$/;
 
 describe("flyoutSections", () => {
   it("gives the device categories the reference's three-section structure", () => {
@@ -314,15 +315,16 @@ describe("flyoutSections", () => {
     expect(flyoutSections(nav("home"))[0].links.find((l) => l.label === "HomePod")?.href).toBe("#/info/homepod");
   });
 
-  it("routes Shop-section rows through the store (Shop X, X Accessories) and info pages", () => {
+  it("routes Shop-section rows through the store (Shop X, X Accessories) and the goto family", () => {
     const shop = flyoutSections(nav("iphone"))[1].links;
     expect(shop).toEqual([
       { label: "Shop iPhone", href: "#/store/iphone" },
       // session-12 D16: X Accessories opens the per-category accessories grid
       { label: "iPhone Accessories", href: "#/store/iphone/accessories" },
-      { label: "Apple Trade In", href: "#/info/apple-trade-in" },
-      { label: "Financing", href: "#/info/financing" },
-      { label: "Personal Setup", href: "#/info/personal-setup" },
+      // session-15 D18: the goto marketing pages replace the info placeholders
+      { label: "Apple Trade In", href: "#/trade-in" },
+      { label: "Financing", href: "#/financing" },
+      { label: "Personal Setup", href: "#/personal-setup" },
     ]);
   });
 });
@@ -330,9 +332,16 @@ describe("flyoutSections", () => {
 describe("INFO_TITLES derivation", () => {
   it("seeds info routes only from links that actually route to #/info/ (no orphans)", () => {
     // The nine store-routed footer labels must not seed orphan /info/* routes.
-    for (const label of ["Store", "Mac", "iPad", "iPhone", "Watch", "Vision", "AirPods", "Home", "Accessories"]) {
+    // iPhone and Watch are the two deliberate overlaps: the goto seam's
+    // measured models carry the reference's own device labels (Shopping Help's
+    // "iPhone" help category, Trade In's "Watch" device chip), which route to
+    // their own info pages (D11) — a different source than the footer's
+    // store-routed labels (session-15 D18).
+    for (const label of ["Store", "Mac", "iPad", "Vision", "AirPods", "Home", "Accessories"]) {
       expect(INFO_TITLES.has(label.toLowerCase()), `orphan: /info/${label.toLowerCase()}`).toBe(false);
     }
+    expect(INFO_TITLES.get("iphone")).toBe("iPhone");
+    expect(INFO_TITLES.get("watch")).toBe("Watch");
     // Real info destinations stay.
     expect(INFO_TITLES.get("find-a-store")).toBe("Find a Store");
     expect(INFO_TITLES.get("shop-gifts")).toBe("Shop Gifts");

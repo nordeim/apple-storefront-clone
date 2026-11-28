@@ -106,6 +106,12 @@ const css = await p.evaluate(()=>{ const g=(/** @type {string} */ s,/** @type {s
   return { h:g('.section-hero h2','fontSize'), hw:g('.section-hero h2','fontWeight'), sub:g('.section-hero .tile-subhead','fontSize'), btnR:g('.tile .button','borderTopLeftRadius'), btnBg:g('.tile .button','backgroundColor'), tileH:g('.section-hero .tile','minHeight'), promoH:g('.section-promo .tile','minHeight'), navH:g('.globalnav','height'), promoH3:g('.section-promo h3','fontSize'), ribbon:g('.ribbon','fontSize'), footerBg:g('.footer','backgroundColor')}; });
 console.log(JSON.stringify(css));
 ok('tokens', css.h==='56px'&&css.hw==='600'&&css.sub==='28px'&&css.btnR==='980px'&&css.btnBg==='rgb(0, 113, 227)'&&css.tileH==='692px'&&css.promoH==='580px'&&css.navH==='44px'&&css.promoH3==='40px'&&css.footerBg==='rgb(245, 245, 247)');
+// session-15 D18: the goto marketing family — the footer links land on the
+// five real pages (desktop).
+await p.goto(url+'#/trade-in'); await p.reload(); await p.waitForTimeout(400);
+ok('goto trade-in renders', (await p.locator('.goto-hero-headline').count())===1 && (await p.title())==='Apple Trade In - Apple (Singapore)');
+await p.goto(url+'#/refurbished'); await p.reload(); await p.waitForTimeout(400);
+ok('goto refurbished featured grid', (await p.locator('.goto-featured-card').count())===3);
 // ---------- mobile
 p = await page({width:390,height:844}, {hasTouch:true});
 await p.goto(url); await p.waitForTimeout(500);
