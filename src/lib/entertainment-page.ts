@@ -50,6 +50,8 @@ const SERVICE_CHIPS: Readonly<Record<string, ServicePageId>> = {
   "Apple Arcade": "apple-arcade",
   "Apple Podcasts": "apple-podcasts",
   "Apple Fitness+": "apple-fitness",
+  // session-21 D25: iCloud+ is the seventh and final per-service page
+  "iCloud+": "icloud",
 };
 const chip = (label: string): { label: string; href: string } =>
   label in SERVICE_CHIPS
@@ -130,7 +132,7 @@ export const ENTERTAINMENT_PAGE: EntertainmentPageData = {
     footnote: "*",
     // the context-label model: the rendered label is Learn more, the info
     // destination is keyed by the enclosing banner’s own label
-    cta: { label: "Learn more", href: info("iCloud+").href },
+    cta: { label: "Learn more", href: routeHref.service("icloud") },
   },
   services: [
   {
@@ -300,7 +302,7 @@ export const ENTERTAINMENT_PAGE: EntertainmentPageData = {
   appleOne: {
     heading: "All the storage you need. Now with Apple TV and Apple Arcade included.",
     footnote: "*",
-    cta: { label: "Learn more", href: info("iCloud+").href },
+    cta: { label: "Learn more", href: routeHref.service("icloud") },
   },
   footnotes: [
     {

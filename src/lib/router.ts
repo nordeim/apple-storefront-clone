@@ -33,10 +33,10 @@ export type GotoPageId = (typeof GOTO_PAGE_IDS)[number];
  * /sg/services/ chapternav's chips: the /sg/apple-tv/ and /sg/apple-books/
  * pair landed in D21, the /sg/apple-arcade/ and /sg/apple-podcasts/ pair in
  * D22, /sg/apple-fitness-plus/ in D23 (the lightest de-seed sweep at 11
- * sites, on the established renderer grammar) and /sg/apple-music/ in D24
- * (the 16-site sweep). The remaining service (iCloud+) stays on its info
- * page as the documented next-cycle candidate. */
-export const SERVICE_PAGE_IDS = ["apple-tv", "apple-books", "apple-arcade", "apple-podcasts", "apple-fitness", "apple-music"] as const;
+ * sites, on the established renderer grammar), /sg/apple-music/ in D24
+ * (the 16-site sweep) and /sg/icloud/ in D25 (the 16-site sweep that
+ * finished the seven-chip family — slugify("iCloud+") drops the +). */
+export const SERVICE_PAGE_IDS = ["apple-tv", "apple-books", "apple-arcade", "apple-podcasts", "apple-fitness", "apple-music", "icloud"] as const;
 export type ServicePageId = (typeof SERVICE_PAGE_IDS)[number];
 
 /** The categories whose reference destination is a per-category accessories
@@ -132,8 +132,10 @@ export function parseHash(hash: string): Route {
     case "apple-podcasts":
     case "apple-fitness":
     case "apple-music":
-      // the per-service pages (S17-9 D21 + S18-3 D22 + S19-3 D23 + S20-5 D24) —
-      // the same single-segment shape; the set check is defense-in-depth.
+    case "icloud":
+      // the per-service pages (S17-9 D21 + S18-3 D22 + S19-3 D23 + S20-5 D24 +
+      // S21-4 D25) — the same single-segment shape; the set check is
+      // defense-in-depth.
       return arg === undefined && SERVICE_ROUTE_SET.has(head) ? { name: "service", page: head } : NOT_FOUND;
     case "product":
       return arg !== undefined && getProduct(arg) ? { name: "product", id: arg } : NOT_FOUND;

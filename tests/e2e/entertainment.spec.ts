@@ -17,20 +17,19 @@ test.describe("entertainment (the /sg/services/ family)", () => {
     await expect(chips).toHaveCount(7);
     await expect(chips.first()).toHaveText("iCloud+");
     await expect(chips.nth(6)).toHaveText("Apple Books");
-    // session-17 D21 + session-18 D22: the Apple TV, Apple Books, Apple Arcade
-    // and Apple Podcasts chips route to the per-service pages now; the three
-    // other services stay on info pages
+    // session-17 D21 through session-21 D25: all seven chips route to the
+    // per-service pages now (iCloud+ was the last, D25)
     await expect(chips.nth(1)).toHaveAttribute("href", "#/apple-tv");
     await expect(chips.nth(3)).toHaveAttribute("href", "#/apple-arcade");
     await expect(chips.nth(4)).toHaveAttribute("href", "#/apple-fitness");
     await expect(chips.nth(2)).toHaveAttribute("href", "#/apple-music");
     await expect(chips.nth(5)).toHaveAttribute("href", "#/apple-podcasts");
     await expect(chips.nth(6)).toHaveAttribute("href", "#/apple-books");
-    await expect(chips.first()).toHaveAttribute("href", "#/info/icloud");
+    await expect(chips.first()).toHaveAttribute("href", "#/icloud");
     // the dark banner strip with its footnote marker and the Learn-more CTA
     const banner = page.locator(".entertainment-banner-copy");
     await expect(banner).toContainText("Get Apple TV and Apple Arcade with an iCloud+ subscription.");
-    await expect(banner.locator("a", { hasText: "Learn more" })).toHaveAttribute("href", "#/info/icloud");
+    await expect(banner.locator("a", { hasText: "Learn more" })).toHaveAttribute("href", "#/icloud");
   });
 
   test("renders the five service sections with measured h2/h3 and CTAs", async ({ page }) => {
@@ -123,7 +122,7 @@ test.describe("entertainment (the /sg/services/ family)", () => {
     await expect(one.getByRole("heading", { level: 2 })).toHaveText(
       /All the storage you need\. Now with Apple TV and Apple Arcade included\.\*/,
     );
-    await expect(one.locator("a", { hasText: "Learn more" })).toHaveAttribute("href", "#/info/icloud");
+    await expect(one.locator("a", { hasText: "Learn more" })).toHaveAttribute("href", "#/icloud");
     const footnotes = page.locator(".entertainment-footnote");
     await expect(footnotes).toHaveCount(4);
     await expect(footnotes.first()).toContainText("* Subscription required.");

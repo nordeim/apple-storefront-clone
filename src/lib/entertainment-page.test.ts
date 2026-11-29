@@ -30,7 +30,7 @@ describe("ENTERTAINMENT_PAGE (the reference's measured /sg/services/ family)", (
     expect(ENTERTAINMENT_PAGE.banner.copy).toBe("Get Apple TV and Apple Arcade with an iCloud+ subscription.");
     expect(ENTERTAINMENT_PAGE.banner.footnote).toBe("*");
     expect(ENTERTAINMENT_PAGE.banner.cta.label).toBe("Learn more");
-    expect(ENTERTAINMENT_PAGE.banner.cta.href).toBe("#/info/icloud");
+    expect(ENTERTAINMENT_PAGE.banner.cta.href).toBe("#/icloud");
   });
 
   it("models the seven-chip chapternav in the measured order", () => {
@@ -106,7 +106,7 @@ describe("ENTERTAINMENT_PAGE (the reference's measured /sg/services/ family)", (
   it("models the Apple One section and the four measured footnotes", () => {
     expect(ENTERTAINMENT_PAGE.appleOne.heading).toBe("All the storage you need. Now with Apple TV and Apple Arcade included.");
     expect(ENTERTAINMENT_PAGE.appleOne.footnote).toBe("*");
-    expect(ENTERTAINMENT_PAGE.appleOne.cta.href).toBe("#/info/icloud");
+    expect(ENTERTAINMENT_PAGE.appleOne.cta.href).toBe("#/icloud");
     expect(ENTERTAINMENT_PAGE.footnotes.map((f) => f.marker)).toEqual(["*", "1", "2", "3"]);
     for (const f of ENTERTAINMENT_PAGE.footnotes) {
       expect(f.text.length, f.marker).toBeGreaterThan(30);

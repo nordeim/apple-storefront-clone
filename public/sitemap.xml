@@ -56,6 +56,11 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
+    <loc>http://localhost:5173/#/icloud</loc>
+    <priority>0.6</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
     <loc>http://localhost:5173/#/info/20w-usb-c-power-adapter</loc>
     <priority>0.3</priority>
     <changefreq>monthly</changefreq>
@@ -1457,11 +1462,6 @@
   </url>
   <url>
     <loc>http://localhost:5173/#/info/homeview-mounts-and-cables-home-accessories</loc>
-    <priority>0.3</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
-    <loc>http://localhost:5173/#/info/icloud</loc>
     <priority>0.3</priority>
     <changefreq>monthly</changefreq>
   </url>

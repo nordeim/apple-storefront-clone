@@ -62,6 +62,21 @@ const ServiceRingsIcon = memo(function ServiceRingsIcon() {
 const ServicePromo = memo(function ServicePromo({ section }: { section: Extract<ServiceSection, { kind: "promo" }> }) {
   const ink = section.theme === "ink";
   const light = section.theme === "light";
+  const panel = section.variant === "panel";
+  if (panel) {
+    return (
+      <section className="service-promo-panel">
+        <PageShell>
+          {section.eyebrow ? <p className="service-promo-eyebrow">{section.eyebrow}</p> : null}
+          <p className="m-0 service-promo-copy">
+            {section.lead ? <strong>{section.lead} </strong> : null}
+            {section.copy}
+            {section.footnote ? <Footnote marker={section.footnote} /> : null}
+          </p>
+        </PageShell>
+      </section>
+    );
+  }
   return (
     <section className={`service-promo${ink ? " service-promo-ink" : ""}${light ? " service-promo-light" : ""}`}>
       <p className="m-0">
@@ -102,10 +117,15 @@ const ServiceHero = memo(function ServiceHero({ section }: { section: Extract<Se
               ? "service-pill-light"
               : "service-pill";
   return (
-    <section className={`service-hero${light ? " service-hero-blue" : ""}${ink ? " service-hero-ink" : ""}${xl ? " service-hero-xl" : ""}`}>
+    <section className={`service-hero${light ? " service-hero-blue" : ""}${ink ? " service-hero-ink" : ""}${xl ? " service-hero-xl" : ""}${section.markScale === "large" ? " service-hero-mark-large" : ""}`}>
       <PageShell>
         <h1 className="service-hero-mark">{section.h1}</h1>
         <h2 className="service-hero-statement">{section.statement}</h2>
+        {section.subhead ? (
+          <p className="service-hero-subhead">
+            <TextParts parts={section.subhead} />
+          </p>
+        ) : null}
         {section.intro ? (
           <p className="service-hero-intro">
             <TextParts parts={section.intro} />
@@ -114,7 +134,7 @@ const ServiceHero = memo(function ServiceHero({ section }: { section: Extract<Se
         {section.ctas.length > 0 ? (
           <p className="service-hero-pills">
             {section.ctas.map((cta) => (
-              <a key={cta.label} href={cta.href} className={pillClass}>
+              <a key={cta.label} href={cta.href} className={`${pillClass}${section.pillSize === "compact" ? " service-pill-compact" : ""}`}>
                 {cta.label}
               </a>
             ))}
@@ -424,6 +444,113 @@ const ServiceBlocks = memo(function ServiceBlocks({ section }: { section: Extrac
   );
 });
 
+/** The plan-chips band (iCloud+'s "Find your fit." family, D25): the
+ * measured 56px/700 head + the 24px/600 intro with its inline markers + the
+ * five chips (the 28px/600 name + price, the 17px copy, the blue
+ * Get-started pill). */
+const ServicePlans = memo(function ServicePlans({ section }: { section: Extract<ServiceSection, { kind: "plans" }> }) {
+  return (
+    <section className="service-plans">
+      <PageShell>
+        <h2 className="service-plans-head">{section.heading}</h2>
+        <p className="service-plans-intro">
+          <TextParts parts={section.intro} />
+        </p>
+        <ul role="list" className="m-0 grid list-none grid-cols-2 gap-x-4 gap-y-10 p-0 desktop:grid-cols-5">
+          {section.chips.map((chip) => (
+            <li key={chip.name} className="service-plans-chip">
+              <h3 className="service-plans-name">{chip.name}</h3>
+              <p className="m-0">
+                <span className="service-plans-price">{chip.price}</span>
+              </p>
+              <p className="service-plans-copy">{chip.copy}</p>
+              <p className="m-0">
+                <a href={chip.cta.href} className="service-plans-pill">
+                  {chip.cta.label}
+                </a>
+              </p>
+            </li>
+          ))}
+        </ul>
+      </PageShell>
+    </section>
+  );
+});
+
+/** The mosaic band (iCloud+'s four feature bands + the closing pair, D25):
+ * the 80px/700 head + the bold-lead tiles — the reference's photo/video
+ * tiles are D1 imagery, so the text carries the tile; the generated-email
+ * lines and the Messages chat bubbles are the measured text art (decorative,
+ * aria-hidden). */
+const ServiceMosaic = memo(function ServiceMosaic({ section }: { section: Extract<ServiceSection, { kind: "mosaic" }> }) {
+  const light = section.theme === "light";
+  return (
+    <section className={`service-mosaic${light ? " service-mosaic-light" : ""}`}>
+      <PageShell>
+        {section.heading ? <h2 className="service-mosaic-head">{section.heading}</h2> : null}
+        <div className="service-mosaic-grid">
+          {section.tiles.map((tile, idx) => (
+            <div
+              key={(tile.head ?? tile.lead) + idx}
+              className={`service-mosaic-tile${tile.wide ? " service-mosaic-tile-wide" : ""}${tile.artTile ? ` service-mosaic-art-${tile.artTile}` : ""}`}
+            >
+              {tile.head ? <h3 className="service-mosaic-tile-head">{tile.head}</h3> : null}
+              {tile.art?.kind === "emails" ? (
+                <p className="service-mosaic-emails" aria-hidden="true">
+                  {tile.art.lines.map((line) => (
+                    <span key={line} className="service-mosaic-email-line">
+                      Generated email: {line}
+                    </span>
+                  ))}
+                </p>
+              ) : null}
+              {tile.lead || tile.copy.length > 0 ? (
+                <p className="service-mosaic-copy">
+                  {tile.lead ? <strong>{tile.lead} </strong> : null}
+                  <TextParts parts={tile.copy} />
+                </p>
+              ) : null}
+              {tile.art?.kind === "chat" ? (
+                <p className="service-mosaic-chat" aria-hidden="true">
+                  {tile.art.bubbles.map((bubble) => (
+                    <span key={bubble.text} className={`service-mosaic-bubble${bubble.dark ? " service-mosaic-bubble-dark" : ""}`}>
+                      Text message reading: {bubble.text}
+                    </span>
+                  ))}
+                </p>
+              ) : null}
+              {tile.extra
+                ? tile.extra.map((block) => (
+                    <p key={block.lead} className="service-mosaic-copy">
+                      <strong>{block.lead} </strong>
+                      <TextParts parts={block.copy} />
+                    </p>
+                  ))
+                : null}
+              {tile.links && tile.links.length > 0 ? (
+                <p className="m-0">
+                  {tile.links.map((link) => (
+                    <a key={link.href} href={link.href} className="service-mosaic-link">
+                      {link.label}
+                    </a>
+                  ))}
+                </p>
+              ) : null}
+              {tile.link ? (
+                <p className="m-0">
+                  <a href={tile.link.href} className="service-mosaic-tile-link">
+                    {tile.link.label}
+                  </a>
+                </p>
+              ) : null}
+            </div>
+          ))}
+        </div>
+      </PageShell>
+    </section>
+  );
+});
+
 /** The plan table (Music's "Choose the plan" family, D24): the 56px/600 head
  * + the lead statement + the three measured columns (name, price, feature
  * bullets, the footnote-marked trial pill). */
@@ -433,25 +560,57 @@ const ServicePlanTable = memo(function ServicePlanTable({ section }: { section: 
       <PageShell>
         <h2 className="service-plantable-head">{section.heading}</h2>
         <p className="service-plantable-lead">{section.lead}</p>
-        <div className="grid gap-6 tablet:grid-cols-3">
-          {section.columns.map((col) => (
-            <div key={col.name} className="service-plan-column">
-              <h3 className="service-plan-name">{col.name}</h3>
-              <p className="service-plan-price">{col.price}</p>
-              <ul className="service-plan-bullets">
-                {col.bullets.map((bullet) => (
-                  <li key={bullet}>{bullet}</li>
-                ))}
-              </ul>
-              <p className="m-0">
-                <a href={col.cta.href} className="service-plan-pill">
-                  {col.cta.label}
-                  {col.cta.footnote ? <Footnote marker={col.cta.footnote} /> : null}
-                </a>
-              </p>
-            </div>
-          ))}
-        </div>
+        {section.layout === "scroll" ? (
+          // the reference's own scroll gallery (D25): six columns in a
+          // horizontal row — a text-only scroller needs focus (the D14 rule)
+          <div className="service-plans-scroll" role="region" aria-label="Storage plans" tabIndex={0}>
+            {section.columns.map((col) => (
+              <div key={col.name} className="service-plan-column">
+                <h3 className="service-plan-name">{col.name}</h3>
+                <p className="service-plan-price">{col.price}</p>
+                <ul className="service-plan-bullets">
+                  {col.bullets.map((bullet, b) => (
+                    <li key={b}>
+                      <TextParts parts={bullet} />
+                    </li>
+                  ))}
+                </ul>
+                {col.cta ? (
+                  <p className="m-0">
+                    <a href={col.cta.href} className="service-plan-pill">
+                      {col.cta.label}
+                      {col.cta.footnote ? <Footnote marker={col.cta.footnote} /> : null}
+                    </a>
+                  </p>
+                ) : null}
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="grid gap-6 tablet:grid-cols-3">
+            {section.columns.map((col) => (
+              <div key={col.name} className="service-plan-column">
+                <h3 className="service-plan-name">{col.name}</h3>
+                <p className="service-plan-price">{col.price}</p>
+                <ul className="service-plan-bullets">
+                  {col.bullets.map((bullet, b) => (
+                    <li key={b}>
+                      <TextParts parts={bullet} />
+                    </li>
+                  ))}
+                </ul>
+                {col.cta ? (
+                  <p className="m-0">
+                    <a href={col.cta.href} className="service-plan-pill">
+                      {col.cta.label}
+                      {col.cta.footnote ? <Footnote marker={col.cta.footnote} /> : null}
+                    </a>
+                  </p>
+                ) : null}
+              </div>
+            ))}
+          </div>
+        )}
       </PageShell>
     </section>
   );
@@ -811,6 +970,10 @@ export const ServiceSections = memo(function ServiceSections({ page }: { page: S
             return <ServiceBlocks key={`blocks-${i}`} section={section} />;
           case "plantable":
             return <ServicePlanTable key={`plantable-${i}`} section={section} />;
+          case "plans":
+            return <ServicePlans key={`plans-${i}`} section={section} />;
+          case "mosaic":
+            return <ServiceMosaic key={`mosaic-${i}`} section={section} />;
           case "devices":
             return <ServiceDevices key={`devices-${i}`} section={section} />;
           case "features":

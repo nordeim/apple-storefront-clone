@@ -20,7 +20,7 @@ test.describe("service pages (the per-service family, session-17 D21)", () => {
     );
     await expect(page.locator(".service-promo a", { hasText: "Learn more" })).toHaveAttribute(
       "href",
-      "#/info/icloud",
+      "#/icloud",
     );
     await expect(page.getByRole("heading", { level: 1, name: "Apple TV" })).toBeVisible();
     await expect(
@@ -120,7 +120,7 @@ test.describe("service pages (the per-service family, session-17 D21)", () => {
         name: "All the storage you need. Now with Apple TV and Apple Arcade included.",
       }),
     ).toBeVisible();
-    await expect(page.locator(".service-closing-pill")).toHaveAttribute("href", "#/info/icloud");
+    await expect(page.locator(".service-closing-pill")).toHaveAttribute("href", "#/icloud");
     // the measured closing scale (S20-1 F-1): the 40px head + TV's small pill
     await expect(page.locator(".service-closing-head")).toHaveCSS("font-size", "40px");
     await expect(page.locator(".service-closing-pill")).toHaveCSS("padding", "8px 16px");
@@ -172,7 +172,7 @@ test.describe("service pages (the session-18 D22 pair — Apple Arcade + Apple P
     // the reference's #section-tryitfree modal anchor is not web-navigable)
     const pill = page.locator(".service-pill-red");
     await expect(pill).toHaveCount(1);
-    await expect(pill).toHaveAttribute("href", "#/info/icloud");
+    await expect(pill).toHaveAttribute("href", "#/icloud");
     await expect(pill).toHaveText("Get started");
     // the six stacked value props: the red 51px heads + the dark tails
     const vp = page.locator(".service-valueprop");
@@ -247,7 +247,7 @@ test.describe("service pages (the session-18 D22 pair — Apple Arcade + Apple P
       "Apple Arcade is included with an iCloud+ subscription.",
     );
     // the closing band + the four measured footnotes
-    await expect(page.locator(".service-closing-pill")).toHaveAttribute("href", "#/info/icloud");
+    await expect(page.locator(".service-closing-pill")).toHaveAttribute("href", "#/icloud");
     // the measured closing scale (S20-1 F-1): the 40px head + the regular 11px 21px pill
     await expect(page.locator(".service-closing-head")).toHaveCSS("font-size", "40px");
     await expect(page.locator(".service-closing-pill")).toHaveCSS("padding", "11px 21px");
@@ -620,5 +620,89 @@ test.describe("service pages (the session-20 D24 page — Apple Music)", () => {
     // the 13 footnotes + the two song credits (S21-1 M-2)
     await expect(page.locator(".service-footnote")).toHaveCount(15);
     await expect(page.locator(".service-footnote-credit")).toHaveCount(2);
+  });
+});
+
+test.describe("service pages (the session-21 D25 page — iCloud+)", () => {
+  test("iCloud+ renders the light localnav, the large-mark hero and the plan chips", async ({ page }) => {
+    await page.goto("/#/icloud");
+    await expect(page).toHaveTitle("iCloud+ - Apple (Singapore)");
+    await expect(page.getByRole("heading", { level: 1, name: "iCloud+" })).toBeVisible();
+    // the light localnav: the wordmark self-route + the blue 12px pill
+    const nav = page.locator("nav.service-localnav");
+    await expect(nav.locator(".service-localnav-title")).toHaveText("iCloud+");
+    await expect(nav.locator(".service-localnav-title")).toHaveAttribute("href", "#/icloud");
+    await expect(nav.locator(".service-ln-pill-blue")).toHaveText("Get started");
+    await expect(nav.locator(".service-ln-pill-blue")).toHaveCSS("background-color", "rgb(0, 113, 227)");
+    // the light hero: the 28px/600 mark + the 72px/700 statement + the marked
+    // subhead + the compact blue pill
+    const statement = page.locator(".service-hero-statement");
+    await expect(statement).toHaveText("All the storage you need. And then fun.");
+    await expect(statement).toHaveCSS("font-size", "72px");
+    await expect(statement).toHaveCSS("font-weight", "700");
+    await expect(page.locator(".service-hero-mark")).toHaveCSS("font-size", "28px");
+    const subhead = page.locator(".service-hero-subhead");
+    await expect(subhead).toContainText("Subscribers get Apple TV and Apple Arcade included.*");
+    await expect(subhead).toHaveCSS("font-size", "28px");
+    const pill = page.locator(".service-pill-blue");
+    await expect(pill).toHaveText("Get started");
+    await expect(pill).toHaveCSS("background-color", "rgb(0, 113, 227)");
+    await expect(pill).toHaveCSS("padding", "11px 21px");
+    await expect(pill).toHaveCSS("font-weight", "400");
+    // the plan-chips band: the head + the marked intro + the five chips
+    await expect(page.locator(".service-plans-head")).toHaveText("Find your fit.");
+    await expect(page.locator(".service-plans-head")).toHaveCSS("font-size", "56px");
+    await expect(page.locator(".service-plans-intro")).toContainText("iCloud automatically keeps all your photos, files and more backed up");
+    const chips = page.locator(".service-plans-chip");
+    await expect(chips).toHaveCount(5);
+    await expect(chips.first().locator(".service-plans-name")).toHaveText("50GB");
+    await expect(chips.first().locator(".service-plans-price")).toHaveText("S$1.48/month per month");
+    await expect(chips.nth(4).locator(".service-plans-name")).toHaveText("12TB");
+    await expect(chips.first().locator(".service-plans-pill")).toHaveCSS("background-color", "rgb(0, 113, 227)");
+  });
+
+  test("iCloud+ carries the promo panel, the mosaic bands, the scroll row and the FAQ", async ({ page }) => {
+    await page.goto("/#/icloud");
+    // the New promo panel: the eyebrow + the bold-lead copy
+    const panel = page.locator(".service-promo-panel");
+    await expect(panel.locator(".service-promo-eyebrow")).toHaveText("New");
+    await expect(panel.locator(".service-promo-copy")).toContainText("iCloud+ subscribers now get full access");
+    await expect(panel).toHaveCSS("background-color", "rgb(245, 245, 247)");
+    // the four mosaic bands + the closing pair
+    const mosaics = page.locator("section.service-mosaic");
+    await expect(mosaics).toHaveCount(5);
+    await expect(mosaics.first().locator(".service-mosaic-head")).toHaveText("Everything that matters. Saved and sound.");
+    await expect(mosaics.first().locator(".service-mosaic-head")).toHaveCSS("font-size", "80px");
+    const tiles = mosaics.first().locator(".service-mosaic-tile");
+    await expect(tiles).toHaveCount(5);
+    await expect(tiles.first().locator(".service-mosaic-copy strong")).toHaveText("iCloud\u00a0Photos. ");
+    await expect(tiles.nth(1).locator(".service-mosaic-copy")).toHaveCount(2);
+    // the second band: six tiles, the emails/chat art absent
+    const b2 = mosaics.nth(1).locator(".service-mosaic-tile");
+    await expect(b2).toHaveCount(6);
+    // the third band: the links + the generated-email art
+    const b3 = mosaics.nth(2);
+    await expect(b3.locator(".service-mosaic-link")).toHaveCount(2);
+    await expect(b3.locator(".service-mosaic-email-line")).toHaveCount(3);
+    // the fourth band: the chat bubbles
+    const b4 = mosaics.nth(3);
+    await expect(b4.locator(".service-mosaic-bubble")).toHaveCount(2);
+    await expect(b4.locator(".service-mosaic-bubble").first()).toContainText("Hey, you still there?");
+    // the closing pair on the art gradients
+    const closing = mosaics.nth(4).locator(".service-mosaic-tile");
+    await expect(closing).toHaveCount(2);
+    await expect(closing.first().locator(".service-mosaic-tile-head")).toHaveText("Family Sharing");
+    await expect(closing.first().locator(".service-mosaic-tile-link")).toHaveAttribute("href", "https://www.apple.com/sg/family-sharing/");
+    // the six-column scroll row (the focusable scroller, the D14 rule)
+    const scroll = page.locator(".service-plans-scroll");
+    await expect(scroll).toHaveCount(1);
+    await expect(scroll).toHaveAttribute("role", "region");
+    await expect(scroll.locator(".service-plan-column")).toHaveCount(6);
+    await expect(scroll.locator(".service-plan-name").first()).toHaveText("iCloud 5GB");
+    await expect(scroll.locator(".service-plan-pill")).toHaveCount(5);
+    await expect(scroll.locator(".service-plan-pill").first()).toHaveAttribute("href", "https://icq.icloud.com/?context=ZXh0ZXJuYWxBcHBfY29tLmFwcGxlLm1vYmlsZXNhZmFyaV9hcHBsZS5jb20=");
+    // the 6-row FAQ + the seven footnotes
+    await expect(page.locator(".service-faq-row")).toHaveCount(6);
+    await expect(page.locator(".service-footnote")).toHaveCount(7);
   });
 });

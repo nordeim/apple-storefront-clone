@@ -337,11 +337,12 @@ export function flyoutSections(link: NavLinkSpec): FlyoutSection[] {
           "Apps by Apple",
           "Apple Creator Studio",
           "Better with iPhone",
+          // session-21 D25: iCloud+ is a per-service page now
           "iCloud+",
           "Mac for Business",
           "Education",
           "Apple at Work",
-        ].map(infoLink)
+        ].map((l) => (l === "iCloud+" ? { label: l, href: routeHref.service("icloud") } : infoLink(l)))
       : c === "ipad"
         ? [
             "iPad Support",
@@ -350,10 +351,11 @@ export function flyoutSections(link: NavLinkSpec): FlyoutSection[] {
             "Apple Intelligence and Siri",
             "Apps by Apple",
             "Apple Creator Studio",
+            // session-21 D25: iCloud+ is a per-service page now
             "iCloud+",
             "Education",
             "Apple at Work",
-          ].map(infoLink)
+          ].map((l) => (l === "iCloud+" ? { label: l, href: routeHref.service("icloud") } : infoLink(l)))
         : c === "iphone"
           ? [
               "iPhone Support",
@@ -363,10 +365,11 @@ export function flyoutSections(link: NavLinkSpec): FlyoutSection[] {
               "Apps by Apple",
               "iPhone Privacy",
               "Better with Mac",
+              // session-21 D25: iCloud+ is a per-service page now
               "iCloud+",
               "Wallet, Pay",
               "Apple at Work",
-            ].map(infoLink)
+            ].map((l) => (l === "iCloud+" ? { label: l, href: routeHref.service("icloud") } : infoLink(l)))
           : c === "watch"
             ? [
                 "Apple Watch Support",

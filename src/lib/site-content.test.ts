@@ -14,7 +14,7 @@ const headings = (sections: FlyoutSection[]) => sections.map((s) => s.heading);
 /** The hash-route grammar every flyout href must satisfy — routeHref factories only. */
 // session-12: the store head gains the per-category accessories second segment
 // The goto family's single-segment routes (session-15 D18) join the grammar.
-const ROUTE_RE = /^#\/(store(\/[a-z0-9-]+)?(\/accessories)?|product\/[a-z0-9-]+|info\/[a-z0-9-]+|entertainment|support|bag|trade-in|financing|personal-setup|shopping-help|refurbished|apple-tv|apple-books|apple-arcade|apple-podcasts|apple-fitness|apple-music|search\?.+)$/;
+const ROUTE_RE = /^#\/(store(\/[a-z0-9-]+)?(\/accessories)?|product\/[a-z0-9-]+|info\/[a-z0-9-]+|entertainment|support|bag|trade-in|financing|personal-setup|shopping-help|refurbished|apple-tv|apple-books|apple-arcade|apple-podcasts|apple-fitness|apple-music|icloud|search\?.+)$/;
 // The service family's single-segment routes (session-17 D21) join the grammar.
 
 describe("flyoutSections", () => {

@@ -67,10 +67,15 @@ export interface ServiceMarkedLink {
 export type ServiceTextPart = string | { footnote: string };
 
 /** The page-top promo strip (the reference's iCloud+ cross-sell; the Fitness+
- * ribbon is plain text — no footnote, no cta, its own measured strip colour). */
+ * ribbon is plain text — no footnote, no cta, its own measured strip colour).
+ * The D25 "New" panel variant: the 17px/400 eyebrow + the 19px/600 copy with
+ * its bold lead ("Apple TV and Apple Arcade.") on the light panel band. */
 export interface ServicePromoSection {
   kind: "promo";
   copy: string;
+  eyebrow?: string;
+  lead?: string;
+  variant?: "panel";
   footnote: string | null;
   cta: ServiceLink | null;
   /** "dark" — the black default; "ink" — Arcade's measured rgb(51,51,54);
@@ -90,13 +95,23 @@ export interface ServiceHeroSection {
   theme: "dark" | "light" | "ink";
   /** The pill family (each service's own brand pill): TV white, Books blue
    * gradient, Arcade the Games red, Podcasts white-on-purple-text, Fitness+
-   * the brand green on dark ink, Music the near-white light pill on black. */
+   * the brand green on dark ink, Music the near-white light pill on black,
+   * iCloud+ the solid #0071e3 blue (the Books pill family, D25). */
   pill: "white" | "blue" | "red" | "purple" | "green" | "light";
+  /** "compact" — the iCloud+ measured pill pad (11px 21px, 400 weight; D25)
+   * vs the family default (17px 30px, 600). */
+  pillSize?: "compact";
   /** "xl" — Music's measured 88px/600 statement (40px/600 at 390); the
    * default family is the 64px/700 TV scale (the D24 page's own anatomy). */
   statementScale?: "xl";
+  /** "large" — iCloud+'s measured 28px/600 mark (24px/600 at 390; D25) vs
+   * the family's 17px light-family mark / 34px dark-family mark. */
+  markScale?: "large";
   h1: string;
   statement: string;
+  /** The measured subhead line under the statement (iCloud+'s 28px/600
+   * "Subscribers get Apple TV and Apple Arcade included.*" — D25). */
+  subhead?: readonly ServiceTextPart[];
   /** Null on TV/Arcade (the promo strip above carries the intro); Books and
    * Podcasts carry the measured intro with its inline footnote markers. */
   intro: null | readonly ServiceTextPart[];
@@ -282,6 +297,59 @@ export interface ServicePartnersSection {
   partners: readonly ServiceLink[];
 }
 
+/** One storage-plan chip (iCloud+'s "Find your fit." band, D25): the 28px/600
+ * name + the 28px/600 price + the 17px/400 copy + the blue Get-started pill. */
+export interface ServicePlanChip {
+  name: string;
+  price: string;
+  copy: string;
+  cta: ServiceLink;
+}
+
+/** The plan-chips band (iCloud+ s1, D25): the 56px/700 head + the 24px/600
+ * intro with its inline markers + the five measured chips. */
+export interface ServicePlansSection {
+  kind: "plans";
+  heading: string;
+  intro: readonly ServiceTextPart[];
+  chips: readonly ServicePlanChip[];
+}
+
+/** One mosaic tile (iCloud+'s four feature bands + the closing pair, D25): the
+ * bold lead rendered attached to the 19px/600 copy, the optional 17px/400
+ * links under it, and the decorative text art (the generated-email lines, the
+ * Messages chat bubbles — the reference's photo/video tiles are D1 imagery,
+ * the text carries the tile). */
+export interface ServiceMosaicTile {
+  lead: string;
+  copy: readonly ServiceTextPart[];
+  /** Additional bold-lead blocks in the same tile (the Shared Albums tile
+   * carries the Shared Photo Library block). */
+  extra?: readonly { lead: string; copy: readonly ServiceTextPart[] }[];
+  links?: readonly ServiceLink[];
+  /** Full-width tile (the reference's 1120px cells) vs the half-width default. */
+  wide?: boolean;
+  art?:
+    | { kind: "emails"; lines: readonly string[] }
+    | { kind: "chat"; bubbles: readonly { text: string; dark: boolean }[] };
+  /** The closing band's tiles: the 40px/700 head + the 19px/600 link on the
+   * original-art gradient tile. */
+  head?: string;
+  link?: ServiceLink;
+  /** The closing band's original-art gradient tiles (D1: the reference ships
+   * colour photography — the clone renders its own gradients). */
+  artTile?: "blue" | "teal";
+}
+
+/** The mosaic band (iCloud+'s feature bands, D25): the 80px/700 head + the
+ * bold-lead tiles; "light" renders the #f5f5f7 band, the default transparent
+ * (the page's white canvas). */
+export interface ServiceMosaicSection {
+  kind: "mosaic";
+  heading: string | null;
+  theme?: "light";
+  tiles: readonly ServiceMosaicTile[];
+}
 /** One trial-offer tile (Fitness+ s0/s5): the 21px/600 dark head, the
  * 17px grey copy, and the small green mini-pill (14px, 8px 16px, radius 28).
  * Music's dark tiles add the bright 28px/600 `lead` line above the copy
@@ -331,16 +399,22 @@ export interface ServiceBlocksSection {
 
 /** One plan-table column (Music's "Choose the plan" family, D24): the
  * 28px/600 name + the 28px price + the measured feature bullets + the
- * footnote-marked trial pill. */
+ * footnote-marked trial pill. iCloud+'s D25 table: six columns in the
+ * horizontal scroll row (the reference's own scroll gallery), the free
+ * column carries no pill (the cta is optional) and the bullets carry their
+ * inline footnote markers as parts. */
 export interface ServicePlanColumn {
   name: string;
   price: string;
-  bullets: readonly string[];
-  cta: ServiceMarkedLink;
+  bullets: readonly (readonly ServiceTextPart[])[];
+  cta?: ServiceMarkedLink;
 }
 
 export interface ServicePlanTableSection {
   kind: "plantable";
+  /** "scroll" — iCloud+'s six-column horizontal scroll row (D25) vs the
+   * default three-column grid (Music). */
+  layout?: "scroll";
   heading: string;
   lead: string;
   columns: readonly ServicePlanColumn[];
@@ -379,6 +453,8 @@ export type ServiceSection =
   | ServicePricingSection
   | ServiceBlocksSection
   | ServicePlanTableSection
+  | ServicePlansSection
+  | ServiceMosaicSection
   | ServiceDevicesSection
   | ServiceFeaturesSection
   | ServiceBandSection
@@ -445,7 +521,7 @@ const APPLE_TV_PAGE: ServicePageData = {
       kind: "promo",
       copy: "Subscribe to iCloud+ and get Apple TV and Apple Arcade included.",
       footnote: "*",
-      cta: { label: "Learn more", href: info("iCloud+").href },
+      cta: { label: "Learn more", href: routeHref.service("icloud") },
     },
     {
       kind: "hero",
@@ -583,7 +659,7 @@ const APPLE_TV_PAGE: ServicePageData = {
       heading: "All the storage you need. Now with Apple TV and Apple Arcade included.",
       footnote: "*",
       pillSize: "small",
-      cta: { label: "Learn more", href: info("iCloud+").href },
+      cta: { label: "Learn more", href: routeHref.service("icloud") },
     },
   ],
   footnotes: [
@@ -680,7 +756,7 @@ const APPLE_ARCADE_PAGE: ServicePageData = {
       kind: "promo",
       copy: "Subscribe to iCloud+ and get Apple Arcade and Apple TV included.",
       footnote: "*",
-      cta: { label: "Learn more", href: info("iCloud+").href },
+      cta: { label: "Learn more", href: routeHref.service("icloud") },
       // the measured strip colour (rgb(51,51,54) — not the TV ribbon's black)
       theme: "ink",
     },
@@ -691,7 +767,7 @@ const APPLE_ARCADE_PAGE: ServicePageData = {
       h1: "Apple Arcade",
       statement: "Apple Arcade is open",
       intro: null,
-      ctas: [{ label: "Get started", href: info("iCloud+").href }],
+      ctas: [{ label: "Get started", href: routeHref.service("icloud") }],
     },
     {
       kind: "valueprops",
@@ -816,7 +892,7 @@ const APPLE_ARCADE_PAGE: ServicePageData = {
       kind: "closing",
       heading: "All the storage you need. Now with Apple TV and Apple Arcade included.",
       footnote: "*",
-      cta: { label: "Learn more", href: info("iCloud+").href },
+      cta: { label: "Learn more", href: routeHref.service("icloud") },
     },
   ],
   footnotes: [
@@ -1396,10 +1472,10 @@ const APPLE_MUSIC_PAGE: ServicePageData = {
           name: "Individual",
           price: "S$11.98/month, first month free for new subscribers.",
           bullets: [
-            "Over 100 million songs, ad\u2011free and available to download for offline listening",
-            "Spatial Audio and lossless audio quality",
-            "Exclusive artist access and curated playlists",
-            "Works on iOS, Android, Windows, Sonos, smart TVs and more",
+            ["Over 100 million songs, ad\u2011free and available to download for offline listening"],
+            ["Spatial Audio and lossless audio quality"],
+            ["Exclusive artist access and curated playlists"],
+            ["Works on iOS, Android, Windows, Sonos, smart TVs and more"],
           ],
           cta: { label: "Try it free*", href: "https://music.apple.com/sg/subscribe" },
         },
@@ -1407,9 +1483,9 @@ const APPLE_MUSIC_PAGE: ServicePageData = {
           name: "Family",
           price: "S$20.98/month, one month free for new subscribers.",
           bullets: [
-            "Access to everything in the Individual Plan",
-            "Share with up to five people via Family Sharing",
-            "Each person gets their own library, recommendations and playlists",
+            ["Access to everything in the Individual Plan"],
+            ["Share with up to five people via Family Sharing"],
+            ["Each person gets their own library, recommendations and playlists"],
           ],
           cta: { label: "Try it free", footnote: "2", href: "https://music.apple.com/sg/subscribe" },
         },
@@ -1417,9 +1493,9 @@ const APPLE_MUSIC_PAGE: ServicePageData = {
           name: "Student",
           price: "Extra savings at just S$6.48/month, first month free for new subscribers.",
           bullets: [
-            "Special pricing for verified students",
-            "Access to everything in the Individual Plan",
-            "Comes with Apple TV at no extra cost",
+            ["Special pricing for verified students"],
+            ["Access to everything in the Individual Plan"],
+            ["Comes with Apple TV at no extra cost"],
           ],
           cta: { label: "Try it free", footnote: "4", href: "https://music.apple.com/sg/student" },
         },
@@ -1474,6 +1550,288 @@ const APPLE_MUSIC_PAGE: ServicePageData = {
   ],
 };
 
+/**
+ * iCloud+ (session-21 D25) - the reference's measured /sg/icloud/ destination:
+ * the seventh and final services chapternav chip. The all-light family: the
+ * light localnav (no ribbon), the light hero with the 28px/600 mark + the
+ * 72px/700 statement + the 28px/600 subhead + the compact blue pill, the
+ * "Find your fit." plan-chips band (the NEW plans kind), the "New" promo
+ * panel, four mosaic bands (the NEW mosaic kind - the reference's photo/video
+ * tiles are D1 imagery, the bold-lead text carries them; the generated-email
+ * and Messages-chat decorations are the measured text art), the six-column
+ * plan table in the horizontal scroll row, the 6-row FAQ and the two-tile
+ * closing band on original-art gradients. Measured live (the as_loc=SG
+ * captures under .scratch/s21/); the icq.icloud.com Get-started hrefs carry
+ * the reference's own routing context parameter (functional, not tracking -
+ * kept verbatim).
+ */
+const APPLE_ICLOUD_PAGE: ServicePageData = {
+  id: "icloud",
+  title: "iCloud+",
+  localnav: {
+    wordmark: "iCloud+",
+    cta: { label: "Get started", href: "https://icq.icloud.com/?context=ZXh0ZXJuYWxBcHBfY29tLmFwcGxlLm1vYmlsZXNhZmFyaV9hcHBsZS5jb20=" },
+    pill: "blue",
+  },
+  sections: [
+    {
+      kind: "hero",
+      theme: "light",
+      pill: "blue",
+      pillSize: "compact",
+      markScale: "large",
+      h1: "iCloud+",
+      statement: "All the storage you need. And then fun.",
+      subhead: ["Subscribers get Apple TV and Apple Arcade included.", { footnote: "*" }],
+      intro: null,
+      ctas: [{ label: "Get started", href: "https://icq.icloud.com/?context=ZXh0ZXJuYWxBcHBfY29tLmFwcGxlLm1vYmlsZXNhZmFyaV9hcHBsZS5jb20=" }],
+    },
+    {
+      kind: "plans",
+      heading: "Find your fit.",
+      intro: [
+        "iCloud automatically keeps all your photos, files and more backed up and available anywhere you go.",
+        { footnote: "1" },
+        " And with iCloud+, you’ll get additional storage and enhanced privacy features, and Apple TV and Apple Arcade included. You can even share your plan with up to five other family members at no extra cost.",
+        { footnote: "2" },
+      ],
+      chips: [
+        { name: "50GB", price: "S$1.48/month per month", copy: "Storage for thousands of photos, videos and files.", cta: { label: "Get started", href: "https://icq.icloud.com/?context=ZXh0ZXJuYWxBcHBfY29tLmFwcGxlLm1vYmlsZXNhZmFyaV9hcHBsZS5jb20=" } },
+        { name: "200GB", price: "S$3.98/month per month", copy: "Great for even more photos and videos.", cta: { label: "Get started", href: "https://icq.icloud.com/?context=ZXh0ZXJuYWxBcHBfY29tLmFwcGxlLm1vYmlsZXNhZmFyaV9hcHBsZS5jb20=" } },
+        { name: "2TB", price: "S$13.98/month per month", copy: "Plenty of space for all the family’s photos, videos and files.", cta: { label: "Get started", href: "https://icq.icloud.com/?context=ZXh0ZXJuYWxBcHBfY29tLmFwcGxlLm1vYmlsZXNhZmFyaV9hcHBsZS5jb20=" } },
+        { name: "6TB", price: "S$42.98/month per month", copy: "Ideal for creators, photographers and large families with years of data to store.", cta: { label: "Get started", href: "https://icq.icloud.com/?context=ZXh0ZXJuYWxBcHBfY29tLmFwcGxlLm1vYmlsZXNhZmFyaV9hcHBsZS5jb20=" } },
+        { name: "12TB", price: "S$84.98/month per month", copy: "Perfect for users managing media archives, projects and multiple devices.", cta: { label: "Get started", href: "https://icq.icloud.com/?context=ZXh0ZXJuYWxBcHBfY29tLmFwcGxlLm1vYmlsZXNhZmFyaV9hcHBsZS5jb20=" } },
+      ],
+    },
+    {
+      kind: "promo",
+      variant: "panel",
+      theme: "light",
+      eyebrow: "New",
+      lead: "Apple TV and Apple Arcade.",
+      copy: "iCloud+ subscribers now get full access to all the exclusive shows and movies on Apple TV and hundreds of fun games on Apple Arcade — all without ads.",
+      footnote: "*",
+      cta: null,
+    },
+    {
+      kind: "mosaic",
+      theme: "light",
+      heading: "Everything that matters. Saved and sound.",
+      tiles: [
+        {
+          lead: "iCloud Photos.",
+          copy: ["Keep a lifetime of high-res photos and videos securely stored in iCloud — with space-saving versions on all your devices. So whether it’s a video of your daughter’s first steps or a portrait from her college graduation, every memory is accessible and shareable no matter where you are.", { footnote: "3" }],
+        },
+        {
+          lead: "Shared Albums.",
+          copy: ["Easily combine your and your friends’ road trip photos, or keep your family updated on the kids’ latest adventures. Everyone can add their own photos, videos and comments over time, anytime — including people on Android or Windows devices.", { footnote: "3" }],
+          extra: [
+            { lead: "Shared Photo Library.", copy: ["Share the photos and videos you want with up to five other people. Shared library content appears in Featured Photos and Memories so you can relive your adventures using photos everyone took."] },
+          ],
+        },
+        {
+          lead: "iCloud Drive.",
+          copy: ["The files and folders you save are easy to get to and share, no matter which device you’re using. Access them all from the Files app on iOS and iPadOS, the Finder on your Mac, File Explorer for Windows PCs or iCloud.com."],
+        },
+        {
+          lead: "iCloud Backup.",
+          copy: ["The important data on your iPhone and iPad, including all your favourite apps, is automatically backed up whenever your device is connected to power and Wi-Fi — so your backup is always up to date.", { footnote: "1" }],
+        },
+        {
+          lead: "Restore.",
+          copy: ["Seamlessly bring all your photos, files, contacts, apps, settings and more with you, so when you’re setting up a new device, it will feel as familiar as your old one."],
+        },
+      ],
+    },
+    {
+      kind: "mosaic",
+      heading: "Your everyday essentials, available everywhere.",
+      tiles: [
+        {
+          lead: "Notes.",
+          copy: ["Jot down a quick to-do list on your Mac and open it on your iPhone while you’re out and about."],
+        },
+        {
+          lead: "Calendar.",
+          copy: ["Keep track of your schedule on the go and share events like book club meet-ups and holiday plans with friends and family."],
+        },
+        {
+          wide: true,
+          lead: "Safari.",
+          copy: ["Your tabs and bookmarks stay up to date automatically, so you can switch devices and pick up your online shopping or school research project right where you left off."],
+        },
+        {
+          lead: "Passwords and Keychain.",
+          copy: ["Securely store your passwords and use AutoFill to make signing in to your favourite apps and websites simple."],
+        },
+        {
+          lead: "Contacts.",
+          copy: ["Phone numbers and email addresses of your friends and family are kept in sync, so it’s easy to reach out to anyone from any device."],
+        },
+        {
+          wide: true,
+          lead: "Collaboration.",
+          copy: ["Share files, folders, documents and more by sending a link. Control who can view, edit or share the work. And with live updates, you’ll see edits as they’re being made."],
+        },
+      ],
+    },
+    {
+      kind: "mosaic",
+      theme: "light",
+      heading: "More privacy.More protection.More peace of mind.",
+      tiles: [
+        {
+          lead: "iCloud Private Relay.",
+          copy: ["Take your privacy to the next level when browsing with Safari. Prevent websites and network providers from building a profile about you based on your IP address, location and browsing history. Just turn it on and you’re instantly protected.", { footnote: "4" }],
+          links: [
+            { label: "Learn how Private Relay protects your privacy online (PDF)", href: "https://www.apple.com/sg/icloud/docs/iCloud_Private_Relay_Overview_Dec2021.pdf" },
+          ],
+        },
+        {
+          lead: "Hide My Email.",
+          copy: ["Generate unique, random email addresses that automatically forward to your personal inbox, so you don’t have to share your real email address when filling out a form on the web or signing up for a newsletter. You can even reply without sharing anything you don’t want to."],
+          art: { kind: "emails", lines: ["stapled.11.rueful@icloud.com", "11lattes_besties@icloud.com", "golfer_11orbital@icloud.com"] },
+        },
+        {
+          wide: true,
+          lead: "HomeKit Secure Video.",
+          copy: ["Any activity detected by your security cameras will be recorded, analysed on your home hub device and uploaded to iCloud so you can view it in the Home app from anywhere.5 Footage is end-to-end encrypted, so you can trust that only the people you choose can access it.", { footnote: "5" }],
+          links: [
+            { label: "See compatible security cameras", href: "https://www.apple.com/sg/shop/goto/accessories/homekit?page=1&f=securitycam&fh=482b%2B463d" },
+          ],
+        },
+      ],
+    },
+    {
+      kind: "mosaic",
+      theme: "light",
+      heading: "Stay connected. From small stuff to big events.",
+      tiles: [
+        {
+          wide: true,
+          lead: "Apple Invites.",
+          copy: ["Create unique invitations for your biggest moments. Pick a background or use Apple Intelligence to generate an image and design your invitation. Use Apple Music, Photos, Maps and more to bring your event to life."],
+          links: [{ label: "Learn more", href: "https://learn.icloud.apple/invites" }],
+        },
+        {
+          wide: true,
+          lead: "iCloud Mail.",
+          copy: ["Seamless integration with the Mail app makes it easy to send and receive email from anywhere. Security features like spam protection and anti-phishing are built in to detect and block junk mail before it reaches your inbox. It’s simple to set up your own @icloud.com email address, and when you subscribe to iCloud+, you’ll be able to personalise your email with a custom domain."],
+        },
+        {
+          wide: true,
+          lead: "Messages.",
+          copy: ["When you sync Messages in iCloud, your conversations always go smoothly since every message is backed up, end‑to‑end encrypted and kept in sync across all your devices."],
+          art: { kind: "chat", bubbles: [{ text: "Hey, you still there?", dark: true }, { text: "One sec. Moving to my iPhone.", dark: false }] },
+        },
+      ],
+    },
+    {
+      kind: "plantable",
+      layout: "scroll",
+      heading: "Choose the plan that’s right for you.",
+      lead: "All iCloud+ plans can be shared with up to five other family members at no extra cost.",
+      columns: [
+        {
+          name: "iCloud 5GB",
+          price: "Free",
+          bullets: [
+            ["Back up and sync your data across your devices", { footnote: "1" }],
+          ],
+        },
+        {
+          name: "iCloud+ 50GB",
+          price: "S$1.48/month per month",
+          bullets: [
+            ["More storage for keeping your data backed up and synced"],
+            ["Apple TV and Apple Arcade included", { footnote: "*" }],
+            ["iCloud Private Relay,", { footnote: "4" }, " Hide My Email and Custom Email Domain"],
+            ["HomeKit Secure Video recordings for one camera", { footnote: "5" }],
+            ["Full access to Apple Invites to create unique invitations and manage events", { footnote: "6" }],
+            ["Share your iCloud+ plan with up to five other family members", { footnote: "2" }],
+          ],
+          cta: { label: "Get started", href: "https://icq.icloud.com/?context=ZXh0ZXJuYWxBcHBfY29tLmFwcGxlLm1vYmlsZXNhZmFyaV9hcHBsZS5jb20=" },
+        },
+        {
+          name: "iCloud+ 200GB",
+          price: "S$3.98/month per month",
+          bullets: [
+            ["Access to everything in the 50GB plan"],
+            ["HomeKit Secure Video recordings for five cameras", { footnote: "5" }],
+          ],
+          cta: { label: "Get started", href: "https://icq.icloud.com/?context=ZXh0ZXJuYWxBcHBfY29tLmFwcGxlLm1vYmlsZXNhZmFyaV9hcHBsZS5jb20=" },
+        },
+        {
+          name: "iCloud+ 2TB",
+          price: "S$13.98/month per month",
+          bullets: [
+            ["Access to everything in the 200GB plan"],
+            ["HomeKit Secure Video recordings for unlimited cameras", { footnote: "5" }],
+          ],
+          cta: { label: "Get started", href: "https://icq.icloud.com/?context=ZXh0ZXJuYWxBcHBfY29tLmFwcGxlLm1vYmlsZXNhZmFyaV9hcHBsZS5jb20=" },
+        },
+        {
+          name: "iCloud+ 6TB",
+          price: "S$42.98/month per month",
+          bullets: [
+            ["Access to everything in the 2TB plan"],
+          ],
+          cta: { label: "Get started", href: "https://icq.icloud.com/?context=ZXh0ZXJuYWxBcHBfY29tLmFwcGxlLm1vYmlsZXNhZmFyaV9hcHBsZS5jb20=" },
+        },
+        {
+          name: "iCloud+ 12TB",
+          price: "S$84.98/month per month",
+          bullets: [
+            ["Access to everything in the 6TB plan"],
+          ],
+          cta: { label: "Get started", href: "https://icq.icloud.com/?context=ZXh0ZXJuYWxBcHBfY29tLmFwcGxlLm1vYmlsZXNhZmFyaV9hcHBsZS5jb20=" },
+        },
+      ],
+    },
+    {
+      kind: "faq",
+      heading: "Questions? Answers.",
+      rows: [
+        { q: "What is iCloud+?", a: "iCloud+ is a premium subscription that includes Apple TV, Apple Arcade and additional storage to keep your photos, videos, files and more backed up and automatically available across your devices. It also includes access to event creation in Apple Invites, iCloud Private Relay, Hide My Email, Custom Email Domain and HomeKit Secure Video.", footnote: null, ctas: [] },
+        { q: "How do I upgrade to iCloud+?", a: "It’s easy. Just click one of the “Get started” links on this page, or go to iCloud Settings on your iPhone, iPad or Mac to upgrade to iCloud+.", footnote: null, ctas: [] },
+        { q: "Can my family share an iCloud+ plan?", a: "Yes. You can share any iCloud+ plan with up to five other people in your Family Sharing group at no additional cost. Apple TV and Apple Arcade are shared automatically. Sharing iCloud storage with your family requires quick additional setup — and each person’s files, documents and other personal information remain private and separate.", footnote: null, ctas: [{ label: "Learn how to share iCloud storage with your family", href: "https://support.apple.com/en-sg/108783" }] },
+        { q: "Is there a free version of iCloud?", a: "Yes. The first time you sign in to an iPhone, iPad or Mac with your Apple Account, you’ll get 5GB of free iCloud storage. This allows you to back up your data and keep your personal information in sync across your devices and at iCloud.com. To get additional storage for your data, as well as access to Apple TV, Apple Arcade and other premium features, simply upgrade to iCloud+.", footnote: null, ctas: [] },
+        { q: "What is Apple TV and how can I watch it?", a: "Apple TV is included at no extra cost with your iCloud+ subscription. It’s an all-original streaming service featuring hundreds of exclusive shows and movies — thrilling dramas, epic sci‑fi, feel-good comedies and more — with new releases every week. Watch Apple TV on the Apple TV app, which is already on your favourite devices. Just open the app, click or tap Apple TV and enjoy the shows and movies. You can also watch Apple TV on streaming platforms, popular smart TVs and AirPlay-enabled TVs with the Apple TV app — or watch online at tv.apple.com.", footnote: null, ctas: [{ label: "Learn more", href: "https://tv.apple.com/sg/channel/tvs.sbd.4000" }, { label: "Learn more", href: "https://support.apple.com/en-sg/guide/tvplus/welcome/web" }] },
+        { q: "What is Apple Arcade and how do I access it?", a: "Apple Arcade is included at no extra cost with your iCloud+ subscription. It’s a game subscription service that offers unlimited access to 200+ incredibly fun games — featuring new releases, award winners and beloved favourites from the App Store, all without ads or in-app purchases. You can play Apple Arcade games on iPhone, iPad, Mac and Apple TV 4K. You can find Apple Arcade on the Arcade tab of the App Store and Games app. You can also search the App Store and Games app for a specific Apple Arcade game.", footnote: null, ctas: [] },
+      ],
+    },
+    {
+      kind: "mosaic",
+      heading: null,
+      tiles: [
+        {
+          head: "Family Sharing",
+          artTile: "blue",
+          lead: "",
+          copy: ["Share iCloud+ with up to five family members — with everyone’s personal photos and files kept separate."],
+          link: { label: "Learn more about Family Sharing", href: "https://www.apple.com/sg/family-sharing/" },
+        },
+        {
+          head: "Privacy",
+          artTile: "teal",
+          lead: "",
+          copy: ["Innovative features like two-factor authentication and Advanced Data Protection provide the highest level of cloud data security."],
+          link: { label: "Learn more about Privacy", href: "https://www.apple.com/sg/privacy/" },
+        },
+      ],
+    },
+  ],
+  footnotes: [
+    { marker: "*", text: "Subscription required. The Apple TV subscription included with iCloud+ does not include third-party branded subscription services or content available for rental or purchase in the Apple TV app. The Apple TV subscription is not available on all third party platforms in some regions. Live sports and related coverage contains ads. Game availability for the hundreds of titles across devices varies based on hardware and software compatibility. Some content may not be available in all areas." },
+    { marker: "1", text: "iCloud automatic backup and device restoration requires Wi-Fi and power connection. Compatible devices and sufficient iCloud storage required. Backup of purchased music is not available in all countries or regions. Previous purchases may not be restored if they are no longer on the iTunes Store, App Store or Apple Books." },
+    { marker: "2", text: "Requires Family Sharing. See apple.com/sg/family-sharing for more information." },
+    { marker: "3", text: "Access to the latest Shared Albums features requires iOS 27 or later or macOS 27 or later. To contribute to a shared album, a verified email address is required. Child accounts must have an adult member of their Family Sharing group included in the album." },
+    { marker: "4", text: "iCloud Private Relay is not available in all countries or regions. Without access to your IP address, some websites may require extra steps to sign in or access content." },
+    { marker: "5", text: "HomeKit Secure Video recordings require a supported iCloud+ plan, compatible HomeKit‑enabled security camera, and HomePod, HomePod mini or Apple TV running as a home hub." },
+    { marker: "6", text: "Apple Invites requires compatible hardware and the latest software. For feature and system requirements, see support.apple.com/en-sg/118308. Certain Apple Intelligence features that rely on server-side models are subject to daily usage limits, including but not limited to Siri AI, Intelligent Photo Editing Tools, Image Playground and AFM 3 Cloud models in Shortcuts. Daily limits may vary by feature, request complexity, system demand, system policies and other factors. Expanded access to such features will be available for a fee in the future. Some Apple Intelligence features in the Home app, such as video summaries, are available for a limited number of cameras depending on your iCloud+ plan. Supported camera counts and other iCloud+ plan features may change over time. Learn more at apple.com/sg/apple-intelligence." },
+  ],
+};
+
 /** The measured pages, keyed on the ids the router factory mints. */
 export const SERVICE_PAGES: ServicePages = {
   "apple-tv": APPLE_TV_PAGE,
@@ -1482,6 +1840,7 @@ export const SERVICE_PAGES: ServicePages = {
   "apple-podcasts": APPLE_PODCASTS_PAGE,
   "apple-fitness": APPLE_FITNESS_PAGE,
   "apple-music": APPLE_MUSIC_PAGE,
+  icloud: APPLE_ICLOUD_PAGE,
 };
 
 /** Every info-routed label this seam renders — feeds the INFO_TITLES
@@ -1492,6 +1851,5 @@ export const SERVICE_PAGES: ServicePages = {
  * here — the routing sweep re-points every per-service seed at the service
  * routes, so those info slugs leave the derivation. */
 export const SERVICE_INFO_LABELS: readonly { label: string; href: string }[] = [
-  info("iCloud+"),
   info("AirPlay"),
 ];
