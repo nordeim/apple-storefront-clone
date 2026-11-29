@@ -13,8 +13,8 @@ in-memory bag, Singapore checkout). The evidence dossier (measured tokens, devia
 | Lint | `npm run lint` (ESLint 10 flat config — must exit 0) |
 | Typecheck (app) | `npm run typecheck` |
 | Typecheck (tests + configs) | `npm run typecheck:tests` |
-| Unit tests | `npm run test` (Vitest/jsdom — **19 files / 253 tests**; update this count in README + PAD when it changes) |
-| Production build | `npm run build` (single file → `dist/index.html`, ~645.67 kB) |
+| Unit tests | `npm run test` (Vitest/jsdom — **20 files / 264 tests**; update this count in README + PAD when it changes) |
+| Production build | `npm run build` (single file → `dist/index.html`, ~646.84 kB) |
 | E2E | `npm run test:e2e` (Playwright — **101 tests**: 74 pins + 27 axe-core a11y scans; builds and serves `dist/` itself) |
 | File:// smoke battery | `npm run test:smoke` (88 assertions over `dist/index.html`) |
 | Regenerate sitemap | `npm run sitemap` (writes `public/sitemap.xml` + `public/robots.txt` from the tested `src/lib/sitemap.ts` seam — **612 routes**) |

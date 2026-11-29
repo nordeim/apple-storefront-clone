@@ -232,7 +232,8 @@ describe("SERVICE_PAGES (the reference's measured per-service pages, session-17 
       "Reach your page-turning potential.",
       "Pick up where you left off.",
     ]);
-    expect(features.items[1]?.copy).toContain("iCloud syncs your progress.");
+    // the parts array holds the whole copy as one part (the Books pair has no markers)
+    expect((features.items[1]?.parts ?? []).join("")).toContain("iCloud syncs your progress.");
     const grid = sections(books, "devices")[0];
     if (grid?.kind !== "devices") throw new Error("missing devices");
     expect(grid.heading).toBe("Read on your favourite devices.");
@@ -297,7 +298,7 @@ describe("SERVICE_PAGES (the reference's measured per-service pages, session-17 
   it("strips every campaign-tracking query from the measured external links", () => {
     for (const page of Object.values(SERVICE_PAGES)) {
       for (const href of collectText(page).filter((t) => t.startsWith("https://"))) {
-        expect(href, `${page.id}: ${href}`).not.toMatch(/[?&](itscg|itsct|cmp|emc)=/);
+        expect(href, `${page.id}: ${href}`).not.toMatch(/[?&](itscg|itsct|cmp|emc|cid)=/);
       }
     }
   });
@@ -342,6 +343,33 @@ describe("SERVICE_PAGES text fidelity (the S16 guard tier)", () => {
     const offenders = texts
       .filter((t) => !t.startsWith("http"))
       .filter((t) => /[a-z]$/i.test(t) && t.length >= 30 && /\S{28,}$/.test(t) && !/[.!?…:;”)]$/.test(t) && t.split(" ").length === 1);
+    expect(offenders).toEqual([]);
+  });
+
+  it("no title ends with a flattened badge join (the Explicit class, M-2)", () => {
+    // the D22 generator flattened the card's "Explicit" badge into its title
+    // ("The Joe Rogan ExperienceExplicit") — badge-like suffixes on titles
+    // are always a card-anatomy bug, never a measured string.
+    const offenders: string[] = [];
+    for (const page of Object.values(SERVICE_PAGES)) {
+      for (const section of page.sections) {
+        if (section.kind === "rail" || section.kind === "featured") {
+          for (const card of section.cards) {
+            if (/(Explicit|New Release|New Episode)$/.test(card.title)) offenders.push(card.title);
+          }
+        }
+      }
+    }
+    expect(offenders).toEqual([]);
+  });
+
+  it("no string ends with an inline footnote digit (the Fruit-Ninja class, L-1)", () => {
+    // the reference's superscript markers must land as {footnote} parts —
+    // a lowercase-letter + period + digit tail means a marker was flattened
+    // into running copy ("…like Fruit Ninja.1").
+    const offenders = texts
+      .filter((t) => !t.startsWith("http"))
+      .filter((t) => /[a-z]\.[0-9]+$/.test(t));
     expect(offenders).toEqual([]);
   });
 });
@@ -487,7 +515,9 @@ describe("SERVICE_PAGES (the session-18 D22 pair — Apple Arcade + Apple Podcas
     if (!pod) throw new Error("unreachable");
     const hero = sections(pod, "hero")[0];
     if (hero?.kind !== "hero") throw new Error("missing hero");
-    expect(hero.theme).toBe("dark");
+    // the measured light anatomy (session-19 S19-1 M-3: h1 17px + h2 72px,
+    // dark ink on the light canvas — the Books family shape)
+    expect(hero.theme).toBe("light");
     expect(hero.pill).toBe("purple");
     expect(hero.h1).toBe("Apple Podcasts");
     expect(hero.statement).toBe("Listen, watch or read. Now we\u2019re talking.");
@@ -524,7 +554,8 @@ describe("SERVICE_PAGES (the session-18 D22 pair — Apple Arcade + Apple Podcas
       expect(rail.cards).toHaveLength(12);
       expect(rail.cta).toBeNull();
       for (const c of rail.cards) {
-        expect(c.badge, c.title).toBeNull();
+        // two measured cards carry the Explicit badge (the M-2 restoration)
+        expect(c.badge === null || c.badge === "Explicit", c.title).toBe(true);
         expect(c.subtitle, c.title).toBeTruthy();
         expect(c.cta).toBe("Listen now");
         // the measured catalogue includes URL-encoded Chinese slugs (SG-local shows)
@@ -585,5 +616,93 @@ describe("SERVICE_PAGES (the session-18 D22 pair — Apple Arcade + Apple Podcas
     if (!pod) throw new Error("unreachable");
     expect(pod.footnotes.map((f) => f.marker)).toEqual(["1", "2", "3", "4", "5", "6", "7"]);
     expect(pod.footnotes[4]?.text).toContain("CarPlay support is either standard or available as an option on many new 2016 cars");
+  });
+});
+
+describe("SERVICE_PAGES D22 fidelity restoration (session-19 S19-1 — the audit Mediums)", () => {
+  it("restores the Arcade FAQ row 2's three measured paragraphs (M-1)", () => {
+    const arc = SERVICE_PAGES["apple-arcade"];
+    if (!arc) throw new Error("unreachable");
+    const faq = sections(arc, "faq")[0];
+    if (faq?.kind !== "faq") throw new Error("missing faq");
+    const row = faq.rows.find((r) => r.q === "What games are included?");
+    if (!row) throw new Error("missing row");
+    expect(row.a).toContain("Types of games include action, puzzle, strategy, adventure, simulation, board, card, sport and more.");
+    expect(row.a).toContain(
+      "Play Arcade Originals like Sneaky Sasquatch, Sonic Dream Team and Hello Kitty Island Adventure, along with App Store Greats like Stardew Valley+, Solitaire by MobilityWare+ and Fruit Ninja Classic+. Arcade Originals are playable across iPhone, iPad, Mac, Apple TV 4K and Apple Vision Pro. App Store Greats are available on iPhone, iPad and Apple Vision Pro.",
+    );
+    expect(row.a).toContain("To see the hundreds of games on Apple Arcade, browse the Arcade tab on the App Store and Games app.");
+    // the measured marker that ends the second paragraph (dangling in the shipped model)
+    expect(row.footnote).toBe("2");
+  });
+
+  it("restores the Arcade FAQ row 7's three measured paragraphs (M-1)", () => {
+    const arc = SERVICE_PAGES["apple-arcade"];
+    if (!arc) throw new Error("unreachable");
+    const faq = sections(arc, "faq")[0];
+    if (faq?.kind !== "faq") throw new Error("missing faq");
+    const row = faq.rows.find((r) => r.q.startsWith("What if I\u2019m already subscribed"));
+    if (!row) throw new Error("missing row");
+    expect(row.a).toContain("Your existing individual Apple Arcade subscription will be cancelled as it\u2019s no longer needed.");
+    expect(row.a).toContain(
+      "If you already subscribe to iCloud+, you\u2019ll automatically gain access to Apple TV and Apple Arcade at no additional cost.",
+    );
+    expect(row.a).toContain(
+      "If you subscribe to Apple One, your subscription continues unchanged and includes access to all services in your plan. If you\u2019d like to switch to an iCloud+ subscription instead, go to Settings > Account > Manage Subscriptions.",
+    );
+    expect(row.footnote).toBe("*");
+  });
+
+  it("keeps the controller row's cta label out of its answer and pins the marker (M-1)", () => {
+    const arc = SERVICE_PAGES["apple-arcade"];
+    if (!arc) throw new Error("unreachable");
+    const faq = sections(arc, "faq")[0];
+    if (faq?.kind !== "faq") throw new Error("missing faq");
+    const row = faq.rows.find((r) => r.q === "Can I play with a controller?");
+    if (!row) throw new Error("missing row");
+    expect(row.a.endsWith("require one.")).toBe(true);
+    expect(row.a).not.toContain("Learn how to connect");
+    expect(row.footnote).toBe("3");
+    expect(row.ctas).toEqual([
+      { label: "Learn how to connect a wireless controller", href: "https://support.apple.com/en-sg/HT210414" },
+    ]);
+  });
+
+  it("splits the two badge-carrying Podcasts cards back into title/badge/subtitle (M-2)", () => {
+    const pod = SERVICE_PAGES["apple-podcasts"];
+    if (!pod) throw new Error("unreachable");
+    const cards = sections(pod, "rail").flatMap((r) => (r.kind === "rail" ? r.cards : []));
+    const rog = cards.find((c) => c.title.includes("Rogan") || c.subtitle === "Joe Rogan");
+    if (!rog) throw new Error("missing card");
+    expect(rog).toMatchObject({ title: "The Joe Rogan Experience", badge: "Explicit", subtitle: "Joe Rogan" });
+    const tu = cards.find((c) => c.title.includes("\u51F9\u51F8") || c.subtitle === "\u51F9\u51F8\u7535\u6CE2");
+    if (!tu) throw new Error("missing card");
+    expect(tu).toMatchObject({ title: "\u51F9\u51F8\u7535\u6CE2", badge: "Explicit", subtitle: "\u51F9\u51F8\u7535\u6CE2" });
+    // the M-2 class itself: no title ends with a badge join
+    for (const c of cards) expect(c.title.endsWith("Explicit"), c.title).toBe(false);
+  });
+
+  it("ships the Podcasts hero on the measured light anatomy (M-3)", () => {
+    const pod = SERVICE_PAGES["apple-podcasts"];
+    if (!pod) throw new Error("unreachable");
+    const hero = sections(pod, "hero")[0];
+    if (hero?.kind !== "hero") throw new Error("missing hero");
+    // both s18 probes measure h1 17px/600 + h2 72px/600 — the Books light family
+    // shape (dark ink on the light canvas), not the TV dark 34px/64px scale
+    expect(hero.theme).toBe("light");
+    expect(hero.pill).toBe("purple");
+  });
+
+  it("models the Arcade Games-band bullet copy as parts with its trailing marker (L-1)", () => {
+    const arc = SERVICE_PAGES["apple-arcade"];
+    if (!arc) throw new Error("unreachable");
+    const feat = sections(arc, "features")[0];
+    if (feat?.kind !== "features") throw new Error("missing features");
+    const third = feat.items[2];
+    if (!third) throw new Error("missing item");
+    expect(third.parts).toEqual([
+      "Discover new games in your personalised feed. Search for games and add them to your library in just a few taps. And browse all the games you\u2019ve ever downloaded to jump into your favourites \u2014 or rediscover older titles, like Fruit Ninja.",
+      { footnote: "1" },
+    ]);
   });
 });

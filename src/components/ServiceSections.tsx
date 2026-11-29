@@ -40,14 +40,22 @@ const TextParts = memo(function TextParts({ parts }: { parts: readonly ServiceTe
   );
 });
 
-/** The promo strip: the reference's small white band above the hero. */
+/** The promo strip: the reference's small band above the hero. Arcade's own
+ * strip is the measured rgb(51,51,54); the footnote and cta render only
+ * when the model carries them (the Fitness+ ribbon is plain text). */
 const ServicePromo = memo(function ServicePromo({ section }: { section: Extract<ServiceSection, { kind: "promo" }> }) {
+  const ink = section.theme === "ink";
   return (
-    <section className="service-promo">
+    <section className={`service-promo${ink ? " service-promo-ink" : ""}`}>
       <p className="m-0">
         {section.copy}
-        <Footnote marker={section.footnote} />{" "}
-        <a href={section.cta.href}>{section.cta.label}</a>
+        {section.footnote ? <Footnote marker={section.footnote} /> : null}
+        {section.cta ? (
+          <>
+            {" "}
+            <a href={section.cta.href}>{section.cta.label}</a>
+          </>
+        ) : null}
       </p>
     </section>
   );
@@ -115,13 +123,12 @@ const ServiceValueProps = memo(function ServiceValueProps({ section }: { section
   return (
     <section className="service-valueprops">
       <PageShell narrow>
-        {section.items.map((item, i) => (
+        {section.items.map((item) => (
           <p key={item.copy} className="service-valueprop">
             {item.head ? <strong className="service-valueprop-head">{item.head}</strong> : null}
             {item.head ? <br /> : null}
             {item.copy}
             {item.footnote ? <Footnote marker={item.footnote} /> : null}
-            {i < section.items.length - 1 ? <span aria-hidden="true" className="service-valueprop-gap" /> : null}
           </p>
         ))}
       </PageShell>
@@ -202,12 +209,13 @@ const ServiceRailCard = memo(function ServiceRailCard({ card }: { card: Extract<
 
 /** The marquee rail: the shared MarqueeRail state machine (the L-3
  * extraction) with this family's positional aria-labels, scoped `service-`
- * extra classes on the card. */
-const ServicePageRail = memo(function ServicePageRail({ cards, id }: { cards: Extract<ServiceSection, { kind: "rail" }>["cards"]; id: number }) {
+ * extra classes on the card. Portrait rails (Podcasts' 195×244 cards) carry
+ * the art-size variant class. */
+const ServicePageRail = memo(function ServicePageRail({ cards, id, artSize }: { cards: Extract<ServiceSection, { kind: "rail" }>["cards"]; id: number; artSize: "landscape" | "portrait" }) {
   return (
     <MarqueeRail
       items={cards}
-      className="entertainment-marquee service-rail"
+      className={`entertainment-marquee service-rail${artSize === "portrait" ? " service-rail-portrait" : ""}`}
       ariaPlay={`Play gallery ${id}`}
       ariaPause={`Pause gallery ${id}`}
       renderCard={(card, i) => <ServiceRailCard key={`${card.href}-${i}`} card={card} />}
@@ -240,7 +248,7 @@ const ServiceRails = memo(function ServiceRails({ featured, rails }: { featured:
         </ul>
       </PageShell>
       {rails.map((rail, i) => (
-        <ServicePageRail key={rail.cards[0]?.href ?? `rail-${i}`} cards={rail.cards} id={i + 1} />
+        <ServicePageRail key={rail.cards[0]?.href ?? `rail-${i}`} cards={rail.cards} id={i + 1} artSize={rail.artSize ?? "landscape"} />
       ))}
       {cta ? (
         <PageShell>
@@ -256,8 +264,10 @@ const ServiceRails = memo(function ServiceRails({ featured, rails }: { featured:
 });
 
 /** The standalone rails band (Podcasts s1): a rail group WITHOUT a featured
- * wrapper renders its own heading + intro (the I-2 fix made load-bearing —
- * the first rail of a group carries the head, the rest follow bare). */
+ * wrapper renders its own heading + intro + optional cta pill (the measured
+ * position: the Fitness+ follow pill sits above the rail) — the I-2 fix made
+ * load-bearing: the first rail of a group carries the head, the rest follow
+ * bare. */
 const ServiceStandaloneRails = memo(function ServiceStandaloneRails({ rails }: { rails: readonly Extract<ServiceSection, { kind: "rail" }>[] }) {
   const head = rails[0];
   const light = head.theme === "light";
@@ -272,20 +282,18 @@ const ServiceStandaloneRails = memo(function ServiceStandaloneRails({ rails }: {
               <TextParts parts={head.intro} />
             </p>
           ) : null}
+          {cta ? (
+            <p className="m-0 text-center">
+              <a href={cta.href} className="service-rail-cta">
+                {cta.label}
+              </a>
+            </p>
+          ) : null}
         </PageShell>
       ) : null}
       {rails.map((rail, i) => (
-        <ServicePageRail key={rail.cards[0]?.href ?? `rail-${i}`} cards={rail.cards} id={i + 1} />
+        <ServicePageRail key={rail.cards[0]?.href ?? `rail-${i}`} cards={rail.cards} id={i + 1} artSize={rail.artSize ?? "landscape"} />
       ))}
-      {cta ? (
-        <PageShell>
-          <p className="m-0 text-center">
-            <a href={cta.href} className="service-rail-cta">
-              {cta.label}
-            </a>
-          </p>
-        </PageShell>
-      ) : null}
     </section>
   );
 });
@@ -347,7 +355,9 @@ const ServiceFeatures = memo(function ServiceFeatures({ section }: { section: Ex
           {section.items.map((item) => (
             <div key={item.h3} className="service-feature">
               <h3 className="service-feature-head">{item.h3}</h3>
-              <p className="service-feature-copy">{item.copy}</p>
+              <p className="service-feature-copy">
+                <TextParts parts={item.parts} />
+              </p>
             </div>
           ))}
         </div>
@@ -506,27 +516,43 @@ const ServiceFootnotes = memo(function ServiceFootnotes({ footnotes }: { footnot
  * rails section, TV/Arcade); a rail group with no preceding featured renders
  * standalone under its own heading (Podcasts — the I-2 fix made
  * load-bearing). The grouping walks the sequence once: consecutive rails
- * after a featured belong to it, every other run of rails is standalone. */
+ * after a featured belong to it (bounded at the next featured — the M-4 fix),
+ * every other run of rails is standalone (flushed before a featured consumes
+ * the walk — the M-4 fix). */
 export const ServiceSections = memo(function ServiceSections({ page }: { page: ServicePageData }) {
-  const railsAfterFeatured = new Set<number>();
-  const standaloneRails = new Map<number, number[]>(); // first rail index -> rail indices
+  // featured section index -> its following rail indices (bounded at the next featured)
+  const railsForFeatured = new Map<number, number[]>();
+  // first rail index -> the standalone run's rail indices
+  const standaloneRails = new Map<number, number[]>();
   let pendingFeatured = -1;
   let pendingStandalone: number[] = [];
+  const flushStandalone = () => {
+    if (pendingStandalone.length > 0) {
+      standaloneRails.set(pendingStandalone[0] ?? -1, pendingStandalone);
+      pendingStandalone = [];
+    }
+  };
   page.sections.forEach((section, i) => {
     if (section.kind === "featured") {
+      // a leading standalone run renders before this featured consumes the walk
+      flushStandalone();
       pendingFeatured = i;
-      pendingStandalone = [];
     } else if (section.kind === "rail") {
-      if (pendingFeatured >= 0) railsAfterFeatured.add(i);
-      else if (pendingStandalone.length === 0) pendingStandalone = [i];
-      else pendingStandalone.push(i);
+      if (pendingFeatured >= 0) {
+        const list = railsForFeatured.get(pendingFeatured) ?? [];
+        list.push(i);
+        railsForFeatured.set(pendingFeatured, list);
+      } else if (pendingStandalone.length === 0) {
+        pendingStandalone = [i];
+      } else {
+        pendingStandalone.push(i);
+      }
     } else {
-      if (pendingStandalone.length > 0) standaloneRails.set(pendingStandalone[0], pendingStandalone);
-      pendingStandalone = [];
+      flushStandalone();
       pendingFeatured = -1;
     }
   });
-  if (pendingStandalone.length > 0) standaloneRails.set(pendingStandalone[0], pendingStandalone);
+  flushStandalone();
 
   return (
     <>
@@ -548,7 +574,7 @@ export const ServiceSections = memo(function ServiceSections({ page }: { page: S
                 key={`rails-${i}`}
                 featured={section}
                 rails={page.sections.filter(
-                  (s, j): s is Extract<ServiceSection, { kind: "rail" }> => s.kind === "rail" && railsAfterFeatured.has(j),
+                  (s, j): s is Extract<ServiceSection, { kind: "rail" }> => s.kind === "rail" && (railsForFeatured.get(i) ?? []).includes(j),
                 )}
               />
             );

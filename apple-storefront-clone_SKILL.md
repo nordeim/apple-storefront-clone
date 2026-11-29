@@ -48,7 +48,7 @@ entertainment/support pages. Philosophy:
 | TypeScript | 5.9.3 | `strict`, `noUnusedLocals/Parameters`, bundler resolution, `@/*` → `src/*` |
 | Vite | 7.3.7 | `react()` + `@tailwindcss/vite` + `viteSingleFile()`; dep scan pinned to `index.html` |
 | Tailwind CSS | 4.1.17 | CSS-first: `@theme` tokens in `src/index.css`; NO JS config; NO PostCSS config |
-| Vitest | 4.1.12 (jsdom 29.1.1) | 19 files / 253 tests (18 seam — incl. the goto-pages spec with its session-15 text-fidelity guard, the entertainment-page spec with its session-16 guard tier, the service-pages spec with its session-17 measured models + href round-trips + no-new-slugs guard, the store-rails, category-rails, airpods-page, accessories-page, accessories-category-pages and marketing-pages specs with their session-14 text-fidelity guards — + 1 render-level component spec, 4 cases) |
+| Vitest | 4.1.12 (jsdom 29.1.1) | 20 files / 264 tests (18 seam — incl. the goto-pages spec with its session-15 text-fidelity guard, the entertainment-page spec with its session-16 guard tier, the service-pages spec with its session-17..19 measured models + href round-trips + no-new-slugs guard + the D22-fidelity restoration tier, the store-rails, category-rails, airpods-page, accessories-page, accessories-category-pages and marketing-pages specs with their session-14 text-fidelity guards — + 2 render-level component specs, 7 cases: the ErrorBoundary + the service rails-grouping hostile shapes) |
 | Playwright | 1.65.1 | 101 e2e over the production build (74 pins + 27 axe-core a11y scans); Chromium only (WebKit unavailable in the sandbox) |
 | axe-core | @axe-core/playwright ^4.14.1 (devDep) | WCAG 2 A+AA scan tier (`tests/e2e/a11y.spec.ts`); nothing ships in the single-file artifact |
 | ESLint | 10.15.0 (typescript-eslint 8.74.0) | Flat config; `skills/**` and `docs/**` ignored |
@@ -236,8 +236,8 @@ real screen readers (documented Unknown).
 
 ```bash
 npm run lint && npm run typecheck && npm run typecheck:tests   # 0 / clean / clean
-npm run test                       # 19 files / 253 tests
-npm run build                      # dist/index.html ~645.67 kB (CSS 72.3 kB)
+npm run test                       # 20 files / 264 tests
+npm run build                      # dist/index.html ~646.84 kB (CSS 72.5 kB)
 npm run test:e2e                   # 101/101 (74 pins + 27 axe scans)
 npm run test:smoke                 # 88 assertions, 0 console errors
 npm run sitemap                    # if routes changed: regenerate + re-check the

@@ -33,9 +33,8 @@ export function siteRoutes(): SiteRoute[] {
   // the five goto marketing pages (session-15 D18) — /sg/shop/{...} on the
   // reference, the clone's #/trade-in-style hash routes
   for (const p of GOTO_PAGE_IDS) routes.push({ path: `/${p}`, priority: 0.6, changefreq: "monthly" });
-  // the two per-service pages (session-17 D21) — /sg/apple-tv/ and
-  // /sg/apple-books/ on the reference; the same 0.6/weekly convention as
-  // the entertainment family
+  // the per-service pages (session-17 D21, grown since) — every id in
+  // SERVICE_PAGE_IDS; the same 0.6/weekly convention as the entertainment family
   for (const p of SERVICE_PAGE_IDS) routes.push({ path: `/${p}`, priority: 0.6, changefreq: "weekly" });
   // the per-category accessories grids (session-12 D16) — every device category
   for (const c of CATEGORIES) {

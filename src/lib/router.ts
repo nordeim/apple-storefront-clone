@@ -173,8 +173,9 @@ export const routeHref = {
    * `#/shopping-help`, `#/refurbished`) — the reference's /sg/shop/{...}
    * destinations (session-15 D18). */
   goto: (page: GotoPageId) => `#/${page}`,
-  /** The per-service marketing pages (`#/apple-tv`, `#/apple-books`) — the
-   * reference's /sg/apple-tv/ and /sg/apple-books/ destinations (session-17 D21). */
+  /** The per-service marketing pages (`#/apple-tv` … `#/apple-podcasts`) —
+   * the reference's /sg/{service}/ destinations (session-17 D21, grown every
+   * cycle since; see SERVICE_PAGE_IDS for the live set). */
   service: (page: ServicePageId) => `#/${page}`,
   product: (id: string) => `#/product/${id}`,
   /** Product deep link that scrolls straight to the configurator (App/ProductPage consume the `?buy` hint). */

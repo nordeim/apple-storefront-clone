@@ -52,7 +52,7 @@ const SERVICE_CHIPS: Readonly<Record<string, ServicePageId>> = {
 };
 const chip = (label: string): { label: string; href: string } =>
   label in SERVICE_CHIPS
-    ? { label, href: routeHref.service(SERVICE_CHIPS[label] ?? "apple-tv") }
+    ? { label, href: routeHref.service(SERVICE_CHIPS[label]) }
     : info(label);
 
 /** The hero: the reference's 96px statement h1 + intro paragraph. */

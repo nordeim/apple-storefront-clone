@@ -2,12 +2,13 @@ import { routeHref } from "./router";
 import { slugify } from "./slug";
 
 /**
- * The per-service marketing pages (session-17 D21) — the reference's
- * /sg/apple-tv/ and /sg/apple-books/ destinations behind the /sg/services/
- * chapternav's chips. The clone's `#/apple-tv` and `#/apple-books` routes
- * render these models. The other five services (iCloud+, Music, Arcade,
- * Fitness+, Podcasts) stay on their info pages as documented next-cycle
- * candidates (the mid-migration state D18 set the precedent for).
+ * The per-service marketing pages (session-17 D21 + session-18 D22) — the
+ * reference's /sg/apple-tv/, /sg/apple-books/, /sg/apple-arcade/ and
+ * /sg/apple-podcasts/ destinations behind the /sg/services/ chapternav's
+ * chips; the clone's `#/apple-tv`-family routes render these models. The
+ * other three services (iCloud+, Music, Fitness+) stay on their info pages
+ * as documented next-cycle candidates (the mid-migration state D18 set the
+ * precedent for).
  *
  * Measured content model, hand-maintained (the session-14 provenance rule):
  * every string below was re-read from the live reference DOM at capture time
@@ -57,12 +58,15 @@ export interface ServiceLink {
  * D22) share the shape — the reference's own inline sup nodes. */
 export type ServiceTextPart = string | { footnote: string };
 
-/** The page-top promo strip (the reference's iCloud+ cross-sell). */
+/** The page-top promo strip (the reference's iCloud+ cross-sell; the Fitness+
+ * ribbon is plain text — no footnote, no cta, its own measured strip colour). */
 export interface ServicePromoSection {
   kind: "promo";
   copy: string;
-  footnote: string;
-  cta: ServiceLink;
+  footnote: string | null;
+  cta: ServiceLink | null;
+  /** "dark" — the black default; "ink" — Arcade's measured rgb(51,51,54). */
+  theme?: "dark" | "ink";
 }
 
 /** The typographic hero: the service mark + its statement + the pills. */
@@ -132,12 +136,15 @@ export interface ServiceRailCard {
 }
 
 /** A marquee rail — standalone (Podcasts' "Hand-picked." band renders its own
- * heading + intro) or grouped after a featured section (TV, Arcade). */
+ * heading + intro) or grouped after a featured section (TV, Arcade). The
+ * art tiles are landscape 378×212 by default; Podcasts' portrait cards
+ * (195×244) carry `artSize: "portrait"`. */
 export interface ServiceRailSection {
   kind: "rail";
   heading: string | null;
   intro: readonly ServiceTextPart[] | null;
   theme: "dark" | "light";
+  artSize?: "landscape" | "portrait";
   cards: readonly ServiceRailCard[];
   cta: ServiceLink | null;
 }
@@ -189,10 +196,12 @@ export interface ServiceDevicesSection {
 
 /** The feature-pair family: Books' light experience pair, or Arcade's dark
  * Games-app band (the 90px head + 24px intro + the 3-column inline-strong
- * bullets + the external Learn-more pill). */
+ * bullets + the external Learn-more pill). The item copy is a parts array —
+ * the reference's trailing footnote markers render as real <sup> markers
+ * (session-19 S19-1 L-1: the "Fruit Ninja.1" inline-digit class). */
 export interface ServiceFeature {
   h3: string;
-  copy: string;
+  parts: readonly ServiceTextPart[];
 }
 
 export interface ServiceFeaturesSection {
@@ -466,8 +475,8 @@ const APPLE_BOOKS_PAGE: ServicePageData = {
       intro: null,
       cta: null,
       items: [
-        { h3: "Reach your page-turning potential.", copy: "Track your reading progress and celebrate achievements with Reading Goals \u2014 whether that\u2019s how much you read in a day, a new streak record or how many books you\u2019ve read this year. And get encouragement to reach your daily goals." },
-        { h3: "Pick up where you left off.", copy: "iCloud syncs your progress. So even when you switch devices, you\u2019ll pick up where you left off. And download your Apple Books titles to your device for offline reading." },
+        { h3: "Reach your page-turning potential.", parts: ["Track your reading progress and celebrate achievements with Reading Goals \u2014 whether that\u2019s how much you read in a day, a new streak record or how many books you\u2019ve read this year. And get encouragement to reach your daily goals."] },
+        { h3: "Pick up where you left off.", parts: ["iCloud syncs your progress. So even when you switch devices, you\u2019ll pick up where you left off. And download your Apple Books titles to your device for offline reading."] },
       ],
     },
     {
@@ -530,6 +539,8 @@ const APPLE_ARCADE_PAGE: ServicePageData = {
       copy: "Subscribe to iCloud+ and get Apple Arcade and Apple TV included.",
       footnote: "*",
       cta: { label: "Learn more", href: info("iCloud+").href },
+      // the measured strip colour (rgb(51,51,54) — not the TV ribbon's black)
+      theme: "ink",
     },
     {
       kind: "hero",
@@ -625,9 +636,9 @@ const APPLE_ARCADE_PAGE: ServicePageData = {
       intro: ["The Apple Games app puts all your games from the App Store and Apple Arcade in one place. Get personalised recommendations based on what you and your friends are playing. Play head-to-head or compete in solo challenges. Catch in-game events and see your friends’ latest achievements. And you can even connect a controller to get the most out of each game.", { footnote: "1" }],
       cta: { label: "Learn more", href: "https://games.apple.com/sg/home" },
       items: [
-        { h3: "Game your way.", copy: "Explore titles curated just for you. Find every game you’ve downloaded from the App Store in the library. And check out challenges, leaderboards, in-game events and new game recommendations based on what you and your friends already play." },
-        { h3: "Play with friends.", copy: "Experience social features that make gaming more fun. Find out what your friends and family are playing and join them in favourite games like What the Car? or Jetpack Joyride 2. Invite your friends to a challenge. And show off your achievements on leaderboards." },
-        { h3: "Explore endless titles.", copy: "Discover new games in your personalised feed. Search for games and add them to your library in just a few taps. And browse all the games you’ve ever downloaded to jump into your favourites — or rediscover older titles, like Fruit Ninja.1" },
+        { h3: "Game your way.", parts: ["Explore titles curated just for you. Find every game you’ve downloaded from the App Store in the library. And check out challenges, leaderboards, in-game events and new game recommendations based on what you and your friends already play."] },
+        { h3: "Play with friends.", parts: ["Experience social features that make gaming more fun. Find out what your friends and family are playing and join them in favourite games like What the Car? or Jetpack Joyride 2. Invite your friends to a challenge. And show off your achievements on leaderboards."] },
+        { h3: "Explore endless titles.", parts: ["Discover new games in your personalised feed. Search for games and add them to your library in just a few taps. And browse all the games you’ve ever downloaded to jump into your favourites — or rediscover older titles, like Fruit Ninja.", { footnote: "1" }] },
       ],
     },
     {
@@ -649,13 +660,13 @@ const APPLE_ARCADE_PAGE: ServicePageData = {
       heading: "Questions? Answers.",
       rows: [
         { q: "What is Apple Arcade?", a: "Apple Arcade is a game subscription service that offers unlimited access to hundreds of premium games — featuring new releases, award winners and beloved favourites from the App Store, all without ads or in-app purchases. You can play Apple Arcade games on iPhone, iPad, Mac, Apple TV 4K and Apple Vision Pro.", footnote: null, ctas: [] },
-        { q: "What games are included?", a: "Every Apple Arcade game is hand-picked to bring together an incredible variety of games for all play styles and generations. Types of games include action, puzzle, strategy, adventure, simulation, board, card, sport and more.", footnote: null, ctas: [{ label: "the Arcade tab", href: "#/entertainment" }, { label: "App Store", href: "https://apps.apple.com/sg/arcade" }, { label: "Games app", href: "https://games.apple.com/sg/arcade" }] },
-        { q: "How often are new games added?", a: "New games and content updates are added to Apple Arcade all the time. To preview upcoming releases, look for the Coming Soon section in the Arcade tab on the App Store and Games app.", footnote: null, ctas: [{ label: "the Arcade tab", href: "#/entertainment" }, { label: "App Store", href: "https://apps.apple.com/sg/arcade" }, { label: "Games app", href: "https://games.apple.com/sg/arcade" }] },
-        { q: "Where do I find Apple Arcade?", a: "You can find Apple Arcade on the Arcade tab of the App Store and Games app. You can also search the App Store and Games app for a specific Apple Arcade game.", footnote: null, ctas: [{ label: "the Arcade tab", href: "#/entertainment" }, { label: "App Store", href: "https://apps.apple.com/sg/arcade" }, { label: "Games app", href: "https://games.apple.com/sg/arcade" }] },
+        { q: "What games are included?", a: "Every Apple Arcade game is hand-picked to bring together an incredible variety of games for all play styles and generations. Types of games include action, puzzle, strategy, adventure, simulation, board, card, sport and more. Play Arcade Originals like Sneaky Sasquatch, Sonic Dream Team and Hello Kitty Island Adventure, along with App Store Greats like Stardew Valley+, Solitaire by MobilityWare+ and Fruit Ninja Classic+. Arcade Originals are playable across iPhone, iPad, Mac, Apple TV 4K and Apple Vision Pro. App Store Greats are available on iPhone, iPad and Apple Vision Pro. To see the hundreds of games on Apple Arcade, browse the Arcade tab on the App Store and Games app.", footnote: "2", ctas: [{ label: "the Arcade tab", href: routeHref.entertainment }, { label: "App Store", href: "https://apps.apple.com/sg/arcade" }, { label: "Games app", href: "https://games.apple.com/sg/arcade" }] },
+        { q: "How often are new games added?", a: "New games and content updates are added to Apple Arcade all the time. To preview upcoming releases, look for the Coming Soon section in the Arcade tab on the App Store and Games app.", footnote: null, ctas: [{ label: "the Arcade tab", href: routeHref.entertainment }, { label: "App Store", href: "https://apps.apple.com/sg/arcade" }, { label: "Games app", href: "https://games.apple.com/sg/arcade" }] },
+        { q: "Where do I find Apple Arcade?", a: "You can find Apple Arcade on the Arcade tab of the App Store and Games app. You can also search the App Store and Games app for a specific Apple Arcade game.", footnote: null, ctas: [{ label: "the Arcade tab", href: routeHref.entertainment }, { label: "App Store", href: "https://apps.apple.com/sg/arcade" }, { label: "Games app", href: "https://games.apple.com/sg/arcade" }] },
         { q: "What does it cost?", a: "Apple Arcade is included with an iCloud+ subscription.", footnote: null, ctas: [] },
         { q: "How do I subscribe to Apple Arcade?", a: "You can now access Apple Arcade with an iCloud+ subscription. Go to iCloud Settings on your iPhone, iPad, Mac or Apple TV 4K to upgrade to iCloud+.", footnote: null, ctas: [] },
-        { q: "What if I’m already subscribed to Apple Arcade, iCloud+ or Apple One?", a: "If you currently subscribe to Apple Arcade individually but not iCloud+, you’ll be notified via push notification and email that you’re now subscribed to iCloud+, and you’ll continue to have uninterrupted access to Apple Arcade through your new iCloud+ subscription. Your existing individual Apple Arcade subscription will be cancelled as it’s no longer needed. Your game progress and saves are preserved, and there’s no interruption to your access.", footnote: null, ctas: [] },
-        { q: "Can I play with a controller?", a: "You sure can. If you see a controller icon on a game’s App Store product page, the game has controller support. You can use a game controller to play many games in Apple Arcade. And some games on Apple TV 4K require one. Learn how to connect a wireless controller", footnote: null, ctas: [{ label: "Learn how to connect a wireless controller", href: "https://support.apple.com/en-sg/HT210414?cid=general-applearcade-marcom-08192025" }] },
+        { q: "What if I’m already subscribed to Apple Arcade, iCloud+ or Apple One?", a: "If you currently subscribe to Apple Arcade individually but not iCloud+, you’ll be notified via push notification and email that you’re now subscribed to iCloud+, and you’ll continue to have uninterrupted access to Apple Arcade through your new iCloud+ subscription. Your existing individual Apple Arcade subscription will be cancelled as it’s no longer needed. Your game progress and saves are preserved, and there’s no interruption to your access. If you already subscribe to iCloud+, you’ll automatically gain access to Apple TV and Apple Arcade at no additional cost. If you subscribe to Apple One, your subscription continues unchanged and includes access to all services in your plan. If you’d like to switch to an iCloud+ subscription instead, go to Settings > Account > Manage Subscriptions.", footnote: "*", ctas: [] },
+        { q: "Can I play with a controller?", a: "You sure can. If you see a controller icon on a game’s App Store product page, the game has controller support. You can use a game controller to play many games in Apple Arcade. And some games on Apple TV 4K require one.", footnote: "3", ctas: [{ label: "Learn how to connect a wireless controller", href: "https://support.apple.com/en-sg/HT210414" }] },
         { q: "Do I lose my games if I cancel my subscription to iCloud+?", a: "Yes, you will lose access to Apple Arcade games with a cancelled subscription. However, if you have iCloud enabled, your game progress will be available if you resubscribe.", footnote: null, ctas: [] },
       ],
     },
@@ -688,7 +699,9 @@ const APPLE_PODCASTS_PAGE: ServicePageData = {
   sections: [
     {
       kind: "hero",
-      theme: "dark",
+      // both s18 probes measure h1 17px/600 + h2 72px/600 — the Books light
+      // family anatomy (dark ink on the light canvas), not the TV dark scale
+      theme: "light",
       pill: "purple",
       h1: "Apple Podcasts",
       statement: "Listen, watch or read. Now we’re talking.",
@@ -700,6 +713,8 @@ const APPLE_PODCASTS_PAGE: ServicePageData = {
       heading: "Hand-picked. For every passion.",
       intro: ["Immerse yourself in stories that will challenge your mind and capture your heart. Explore new interests and stay on top of what’s trending. Our global catalogue features leading voices on the topics you care about — from the biggest names to independent creators."],
       theme: "dark",
+      // the measured portrait cards (195×244 — not the TV family's landscape)
+      artSize: "portrait",
       cards: [
           { title: "Global News Podcast", subtitle: "BBC World Service", badge: null, cta: "Listen now", art: "rgb(179, 16, 17)", href: "https://podcasts.apple.com/sg/podcast/global-news-podcast/id135067274" },
           { title: "The Diary Of A CEO with Steven Bartlett", subtitle: "DOAC", badge: null, cta: "Listen now", art: "rgb(0, 0, 0)", href: "https://podcasts.apple.com/sg/podcast/the-diary-of-a-ceo-with-steven-bartlett/id1291423644" },
@@ -723,14 +738,14 @@ const APPLE_PODCASTS_PAGE: ServicePageData = {
       theme: "dark",
       cards: [
           { title: "The Mel Robbins Podcast", subtitle: "Mel Robbins", badge: null, cta: "Listen now", art: "rgb(255, 255, 255)", href: "https://podcasts.apple.com/sg/podcast/the-mel-robbins-podcast/id1646101002" },
-          { title: "The Joe Rogan ExperienceExplicit", subtitle: "Explicit", badge: null, cta: "Listen now", art: "rgb(255, 255, 255)", href: "https://podcasts.apple.com/sg/podcast/the-joe-rogan-experience/id360084272" },
+          { title: "The Joe Rogan Experience", subtitle: "Joe Rogan", badge: "Explicit", cta: "Listen now", art: "rgb(255, 255, 255)", href: "https://podcasts.apple.com/sg/podcast/the-joe-rogan-experience/id360084272" },
           { title: "TED Talks Daily", subtitle: "TED", badge: null, cta: "Listen now", art: "rgb(255, 255, 255)", href: "https://podcasts.apple.com/sg/podcast/ted-talks-daily/id160904630" },
           { title: "好味小姐開束縛我還你原形", subtitle: "好味小姐", badge: null, cta: "Listen now", art: "rgb(181, 181, 176)", href: "https://podcasts.apple.com/sg/podcast/%E5%A5%BD%E5%91%B3%E5%B0%8F%E5%A7%90%E9%96%8B%E6%9D%9F%E7%B8%9B%E6%88%91%E9%82%84%E4%BD%A0%E5%8E%9F%E5%BD%A2/id1522773953" },
           { title: "Odd Lots", subtitle: "Bloomberg", badge: null, cta: "Listen now", art: "rgb(1, 1, 4)", href: "https://podcasts.apple.com/sg/podcast/odd-lots/id1056200096" },
           { title: "Bloomberg Daybreak: Asia Edition", subtitle: "Bloomberg", badge: null, cta: "Listen now", art: "rgb(129, 227, 207)", href: "https://podcasts.apple.com/sg/podcast/bloomberg-daybreak-asia-edition/id1663863437" },
           { title: "Timothy Keller Sermons Podcast by Gospel in Life", subtitle: "Tim Keller", badge: null, cta: "Listen now", art: "rgb(236, 242, 246)", href: "https://podcasts.apple.com/sg/podcast/timothy-keller-sermons-podcast-by-gospel-in-life/id352660924" },
           { title: "The Daily Ketchup", subtitle: "The Daily Ketchup", badge: null, cta: "Listen now", art: "rgb(238, 185, 81)", href: "https://podcasts.apple.com/sg/podcast/the-daily-ketchup/id1568791647" },
-          { title: "凹凸电波Explicit", subtitle: "Explicit", badge: null, cta: "Listen now", art: "rgb(255, 7, 54)", href: "https://podcasts.apple.com/sg/podcast/%E5%87%B9%E5%87%B8%E7%94%B5%E6%B3%A2/id1455784513" },
+          { title: "凹凸电波", subtitle: "凹凸电波", badge: "Explicit", cta: "Listen now", art: "rgb(255, 7, 54)", href: "https://podcasts.apple.com/sg/podcast/%E5%87%B9%E5%87%B8%E7%94%B5%E6%B3%A2/id1455784513" },
           { title: "知行小酒馆", subtitle: "有知有行", badge: null, cta: "Listen now", art: "rgb(158, 73, 70)", href: "https://podcasts.apple.com/sg/podcast/%E7%9F%A5%E8%A1%8C%E5%B0%8F%E9%85%92%E9%A6%86/id1559695855" },
           { title: "Motley Fool Hidden Gems Investing", subtitle: "The Motley Fool", badge: null, cta: "Listen now", art: "rgb(0, 0, 0)", href: "https://podcasts.apple.com/sg/podcast/motley-fool-hidden-gems-investing/id306106212" },
           { title: "All-In with Chamath, Jason, Sacks & Friedberg", subtitle: "All-In Podcast, LLC", badge: null, cta: "Listen now", art: "rgb(3, 3, 3)", href: "https://podcasts.apple.com/sg/podcast/all-in-with-chamath-jason-sacks-friedberg/id1502871393" },
@@ -805,11 +820,11 @@ export const SERVICE_PAGES: ServicePages = {
 
 /** Every info-routed label this seam renders — feeds the INFO_TITLES
  * derivation so the sitemap’s info routes and these pages cannot drift
- * apart. Both labels are already seeded by the marketing directory (the
- * no-new-slugs guard in the spec proves it): joining the derivation changes
- * nothing. The two service slugs themselves are NOT seeded here — the
- * routing sweep re-points every apple-tv/apple-books seed at the service
- * routes, so the info pair leaves the derivation. */
+ * apart. Every label is already seeded by the marketing/accessories
+ * directories (the no-new-slugs guard in the spec proves it): joining the
+ * derivation changes nothing. The service slugs themselves are NOT seeded
+ * here — the routing sweep re-points every per-service seed at the service
+ * routes, so those info slugs leave the derivation. */
 export const SERVICE_INFO_LABELS: readonly { label: string; href: string }[] = [
   info("iCloud+"),
   info("AirPlay"),
