@@ -1,12 +1,56 @@
-# apple-storefront-clone — Master Project Architecture Document (PAD) v2.7
+# apple-storefront-clone — Master Project Architecture Document (PAD) v2.8
 
 **Classification:** Internal Engineering Reference
 **Status:** DEFINITIVE, PRODUCTION-LOCKED BLUEPRINT
 **Companion Document:** `README.md` (quick start), `AGENTS.md` (agent traps), `CLAUDE.md` (conventions), `docs/reference-investigation.md` (parity dossier)
-**Last Updated:** 2026-11-29 (session 18)
+**Last Updated:** 2026-11-29 (session 19)
 **Audience:** Senior Engineers, Tech Leads, DevOps, and Onboarding Engineers
 **Rule:** Every architectural decision in this document traces to a specific rationale.
 Nothing is here "because it's popular."
+
+#### Revision Block — v2.8 (the session-19 cycle — the D22 fidelity debt + the D23 Fitness+ page)
+
+- `[FIX]` **The audit's four Mediums — real fidelity defects in the D22 increment, all
+  verified against fresh live captures before fixing (TDD: the RED pins first)**: M-1 the
+  Arcade FAQ's two three-paragraph answers restored (the shipped model carried one each;
+  footnotes 2/3 dangled) + the controller row's cta label out of its answer string + its
+  campaign cid stripped (the strip-list test grows `cid`); M-2 the two badge-carrying
+  Podcasts cards re-split into title/badge/subtitle (the generator had flattened
+  "The Joe Rogan ExperienceExplicit" and lost the artist subtitle — the dark band's badge
+  token flips to #86868b); M-3 the Podcasts hero ships the measured light anatomy
+  (h1 17px + h2 72px — the Books family shape, not the TV 34px/64px scale); M-4 the
+  rails-grouping walk now bounds each featured's rails at the next featured and flushes a
+  pending standalone run before a featured consumes the walk — pinned by a new
+  render-level component spec (`src/components/ServiceSections.test.tsx`, the ErrorBoundary
+  act() harness) with the hostile shapes + the regression tier.
+- `[FEAT]` **D23 — the Apple Fitness+ page** (`#/apple-fitness`, the lightest de-seed
+  sweep at 11 sites): the plain-text ribbon (the promo grammar's footnote/cta went
+  nullable), the measured #1d1d1f ink-canvas hero (theme `ink`) with the brand-green pill
+  (rgb(170,255,0) — the new `green` variant), the NEW `pricing` kind (three 28px/600 grey
+  statements + the two trial tiles with 14px green mini-pills; "Shop now" routes to the
+  clone's store route), the two Get-Started feature tiles (the L-1 parts extension),
+  three trainer marquee rails (28+14+14; D1: an ORIGINAL curated palette — this page ships
+  photo key art over a uniform rgb(221,221,221) placeholder, no per-card inline hints),
+  the 12-type activity rails (the rail card's `href` went nullable — non-linked tiles),
+  the Instagram follow band (the art-only cards carry the new `aria` field), the 13-row
+  FAQ, and the Apple Music closing cross-sell (the closing grammar gained `mark` +
+  `link`). The walk's band-boundary semantic: a rail that carries its own heading opens a
+  NEW standalone band (three consecutive rail bands — the fourth hostile-shape test).
+- `[SWEEP]` The de-seed: 11 sites (the entertainment chapternav chip + the Fitness
+  section's Learn CTA, the site-content flyout/footer rows, the marketing Watch
+  chapternav + directory + the MARKETING_INFO_LABELS entry removed, the accessories
+  curated-grid promo + the INFO_LABELS entry removed). The service family's chapternav
+  now routes five chips; iCloud+ and Music stay info pages (next-cycle candidates).
+- `[FIG]` Gates this cycle: lint 0 errors (3 accepted warnings) · typecheck ×2 clean ·
+  unit **20 files / 276 tests** (+23: the D23 model pins, the D22-fidelity restoration
+  tier, the two new fidelity-guard cases (the Explicit-title class + the inline-digit
+  tail), the fourth hostile-shape test, the ROUTE_RE grammar update) · build **673.12 kB
+  / 171.89 kB gzip** (CSS 73,782 B / 1,030 rules — the D23 families added ~1.3 kB / 15
+  rules, every rule byte-verified inside the layer span + nothing unlayered between
+  components and utilities) · e2e **106/106** (78 pins + 28 axe scans) · **98/98** smoke,
+  zero console errors · sitemap **612 routes (unchanged: +1 service −1 info, 564 info
+  pages; idempotent)**. 59 screenshots (shots 56–59: the ink hero, the paused trainer
+  rails, the activity band, the mobile hero; 51 + 54 re-captured for the M-3/L-2 fixes).
 
 #### Revision Block — v2.7 (the session-18 D22 pair — Apple Arcade + Apple Podcasts)
 
@@ -1160,17 +1204,17 @@ credentials.
 
 | Category | Files | Tests | Location | Framework |
 |---|---|---|---|---|
-| Unit (seam) | 18 | 249 | `src/lib/*.test.ts` | Vitest 4 + jsdom |
-| Unit (component) | 1 | 4 | `src/components/ErrorBoundary.test.tsx` | Vitest 4 + jsdom (React `act`) |
+| Unit (seam) | 18 | 268 | `src/lib/*.test.ts` | Vitest 4 + jsdom |
+| Unit (component) | 2 | 8 | `src/components/{ErrorBoundary,ServiceSections}.test.tsx` | Vitest 4 + jsdom (React `act`) |
 | E2E — desktop | 1 | 9 | `tests/e2e/home.spec.ts` | Playwright (1440×900) |
 | E2E — mobile nav | 1 | 11 | `tests/e2e/mobile-navigation.spec.ts` | Playwright (iPhone 13 viewport, touch) |
 | E2E — store flow | 1 | 18 | `tests/e2e/store-flow.spec.ts` | Playwright (1440×900) |
 | E2E — marketing | 1 | 9 | `tests/e2e/marketing.spec.ts` | Playwright (1440×900) |
 | E2E — goto | 1 | 9 | `tests/e2e/goto.spec.ts` | Playwright (1440×900 + 390×844) |
 | E2E — entertainment | 1 | 6 | `tests/e2e/entertainment.spec.ts` | Playwright (1440×900; the services family pins + the marquee state machine) |
-| E2E — service pages | 1 | 12 | `tests/e2e/service-pages.spec.ts` | Playwright (1440×900; the per-service family pins + the rail state machine, session-17 + session-18 blocks) |
-| E2E — a11y scans | 1 | 27 | `tests/e2e/a11y.spec.ts` | Playwright + @axe-core/playwright (WCAG 2 A+AA) |
-| File:// smoke battery | 1 | 88 assertions | `tests/e2e/smoke.mjs` | Playwright library |
+| E2E — service pages | 1 | 16 | `tests/e2e/service-pages.spec.ts` | Playwright (1440×900; the per-service family pins + the rail state machine, sessions 17–19 blocks) |
+| E2E — a11y scans | 1 | 28 | `tests/e2e/a11y.spec.ts` | Playwright + @axe-core/playwright (WCAG 2 A+AA) |
+| File:// smoke battery | 1 | 98 assertions | `tests/e2e/smoke.mjs` | Playwright library |
 
 ### 7.2 Test Patterns
 
@@ -1187,10 +1231,10 @@ credentials.
 
 - [ ] `npm run lint` exit 0
 - [ ] `npm run typecheck` && `npm run typecheck:tests` clean
-- [ ] `npm run test` — 19 files / 253 tests
+- [ ] `npm run test` — 20 files / 276 tests
 - [ ] `npm run build` — single-file `dist/index.html`
-- [ ] `npm run test:e2e` — 101 passed (74 pins + 27 axe scans)
-- [ ] `npm run test:smoke` — 88 assertions, zero console errors
+- [ ] `npm run test:e2e` — 106 passed (78 pins + 28 axe scans)
+- [ ] `npm run test:smoke` — 98 assertions, zero console errors
 - [ ] Docs touched in the same commit; counts in lockstep
 
 ---
@@ -1200,8 +1244,8 @@ credentials.
 ### 8.1 Production Build
 
 `npm run build` → `vite build` with `react()`, `@tailwindcss/vite`, and
-`viteSingleFile()` → **one artifact: `dist/index.html`** (measured 645.67 kB /
-158.46 kB gzip this cycle; CSS 72,272 bytes / 1,011 rules). No server bundle, no image
+`viteSingleFile()` → **one artifact: `dist/index.html`** (measured 673.12 kB /
+171.89 kB gzip this cycle; CSS 73,782 bytes / 1,030 rules). No server bundle, no image
 pipeline, no external requests.
 
 ### 8.2 Environment Variables

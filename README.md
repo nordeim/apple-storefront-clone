@@ -19,10 +19,10 @@ Apple's proprietary assets were deliberately not copied or hot-linked.
 | Lint | `npm run lint` (ESLint 10 flat config — must exit 0) |
 | Typecheck (app) | `npm run typecheck` |
 | Typecheck (tests + configs) | `npm run typecheck:tests` |
-| Unit tests | `npm run test` (Vitest, jsdom — 19 files / 253 tests) |
+| Unit tests | `npm run test` (Vitest, jsdom — 20 files / 276 tests) |
 | Production build (single file → `dist/index.html`) | `npm run build` |
-| E2E suite (builds + serves `dist/` via `vite preview`) | `npm run test:e2e` (Playwright — 101 tests: 74 pins + 27 axe-core a11y scans) |
-| File-protocol smoke battery | `npm run test:smoke` (88 assertions over `dist/index.html`) |
+| E2E suite (builds + serves `dist/` via `vite preview`) | `npm run test:e2e` (Playwright — 106 tests: 78 pins + 28 axe-core a11y scans) |
+| File-protocol smoke battery | `npm run test:smoke` (98 assertions over `dist/index.html`) |
 | Regenerate `public/sitemap.xml` (612 routes) | `npm run sitemap` |
 | Clean gate order | `npm run lint && npm run typecheck && npm run typecheck:tests && npm run test && npm run build && npm run test:e2e && npm run test:smoke` |
 
@@ -43,9 +43,9 @@ npm run dev          # → http://localhost:5173
 
 ```bash
 npm run typecheck    # clean, no output
-npm run test         # 19 files / 253 tests passed
-npm run build        # dist/index.html (~645.67 kB single file)
-npm run test:e2e     # 101 passed (74 pins + 27 axe a11y scans)
+npm run test         # 20 files / 276 tests passed
+npm run build        # dist/index.html (~673.12 kB single file)
+npm run test:e2e     # 106 passed (78 pins + 28 axe a11y scans)
 ```
 
 Node.js ≥ 20 (verified on Node 24); npm is the package manager and `package-lock.json` is the lockfile.
@@ -118,15 +118,16 @@ Every rail is a CSS-keyframe marquee over the reference's own duplicated track, 
 section (and on hover/keyboard focus — a superset affordance over the reference's `tabindex="-1"`
 cards), honouring `prefers-reduced-motion`; the document title is the reference's measured
 "Entertainment - Services". Its chapternav chips and the flyout/footer/marketing/goto
-seeds that link the four measured services now route to the per-service pages
-below (session-17 D21 + session-18 D22) instead of the old info placeholders.
+seeds that link the five measured services now route to the per-service pages
+below (session-17 D21 + session-18 D22 + session-19 D23) instead of the old info
+placeholders.
 
-The per-service pages `#/apple-tv`, `#/apple-books`, `#/apple-arcade` and
-`#/apple-podcasts` are the reference's measured per-service destinations
-(session-17 D21 landed the TV + Books pair; session-18 D22 added Arcade + Podcasts —
-together the four lightest, renderer-richest of the services chapternav's seven
-chips; iCloud+, Music and Fitness+ stay on their info pages as documented
-next-cycle candidates): Apple TV carries the iCloud+ promo strip, the 34px
+The per-service pages `#/apple-tv`, `#/apple-books`, `#/apple-arcade`,
+`#/apple-podcasts` and `#/apple-fitness` are the reference's measured per-service
+destinations (session-17 D21 landed the TV + Books pair; session-18 D22 added
+Arcade + Podcasts; session-19 D23 added Fitness+ — together the five lightest
+de-seed sweeps of the services chapternav's seven chips; iCloud+ and Music stay
+on their info pages as documented next-cycle candidates): Apple TV carries the iCloud+ promo strip, the 34px
 typographic mark + 64px/700 statement hero with white Stream now / Try it free
 pills, the five-statement band, the seven featured cards (badges + genre ·
 tagline), two auto-scrolling marquee rails (10 unique titles each, the same
@@ -144,9 +145,15 @@ Open-the-app pill hero with its three-marker intro, the standalone Hand-picked r
 (two marquee rails of 12 show cards with artist subtitles), the seven-block feature
 band (video / transcripts / audio controls / CarPlay / subscriptions / discovery /
 creators), the eight-device grid with its More-places-to-listen links head, the
-11-row FAQ and the measured 1–7 footnotes. All carry their measured footnotes with
-real superscript markers, and the marquee state machine lives in one shared
-component (the session-18 extraction) used by the entertainment hub and all four
+11-row FAQ and the measured 1–7 footnotes; Apple Fitness+ carries the plain-text
+ribbon, the ink-canvas hero with the brand-green Try-it-free pill, the
+hero-pricing band (three grey statements + the two trial tiles with their green
+mini-pills), the two Get-Started feature tiles, the three trainer marquee rails
+(28 + 14 + 14 cards), the 12-type activity rails (non-linked tiles), the
+Instagram follow band with its art-only rail, the four-device grid, the 13-row
+FAQ and the Apple Music closing cross-sell. All carry their measured footnotes
+with real superscript markers, and the marquee state machine lives in one shared
+component (the session-18 extraction) used by the entertainment hub and all five
 service pages.
 
 The nav-main marketing pages are the reference's `/sg/{x}/` family (session-13: `#/mac`,
