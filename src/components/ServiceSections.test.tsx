@@ -190,3 +190,108 @@ describe("ServiceSections rails grouping (the M-4 hostile shapes, session-19 S19
     expect(container.querySelectorAll(".service-rail-card").length).toBe(8);
   });
 });
+
+describe("ServiceSections session-20 fixes (the S20-1 renderers)", () => {
+  it("renders the localnav: the wordmark link + the green pill (M-2)", () => {
+    const model: ServicePageData = {
+      id: "apple-fitness",
+      title: "Apple Fitness+",
+      localnav: {
+        wordmark: "Apple Fitness+",
+        cta: { label: "Try it free*", href: "https://fitness.apple.com/sg/subscribe" },
+        pill: "green",
+      },
+      sections: [hero(1)],
+      footnotes: [],
+    };
+    const container = render(<ServiceSections page={model} />);
+    const nav = container.querySelector("nav.service-localnav");
+    if (!nav) throw new Error("localnav missing");
+    expect(nav.getAttribute("aria-label")).toBe("Local");
+    const wordmark = nav.querySelector("a.service-localnav-title");
+    expect(wordmark?.textContent?.trim()).toBe("Apple Fitness+");
+    expect(wordmark?.getAttribute("href")).toBe("#/apple-fitness");
+    const pill = nav.querySelector("a.service-localnav-cta");
+    expect(pill?.textContent?.trim()).toBe("Try it free*");
+    expect(pill?.getAttribute("href")).toBe("https://fitness.apple.com/sg/subscribe");
+    expect(pill?.className).toContain("service-ln-pill-green");
+    // the localnav renders BEFORE the page sections
+    expect(container.firstElementChild).toBe(nav);
+  });
+
+  it("renders the light promo strip with the rings icon (M-1)", () => {
+    const model = page("apple-fitness", [
+      { kind: "promo", copy: "Find it in the Fitness app.", theme: "light", icon: "rings", footnote: null, cta: null },
+      hero(1),
+    ]);
+    const container = render(<ServiceSections page={model} />);
+    const promo = container.querySelector("section.service-promo");
+    if (!promo) throw new Error("promo missing");
+    expect(promo.className).toContain("service-promo-light");
+    expect(promo.querySelector("svg.service-promo-rings")).toBeTruthy();
+    expect(promo.textContent).toContain("Find it in the Fitness app.");
+  });
+
+  it("renders the Fitness closing marker inside the pill + the compact scale (M-3/M-4)", () => {
+    const model = page("apple-fitness", [
+      hero(1),
+      {
+        kind: "closing",
+        mark: "Apple Music",
+        heading: "Access over 100 million songs.",
+        footnote: "4",
+        footnoteOn: "cta",
+        scale: "compact",
+        cta: { label: "Try Apple Music free", href: "https://music.apple.com/sg/subscribe" },
+        link: { label: "Learn more", href: "#/info/apple-music" },
+      },
+    ]);
+    const container = render(<ServiceSections page={model} />);
+    const band = container.querySelector("section.service-closing");
+    if (!band) throw new Error("closing missing");
+    expect(band.className).toContain("service-closing-compact");
+    const head = band.querySelector(".service-closing-head");
+    expect(head?.textContent).not.toContain("4");
+    const pill = band.querySelector("a.service-closing-pill");
+    if (!pill) throw new Error("pill missing");
+    expect(pill.textContent).toContain("Try Apple Music free");
+    expect(pill.querySelector("sup")).toBeTruthy();
+    expect(pill.querySelector("sup")?.textContent).toBe("4");
+  });
+
+  it("keeps the TV/Arcade closing marker on the heading (the default position)", () => {
+    const model = page("apple-tv", [
+      hero(1),
+      {
+        kind: "closing",
+        heading: "All the storage you need.",
+        footnote: "*",
+        cta: { label: "Learn more", href: "#/info/icloud" },
+      },
+    ]);
+    const container = render(<ServiceSections page={model} />);
+    const band = container.querySelector("section.service-closing");
+    if (!band) throw new Error("closing missing");
+    expect(band.className).not.toContain("service-closing-compact");
+    const head = band.querySelector(".service-closing-head");
+    expect(head?.querySelector("sup")?.textContent).toBe("*");
+    const pill = band.querySelector("a.service-closing-pill");
+    expect(pill?.querySelector("sup")).toBeNull();
+  });
+
+  it("renders a standalone group's cta even when its first rail has no heading (L-7)", () => {
+    const noHead: Extract<ServiceSection, { kind: "rail" }> = {
+      kind: "rail",
+      heading: null,
+      intro: null,
+      theme: "dark",
+      cards: [{ title: "one", subtitle: null, badge: null, cta: null, art: "rgb(1,2,3)", href: "https://example.com/x" }],
+      cta: { label: "Follow us", href: "https://www.instagram.com/applefitnessplus/" },
+    };
+    const model = page("apple-fitness", [hero(1), noHead, rail("a1"), faq()]);
+    const container = render(<ServiceSections page={model} />);
+    const cta = container.querySelector(".service-rail-cta");
+    if (!cta) throw new Error("standalone cta dropped by a headless first rail");
+    expect(cta.textContent).toBe("Follow us");
+  });
+});

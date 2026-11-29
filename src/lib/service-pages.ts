@@ -65,8 +65,12 @@ export interface ServicePromoSection {
   copy: string;
   footnote: string | null;
   cta: ServiceLink | null;
-  /** "dark" — the black default; "ink" — Arcade's measured rgb(51,51,54). */
-  theme?: "dark" | "ink";
+  /** "dark" — the black default; "ink" — Arcade's measured rgb(51,51,54);
+   * "light" — the Fitness+ ribbon's measured rgb(245,245,247) strip (S20-1 M-1). */
+  theme?: "dark" | "ink" | "light";
+  /** "rings" — the Fitness+ ribbon's 34px activity-rings figure (original art,
+   * D1) beside the copy. */
+  icon?: "rings";
 }
 
 /** The typographic hero: the service mark + its statement + the pills. */
@@ -118,6 +122,9 @@ export interface ServiceFeaturedCard {
 export interface ServiceFeaturedSection {
   kind: "featured";
   heading: string | null;
+  /** The headless band's accessible name (TV's own "Apple Originals" — the
+   * S20-1 I-2 fix: the label is model data, not a family-wide fallback). */
+  aria?: string;
   intro: readonly ServiceTextPart[] | null;
   /** "dark" — the TV rails section; "light" — Arcade's light river band. */
   theme: "dark" | "light";
@@ -280,6 +287,16 @@ export interface ServiceClosingSection {
   mark?: string;
   heading: string;
   footnote: string;
+  /** Where the footnote marker renders: "heading" (the TV/Arcade measured
+   * position) or "cta" — inside the pill (the Fitness+ measured position;
+   * S20-1 M-3). Default "heading". */
+  footnoteOn?: "heading" | "cta";
+  /** "compact" — the Fitness+ measured scale (32px/600 head, 400-weight pill)
+   * vs the family default (the 40px/700 TV/Arcade scale; S20-1 M-4/F-1). */
+  scale?: "compact";
+  /** "small" — TV's measured 8px 16px pill; the default is the measured
+   * 11px 21px (Arcade/Fitness+; S20-1 F-1). */
+  pillSize?: "small";
   cta: ServiceLink;
   link?: ServiceLink | null;
 }
@@ -305,10 +322,21 @@ export interface ServiceFootnote {
   text: string;
 }
 
+/** The page-local nav below the globalnav (the reference's ac-localnav —
+ * the Fitness+ band: the small wordmark left + the 12px brand pill right,
+ * sticky with the near-white scrim; S20-1 M-2). */
+export interface ServiceLocalNav {
+  wordmark: string;
+  cta: ServiceLink;
+  /** The pill family: "green" — the Fitness+ brand green rgb(170,255,0). */
+  pill?: "green";
+}
+
 export interface ServicePageData {
   id: ServicePageId;
   /** The document-title base ("Apple TV" in "Apple TV - Apple (SG)"). */
   title: string;
+  localnav?: ServiceLocalNav;
   sections: readonly ServiceSection[];
   footnotes: readonly ServiceFootnote[];
 }
@@ -323,7 +351,7 @@ import type { ServicePageId } from "./router";
 
 export type { ServicePageId };
 
-/** The four measured pages, keyed on the ids the router factory mints. */
+/** The five measured pages, keyed on the ids the router factory mints. */
 export type ServicePages = Record<ServicePageId, ServicePageData>;
 
 const APPLE_TV_PAGE: ServicePageData = {
@@ -361,6 +389,7 @@ const APPLE_TV_PAGE: ServicePageData = {
     {
       kind: "featured",
       heading: null,
+      aria: "Apple Originals",
       intro: null,
       theme: "dark",
       wide: false,
@@ -470,6 +499,7 @@ const APPLE_TV_PAGE: ServicePageData = {
       kind: "closing",
       heading: "All the storage you need. Now with Apple TV and Apple Arcade included.",
       footnote: "*",
+      pillSize: "small",
       cta: { label: "Learn more", href: info("iCloud+").href },
     },
   ],
@@ -862,12 +892,19 @@ const APPLE_PODCASTS_PAGE: ServicePageData = {
 const APPLE_FITNESS_PAGE: ServicePageData = {
   id: "apple-fitness",
   title: "Apple Fitness+",
+  localnav: {
+    wordmark: "Apple Fitness+",
+    cta: { label: "Try it free*", href: "https://fitness.apple.com/sg/subscribe" },
+    pill: "green",
+  },
   sections: [
     {
       kind: "promo",
       copy: "Find it in the Fitness app.",
       footnote: null,
       cta: null,
+      theme: "light",
+      icon: "rings",
     },
     {
       kind: "hero",
@@ -1091,7 +1128,7 @@ const APPLE_FITNESS_PAGE: ServicePageData = {
         { q: "Can I use Fitness+ on my TV?", a: "Yes, you can use Fitness+ on Apple TV. Just connect your iPhone or Apple Watch to your Apple TV in the Fitness app. You can also stream Fitness+ workouts and meditations to AirPlay‑enabled TVs and devices. See here for compatibility details.", footnote: null, ctas: [{ label: "here", href: "https://support.apple.com/en-sg/ht211924" }] },
         { q: "Can I share with my family?", a: "Yes. You can share Apple Fitness+ with up to five family members. To get started, just set up Family Sharing on your iPhone or iPad and invite family members to join. Each family member gets their own personalised Fitness+ experience. See apple.com/sg/family-sharing for more information.", footnote: null, ctas: [{ label: "apple.com/sg/family-sharing", href: info("Family Sharing").href }] },
         { q: "How do I get a personalised Fitness+ experience?", a: "When you first subscribe to Fitness+, simply tap the activities you like to do. For You shows recommendations based on your selections. As you use Fitness+, For You updates based on your activities, and it even reflects your favourite trainers, durations, music and equipment preferences.", footnote: null, ctas: [] },
-        { q: "Can Fitness+ give me a schedule?", a: "Yes. Fitness+ gives you pre-made Custom Plans based on the activities, durations and trainers you already enjoy in Fitness+. In the Plans page, you’ll see options for Stay Consistent, a schedule of workouts or meditations that matches your current routine, and Push Further, a plan that adds a longer workout or an extra workout to every week. If you’re new to Fitness+, your Get Started plan provides a starting point based on your selected interests or popular activities.   You can also build your own Custom Plan by selecting days, activities, durations and trainers — even your favourite music.", footnote: null, ctas: [] },
+        { q: "Can Fitness+ give me a schedule?", a: "Yes. Fitness+ gives you pre-made Custom Plans based on the activities, durations and trainers you already enjoy in Fitness+. In the Plans page, you’ll see options for Stay Consistent, a schedule of workouts or meditations that matches your current routine, and Push Further, a plan that adds a longer workout or an extra workout to every week. If you’re new to Fitness+, your Get Started plan provides a starting point based on your selected interests or popular activities. You can also build your own Custom Plan by selecting days, activities, durations and trainers — even your favourite music.", footnote: null, ctas: [] },
         { q: "How do I find a workout or meditation?", a: "For You offers recommendations based on what you like to do in Fitness+. You can also choose an activity type and filter by trainer, duration, music, meditation theme and more. When you know exactly what you want, go to Search and enter it to get matching results.", footnote: null, ctas: [] },
         { q: "Can I adjust the volume of the trainer’s voice or the music in my workouts?", a: "Yes. With Audio Focus, you can prioritise the volume of the trainer or the music so you can hear more of whatever is most important to you. Within a session, tap 􀍡 the more button and then Audio Focus to prioritise the trainer or the music.", footnote: null, ctas: [] },
         { q: "Can I do multiple workouts and meditations in a row?", a: "Yes. Stacks allow you to select multiple workouts and meditations to do back to back, so you can move seamlessly from one activity to the next. When you complete an activity, you’ll see your next workout or meditation in the Summary tab, so it’s easy to keep the momentum going. To add a workout or meditation to a Stack, tap 􀍡 the more button on the episode detail page and choose Add to Stack.", footnote: null, ctas: [] },
@@ -1104,6 +1141,8 @@ const APPLE_FITNESS_PAGE: ServicePageData = {
       mark: "Apple Music",
       heading: "Access over 100 million songs. Save and download Fitness+ playlists.",
       footnote: "4",
+      footnoteOn: "cta",
+      scale: "compact",
       cta: { label: "Try Apple Music free", href: "https://music.apple.com/sg/subscribe" },
       link: { label: "Learn more", href: info("Apple Music").href },
     },

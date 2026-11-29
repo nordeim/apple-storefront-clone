@@ -1,7 +1,8 @@
 import { memo, useState } from "react";
 import { PageShell } from "@/components/PageShell";
 import { MarqueeRail } from "@/components/MarqueeRail";
-import type { ServiceLink, ServicePageData, ServiceSection, ServiceTextPart } from "@/lib/service-pages";
+import type { ServiceLink, ServiceLocalNav, ServicePageData, ServiceSection, ServiceTextPart } from "@/lib/service-pages";
+import { routeHref } from "@/lib/router";
 
 /**
  * The per-service page family's renderers (session-17 D21) — the measured
@@ -40,14 +41,27 @@ const TextParts = memo(function TextParts({ parts }: { parts: readonly ServiceTe
   );
 });
 
-/** The promo strip: the reference's small band above the hero. Arcade's own
- * strip is the measured rgb(51,51,54); the footnote and cta render only
- * when the model carries them (the Fitness+ ribbon is plain text). */
+/** The promo strip: the reference's small band above the hero — Arcade's own
+ * ink strip, the Fitness+ light ribbon with its rings figure. The footnote
+ * and cta render only when the model carries them (the Fitness+ ribbon is
+ * plain text). */
+const ServiceRingsIcon = memo(function ServiceRingsIcon() {
+  return (
+    <svg className="service-promo-rings" viewBox="0 0 20 20" width={20} height={20} aria-hidden="true" focusable="false" fill="none">
+      <circle cx="10" cy="10" r="8.4" stroke="#fa2496" strokeWidth="2.6" strokeDasharray="42 11" strokeLinecap="round" transform="rotate(-90 10 10)" />
+      <circle cx="10" cy="10" r="5.6" stroke="#a9fa00" strokeWidth="2.6" strokeDasharray="29 7" strokeLinecap="round" transform="rotate(-90 10 10)" />
+      <circle cx="10" cy="10" r="2.9" stroke="#00c8be" strokeWidth="2.6" strokeDasharray="14 5" strokeLinecap="round" transform="rotate(-90 10 10)" />
+    </svg>
+  );
+});
+
 const ServicePromo = memo(function ServicePromo({ section }: { section: Extract<ServiceSection, { kind: "promo" }> }) {
   const ink = section.theme === "ink";
+  const light = section.theme === "light";
   return (
-    <section className={`service-promo${ink ? " service-promo-ink" : ""}`}>
+    <section className={`service-promo${ink ? " service-promo-ink" : ""}${light ? " service-promo-light" : ""}`}>
       <p className="m-0">
+        {section.icon === "rings" ? <ServiceRingsIcon /> : null}
         {section.copy}
         {section.footnote ? <Footnote marker={section.footnote} /> : null}
         {section.cta ? (
@@ -244,7 +258,7 @@ const ServiceRails = memo(function ServiceRails({ featured, rails }: { featured:
   const cta = rails.find((rail) => rail.cta)?.cta;
   const light = featured.theme === "light";
   return (
-    <section className={`service-rails${light ? " service-rails-light" : ""}`} aria-label={featured.heading ?? "Apple Originals"}>
+    <section className={`service-rails${light ? " service-rails-light" : ""}`} aria-label={featured.heading ?? featured.aria ?? "Gallery"}>
       <PageShell>
         {featured.heading ? <h2 className="service-rails-head">{featured.heading}</h2> : null}
         {featured.intro ? (
@@ -262,7 +276,7 @@ const ServiceRails = memo(function ServiceRails({ featured, rails }: { featured:
         </ul>
       </PageShell>
       {rails.map((rail, i) => (
-        <ServicePageRail key={rail.cards[0]?.href ?? `rail-${i}`} cards={rail.cards} id={i + 1} artSize={rail.artSize ?? "landscape"} />
+        <ServicePageRail key={`rail-${i}`} cards={rail.cards} id={i + 1} artSize={rail.artSize ?? "landscape"} />
       ))}
       {cta ? (
         <PageShell>
@@ -281,7 +295,8 @@ const ServiceRails = memo(function ServiceRails({ featured, rails }: { featured:
  * wrapper renders its own heading + intro + optional cta pill (the measured
  * position: the Fitness+ follow pill sits above the rail) — the I-2 fix made
  * load-bearing: the first rail of a group carries the head, the rest follow
- * bare. */
+ * bare. The cta renders even when the first rail carries no heading (the
+ * S20-1 L-7 fix — the cta lives on the group, not the head). */
 const ServiceStandaloneRails = memo(function ServiceStandaloneRails({ rails }: { rails: readonly Extract<ServiceSection, { kind: "rail" }>[] }) {
   const head = rails[0];
   const light = head.theme === "light";
@@ -296,17 +311,19 @@ const ServiceStandaloneRails = memo(function ServiceStandaloneRails({ rails }: {
               <TextParts parts={head.intro} />
             </p>
           ) : null}
-          {cta ? (
-            <p className="m-0 text-center">
-              <a href={cta.href} className="service-rail-cta">
-                {cta.label}
-              </a>
-            </p>
-          ) : null}
+        </PageShell>
+      ) : null}
+      {cta ? (
+        <PageShell>
+          <p className="m-0 text-center">
+            <a href={cta.href} className="service-rail-cta">
+              {cta.label}
+            </a>
+          </p>
         </PageShell>
       ) : null}
       {rails.map((rail, i) => (
-        <ServicePageRail key={rail.cards[0]?.href ?? `rail-${i}`} cards={rail.cards} id={i + 1} artSize={rail.artSize ?? "landscape"} />
+        <ServicePageRail key={`rail-${i}`} cards={rail.cards} id={i + 1} artSize={rail.artSize ?? "landscape"} />
       ))}
     </section>
   );
@@ -527,19 +544,24 @@ const ServicePartners = memo(function ServicePartners({ section }: { section: Ex
 
 /** The closing band: the reference's cross-sell strip with the dark pill.
  * The Fitness+ closing carries the Apple Music wordmark line above its
- * heading and a secondary text link beside the pill. */
+ * heading, the footnote marker inside the pill and a secondary outlined
+ * capsule beside it; the TV/Arcade closings keep the marker on the heading
+ * (the S20-1 M-3/M-4/F-1/L-8 measured family). */
 const ServiceClosing = memo(function ServiceClosing({ section }: { section: Extract<ServiceSection, { kind: "closing" }> }) {
+  const compact = section.scale === "compact";
+  const markerOnCta = section.footnoteOn === "cta";
   return (
-    <section className="service-closing">
+    <section className={`service-closing${compact ? " service-closing-compact" : ""}`}>
       <PageShell>
         {section.mark ? <p className="service-closing-mark">{section.mark}</p> : null}
         <h2 className="service-closing-head">
           {section.heading}
-          <Footnote marker={section.footnote} />
+          {markerOnCta ? null : <Footnote marker={section.footnote} />}
         </h2>
         <p className="m-0">
-          <a href={section.cta.href} className="service-closing-pill">
+          <a href={section.cta.href} className={`service-closing-pill${section.pillSize === "small" ? " service-closing-pill-sm" : ""}`}>
             {section.cta.label}
+            {markerOnCta ? <Footnote marker={section.footnote} /> : null}
           </a>
           {section.link ? (
             <a href={section.link.href} className="service-closing-link">
@@ -569,6 +591,26 @@ const ServiceFootnotes = memo(function ServiceFootnotes({ footnotes }: { footnot
   );
 });
 
+/** The page-local nav below the globalnav (the reference's ac-localnav —
+ * the S20-1 M-2 fix): the small wordmark at the container's left edge
+ * routing to the page's own service route, the 12px brand pill at the
+ * right edge, sticky below the clone's globalnav with the near-white
+ * scrim the reference paints in its sticking state. */
+const ServiceLocalNav = memo(function ServiceLocalNav({ page, localnav }: { page: ServicePageData; localnav: ServiceLocalNav }) {
+  return (
+    <nav className="service-localnav" aria-label="Local">
+      <div className="service-localnav-shell">
+        <a className="service-localnav-title" href={routeHref.service(page.id)}>
+          {localnav.wordmark}
+        </a>
+        <a className={`service-localnav-cta${localnav.pill === "green" ? " service-ln-pill-green" : ""}`} href={localnav.cta.href}>
+          {localnav.cta.label}
+        </a>
+      </div>
+    </nav>
+  );
+});
+
 /** The whole page family — the measured section sequence. Featured sections
  * render with the marquee rails that FOLLOW them in the model (the grouped
  * rails section, TV/Arcade); a rail group with no preceding featured renders
@@ -576,7 +618,8 @@ const ServiceFootnotes = memo(function ServiceFootnotes({ footnotes }: { footnot
  * load-bearing). The grouping walks the sequence once: consecutive rails
  * after a featured belong to it (bounded at the next featured — the M-4 fix),
  * every other run of rails is standalone (flushed before a featured consumes
- * the walk — the M-4 fix). */
+ * the walk — the M-4 fix). The optional localnav (the S20-1 M-2 fix) renders
+ * above the sections, below the globalnav. */
 export const ServiceSections = memo(function ServiceSections({ page }: { page: ServicePageData }) {
   // featured section index -> its following rail indices (bounded at the next featured)
   const railsForFeatured = new Map<number, number[]>();
@@ -586,7 +629,7 @@ export const ServiceSections = memo(function ServiceSections({ page }: { page: S
   let pendingStandalone: number[] = [];
   const flushStandalone = () => {
     if (pendingStandalone.length > 0) {
-      standaloneRails.set(pendingStandalone[0] ?? -1, pendingStandalone);
+      standaloneRails.set(pendingStandalone[0], pendingStandalone);
       pendingStandalone = [];
     }
   };
@@ -622,6 +665,7 @@ export const ServiceSections = memo(function ServiceSections({ page }: { page: S
 
   return (
     <>
+      {page.localnav ? <ServiceLocalNav page={page} localnav={page.localnav} /> : null}
       {page.sections.map((section, i) => {
         switch (section.kind) {
           case "promo":

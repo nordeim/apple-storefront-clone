@@ -375,7 +375,7 @@ describe("SERVICE_PAGES text fidelity (the S16 guard tier)", () => {
 });
 
 describe("SERVICE_PAGES (the session-18 D22 pair — Apple Arcade + Apple Podcasts)", () => {
-  it("models the four page ids the services chapternav routes to", () => {
+  it("models the five page ids the services chapternav routes to", () => {
     expect(Object.keys(SERVICE_PAGES)).toEqual(["apple-tv", "apple-books", "apple-arcade", "apple-podcasts", "apple-fitness"]);
     expect(SERVICE_PAGES["apple-arcade"]?.title).toBe("Apple Arcade");
     expect(SERVICE_PAGES["apple-podcasts"]?.title).toBe("Apple Podcasts");
@@ -880,5 +880,80 @@ describe("SERVICE_PAGES (the session-19 D23 page — Apple Fitness+)", () => {
         }
       }
     }
+  });
+});
+
+describe("SERVICE_PAGES (the session-20 S20-1 fixes — the D23 fidelity debt)", () => {
+  it("models the Fitness localnav: the wordmark + the green nav pill (M-2)", () => {
+    const fit = SERVICE_PAGES["apple-fitness"];
+    if (!fit) throw new Error("unreachable");
+    expect(fit.localnav).toEqual({
+      wordmark: "Apple Fitness+",
+      cta: { label: "Try it free*", href: "https://fitness.apple.com/sg/subscribe" },
+      pill: "green",
+    });
+  });
+
+  it("models the Fitness ribbon on the light strip with the rings icon (M-1)", () => {
+    const fit = SERVICE_PAGES["apple-fitness"];
+    if (!fit) throw new Error("unreachable");
+    const promo = sections(fit, "promo")[0];
+    if (promo?.kind !== "promo") throw new Error("missing promo");
+    expect(promo.theme).toBe("light");
+    expect(promo.icon).toBe("rings");
+    expect(promo.copy).toBe("Find it in the Fitness app.");
+  });
+
+  it("models the Fitness closing marker inside the pill + the compact scale (M-3/M-4)", () => {
+    const fit = SERVICE_PAGES["apple-fitness"];
+    if (!fit) throw new Error("unreachable");
+    const closing = sections(fit, "closing")[0];
+    if (closing?.kind !== "closing") throw new Error("missing closing");
+    expect(closing.footnoteOn).toBe("cta");
+    expect(closing.scale).toBe("compact");
+    expect(closing.footnote).toBe("4");
+  });
+
+  it("keeps the TV/Arcade closing markers on the heading; TV carries the small pill (F-1)", () => {
+    for (const id of ["apple-tv", "apple-arcade"] as const) {
+      const page = SERVICE_PAGES[id];
+      if (!page) throw new Error("unreachable");
+      const closing = sections(page, "closing")[0];
+      if (closing?.kind !== "closing") throw new Error("missing closing");
+      expect(closing.footnoteOn).toBeUndefined();
+      expect(closing.scale).toBeUndefined();
+    }
+    const tv = SERVICE_PAGES["apple-tv"];
+    if (!tv) throw new Error("unreachable");
+    const tvClosing = sections(tv, "closing")[0];
+    if (tvClosing?.kind !== "closing") throw new Error("unreachable");
+    expect(tvClosing.pillSize).toBe("small");
+    const arcade = SERVICE_PAGES["apple-arcade"];
+    if (!arcade) throw new Error("unreachable");
+    const arcadeClosing = sections(arcade, "closing")[0];
+    if (arcadeClosing?.kind !== "closing") throw new Error("unreachable");
+    expect(arcadeClosing.pillSize).toBeUndefined();
+  });
+
+  it("pins the TV featured band's accessible name explicitly (I-2)", () => {
+    const tv = SERVICE_PAGES["apple-tv"];
+    if (!tv) throw new Error("unreachable");
+    const headless = sections(tv, "featured").filter((s) => s.kind === "featured" && s.heading === null);
+    expect(headless.length).toBeGreaterThan(0);
+    for (const section of headless) {
+      if (section.kind !== "featured") throw new Error("unreachable");
+      expect(section.aria).toBe("Apple Originals");
+    }
+  });
+
+  it("joins the Fitness FAQ row 7 with single spaces, not the extractor's triples (I-4)", () => {
+    const fit = SERVICE_PAGES["apple-fitness"];
+    if (!fit) throw new Error("unreachable");
+    const faq = sections(fit, "faq")[0];
+    if (faq?.kind !== "faq") throw new Error("missing faq");
+    const row = faq.rows[7];
+    if (!row) throw new Error("missing the schedule row");
+    expect(row.a).not.toMatch(/ {2,}/);
+    expect(row.a).toContain("popular activities. You can");
   });
 });

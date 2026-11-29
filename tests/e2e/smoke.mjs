@@ -183,7 +183,7 @@ for (let i = lstart; i < html.length; i++) {
   if (html[i] === '{') ldepth++;
   else if (html[i] === '}') { ldepth--; if (ldepth === 0) { lend = i; break; } }
 }
-for (const sel of ['.entertainment-hero{', '.entertainment-chapternav{', '.service-hero{', '.service-promo{', '.service-statements{', '.service-faq{', '.service-rails{', '.entertainment-card{', '.entertainment-marquee{', '.service-pill-red{', '.service-pill-purple{', '.service-valueprops{', '.service-band{', '.service-rails-light{', '.service-features-dark{', '.service-device-links-head{', '.service-hero-ink{', '.service-pill-green{', '.service-pricing{', '.service-closing-mark{']) {
+for (const sel of ['.entertainment-hero{', '.entertainment-chapternav{', '.service-hero{', '.service-promo{', '.service-statements{', '.service-faq{', '.service-rails{', '.entertainment-card{', '.entertainment-marquee{', '.service-pill-red{', '.service-pill-purple{', '.service-valueprops{', '.service-band{', '.service-rails-light{', '.service-features-dark{', '.service-device-links-head{', '.service-hero-ink{', '.service-pill-green{', '.service-pricing{', '.service-closing-mark{', '.service-promo-light{', '.service-localnav{', '.service-localnav-title{', '.service-closing-compact .service-closing-head{']) {
   const at = html.indexOf(sel);
   ok('component css layered '+sel.slice(1, -1), lstart >= 0 && at > lstart && at < lend, 'at '+at+', layer '+lstart+'..'+lend);
 }

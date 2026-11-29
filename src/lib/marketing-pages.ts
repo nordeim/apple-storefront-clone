@@ -905,7 +905,7 @@ const WATCH_PAGE: MarketingPage = {
         { label: "watchOS 27", href: "#/info/watchos-27" },
         { label: "Apple Watch For Your Kids", href: "#/info/apple-watch-for-your-kids" },
         { label: "Apps by Apple", href: "#/info/apps-by-apple" },
-              { label: "Education", href: "#/info/education" },
+        { label: "Education", href: "#/info/education" },
       ],
     }
   ],

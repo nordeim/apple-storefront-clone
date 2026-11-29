@@ -19,9 +19,9 @@ Apple's proprietary assets were deliberately not copied or hot-linked.
 | Lint | `npm run lint` (ESLint 10 flat config — must exit 0) |
 | Typecheck (app) | `npm run typecheck` |
 | Typecheck (tests + configs) | `npm run typecheck:tests` |
-| Unit tests | `npm run test` (Vitest, jsdom — 20 files / 276 tests) |
+| Unit tests | `npm run test` (Vitest, jsdom — 20 files / 287 tests) |
 | Production build (single file → `dist/index.html`) | `npm run build` |
-| E2E suite (builds + serves `dist/` via `vite preview`) | `npm run test:e2e` (Playwright — 106 tests: 78 pins + 28 axe-core a11y scans) |
+| E2E suite (builds + serves `dist/` via `vite preview`) | `npm run test:e2e` (Playwright — 107 tests: 79 pins + 28 axe-core a11y scans) |
 | File-protocol smoke battery | `npm run test:smoke` (98 assertions over `dist/index.html`) |
 | Regenerate `public/sitemap.xml` (612 routes) | `npm run sitemap` |
 | Clean gate order | `npm run lint && npm run typecheck && npm run typecheck:tests && npm run test && npm run build && npm run test:e2e && npm run test:smoke` |
@@ -43,9 +43,9 @@ npm run dev          # → http://localhost:5173
 
 ```bash
 npm run typecheck    # clean, no output
-npm run test         # 20 files / 276 tests passed
-npm run build        # dist/index.html (~673.12 kB single file)
-npm run test:e2e     # 106 passed (78 pins + 28 axe a11y scans)
+npm run test         # 20 files / 287 tests passed
+npm run build        # dist/index.html (~675.97 kB single file)
+npm run test:e2e     # 107 passed (79 pins + 28 axe a11y scans)
 ```
 
 Node.js ≥ 20 (verified on Node 24); npm is the package manager and `package-lock.json` is the lockfile.

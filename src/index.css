@@ -786,6 +786,22 @@ body {
    variant uses the brighter blue so the axe tier stays green (the documented
    WCAG deviation class, like the Arcade pill's 19px/700 exemption) */
 .service-promo-ink a { color: #4bb0ff; }
+/* the Fitness+ ribbon (S20-1 M-1): the measured 52px light strip rgb(245,245,247)
+   with the 34px rings figure + the 14px dark copy, centred as one row */
+.service-promo-light { background: #f5f5f7; }
+.service-promo-light p { display: flex; align-items: center; justify-content: center; gap: 10px; color: #1d1d1f; }
+.service-promo-light .service-promo-rings { flex: none; }
+/* the page-local nav (S20-1 M-2): the reference's ac-localnav — 52px band,
+   the wordmark left + the 12px brand pill right, sticky below the globalnav
+   with the near-white scrim the reference paints when stuck (measured
+   rgb(251,251,253)) */
+.service-localnav { position: sticky; top: var(--nav-h); z-index: 40; height: 52px; background: rgba(251,251,253,0.92); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); }
+.service-localnav-shell { display: flex; align-items: center; justify-content: space-between; max-width: 1024px; margin: 0 auto; padding: 0 22px; }
+.service-localnav-title { font: 600 21px/1.2 var(--font-display); letter-spacing: -0.01em; color: #1d1d1f; text-decoration: none; white-space: nowrap; }
+.service-localnav-title:hover { color: #06c; }
+.service-localnav-cta { display: inline-block; padding: 3px 10px; border-radius: 980px; font: 400 12px/1.2 var(--font-text); text-decoration: none; }
+.service-ln-pill-green { background: rgb(170,255,0); color: #000; }
+.service-ln-pill-green:hover { background: #c3ff2e; }
 
 .service-hero { background: #000; padding: 80px 0 88px; text-align: center; }
 .service-hero-mark { margin: 0; font: 600 34px/1.1 var(--font-display); letter-spacing: -0.011em; color: #f5f5f7; }
@@ -840,28 +856,40 @@ body {
 .service-buy-pill:hover { background: #0077ed; }
 .service-learn-link { font: 400 17px/1.4 var(--font-text); color: #0066cc; }
 .service-closing { background: #f5f5f7; padding: 96px 0; text-align: center; }
-.service-closing-head { margin: 0 auto; max-width: 860px; font: 700 clamp(32px, 3.6vw, 48px)/1.1 var(--font-display); letter-spacing: -0.015em; color: #1d1d1f; }
+/* the S20-1 F-1 correction: the reference's TV/Arcade closing heads measure
+   40px/700 at 1440 and 28px at 390 — clamp(28px, 2.78vw, 40px) — not the
+   48px the family shipped with */
+.service-closing-head { margin: 0 auto; max-width: 860px; font: 700 clamp(28px, 2.78vw, 40px)/1.1 var(--font-display); letter-spacing: -0.015em; color: #1d1d1f; }
 .service-closing p { margin: 30px 0 0; }
-.service-closing-pill { display: inline-block; padding: 18px 31px; border-radius: 980px; background: #1d1d1f; color: #fff; font: 600 17px/1.2 var(--font-text); text-decoration: none; }
+/* the pill pads are measured per page (F-1): TV 8px 16px (the small variant),
+   Arcade/Fitness+ 11px 21px, all 500 at 17px */
+.service-closing-pill { display: inline-block; padding: 11px 21px; border-radius: 980px; background: #1d1d1f; color: #fff; font: 500 17px/1.2 var(--font-text); text-decoration: none; }
 .service-closing-pill:hover { background: #000; }
-  /* D23 Fitness+: the Apple Music wordmark line above the closing heading (D1:
-     the reference's mark is a logo image — the typographic substitute) + the
-     secondary text link beside the pill (measured 17px, dark ink) */
-  .service-closing-mark { margin: 0 0 14px; font: 600 25px/1.15 var(--font-display); letter-spacing: -0.01em; color: #6e6e73; }
-  .service-closing-link { margin-left: 22px; font: 400 17px/1.4 var(--font-text); color: #1d1d1f; text-decoration: underline; }
-  .service-closing-link:hover { text-decoration: underline; }
-  /* D23 Fitness+: the hero-pricing band — the 28px/600 grey statements (strong
-     heads + tails) above the two-column trial tiles (21px/600 dark head, 17px
-     grey copy, the measured small green mini-pill 14px pad 8px 16px radius 28) */
-  .service-pricing { background: #fff; padding: 88px 0 96px; }
-  .service-pricing-statements { margin: 0 auto 40px; max-width: 980px; text-align: center; }
-  .service-pricing-statement { margin: 0; font: 600 28px/1.35 var(--font-display); letter-spacing: -0.012em; color: #86868b; }
-  .service-pricing-statement + .service-pricing-statement { margin-top: 14px; }
-  .service-pricing-tile { padding: 0 24px; text-align: center; }
-  .service-pricing-head { margin: 0; font: 600 21px/1.2 var(--font-display); letter-spacing: -0.01em; color: #1d1d1f; }
-  .service-pricing-copy { margin: 12px 0 0; font: 400 17px/1.5 var(--font-text); color: #6e6e73; }
-  .service-pricing-pill { display: inline-block; margin-top: 16px; padding: 8px 16px; border-radius: 28px; background: rgb(170,255,0); color: #000; font: 600 14px/1.2 var(--font-text); text-decoration: none; }
-  .service-pricing-pill:hover { background: #c3ff2e; }
+.service-closing-pill-sm { padding: 8px 16px; }
+/* the Fitness+ compact closing (S20-1 M-4): the measured 32px/600 head
+   (24px/600 at 390) + the 400-weight pill */
+.service-closing-compact .service-closing-head { font: 600 clamp(24px, 2.23vw, 32px)/1.15 var(--font-display); letter-spacing: -0.012em; }
+.service-closing-compact .service-closing-pill { font-weight: 400; }
+/* D23 Fitness+: the Apple Music wordmark line above the closing heading (D1:
+   the reference's mark is a logo image — the typographic substitute) + the
+   secondary link beside the pill — the reference's measured OUTLINED capsule
+   (1px ink border, pad 11px 21px, radius 980px, 17px/400, no underline —
+   the S20-1 L-8 fix; it was shipped as an underlined text link) */
+.service-closing-mark { margin: 0 0 14px; font: 600 25px/1.15 var(--font-display); letter-spacing: -0.01em; color: #6e6e73; }
+.service-closing-link { display: inline-block; margin-left: 22px; padding: 11px 21px; border: 1px solid #1d1d1f; border-radius: 980px; font: 400 17px/1.4 var(--font-text); color: #1d1d1f; text-decoration: none; }
+.service-closing-link:hover { background: rgba(0, 0, 0, 0.05); }
+/* D23 Fitness+: the hero-pricing band — the 28px/600 grey statements (strong
+   heads + tails) above the two-column trial tiles (21px/600 dark head, 17px
+   grey copy, the measured small green mini-pill 14px pad 8px 16px radius 28) */
+.service-pricing { background: #fff; padding: 88px 0 96px; }
+.service-pricing-statements { margin: 0 auto 40px; max-width: 980px; text-align: center; }
+.service-pricing-statement { margin: 0; font: 600 28px/1.35 var(--font-display); letter-spacing: -0.012em; color: #86868b; }
+.service-pricing-statement + .service-pricing-statement { margin-top: 14px; }
+.service-pricing-tile { padding: 0 24px; text-align: center; }
+.service-pricing-head { margin: 0; font: 600 21px/1.2 var(--font-display); letter-spacing: -0.01em; color: #1d1d1f; }
+.service-pricing-copy { margin: 12px 0 0; font: 400 17px/1.5 var(--font-text); color: #6e6e73; }
+.service-pricing-pill { display: inline-block; margin-top: 16px; padding: 8px 16px; border-radius: 28px; background: rgb(170,255,0); color: #000; font: 600 14px/1.2 var(--font-text); text-decoration: none; }
+.service-pricing-pill:hover { background: #c3ff2e; }
 .service-features { background: #f5f5f7; padding: 88px 0; }
 .service-features-head { margin: 0 0 40px; font: 600 40px/1.08 var(--font-display); letter-spacing: -0.014em; color: #1d1d1f; }
 .service-feature-head { margin: 0 0 10px; font: 600 21px/1.2 var(--font-display); letter-spacing: -0.01em; color: #1d1d1f; }
@@ -906,84 +934,85 @@ body {
   .service-partners-head { font-size: 28px; }
 }
 
-  /* ---- the session-18 D22 family (Arcade + Podcasts) — all measured on the
-     reference: the Arcade red Games pill, the Podcasts white/purple pill, the
-     stacked value-props band, the dark feature band, the light games river,
-     the wide featured banner and the badge/subtitle rail cards. ---- */
-  /* The two D22 pills keep the reference's measured palette (the Games red
-     #ff4d45 with white text, the Podcasts purple #a945e3 on near-white) but
-     bump the type to 19px/700: at the measured 17px/600 neither pair reaches
-     the 4.5:1 AA threshold (3.28:1 and 4.43:1) — at large-text size the
-     3:1 threshold applies and both pass (documented WCAG deviation, the same
-     class as the reference's own 17px pills that fail AA). */
-  .service-pill-red { display: inline-block; padding: 18px 31px; border-radius: 980px; background: #ff4d45; color: #fff; font: 700 19px/1.2 var(--font-text); text-decoration: none; }
-  .service-pill-red:hover { background: #e63f38; }
-  .service-pill-purple { display: inline-block; padding: 18px 31px; border-radius: 980px; background: #fbfbfd; color: #a945e3; font: 700 19px/1.2 var(--font-text); text-decoration: none; }
-  .service-pill-purple:hover { background: #f5f5f7; }
-  /* D23 Fitness+: the measured #1d1d1f hero canvas (not the TV family's black)
-     + the brand-green pill (measured rgb(170,255,0) bg, dark ink, 17px/600,
-     pad 17px 30px — the reference's "Try it free*" CTA) */
-  .service-hero-ink { background: #1d1d1f; }
-  .service-pill-green { display: inline-block; padding: 17px 30px; border-radius: 980px; background: rgb(170,255,0); color: #1d1d1f; font: 600 17px/1.2 var(--font-text); text-decoration: none; }
-  .service-pill-green:hover { background: #c3ff2e; }
-  .service-valueprops { background: #f5f5f7; padding: 64px 0 72px; }
-  .service-valueprop { margin: 0; font: 400 clamp(32px, 3.6vw, 51px)/1.18 var(--font-display); letter-spacing: -0.014em; color: #1d1d1f; }
-  .service-valueprop + .service-valueprop { margin-top: 42px; }
-  .service-valueprop-head { font-weight: 600; color: #ff4d45; }
-  .service-valueprops .service-fn { color: #6e6e73; }
-  .service-band { background: #000; padding: 88px 0; }
-  .service-band-block + .service-band-block { border-top: 1px solid rgba(245, 245, 247, 0.12); }
-  .service-band-head { margin: 0 0 14px; font: 600 clamp(32px, 3.8vw, 51px)/1.1 var(--font-display); letter-spacing: -0.014em; color: #f5f5f7; }
-  .service-band-copy { margin: 0; max-width: 940px; font: 400 21px/1.45 var(--font-text); color: rgba(245, 245, 247, 0.86); }
-  .service-rails-light { background: #f5f5f7; }
-  .service-rails-light .service-rails-head { color: #1d1d1f; }
-  .service-rails-light .service-rails-intro { color: #424245; }
-  /* the base `.service-rails .entertainment-marquee` paints the track strip
-     black (the TV band) — the light river's marquee strips flip with it */
-  .service-rails-light .entertainment-marquee { background: #f5f5f7; }
-  /* the light river band re-colors the shared card family: the base
-     .service-rail-title is #f5f5f7 (the TV black rails) — invisible on the
-     light band; the toggle glyphs likewise flip dark (the entertainment
-     seam's own light-theme treatment, lines above). */
-  .service-rails-light .service-rail-title { color: #1d1d1f; }
-  .service-rails-light .service-rail-sub { color: #424245; }
-  .service-rails-light .entertainment-marquee-toggle { border-color: #6e6e73; }
-  .service-rails-light .entertainment-marquee[data-paused="false"] .entertainment-marquee-toggle::before { border-color: transparent transparent transparent #1d1d1f; }
-  .service-rails-light .entertainment-marquee[data-paused="true"] .entertainment-marquee-toggle::before { border-color: transparent #1d1d1f transparent transparent; }
-  .service-rails-head { margin: 0 0 18px; font: 600 clamp(40px, 6vw, 90px)/1.05 var(--font-display); letter-spacing: -0.016em; color: #f5f5f7; }
-  .service-rails-intro { margin: 0 0 44px; max-width: 940px; font: 400 19px/1.5 var(--font-text); color: rgba(245, 245, 247, 0.8); }
-  .service-featured-wide .service-featured-art { aspect-ratio: 1080 / 334; }
-  .service-featured-genre { position: absolute; left: 24px; bottom: 18px; z-index: 1; margin: 0; font: 600 24px/1.2 var(--font-display); color: #fff; }
-  .service-featured-wide-body { display: flex; align-items: center; gap: 18px; padding: 16px 0 0; }
-  .service-featured-wide-body .service-featured-title { margin: 0; }
-  .service-featured-pill { display: inline-block; padding: 11px 21px; border-radius: 980px; background: #fff; color: #1d1d1f; font: 600 17px/1.2 var(--font-text); }
-  .service-rail-badge { margin: 10px 0 0; font: 600 12px/1.2 var(--font-text); letter-spacing: 0.01em; color: #86868b; }
-  .service-rails-light .service-rail-badge { color: #6e6e73; }
-  /* the dark bands' card text: the artist subtitle and the CTA need the
-     light-on-dark link blue (the promo strip's own measured #2997ff — #0066cc
-     reads 3.77:1 on black, below the 4.5:1 AA threshold at 15px). */
-  .service-rail-sub { margin: 4px 0 0; color: rgba(245, 245, 247, 0.8); }
-  .service-rail-cta-text { margin: 8px 0 0; font: 400 15px/1.3 var(--font-text); color: #2997ff; }
-  .service-rails-light .service-rail-cta-text { color: #0066cc; }
-  .service-features-dark { background: #000; padding: 88px 0; }
-  .service-features-dark .service-features-head { color: #f5f5f7; }
-  .service-features-dark .service-feature-head { color: #f5f5f7; }
-  .service-features-dark .service-feature-copy { color: #86868b; }
-  .service-features-intro { margin: 0 0 44px; max-width: 860px; font: 400 24px/1.4 var(--font-text); color: rgba(245, 245, 247, 0.9); }
-  .service-features-cta-pill { display: inline-block; padding: 11px 21px; border-radius: 980px; background: #fff; color: #000; font: 600 17px/1.2 var(--font-text); text-decoration: none; }
-  .service-features-cta-pill:hover { background: #f5f5f7; }
-  .service-device-links-head { margin: 44px 0 10px; font: 700 32px/1.1 var(--font-display); letter-spacing: -0.012em; color: #1d1d1f; }
-  .service-features-dark .service-features-intro .service-fn { color: #86868b; }
-  @media (max-width: 734px) {
-    .service-valueprops { padding: 48px 0 56px; }
-    .service-valueprop + .service-valueprop { margin-top: 32px; }
-    .service-band { padding: 56px 0; }
-    .service-band-copy { font-size: 17px; }
-    .service-rails-intro { font-size: 17px; margin-bottom: 32px; }
-    .service-featured-genre { font-size: 19px; left: 18px; bottom: 14px; }
-    .service-featured-pill { padding: 9px 18px; font-size: 15px; }
-    .service-features-dark { padding: 56px 0; }
-    .service-features-intro { font-size: 19px; }
-    .service-device-links-head { font-size: 24px; }
-  }
+/* ---- the session-18 D22 family (Arcade + Podcasts) — all measured on the
+   reference: the Arcade red Games pill, the Podcasts white/purple pill, the
+   stacked value-props band, the dark feature band, the light games river,
+   the wide featured banner and the badge/subtitle rail cards. ---- */
+/* The two D22 pills keep the reference's measured palette (the Games red
+   #ff4d45 with white text, the Podcasts purple #a945e3 on near-white) but
+   bump the type to 19px/700: at the measured 17px/600 neither pair reaches
+   the 4.5:1 AA threshold (3.28:1 and 4.43:1) — at large-text size the
+   3:1 threshold applies and both pass (documented WCAG deviation, the same
+   class as the reference's own 17px pills that fail AA). */
+.service-pill-red { display: inline-block; padding: 18px 31px; border-radius: 980px; background: #ff4d45; color: #fff; font: 700 19px/1.2 var(--font-text); text-decoration: none; }
+.service-pill-red:hover { background: #e63f38; }
+.service-pill-purple { display: inline-block; padding: 18px 31px; border-radius: 980px; background: #fbfbfd; color: #a945e3; font: 700 19px/1.2 var(--font-text); text-decoration: none; }
+.service-pill-purple:hover { background: #f5f5f7; }
+/* D23 Fitness+: the measured #1d1d1f hero canvas (not the TV family's black)
+   + the brand-green pill (measured rgb(170,255,0) bg, dark ink, 17px/600,
+   pad 17px 30px — the reference's "Try it free*" CTA) */
+.service-hero-ink { background: #1d1d1f; }
+.service-pill-green { display: inline-block; padding: 17px 30px; border-radius: 980px; background: rgb(170,255,0); color: #1d1d1f; font: 600 17px/1.2 var(--font-text); text-decoration: none; }
+.service-pill-green:hover { background: #c3ff2e; }
+.service-valueprops { background: #f5f5f7; padding: 64px 0 72px; }
+.service-valueprop { margin: 0; font: 400 clamp(32px, 3.6vw, 51px)/1.18 var(--font-display); letter-spacing: -0.014em; color: #1d1d1f; }
+.service-valueprop + .service-valueprop { margin-top: 42px; }
+.service-valueprop-head { font-weight: 600; color: #ff4d45; }
+.service-valueprops .service-fn { color: #6e6e73; }
+.service-band { background: #000; padding: 88px 0; }
+.service-band-block + .service-band-block { border-top: 1px solid rgba(245, 245, 247, 0.12); }
+.service-band-head { margin: 0 0 14px; font: 600 clamp(32px, 3.8vw, 51px)/1.1 var(--font-display); letter-spacing: -0.014em; color: #f5f5f7; }
+.service-band-copy { margin: 0; max-width: 940px; font: 400 21px/1.45 var(--font-text); color: rgba(245, 245, 247, 0.86); }
+.service-rails-light { background: #f5f5f7; }
+.service-rails-light .service-rails-head { color: #1d1d1f; }
+.service-rails-light .service-rails-intro { color: #424245; }
+/* the base `.service-rails .entertainment-marquee` paints the track strip
+   black (the TV band) — the light river's marquee strips flip with it */
+.service-rails-light .entertainment-marquee { background: #f5f5f7; }
+/* the light river band re-colors the shared card family: the base
+   .service-rail-title is #f5f5f7 (the TV black rails) — invisible on the
+   light band; the toggle glyphs likewise flip dark (the entertainment
+   seam's own light-theme treatment, lines above). */
+.service-rails-light .service-rail-title { color: #1d1d1f; }
+.service-rails-light .service-rail-sub { color: #424245; }
+.service-rails-light .entertainment-marquee-toggle { border-color: #6e6e73; }
+.service-rails-light .entertainment-marquee[data-paused="false"] .entertainment-marquee-toggle::before { border-color: transparent transparent transparent #1d1d1f; }
+.service-rails-light .entertainment-marquee[data-paused="true"] .entertainment-marquee-toggle::before { border-color: transparent #1d1d1f transparent transparent; }
+.service-rails-head { margin: 0 0 18px; font: 600 clamp(40px, 6vw, 90px)/1.05 var(--font-display); letter-spacing: -0.016em; color: #f5f5f7; }
+.service-rails-intro { margin: 0 0 44px; max-width: 940px; font: 400 19px/1.5 var(--font-text); color: rgba(245, 245, 247, 0.8); }
+.service-featured-wide .service-featured-art { aspect-ratio: 1080 / 334; }
+.service-featured-genre { position: absolute; left: 24px; bottom: 18px; z-index: 1; margin: 0; font: 600 24px/1.2 var(--font-display); color: #fff; }
+.service-featured-wide-body { display: flex; align-items: center; gap: 18px; padding: 16px 0 0; }
+.service-featured-wide-body .service-featured-title { margin: 0; }
+.service-featured-pill { display: inline-block; padding: 11px 21px; border-radius: 980px; background: #fff; color: #1d1d1f; font: 600 17px/1.2 var(--font-text); }
+.service-rail-badge { margin: 10px 0 0; font: 600 12px/1.2 var(--font-text); letter-spacing: 0.01em; color: #86868b; }
+.service-rails-light .service-rail-badge { color: #6e6e73; }
+/* the dark bands' card text: the artist subtitle and the CTA need the
+   light-on-dark link blue (the promo strip's own measured #2997ff — #0066cc
+   reads 3.77:1 on black, below the 4.5:1 AA threshold at 15px). */
+.service-rail-sub { margin: 4px 0 0; color: rgba(245, 245, 247, 0.8); }
+.service-rail-cta-text { margin: 8px 0 0; font: 400 15px/1.3 var(--font-text); color: #2997ff; }
+.service-rails-light .service-rail-cta-text { color: #0066cc; }
+.service-features-dark { background: #000; padding: 88px 0; }
+.service-features-dark .service-features-head { color: #f5f5f7; }
+.service-features-dark .service-feature-head { color: #f5f5f7; }
+.service-features-dark .service-feature-copy { color: #86868b; }
+.service-features-intro { margin: 0 0 44px; max-width: 860px; font: 400 24px/1.4 var(--font-text); color: rgba(245, 245, 247, 0.9); }
+.service-features-cta-pill { display: inline-block; padding: 11px 21px; border-radius: 980px; background: #fff; color: #000; font: 600 17px/1.2 var(--font-text); text-decoration: none; }
+.service-features-cta-pill:hover { background: #f5f5f7; }
+.service-device-links-head { margin: 44px 0 10px; font: 700 32px/1.1 var(--font-display); letter-spacing: -0.012em; color: #1d1d1f; }
+.service-features-dark .service-features-intro .service-fn { color: #86868b; }
+@media (max-width: 734px) {
+  .service-valueprops { padding: 48px 0 56px; }
+  .service-valueprop + .service-valueprop { margin-top: 32px; }
+  .service-localnav { height: 48px; }
+  .service-band { padding: 56px 0; }
+  .service-band-copy { font-size: 17px; }
+  .service-rails-intro { font-size: 17px; margin-bottom: 32px; }
+  .service-featured-genre { font-size: 19px; left: 18px; bottom: 14px; }
+  .service-featured-pill { padding: 9px 18px; font-size: 15px; }
+  .service-features-dark { padding: 56px 0; }
+  .service-features-intro { font-size: 19px; }
+  .service-device-links-head { font-size: 24px; }
+}
 }

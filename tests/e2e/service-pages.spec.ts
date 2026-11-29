@@ -119,6 +119,9 @@ test.describe("service pages (the per-service family, session-17 D21)", () => {
       }),
     ).toBeVisible();
     await expect(page.locator(".service-closing-pill")).toHaveAttribute("href", "#/info/icloud");
+    // the measured closing scale (S20-1 F-1): the 40px head + TV's small pill
+    await expect(page.locator(".service-closing-head")).toHaveCSS("font-size", "40px");
+    await expect(page.locator(".service-closing-pill")).toHaveCSS("padding", "8px 16px");
     // the three measured footnotes
     await expect(page.locator(".service-footnote")).toHaveCount(3);
   });
@@ -243,6 +246,9 @@ test.describe("service pages (the session-18 D22 pair — Apple Arcade + Apple P
     );
     // the closing band + the four measured footnotes
     await expect(page.locator(".service-closing-pill")).toHaveAttribute("href", "#/info/icloud");
+    // the measured closing scale (S20-1 F-1): the 40px head + the regular 11px 21px pill
+    await expect(page.locator(".service-closing-head")).toHaveCSS("font-size", "40px");
+    await expect(page.locator(".service-closing-pill")).toHaveCSS("padding", "11px 21px");
     await expect(page.locator(".service-footnote")).toHaveCount(4);
   });
 
@@ -323,122 +329,162 @@ test.describe("service pages (the session-18 D22 pair — Apple Arcade + Apple P
 });
 
 test.describe("service pages (the session-19 D23 page — Apple Fitness+)", () => {
-  test("Apple Fitness+ renders the ink hero, the green pill and the pricing band (D23)", async ({ page }) => {
-  await page.goto("/#/apple-fitness");
-  await expect(page).toHaveTitle("Apple Fitness+ - Apple (Singapore)");
-  await expect(page.getByRole("heading", { level: 1, name: "Apple Fitness+" })).toBeVisible();
-  await expect(
+    test("Apple Fitness+ renders the ink hero, the green pill and the pricing band (D23)", async ({ page }) => {
+    await page.goto("/#/apple-fitness");
+    await expect(page).toHaveTitle("Apple Fitness+ - Apple (Singapore)");
+    await expect(page.getByRole("heading", { level: 1, name: "Apple Fitness+" })).toBeVisible();
+    await expect(
     page.getByRole("heading", { level: 2, name: "Gets you moving. Keeps you going." }),
-  ).toBeVisible();
-  // the plain-text ribbon: the family's only promo without a cta
-  await expect(page.locator(".service-promo")).toContainText("Find it in the Fitness app.");
-  await expect(page.locator(".service-promo a")).toHaveCount(0);
-  // the measured #1d1d1f ink canvas + the brand-green pill (the campaign-stripped destination)
-  await expect(page.locator(".service-hero")).toHaveCSS("background-color", "rgb(29, 29, 31)");
-  await expect(page.locator(".service-pill-green")).toHaveAttribute(
+    ).toBeVisible();
+    // the plain-text ribbon: the family's only promo without a cta — the measured
+    // LIGHT strip (S20-1 M-1: #f5f5f7, dark copy, the 34px rings figure)
+    await expect(page.locator(".service-promo")).toContainText("Find it in the Fitness app.");
+    await expect(page.locator(".service-promo a")).toHaveCount(0);
+    await expect(page.locator(".service-promo")).toHaveCSS("background-color", "rgb(245, 245, 247)");
+    await expect(page.locator(".service-promo p")).toHaveCSS("color", "rgb(29, 29, 31)");
+    await expect(page.locator(".service-promo-rings")).toBeVisible();
+    // the measured #1d1d1f ink canvas + the brand-green pill (the campaign-stripped destination)
+    await expect(page.locator(".service-hero")).toHaveCSS("background-color", "rgb(29, 29, 31)");
+    await expect(page.locator(".service-pill-green")).toHaveAttribute(
     "href",
     "https://fitness.apple.com/sg/subscribe",
-  );
-  await expect(page.locator(".service-pill-green")).toHaveText("Try it free*");
-  // the hero-pricing band: three statements + the two trial tiles
-  const statements = page.locator(".service-pricing-statement");
-  await expect(statements).toHaveCount(3);
-  await expect(statements.first()).toContainText("12 workout types");
-  await expect(statements.last()).toContainText("Real-time metrics from Apple Watch");
-  const tiles = page.locator(".service-pricing-tile");
-  await expect(tiles).toHaveCount(4);
-  await expect(tiles.first().locator(".service-pricing-head")).toHaveText("Three months free");
-  await expect(tiles.first().locator(".service-pricing-pill")).toHaveAttribute("href", "#/store");
-  await expect(tiles.nth(1).locator(".service-pricing-head")).toHaveText("One month free");
-  await expect(tiles.nth(1).locator(".service-pricing-pill")).toHaveAttribute(
+    );
+    await expect(page.locator(".service-pill-green")).toHaveText("Try it free*");
+    // the hero-pricing band: three statements + the two trial tiles
+    const statements = page.locator(".service-pricing-statement");
+    await expect(statements).toHaveCount(3);
+    await expect(statements.first()).toContainText("12 workout types");
+    await expect(statements.last()).toContainText("Real-time metrics from Apple Watch");
+    const tiles = page.locator(".service-pricing-tile");
+    await expect(tiles).toHaveCount(4);
+    await expect(tiles.first().locator(".service-pricing-head")).toHaveText("Three months free");
+    await expect(tiles.first().locator(".service-pricing-pill")).toHaveAttribute("href", "#/store");
+    await expect(tiles.nth(1).locator(".service-pricing-head")).toHaveText("One month free");
+    await expect(tiles.nth(1).locator(".service-pricing-pill")).toHaveAttribute(
     "href",
     "https://fitness.apple.com/sg/subscribe",
-  );
-});
+    );
+  });
 
-test("Apple Fitness+ carries the routine tiles, the three trainer rails and the activity band", async ({ page }) => {
-  await page.goto("/#/apple-fitness");
-  // the two Get-Started feature tiles (the reference's video headers are D1 images)
-  await expect(
+  test("Apple Fitness+ carries the routine tiles, the three trainer rails and the activity band", async ({ page }) => {
+    await page.goto("/#/apple-fitness");
+    // the two Get-Started feature tiles (the reference's video headers are D1 images)
+    await expect(
     page.getByRole("heading", { level: 2, name: "Find a routine that works for you. And with you." }),
-  ).toBeVisible();
-  const feats = page.locator(".service-feature-head");
-  await expect(feats).toHaveCount(2);
-  await expect(feats.first()).toHaveText("Custom Plans that just get you.");
-  await expect(page.locator(".service-feature-copy").first()).toContainText(
+    ).toBeVisible();
+    const feats = page.locator(".service-feature-head");
+    await expect(feats).toHaveCount(2);
+    await expect(feats.first()).toHaveText("Custom Plans that just get you.");
+    await expect(page.locator(".service-feature-copy").first()).toContainText(
     "Jump straight in with a workout and meditation schedule",
-  );
-  // the metrics band: its own heading + intro, then the 28 + 14 + 14 trainer rails
-  await expect(page.getByRole("heading", { level: 2, name: "Metrics that keep you on track." })).toBeVisible();
-  const rails = page.locator(".service-rail");
-  await expect(rails).toHaveCount(6);
-  await expect(rails.nth(0).locator(".entertainment-card")).toHaveCount(56);
-  await expect(rails.nth(1).locator(".entertainment-card")).toHaveCount(28);
-  await expect(rails.nth(2).locator(".entertainment-card")).toHaveCount(28);
-  const firstTrainer = rails.nth(0).locator(".entertainment-card").first();
-  await expect(firstTrainer.locator(".service-rail-title")).toHaveText("LaShawn Jones");
-  await expect(firstTrainer.locator("a")).toHaveAttribute(
+    );
+    // the metrics band: its own heading + intro, then the 28 + 14 + 14 trainer rails
+    await expect(page.getByRole("heading", { level: 2, name: "Metrics that keep you on track." })).toBeVisible();
+    const rails = page.locator(".service-rail");
+    await expect(rails).toHaveCount(6);
+    await expect(rails.nth(0).locator(".entertainment-card")).toHaveCount(56);
+    await expect(rails.nth(1).locator(".entertainment-card")).toHaveCount(28);
+    await expect(rails.nth(2).locator(".entertainment-card")).toHaveCount(28);
+    const firstTrainer = rails.nth(0).locator(".entertainment-card").first();
+    await expect(firstTrainer.locator(".service-rail-title")).toHaveText("LaShawn Jones");
+    await expect(firstTrainer.locator("a")).toHaveAttribute(
     "href",
     "https://fitness.apple.com/sg/trainer/lashawn-jones/1521916046",
-  );
-  // the activities band: two rails of six NON-linked tiles (the 12 workout types)
-  await expect(
+    );
+    // the activities band: two rails of six NON-linked tiles (the 12 workout types)
+    await expect(
     page.getByRole("heading", { level: 2, name: "More ways to make your move." }),
-  ).toBeVisible();
-  await expect(rails.nth(3).locator(".entertainment-card")).toHaveCount(12);
-  await expect(rails.nth(4).locator(".entertainment-card")).toHaveCount(12);
-  await expect(rails.nth(3).locator(".entertainment-card").first().locator(".service-rail-title")).toHaveText("Cycling");
-  await expect(rails.nth(3).locator(".entertainment-card a")).toHaveCount(0);
-  // the Instagram band: the follow cta above the rail, 14 art-only tiles
-  await expect(
+    ).toBeVisible();
+    await expect(rails.nth(3).locator(".entertainment-card")).toHaveCount(12);
+    await expect(rails.nth(4).locator(".entertainment-card")).toHaveCount(12);
+    await expect(rails.nth(3).locator(".entertainment-card").first().locator(".service-rail-title")).toHaveText("Cycling");
+    await expect(rails.nth(3).locator(".entertainment-card a")).toHaveCount(0);
+    // the Instagram band: the follow cta above the rail, 14 art-only tiles
+    await expect(
     page.getByRole("heading", { level: 2, name: "Join Fitness+ on Instagram for even more inspiration." }),
-  ).toBeVisible();
-  await expect(page.locator(".service-rail-cta")).toHaveAttribute(
+    ).toBeVisible();
+    await expect(page.locator(".service-rail-cta")).toHaveAttribute(
     "href",
     "https://www.instagram.com/applefitnessplus/",
-  );
-  await expect(rails.nth(5).locator(".entertainment-card")).toHaveCount(28);
-  await expect(rails.nth(5).locator(".entertainment-card").first().locator("a")).toHaveAttribute(
+    );
+    await expect(rails.nth(5).locator(".entertainment-card")).toHaveCount(28);
+    await expect(rails.nth(5).locator(".entertainment-card").first().locator("a")).toHaveAttribute(
     "aria-label",
     "Apple Fitness+ on Instagram",
-  );
-});
+    );
+  });
 
-test("Apple Fitness+ carries the devices grid, the FAQ and the Apple Music closing cross-sell", async ({ page }) => {
-  await page.goto("/#/apple-fitness");
-  const devices = page.locator(".service-device");
-  await expect(devices).toHaveCount(4);
-  await expect(devices.first().locator(".service-device-name")).toHaveText("iPhone");
-  await expect(devices.nth(3).locator(".service-device-name")).toHaveText("Apple Watch");
-  // the 13-row FAQ: the family-sharing row routes to the info page (the documented deviation)
-  const rows = page.locator(".service-faq-row");
-  await expect(rows).toHaveCount(13);
-  const family = page.getByRole("button", { name: "Can I share with my family?" });
-  await family.click();
-  await expect(page.locator(".service-faq-panel").first()).toContainText(
+  test("Apple Fitness+ carries the devices grid, the FAQ and the Apple Music closing cross-sell", async ({ page }) => {
+    await page.goto("/#/apple-fitness");
+    const devices = page.locator(".service-device");
+    await expect(devices).toHaveCount(4);
+    await expect(devices.first().locator(".service-device-name")).toHaveText("iPhone");
+    await expect(devices.nth(3).locator(".service-device-name")).toHaveText("Apple Watch");
+    // the 13-row FAQ: the family-sharing row routes to the info page (the documented deviation)
+    const rows = page.locator(".service-faq-row");
+    await expect(rows).toHaveCount(13);
+    const family = page.getByRole("button", { name: "Can I share with my family?" });
+    await family.click();
+    await expect(page.locator(".service-faq-panel").first()).toContainText(
     "You can share Apple Fitness+ with up to five family members",
-  );
-  // the closing: the Apple Music wordmark line + the dark pill + the info Learn-more link
-  await expect(page.locator(".service-closing-mark")).toHaveText("Apple Music");
-  await expect(page.locator(".service-closing-head")).toContainText(
+    );
+    // the closing: the Apple Music wordmark line + the dark pill + the info Learn-more link
+    await expect(page.locator(".service-closing-mark")).toHaveText("Apple Music");
+    await expect(page.locator(".service-closing-head")).toContainText(
     "Access over 100 million songs.",
-  );
-  await expect(page.locator(".service-closing-pill")).toHaveAttribute(
+    );
+    await expect(page.locator(".service-closing-pill")).toHaveAttribute(
     "href",
     "https://music.apple.com/sg/subscribe",
-  );
-  await expect(page.locator(".service-closing-link")).toHaveAttribute("href", "#/info/apple-music");
-  // the five footnotes (the *, 1-4 marker set)
-  await expect(page.locator(".service-footnote")).toHaveCount(5);
-});
+    );
+    // the measured marker position + the compact scale (S20-1 M-3/M-4): the
+    // footnote 4 rides INSIDE the pill; the head is the 32px/600 compact scale
+    await expect(page.locator(".service-closing-pill sup")).toHaveText("4");
+    await expect(page.locator(".service-closing-head")).toHaveCSS("font-size", "32px");
+    await expect(page.locator(".service-closing-head")).toHaveCSS("font-weight", "600");
+    await expect(page.locator(".service-closing-head sup")).toHaveCount(0);
+    // the Learn-more link is the reference's measured OUTLINED capsule (S20-1 L-8)
+    await expect(page.locator(".service-closing-link")).toHaveAttribute("href", "#/info/apple-music");
+    await expect(page.locator(".service-closing-link")).toHaveCSS("border-radius", "980px");
+    await expect(page.locator(".service-closing-link")).toHaveCSS("border-width", "1px");
+    await expect(page.locator(".service-closing-link")).toHaveCSS("text-decoration-line", "none");
+    // the five footnotes (the *, 1-4 marker set)
+    await expect(page.locator(".service-footnote")).toHaveCount(5);
+  });
 
-test("the Fitness marquee pauses on toggle (the shared state machine)", async ({ page }) => {
-  await page.goto("/#/apple-fitness");
-  const rail = page.locator(".service-rail").first();
-  await expect(rail).toHaveAttribute("data-paused", "false");
-  await rail.locator(".entertainment-marquee-toggle").click();
-  await expect(rail).toHaveAttribute("data-paused", "true");
-  await rail.locator(".entertainment-marquee-toggle").click();
-  await expect(rail).toHaveAttribute("data-paused", "false");
-});
+  test("the Fitness marquee pauses on toggle (the shared state machine)", async ({ page }) => {
+    await page.goto("/#/apple-fitness");
+    const rail = page.locator(".service-rail").first();
+    await expect(rail).toHaveAttribute("data-paused", "false");
+    await rail.locator(".entertainment-marquee-toggle").click();
+    await expect(rail).toHaveAttribute("data-paused", "true");
+    await rail.locator(".entertainment-marquee-toggle").click();
+    await expect(rail).toHaveAttribute("data-paused", "false");
+  });
+
+  test("Apple Fitness+ carries the localnav brand row between the globalnav and the ribbon (S20-1 M-2)", async ({ page }) => {
+    await page.goto("/#/apple-fitness");
+    const nav = page.locator("nav.service-localnav");
+    await expect(nav).toHaveCount(1);
+    await expect(nav).toHaveAttribute("aria-label", "Local");
+    // the measured sticky treatment: below the clone's globalnav, with the scrim
+    await expect(nav).toHaveCSS("position", "sticky");
+    await expect(nav).toHaveCSS("top", "44px");
+    // the wordmark routes to the page's own service route (the reference's product index link)
+    const wordmark = nav.locator(".service-localnav-title");
+    await expect(wordmark).toHaveText("Apple Fitness+");
+    await expect(wordmark).toHaveAttribute("href", "#/apple-fitness");
+    await expect(wordmark).toHaveCSS("font-size", "21px");
+    // the measured 12px black-on-green pill (the campaign-stripped destination)
+    const pill = nav.locator(".service-localnav-cta");
+    await expect(pill).toHaveText("Try it free*");
+    await expect(pill).toHaveAttribute("href", "https://fitness.apple.com/sg/subscribe");
+    await expect(pill).toHaveCSS("background-color", "rgb(170, 255, 0)");
+    await expect(pill).toHaveCSS("font-size", "12px");
+    // the localnav renders BELOW the globalnav and ABOVE the ribbon
+    const ribbon = page.locator(".service-promo");
+    expect((await nav.boundingBox())?.y).toBeLessThan(
+      (await ribbon.boundingBox())?.y ?? Infinity,
+    );
+  });
 });

@@ -48,8 +48,8 @@ entertainment/support pages. Philosophy:
 | TypeScript | 5.9.3 | `strict`, `noUnusedLocals/Parameters`, bundler resolution, `@/*` → `src/*` |
 | Vite | 7.3.7 | `react()` + `@tailwindcss/vite` + `viteSingleFile()`; dep scan pinned to `index.html` |
 | Tailwind CSS | 4.1.17 | CSS-first: `@theme` tokens in `src/index.css`; NO JS config; NO PostCSS config |
-| Vitest | 4.1.12 (jsdom 29.1.1) | 20 files / 276 tests (18 seam — incl. the goto-pages spec with its session-15 text-fidelity guard, the entertainment-page spec with its session-16 guard tier, the service-pages spec with its session-17..19 measured models + href round-trips + no-new-slugs guard + the D22-fidelity restoration tier, the store-rails, category-rails, airpods-page, accessories-page, accessories-category-pages and marketing-pages specs with their session-14 text-fidelity guards — + 2 render-level component specs, 8 cases: the ErrorBoundary + the service rails-grouping hostile shapes with the consecutive-headed-rails boundary) |
-| Playwright | 1.65.1 | 106 e2e over the production build (78 pins + 28 axe-core a11y scans); Chromium only (WebKit unavailable in the sandbox) |
+| Vitest | 4.1.12 (jsdom 29.1.1) | 20 files / 287 tests (18 seam — incl. the goto-pages spec with its session-15 text-fidelity guard, the entertainment-page spec with its session-16 guard tier, the service-pages spec with its session-17..19 measured models + href round-trips + no-new-slugs guard + the D22-fidelity restoration tier, the store-rails, category-rails, airpods-page, accessories-page, accessories-category-pages and marketing-pages specs with their session-14 text-fidelity guards — + 2 render-level component specs, 8 cases: the ErrorBoundary + the service rails-grouping hostile shapes with the consecutive-headed-rails boundary) |
+| Playwright | 1.65.1 | 107 e2e over the production build (79 pins + 28 axe-core a11y scans); Chromium only (WebKit unavailable in the sandbox) |
 | axe-core | @axe-core/playwright ^4.14.1 (devDep) | WCAG 2 A+AA scan tier (`tests/e2e/a11y.spec.ts`); nothing ships in the single-file artifact |
 | ESLint | 10.15.0 (typescript-eslint 8.74.0) | Flat config; `skills/**` and `docs/**` ignored |
 | (removed) | — | `clsx`/`tailwind-merge` and the dead `cn()` helper were dropped in session 3 (zero importers) |
@@ -236,9 +236,9 @@ real screen readers (documented Unknown).
 
 ```bash
 npm run lint && npm run typecheck && npm run typecheck:tests   # 0 / clean / clean
-npm run test                       # 20 files / 276 tests
-npm run build                      # dist/index.html ~673.12 kB (CSS 73.8 kB)
-npm run test:e2e                   # 106/106 (78 pins + 28 axe scans)
+npm run test                       # 20 files / 287 tests
+npm run build                      # dist/index.html ~675.97 kB (CSS 75.1 kB)
+npm run test:e2e                   # 107/107 (79 pins + 28 axe scans)
 npm run test:smoke                 # 98 assertions, 0 console errors
 npm run sitemap                    # if routes changed: regenerate + re-check the
                                    #   count (612) and idempotency
@@ -553,7 +553,7 @@ commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
 
 ## Appendix B — project_state (measured 2026-11-29, session 19)
 
-- Unit: **20 files / 276 tests** (18 seam files — cart (+ `bagLineSummary`),
+- Unit: **20 files / 287 tests** (18 seam files — cart (+ `bagLineSummary`),
   catalog, checkout, the per-category flyout content model, home tiles,
   money, router (+ `hasBuyParam` + the per-category accessories view + the six
   D17 marketing routes + the five D18 goto routes), route-title (+ the seven D16
@@ -597,11 +597,13 @@ commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
   the D22-fidelity restoration tier (M-1..M-3) + the Explicit/inline-digit guard
   classes), sitemap + robots — plus the render-level component specs
   (`ErrorBoundary.test.tsx` with 4 cases incl. the resetKey re-arm/re-latch pair;
-  `ServiceSections.test.tsx` with 4 cases: the M-4 hostile shapes + the
-  consecutive-headed-rails band boundary + the regression tier)
-- E2e: **106 tests** (home 9 (incl. the S16-1 no-dead-info-links class guard),
+  `ServiceSections.test.tsx` with 9 cases: the M-4 hostile shapes + the
+  consecutive-headed-rails band boundary + the regression tier + the
+  session-20 localnav/light-ribbon/closing-marker renders + the headless
+  standalone-cta guard)
+- E2e: **107 tests** (home 9 (incl. the S16-1 no-dead-info-links class guard),
   entertainment 6 (the measured model, the rails, the marquee state machine),
-  service-pages 16 (the per-service family: the TV promo/hero/statements, the
+  service-pages 17 (the per-service family: the TV promo/hero/statements, the
   featured 7 + both rails 2×20 with each rail's own first card, the play/pause
   state machine, the 16-device grid, the FAQ + cross-sell, the Books model;
   the session-18 D22 pair — Arcade's red-pill hero + value props + the light
@@ -609,7 +611,8 @@ commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
   standalone rails + the feature band + the shared marquee state machine; the
   session-19 D23 page — the ink hero + green pill + pricing band, the routine
   tiles + the three trainer rails + the activity band, the devices + FAQ + the
-  Apple Music closing cross-sell, the shared marquee state machine),
+  Apple Music closing cross-sell, the localnav brand row + the light
+  ribbon with its rings figure, the shared marquee state machine),
   mobile-navigation 11, store-flow 18, marketing 9,
   goto 9 — the session-15 goto pins: the five pages' measured models, the FAQ
   accordion state machine (filter + expand/aria-expanded/mount), the topic
@@ -647,8 +650,8 @@ commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
   promo) — 564 info pages, 612 unchanged again: +1 service −1 info);
   robots.txt rendered by the same seam + generator (one `VITE_SITE_URL` stamps
   both; the value resolves from the shell or a `.env` file via Vite `loadEnv`)
-- Build: `dist/index.html` **673.12 kB / 171.89 kB gzip**; CSS **73,782 bytes /
-  1,030 rules** (the session-17 `service-*` family added ~7.5 kB / 100 rules,
+- Build: `dist/index.html` **675.97 kB / 172.59 kB gzip**; CSS **75,069 bytes /
+  1,045 rules** (the session-17 `service-*` family added ~7.5 kB / 100 rules,
   the session-18 D22 block ~4 kB / 52 rules + the session-19 D23 families
   ~1.3 kB / 15 rules, all inside `@layer components` — the smoke guard
   byte-checks the layer span + asserts nothing unlayered between components
