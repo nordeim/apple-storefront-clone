@@ -418,3 +418,26 @@ agent-browser eval "document.querySelectorAll('button.service-faq-row')[5].scrol
 sleep 1
 agent-browser screenshot "$OUT/74-desktop-icloud-arcade-faq-steps.png" >/dev/null 2>&1
 echo "captured 74-desktop-icloud-arcade-faq-steps"
+
+# ---------- session-23: the F-2 service-card routing sweep ----------
+# Shots 75-77 pin the re-routed service-editorial cards: the store's
+# "Home essentials." rail (the MUSIC/TV/ARCADE trio routing to the reference's
+# measured deep-content destinations — the seasonal playlist/movie/game), the
+# mac page's "The Mac experience." shelf (the trio + the ICLOUD+ card routing
+# to the clone's #/icloud + the CREATOR STUDIO card), and the mobile store
+# rail at 390px (the same cards in the touch scroller).
+agent-browser open "$BASE/#/store" >/dev/null 2>&1
+agent-browser set viewport 1440 900 >/dev/null 2>&1
+sleep 2
+agent-browser eval "document.querySelectorAll('.store-rail')[4].scrollIntoView({ block: 'start' }); 'ok'" >/dev/null 2>&1
+sleep 1
+agent-browser screenshot "$OUT/75-desktop-store-service-cards.png" >/dev/null 2>&1
+echo "captured 75-desktop-store-service-cards"
+agent-browser open "$BASE/#/store/mac" >/dev/null 2>&1
+agent-browser set viewport 1440 900 >/dev/null 2>&1
+sleep 2
+agent-browser eval "document.querySelectorAll('.store-rail')[5].scrollIntoView({ block: 'start' }); 'ok'" >/dev/null 2>&1
+sleep 1
+agent-browser screenshot "$OUT/76-desktop-mac-experience-service-cards.png" >/dev/null 2>&1
+echo "captured 76-desktop-mac-experience-service-cards"
+capture_mobile "77-mobile-store-service-cards" "#/store"

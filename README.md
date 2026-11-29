@@ -19,11 +19,11 @@ Apple's proprietary assets were deliberately not copied or hot-linked.
 | Lint | `npm run lint` (ESLint 10 flat config — must exit 0) |
 | Typecheck (app) | `npm run typecheck` |
 | Typecheck (tests + configs) | `npm run typecheck:tests` |
-| Unit tests | `npm run test` (Vitest, jsdom — 20 files / 330 tests) |
+| Unit tests | `npm run test` (Vitest, jsdom — 20 files / 333 tests) |
 | Production build (single file → `dist/index.html`) | `npm run build` |
 | E2E suite (builds + serves `dist/` via `vite preview`) | `npm run test:e2e` (Playwright — 117 tests: 87 pins + 30 axe-core a11y scans) |
-| File-protocol smoke battery | `npm run test:smoke` (136 assertions over `dist/index.html`) |
-| Regenerate `public/sitemap.xml` (612 routes) | `npm run sitemap` |
+| File-protocol smoke battery | `npm run test:smoke` (139 assertions over `dist/index.html`) |
+| Regenerate `public/sitemap.xml` (601 routes) | `npm run sitemap` |
 | Clean gate order | `npm run lint && npm run typecheck && npm run typecheck:tests && npm run test && npm run build && npm run test:e2e && npm run test:smoke` |
 
 The Playwright E2E suite boots the production build (`npm run build` then `vite preview --host 127.0.0.1 --port 4173`),
@@ -43,8 +43,8 @@ npm run dev          # → http://localhost:5173
 
 ```bash
 npm run typecheck    # clean, no output
-npm run test         # 20 files / 330 tests passed
-npm run build        # dist/index.html (~729.04 kB single file)
+npm run test         # 20 files / 333 tests passed
+npm run build        # dist/index.html (~729.86 kB single file)
 npm run test:e2e     # 117 passed (87 pins + 30 axe a11y scans)
 ```
 
@@ -70,8 +70,12 @@ Intelligence · Apple Trade In), the measured chip row (full-form labels, iPhone
 chip) and the reference's seven measured editorial rails — "The latest." / "Personalisation." /
 "Holiday picks." / "Colourful finds." / "Home essentials." / "Only at Apple." / "Savings and
 offers." — as a horizontal-scroller card family (measured headers, subheads, eyebrows, labels,
-prices and card themes; catalog-matched cards route to the clone's product pages, everything else to
-generated info pages) with the clone's superset product grid below ("All products."). The category
+prices and card themes; catalog-matched cards route to the clone's product pages, the service-editorial
+cards carry the reference's measured destinations per the session-23 F-2 sweep — the MUSIC/TV/ARCADE
+trio routes to the reference's own seasonal deep-content links (the playlist/movie/game captured live),
+the ICLOUD+/Fitness+ cards route to this clone's service pages, and the Creator-Studio/Apple-One cards
+to their marketing pages — everything else to generated info pages) with the clone's superset product
+grid below ("All products."). The category
 pages carry the reference's full-form h1 ("Shop Apple Watch") and their measured shelf models
 (session-10: mac 7 shelves · ipad 7 · iphone 6 · watch 8 · vision 7 · home 5 — the "All models."
 shelf renders the clone's catalog products in the reference's card anatomy with working Buy deep
@@ -264,7 +268,7 @@ The app reads **no** environment variables. One optional variable drives the sit
 
 ## SEO
 
-`public/sitemap.xml` (612 routes) is generated from the tested `src/lib/sitemap.ts` seam — never a
+`public/sitemap.xml` (601 routes) is generated from the tested `src/lib/sitemap.ts` seam — never a
 hand-maintained list. `public/robots.txt` and `index.html` (OG/Twitter meta, JSON-LD WebSite+Organization)
 are part of the same deliverable — one `VITE_SITE_URL` value stamps both the sitemap's base and the
 robots.txt `Sitemap:` directive. Honest limitation: hash routing means search engines collapse every

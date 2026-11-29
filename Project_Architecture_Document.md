@@ -1,12 +1,54 @@
-# apple-storefront-clone — Master Project Architecture Document (PAD) v2.11
+# apple-storefront-clone — Master Project Architecture Document (PAD) v2.12
 
 **Classification:** Internal Engineering Reference
 **Status:** DEFINITIVE, PRODUCTION-LOCKED BLUEPRINT
 **Companion Document:** `README.md` (quick start), `AGENTS.md` (agent traps), `CLAUDE.md` (conventions), `docs/reference-investigation.md` (parity dossier)
-**Last Updated:** 2026-11-29 (session 22)
+**Last Updated:** 2026-11-29 (session 23)
 **Audience:** Senior Engineers, Tech Leads, DevOps, and Onboarding Engineers
 **Rule:** Every architectural decision in this document traces to a specific rationale.
 Nothing is here "because it's popular."
+
+#### Revision Block — v2.12 (the session-23 cycle — the s22 Lows + the F-2 service-card routing sweep)
+
+- `[FIX]` **The session-23 audit: 0C/0H/0M/4L/6I — the cleanest increment in
+  the cycle history** (the session-22 fidelity pass + the F-3 family landed
+  without a single Medium). The four Lows fixed: the stale DEPLOYMENT e2e
+  count (113→117, L-1); the SKILL's stale sub-counts (the component-spec
+  cases 8→19, the Appendix B pair, L-2); the scrollTarget pairing guard (a
+  unit pin walks every page with a `localnav.scrollTarget` asserting the
+  page renders a hero section — the silent-dead-link latent risk closed,
+  plus the `as string` cast replaced by a narrowed const, L-3); and the
+  tracking-strip guard generalized to every URL-shaped string (the
+  `ibooks://`/`podcasts://` scheme hrefs join the tier, L-4).
+- `[FEAT]` **F-2 landed: the service-card routing sweep — 23 sites across
+  the store + category + accessories seams.** The reference restructured its
+  category URL family this cycle (`/sg/store/{cat}` now 404s; the family
+  lives at `/sg/shop/buy-{cat}` — the D27 observation, recorded not
+  mirrored). Fresh as_loc=SG captures over the buy-page family measured the
+  service-editorial cards' destinations: the MUSIC/TV/ARCADE trio routes to
+  the reference's own seasonal deep-content links (the Carols-Covered
+  playlist, the Charlie-Brown-Christmas movie, the Sneaky-Sasquatch game —
+  external, no tracking params); the ICLOUD+/Fitness+ cards route to the
+  clone's own `#/icloud` and `#/apple-fitness`; the Creator-Studio pair and
+  the Apple-One card route to their marketing pages (campaign strings
+  stripped); the home TV card routes to the Ted-Lasso show link (stripped);
+  the watch overlay card (the reference's internal `/sg/shop/browse/overlay/
+  watch/music` — its body is the Apple Music offer detail) routes to
+  `#/apple-music`; and the two accessories TV promos join per the s21
+  Music-promo convention (`routeHref.service("apple-tv")`).
+- `[SEO]` Sitemap 612 → **601 routes** (−11 info slugs — the re-routed
+  sentence-slugs de-listed automatically by the href-prefix INFO_TITLES
+  filter; byte-idempotent regeneration verified). The grammar: the
+  `editorialCard`/`editorialVariantCard` families gained an optional
+  trailing `href` override (every existing call site byte-stable); the
+  guards split internal (parseHash round-trip) from external (the
+  tracking-strip tier).
+- Gates: lint 0 (+3 accepted) · typecheck ×2 · unit **20 files / 333** ·
+  build **729.86 kB / 186.15 kB gzip** (CSS 85,714 bytes / 1,192 rules) ·
+  e2e **117/117** · smoke **139/139** zero FAIL lines, zero console errors
+  (the battery gains the three F-2 service-card probes). 77 screenshots
+  (shots 75-77: the store service cards + the mac experience shelf + the
+  mobile store rail).
 
 #### Revision Block — v2.11 (the session-22 cycle — the s22 fidelity fixes + the F-3 localnav sweep)
 
@@ -1364,10 +1406,10 @@ credentials.
 
 - [ ] `npm run lint` exit 0
 - [ ] `npm run typecheck` && `npm run typecheck:tests` clean
-- [ ] `npm run test` — 20 files / 330 tests
+- [ ] `npm run test` — 20 files / 333 tests
 - [ ] `npm run build` — single-file `dist/index.html`
-- [ ] `npm run test:e2e` — 113 passed (83 pins + 30 axe scans)
-- [ ] `npm run test:smoke` — 136 assertions, zero FAIL lines, zero console errors
+- [ ] `npm run test:e2e` — 117 passed (87 pins + 30 axe scans)
+- [ ] `npm run test:smoke` — 139 assertions, zero FAIL lines, zero console errors
 - [ ] Docs touched in the same commit; counts in lockstep
 
 ---
@@ -1377,8 +1419,8 @@ credentials.
 ### 8.1 Production Build
 
 `npm run build` → `vite build` with `react()`, `@tailwindcss/vite`, and
-`viteSingleFile()` → **one artifact: `dist/index.html`** (measured 729.04 kB /
-185.72 kB gzip this cycle; CSS 85,718 bytes / 1,192 rules). No server bundle, no image
+`viteSingleFile()` → **one artifact: `dist/index.html`** (measured 729.86 kB /
+186.15 kB gzip this cycle; CSS 85,714 bytes / 1,192 rules). No server bundle, no image
 pipeline, no external requests.
 
 ### 8.2 Environment Variables
@@ -1457,7 +1499,7 @@ The full remediation history of this cycle: `docs/REMEDIATION_PLAN.md`.
 | `src/lib/catalog.ts` | 362 | The typed catalog: 8 categories, 12 products, option matrices, search, the exported `DeviceCategoryId` |
 | `src/lib/cart.ts` | 103 | The bag reducer + price/line-key seam (`bagLineSummary`) |
 | `src/lib/checkout.ts` | 49 | Singapore checkout validation + order numbers |
-| `src/lib/sitemap.ts` | 90 | Route-set enumeration + sitemap.xml/robots.txt rendering (612 URLs — 4 bare + 16 store incl. the 7 accessories views + 6 marketing + 5 goto + 7 service + 12 product + 562 info) |
+| `src/lib/sitemap.ts` | 90 | Route-set enumeration + sitemap.xml/robots.txt rendering (601 URLs — 4 bare + 16 store incl. the 7 accessories views + 6 marketing + 5 goto + 7 service + 12 product + 551 info) |
 | `src/lib/site-content.ts` | 517 | Nav links (the device categories route to the marketing pages), the per-category flyout content model, footer directory, info-page map |
 | `src/index.css` | 1203 | Tailwind v4 tokens + all component CSS (incl. the marketing-* family) + source scoping |
 | `src/components/GlobalNav.tsx` | 253 | Desktop flyouts, mobile accordion menu, bag popover, search trigger |
