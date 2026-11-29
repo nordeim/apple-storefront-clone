@@ -6,7 +6,7 @@ re-verified against this codebase** — the prior guide on this branch was
 written for the previous Next.js application and none of its facts (Drizzle,
 7 tables, 13 API routes, standalone server) applied. Verified truths this guide
 is built on: `npm run build` emits exactly one artifact — `dist/index.html`
-(609.91 kB, 158.46 kB gzip; CSS 68,271 bytes / 959 rules) — the application makes no
+(645.67 kB, 166.42 kB gzip; CSS 72,272 bytes / 1,011 rules) — the application makes no
 network requests and reads no environment variables at runtime, and the
 optional local PostgreSQL 17 is installed rootless by `docs/setup_pg_z.sh`
 (Verified accepting connections at `postgresql://postgres:postgres@127.0.0.1:5432/app_db`).
@@ -18,7 +18,7 @@ optional local PostgreSQL 17 is installed rootless by `docs/setup_pg_z.sh`
   marketing pages (#/mac … #/home), the 5 goto marketing pages (#/trade-in,
   #/financing, #/personal-setup, #/shopping-help, #/refurbished), the 2
   per-service pages (#/apple-tv, #/apple-books — session-17 D21), 12 products,
-  bag, entertainment, support, 567 info pages, 404), TypeScript strict, Tailwind CSS
+  bag, entertainment, support, 565 info pages, 404), TypeScript strict, Tailwind CSS
   v4 CSS-first, built by Vite 7 into **one self-contained HTML file**.
 - No backend, no API, no database connection, no auth, no payment provider:
   the bag and last order live in memory; checkout takes no payment and sends
@@ -135,10 +135,10 @@ this automatically).
 
 ```bash
 npm run lint && npm run typecheck && npm run typecheck:tests
-npm run test                 # 19 files / 239 tests
-npm run build                # single file, ~609.91 kB
+npm run test                 # 19 files / 253 tests
+npm run build                # single file, ~645.67 kB
 npm run test:e2e             # 93 Playwright tests against the artifact (68 pins + 25 axe a11y scans)
-npm run test:smoke           # 65 assertions, zero console errors
+npm run test:smoke           # 88 assertions, zero console errors
 ```
 
 Then, on the served artifact: title is "Apple (Singapore)"; `sitemap.xml`

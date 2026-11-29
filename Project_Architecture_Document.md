@@ -1,12 +1,61 @@
-# apple-storefront-clone — Master Project Architecture Document (PAD) v2.6
+# apple-storefront-clone — Master Project Architecture Document (PAD) v2.7
 
 **Classification:** Internal Engineering Reference
 **Status:** DEFINITIVE, PRODUCTION-LOCKED BLUEPRINT
 **Companion Document:** `README.md` (quick start), `AGENTS.md` (agent traps), `CLAUDE.md` (conventions), `docs/reference-investigation.md` (parity dossier)
-**Last Updated:** 2026-11-29 (session 17)
+**Last Updated:** 2026-11-29 (session 18)
 **Audience:** Senior Engineers, Tech Leads, DevOps, and Onboarding Engineers
 **Rule:** Every architectural decision in this document traces to a specific rationale.
 Nothing is here "because it's popular."
+
+#### Revision Block — v2.7 (the session-18 D22 pair — Apple Arcade + Apple Podcasts)
+
+- `[FIG]` The cycle's audit (read-only, web-application methodology): **0 Critical /
+  0 High / 0 Medium / 4 Low / 8 Info** — the increment itself clean (the de-seed sweep
+  provably complete, both CSS blocks brace-verified inside the layer, the router seam
+  edge-pinned, no security surface); the findings were guardrail gaps, all landed as
+  the fix commit: the shared `MarqueeRail` extraction (the two verbatim marquee state
+  machines unified; each family keeps its exact aria-labels), the route-title
+  service-case unit pin, the sitemap total pin at 612 (the count-lockstep sentinel
+  machine-guarded — the 613-vs-612 catch was a human comparison last cycle), the
+  `never`-assertion switch defaults, the footer round-trip guard (FOOTER_GROUPS +
+  LEGAL_LINKS), the sitemap spec looping `SERVICE_PAGE_IDS`, the never-real-slug pin,
+  the layering guard grown from 4 sampled selectors to 16 + the nothing-unlayered-between-layers
+  check, and the five stale doc figures.
+- `[FIG]` D22 — the per-service family grew to four: `#/apple-arcade` + `#/apple-podcasts`
+  (the two lightest de-seed sweeps at four sites each, both on the established renderer
+  grammar; iCloud+, Music and Fitness+ stay as documented next-cycle candidates —
+  Music carries a 4.5k gallery + plan tables at 15 seed sites, Fitness+ a 113-cta
+  metrics grid at 11, iCloud+ 10 sections/16.5k px + a 19-row plan table at 13).
+  The seam grammar grew additively: the hero `pill` field (the measured Games red
+  #ff4d45 + the Podcasts white-on-purple #a945e3 — both bumped to 19px/700, the
+  measured 17px/600 pairs read 3.28:1 and 4.43:1 against AA's 4.5:1, the documented
+  WCAG deviation), the intro generalised to a parts array (Books migrated
+  mechanically), the featured family gained heading/intro/theme/wide (Arcade's light
+  games river: the 1080×334 Sneaky Sasquatch banner + three marquee rails of 10
+  category-badged game cards), standalone rails (Podcasts' Hand-picked band — the
+  I-2 fix made load-bearing), the rail card's badge/subtitle/cta fields, the new
+  `valueprops` kind (the six stacked 51px red-head statements) and the dark `band`
+  kind (the seven 51px feature blocks, the reference's device mocks are images —
+  D1 text-only, the Books experience precedent). The id/title sources unified on
+  the router's `ServicePageId` + `SERVICE_PAGES` (the I-3 fix — three hand-kept
+  copies collapsed). The de-seed sweep: the entertainment chapternav's two new chips
+  + their Learn-more CTAs, the flyout's Explore-Entertainment rows and the footer's
+  Entertainment group — all to `routeHref.service(...)`; the sitemap +2/−2 again
+  (612 stays 612, 567 → 565 info pages). Two routing deviations documented: the
+  Arcade hero's `#section-tryitfree` modal anchor routes to `#/info/icloud` (the
+  page's own subscription model) and the Podcasts hero's `podcasts://` scheme link
+  routes to the services hub (the Books `ibooks://` precedent).
+- `[FIG]` Gates this cycle: lint 0 errors (3 accepted warnings) · typecheck ×2 clean ·
+  unit **19 files / 253 tests** (+14: the D22 model pins — the promo/hero/pill
+  variants, the value-props, the river + rails' badge taxonomy, the Games band, the
+  footnotes' marker order; + the audit guards) · build **645.67 kB / 166.42 kB gzip**
+  (CSS 72,272 B / 1,011 rules — the D22 family added ~4 kB / 52 rules, every
+  service-*/entertainment-* rule byte-verified inside the layer span) · e2e **101/101**
+  (74 pins + 27 axe scans) · **88/88** smoke, zero console errors · sitemap **612 routes
+  (unchanged: +2 service −2 info, 565 info pages; idempotent)**. 55 screenshots (shots
+  51–55: the Arcade hero, the paused light-river close-up, the dark Games band, the
+  Podcasts hero, the mobile Arcade hero).
 
 #### Revision Block — v2.6 (the session-17 per-service pages cycle)
 
@@ -873,8 +922,11 @@ apple-storefront-clone/
 │   │                             value-props/cards/accordion/directory/statement),
 │   │                             GotoSections (the goto family), EntertainmentSections
 │   │                             (the services family), ServiceSections (the per-service
-│   │                             family: promo/hero/statements/featured/rails/devices/
-│   │                             features/FAQ/cross-sell/partners/closing)
+│   │                             family: promo/hero/statements/valueprops/featured/rails/
+│   │                             standalone-rails/devices/features/band/FAQ/cross-sell/
+│   │                             partners/closing), MarqueeRail (the shared marquee state
+│   │                             machine — the session-18 extraction used by the
+│   │                             entertainment hub + all four service pages)
 │   ├── pages/                  ← HomePage, StorePage, ProductPage, BagPage, CheckoutPage,
 │   │                             ConfirmationPage, SearchPage, StaticPages (info/support/404),
 │   │                             MarketingPage (the six nav-main marketing routes),
@@ -1108,7 +1160,7 @@ credentials.
 
 | Category | Files | Tests | Location | Framework |
 |---|---|---|---|---|
-| Unit (seam) | 18 | 235 | `src/lib/*.test.ts` | Vitest 4 + jsdom |
+| Unit (seam) | 18 | 249 | `src/lib/*.test.ts` | Vitest 4 + jsdom |
 | Unit (component) | 1 | 4 | `src/components/ErrorBoundary.test.tsx` | Vitest 4 + jsdom (React `act`) |
 | E2E — desktop | 1 | 9 | `tests/e2e/home.spec.ts` | Playwright (1440×900) |
 | E2E — mobile nav | 1 | 11 | `tests/e2e/mobile-navigation.spec.ts` | Playwright (iPhone 13 viewport, touch) |
@@ -1116,9 +1168,9 @@ credentials.
 | E2E — marketing | 1 | 9 | `tests/e2e/marketing.spec.ts` | Playwright (1440×900) |
 | E2E — goto | 1 | 9 | `tests/e2e/goto.spec.ts` | Playwright (1440×900 + 390×844) |
 | E2E — entertainment | 1 | 6 | `tests/e2e/entertainment.spec.ts` | Playwright (1440×900; the services family pins + the marquee state machine) |
-| E2E — service pages | 1 | 6 | `tests/e2e/service-pages.spec.ts` | Playwright (1440×900; the per-service family pins + the rail state machine) |
-| E2E — a11y scans | 1 | 25 | `tests/e2e/a11y.spec.ts` | Playwright + @axe-core/playwright (WCAG 2 A+AA) |
-| File:// smoke battery | 1 | 65 assertions | `tests/e2e/smoke.mjs` | Playwright library |
+| E2E — service pages | 1 | 12 | `tests/e2e/service-pages.spec.ts` | Playwright (1440×900; the per-service family pins + the rail state machine, session-17 + session-18 blocks) |
+| E2E — a11y scans | 1 | 27 | `tests/e2e/a11y.spec.ts` | Playwright + @axe-core/playwright (WCAG 2 A+AA) |
+| File:// smoke battery | 1 | 88 assertions | `tests/e2e/smoke.mjs` | Playwright library |
 
 ### 7.2 Test Patterns
 
@@ -1135,10 +1187,10 @@ credentials.
 
 - [ ] `npm run lint` exit 0
 - [ ] `npm run typecheck` && `npm run typecheck:tests` clean
-- [ ] `npm run test` — 19 files / 239 tests
+- [ ] `npm run test` — 19 files / 253 tests
 - [ ] `npm run build` — single-file `dist/index.html`
-- [ ] `npm run test:e2e` — 93 passed (68 pins + 25 axe scans)
-- [ ] `npm run test:smoke` — 65 assertions, zero console errors
+- [ ] `npm run test:e2e` — 101 passed (74 pins + 27 axe scans)
+- [ ] `npm run test:smoke` — 88 assertions, zero console errors
 - [ ] Docs touched in the same commit; counts in lockstep
 
 ---
@@ -1148,8 +1200,8 @@ credentials.
 ### 8.1 Production Build
 
 `npm run build` → `vite build` with `react()`, `@tailwindcss/vite`, and
-`viteSingleFile()` → **one artifact: `dist/index.html`** (measured 609.91 kB /
-158.46 kB gzip this cycle; CSS 68,271 bytes / 959 rules). No server bundle, no image
+`viteSingleFile()` → **one artifact: `dist/index.html`** (measured 645.67 kB /
+158.46 kB gzip this cycle; CSS 72,272 bytes / 1,011 rules). No server bundle, no image
 pipeline, no external requests.
 
 ### 8.2 Environment Variables
