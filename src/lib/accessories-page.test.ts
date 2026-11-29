@@ -101,8 +101,11 @@ describe("ACCESSORIES_* (the reference's measured /sg/shop/accessories/all grid 
 
   it("routes the curated cards by the established rule (D10/D11/D12)", () => {
     for (const item of curatedCards) {
-      if (item.kind === "promo") continue; // routed by its own headline label
-      expect(routeable(item.href), item.label).toBe(true);
+      // L-2 (s24): promos join the routing walk — the s23 TV-promo re-route
+      // (routeHref.service("apple-tv")) was the one F-2 site with no
+      // model-level pin; the label-derivation checks below stay card-only.
+      expect(routeable(item.href), item.kind === "promo" ? item.headline : item.label).toBe(true);
+      if (item.kind === "promo") continue;
       const routesToProduct = railCardHref(item.label).startsWith("#/product/");
       if (routesToProduct) {
         // catalog-named cards derive their price at render — no measured string

@@ -1,6 +1,12 @@
 import { productsByCategory, type CategoryId } from "./catalog";
 import { routeHref } from "./router";
-import { railCardHref, type StoreRailTheme } from "./store-rails";
+import {
+  ARCADE_OFFER_HREF,
+  MUSIC_OFFER_HREF,
+  TV_OFFER_HREF,
+  railCardHref,
+  type StoreRailTheme,
+} from "./store-rails";
 
 /**
  * The category store pages' shelf models — the reference's measured content
@@ -88,16 +94,11 @@ const GOLD: StoreRailTheme = { bg: "#fae492", fg: "#57161a" };
 const SAGE: StoreRailTheme = { bg: "#9bceaa", fg: "#1a4c44" };
 const NAVY: StoreRailTheme = { bg: "#113679", fg: "#b3ceea" };
 
-    /** The F-2 measured service-card destinations (s23, fresh as_loc=SG captures
-     * over the reference's /sg/shop/buy-* family — the old /sg/store/* URLs 404
-     * now): the deep-content trio the reference's seasonal rails route to, and
-     * the creator-studio marketing page (its itscg/itsct/ct/pt/srid campaign
-     * strings stripped per the convention). */
-    const MUSIC_OFFER_HREF = 'https://music.apple.com/sg/playlist/carols-covered/pl.bf978d2a2be54842a241d8dc5b0332fe';
-    const TV_OFFER_HREF = 'https://tv.apple.com/sg/movie/a-charlie-brown-christmas/umc.cmc.mbxalimrwrtq72wj4h601pyf';
-    const ARCADE_OFFER_HREF = 'https://apps.apple.com/sg/app/sneaky-sasquatch/id1098342019';
-    const CREATOR_STUDIO_HREF = 'https://www.apple.com/sg/apple-creator-studio/';
-    
+/** The creator-studio marketing destination (measured with its
+ * itscg/itsct/ct/pt/srid campaign strings stripped per the convention);
+ * single-seam, so it stays local while the deep-content trio the store
+ * rails share is imported from the store seam (the L-4 cleanup, s24). */
+const CREATOR_STUDIO_HREF = "https://www.apple.com/sg/apple-creator-studio/";
 const editorialVariantCard = (
   variant: CategoryRailCardVariant,
   eyebrow: string | undefined,
@@ -220,7 +221,7 @@ export const CATEGORY_RAILS: Readonly<Record<CategoryId, readonly CategoryRail[]
     {
       header: "The iPad experience.",
       subhead: "Designed to connect with everything Apple.",
-      cards: [editorialWideCard("TODAY AT APPLE", "Join the fun at Apple Camp", "Create a helpful superhero in a free session on iPad. For kids 6–10."), editorialWideCard(undefined, "Apple Intelligence and Siri AI. Truly helpful. Truly yours.", undefined), editorialWideCard("IPADOS", "Powerfully redesigned. Game‑changing capabilities.", undefined), editorialWideCard("CONTINUITY", "Powerful alone. Superpowered together.", undefined), editorialCard("APPLE MUSIC", "Get 3 months of Apple Music free.", "Included with the purchase of selected Apple devices.", INK_ON_DARK, MUSIC_OFFER_HREF), editorialCard("APPLE TV", "Get 3 months of Apple TV free when you buy an eligible Apple device.", undefined, WHITE_ON_BLACK, TV_OFFER_HREF), editorialCard("APPLE ARCADE", "Get 3 months of Apple Arcade free.", "Play Sneaky Sasquatch and over 200 fun games with no ads. Included with the purchase of selected Apple devices.", undefined, ARCADE_OFFER_HREF), editorialWideCard("APPLE CREATOR STUDIO", "Get 3 months free when you buy an iPad.", "Apple Creator Studio includes Final Cut Pro, Logic Pro, Pixelmator Pro, supercharged productivity apps and more.", WHITE_ON_BLACK, CREATOR_STUDIO_HREF), editorialShortWideCard("APPLE AT COLLEGE", "Light in your backpack. Heavy on features.", undefined), editorialShortWideCard("APPLE AT WORK", "Breeze through your workflow.", undefined), editorialWideCard("ICLOUD+", "All the storage you need. Now with Apple TV and Apple Arcade included.", undefined, undefined, routeHref.service("icloud")), editorialWideCard("APPLE ONE", "Bundle multiple Apple services. And enjoy more for less.", undefined, undefined, 'https://www.apple.com/sg/apple-one')],
+      cards: [editorialWideCard("TODAY AT APPLE", "Join the fun at Apple Camp", "Create a helpful superhero in a free session on iPad. For kids 6–10."), editorialWideCard(undefined, "Apple Intelligence and Siri AI. Truly helpful. Truly yours.", undefined), editorialWideCard("IPADOS", "Powerfully redesigned. Game‑changing capabilities.", undefined), editorialWideCard("CONTINUITY", "Powerful alone. Superpowered together.", undefined), editorialCard("APPLE MUSIC", "Get 3 months of Apple Music free.", "Included with the purchase of selected Apple devices.", INK_ON_DARK, MUSIC_OFFER_HREF), editorialCard("APPLE TV", "Get 3 months of Apple TV free when you buy an eligible Apple device.", undefined, WHITE_ON_BLACK, TV_OFFER_HREF), editorialCard("APPLE ARCADE", "Get 3 months of Apple Arcade free.", "Play Sneaky Sasquatch and over 200 fun games with no ads. Included with the purchase of selected Apple devices.", undefined, ARCADE_OFFER_HREF), editorialWideCard("APPLE CREATOR STUDIO", "Get 3 months free when you buy an iPad.", "Apple Creator Studio includes Final Cut Pro, Logic Pro, Pixelmator Pro, supercharged productivity apps and more.", WHITE_ON_BLACK, CREATOR_STUDIO_HREF), editorialShortWideCard("APPLE AT COLLEGE", "Light in your backpack. Heavy on features.", undefined), editorialShortWideCard("APPLE AT WORK", "Breeze through your workflow.", undefined), editorialWideCard("ICLOUD+", "All the storage you need. Now with Apple TV and Apple Arcade included.", undefined, undefined, routeHref.service("icloud")), editorialWideCard("APPLE ONE", "Bundle multiple Apple services. And enjoy more for less.", undefined, undefined, "https://www.apple.com/sg/apple-one")],
     },
     {
       header: "Savings and offers.",
@@ -359,7 +360,7 @@ export const CATEGORY_RAILS: Readonly<Record<CategoryId, readonly CategoryRail[]
         // which contradicted this clone's From S$449 configurator).
         { eyebrow: "NEW", label: "Apple HomeView", href: railCardHref("Apple HomeView"), productId: "apple-homeview", variant: "editorial" },
         editorialWideCard("APPLE HOME SPECIALIST", "Shop one on one with a Specialist. Online or in a store.", undefined),
-        editorialWideCard("APPLE TV", "Watch new Apple Originals every month.", undefined, INK_51, 'https://tv.apple.com/sg/show/ted-lasso/umc.cmc.vtoh0mn0xn7t3c643xqonfzy'),
+        editorialWideCard("APPLE TV", "Watch new Apple Originals every month.", undefined, INK_51, "https://tv.apple.com/sg/show/ted-lasso/umc.cmc.vtoh0mn0xn7t3c643xqonfzy"),
       ],
     },
     {

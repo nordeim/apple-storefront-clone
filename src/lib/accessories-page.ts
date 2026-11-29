@@ -347,7 +347,7 @@ const INFO_LABELS: readonly string[] = [
   // from the derivation — the href filter keeps labels and routes in lockstep)
   ...ACCESSORIES_CURATED.tabs.flatMap((tab) =>
     tab.cards.flatMap((item) =>
-      item.href.startsWith("#/info/") ? (item.kind === "promo" ? [item.headline] : item.productId === undefined ? [item.label] : []) : [],
+      item.href.startsWith(routeHref.info("")) ? (item.kind === "promo" ? [item.headline] : item.productId === undefined ? [item.label] : []) : [],
     ),
   ),
   // the value props' destinations (Financing / Personal Setup reuse the

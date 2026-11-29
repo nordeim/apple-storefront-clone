@@ -315,6 +315,14 @@ describe("SERVICE_PAGES (the reference's measured per-service pages, session-17 
     // break it silently.
     for (const page of Object.values(SERVICE_PAGES)) {
       if (page.localnav?.scrollTarget) {
+        // L-1 (s24): pin the id VALUE, not just the hero-kind presence — the
+        // renderer mounts a hard-coded id="service-hero", so a scrollTarget
+        // naming any other anchor would pass the kind check while the click
+        // silently no-ops (getElementById → null).
+        expect(
+          page.localnav.scrollTarget,
+          `${page.id}: the renderer mounts id="service-hero", not ${page.localnav.scrollTarget}`,
+        ).toBe("service-hero");
         expect(
           page.sections.some((s) => s.kind === "hero"),
           `${page.id}: scrollTarget ${page.localnav.scrollTarget} needs a hero section`,

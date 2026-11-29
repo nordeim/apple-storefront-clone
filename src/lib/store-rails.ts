@@ -128,6 +128,14 @@ const editorialCard = (eyebrow: string | undefined, label: string, desc: string 
  * (measured live: rgb(129, 8, 49) — the holiday theme's burgundy). */
 export const RAIL_HEADER_COLOR = "#810831";
 
+/** The F-2 (s23) measured deep-content destinations — the reference's seasonal
+ * rails route the MUSIC/TV/ARCADE trio to a playlist/movie/game. Exported as
+ * the one canonical source (the L-4 cleanup, s24): the category seam imports
+ * them for its own service cards. Seasonal snapshots — re-measured per cycle. */
+export const MUSIC_OFFER_HREF = "https://music.apple.com/sg/playlist/carols-covered/pl.bf978d2a2be54842a241d8dc5b0332fe";
+export const TV_OFFER_HREF = "https://tv.apple.com/sg/movie/a-charlie-brown-christmas/umc.cmc.mbxalimrwrtq72wj4h601pyf";
+export const ARCADE_OFFER_HREF = "https://apps.apple.com/sg/app/sneaky-sasquatch/id1098342019";
+
 /** "From S$X" when the product carries options (its price varies with them);
  * the flat "S$X" otherwise — the reference's own price grammar, values from
  * this clone's catalog (deviation D10). */
@@ -214,9 +222,9 @@ export const STORE_RAILS: readonly StoreRail[] = [
     subhead: "More room to amaze.",
     cards: [
       editorialCard("APPLE HOME APP", "See how one app can control your entire home.", undefined, WHITE_ON_BLACK),
-      editorialCard("APPLE MUSIC", "Get 3 months of Apple Music free.", "Included with the purchase of selected Apple devices.", INK_ON_DARK, 'https://music.apple.com/sg/playlist/carols-covered/pl.bf978d2a2be54842a241d8dc5b0332fe'),
-      editorialCard("APPLE TV", "Get 3 months of Apple TV free when you buy an eligible Apple device.", undefined, WHITE_ON_BLACK, 'https://tv.apple.com/sg/movie/a-charlie-brown-christmas/umc.cmc.mbxalimrwrtq72wj4h601pyf'),
-      editorialCard("APPLE ARCADE", "Get 3 months of Apple Arcade free.", "Play Sneaky Sasquatch and over 200 fun games with no ads. Included with the purchase of selected Apple devices.", INK, 'https://apps.apple.com/sg/app/sneaky-sasquatch/id1098342019'),
+      editorialCard("APPLE MUSIC", "Get 3 months of Apple Music free.", "Included with the purchase of selected Apple devices.", INK_ON_DARK, MUSIC_OFFER_HREF),
+      editorialCard("APPLE TV", "Get 3 months of Apple TV free when you buy an eligible Apple device.", undefined, WHITE_ON_BLACK, TV_OFFER_HREF),
+      editorialCard("APPLE ARCADE", "Get 3 months of Apple Arcade free.", "Play Sneaky Sasquatch and over 200 fun games with no ads. Included with the purchase of selected Apple devices.", INK, ARCADE_OFFER_HREF),
       accessoryCard("Apple HomeView - New", "From S$399"),
       accessoryCard("HomePod mini 2 - Green - New", "S$199.00"),
       accessoryCard("HomePod - White", "S$499.00"),
