@@ -76,5 +76,5 @@ shell wins — the `.env.example` `cp` flow works as documented). See `.env.exam
   (search → configurator → bag → checkout → confirmation → order lookup, incl. hostile routes rendered
   as text), and the axe-core WCAG 2 A+AA a11y scans (`a11y.spec.ts` — 28 routes + mobile resting/menu-open
   states; two measured-reference exclusions documented in the spec header).
-- `tests/e2e/smoke.mjs` is the exhaustive file:// battery (120 assertions) kept as the parity net;
+- `tests/e2e/smoke.mjs` is the exhaustive file:// battery (140 assertions) kept as the parity net;
   it needs `npm run build` first and uses the same Playwright Chromium as the spec suite.

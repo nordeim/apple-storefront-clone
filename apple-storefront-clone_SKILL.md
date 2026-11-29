@@ -49,7 +49,7 @@ entertainment/support pages. Philosophy:
 | Vite | 7.3.7 | `react()` + `@tailwindcss/vite` + `viteSingleFile()`; dep scan pinned to `index.html` |
 | Tailwind CSS | 4.1.17 | CSS-first: `@theme` tokens in `src/index.css`; NO JS config; NO PostCSS config |
 | Vitest | 4.1.12 (jsdom 29.1.1) | 20 files / 335 tests (18 seam — incl. the goto-pages spec with its session-15 text-fidelity guard, the entertainment-page spec with its session-16 guard tier, the service-pages spec with its session-17..21 measured models + href round-trips + no-new-slugs guard + the D22-fidelity restoration tier, the store-rails, category-rails, airpods-page, accessories-page, accessories-category-pages and marketing-pages specs with their session-14 text-fidelity guards — + 2 render-level component specs, 19 cases: the ErrorBoundary + the service sections render family incl. the localnav pills + the scroll interception) |
-| Playwright | 1.65.1 | 110 e2e over the production build (81 pins + 29 axe-core a11y scans); Chromium only (WebKit unavailable in the sandbox) |
+| Playwright | 1.65.1 | 118 e2e over the production build (88 pins + 30 axe-core a11y scans); Chromium only (WebKit unavailable in the sandbox) |
 | axe-core | @axe-core/playwright ^4.14.1 (devDep) | WCAG 2 A+AA scan tier (`tests/e2e/a11y.spec.ts`); nothing ships in the single-file artifact |
 | ESLint | 10.15.0 (typescript-eslint 8.74.0) | Flat config; `skills/**` and `docs/**` ignored |
 | (removed) | — | `clsx`/`tailwind-merge` and the dead `cn()` helper were dropped in session 3 (zero importers) |

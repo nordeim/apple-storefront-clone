@@ -1211,11 +1211,11 @@ apple-storefront-clone/
 │   │                             marketing.spec.ts, goto.spec.ts, entertainment.spec.ts (the services family),
 │   │                             service-pages.spec.ts (the per-service family),
 │   │                             a11y.spec.ts (the axe-core scan tier),
-│   │                             smoke.mjs (the 65-assertion file:// battery)
+│   │                             smoke.mjs (the 140-assertion file:// battery)
 ├── scripts/
 │   └── build-sitemap.mjs       ← regenerates public/sitemap.xml + public/robots.txt from the seam
 ├── public/
-│   ├── sitemap.xml             ← 612 routes, generated (npm run sitemap)
+│   ├── sitemap.xml             ← 601 routes, generated (npm run sitemap)
 │   └── robots.txt              ← generated alongside the sitemap (same VITE_SITE_URL)
 ├── docs/                       ← reference-investigation.md (parity dossier), DEPLOYMENT.md,
 │                                 REMEDIATION_PLAN.md (this cycle's audits), screenshots/,
@@ -1416,17 +1416,17 @@ credentials.
 
 | Category | Files | Tests | Location | Framework |
 |---|---|---|---|---|
-| Unit (seam) | 18 | 300 | `src/lib/*.test.ts` | Vitest 4 + jsdom |
-| Unit (component) | 2 | 8 | `src/components/{ErrorBoundary,ServiceSections}.test.tsx` | Vitest 4 + jsdom (React `act`) |
+| Unit (seam) | 18 | 316 | `src/lib/*.test.ts` | Vitest 4 + jsdom |
+| Unit (component) | 2 | 19 | `src/components/{ErrorBoundary,ServiceSections}.test.tsx` | Vitest 4 + jsdom (React `act`) |
 | E2E — desktop | 1 | 9 | `tests/e2e/home.spec.ts` | Playwright (1440×900) |
 | E2E — mobile nav | 1 | 11 | `tests/e2e/mobile-navigation.spec.ts` | Playwright (iPhone 13 viewport, touch) |
-| E2E — store flow | 1 | 18 | `tests/e2e/store-flow.spec.ts` | Playwright (1440×900) |
+| E2E — store flow | 1 | 19 | `tests/e2e/store-flow.spec.ts` | Playwright (1440×900) |
 | E2E — marketing | 1 | 9 | `tests/e2e/marketing.spec.ts` | Playwright (1440×900) |
 | E2E — goto | 1 | 9 | `tests/e2e/goto.spec.ts` | Playwright (1440×900 + 390×844) |
 | E2E — entertainment | 1 | 6 | `tests/e2e/entertainment.spec.ts` | Playwright (1440×900; the services family pins + the marquee state machine) |
-| E2E — service pages | 1 | 21 | `tests/e2e/service-pages.spec.ts` | Playwright (1440×900; the per-service family pins + the rail state machine, sessions 17–21 blocks) |
+| E2E — service pages | 1 | 25 | `tests/e2e/service-pages.spec.ts` | Playwright (1440×900; the per-service family pins + the rail state machine, sessions 17–21 blocks) |
 | E2E — a11y scans | 1 | 30 | `tests/e2e/a11y.spec.ts` | Playwright + @axe-core/playwright (WCAG 2 A+AA) |
-| File:// smoke battery | 1 | 136 assertions | `tests/e2e/smoke.mjs` | Playwright library |
+| File:// smoke battery | 1 | 140 assertions | `tests/e2e/smoke.mjs` | Playwright library |
 
 ### 7.2 Test Patterns
 
