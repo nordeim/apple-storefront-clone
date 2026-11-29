@@ -344,3 +344,48 @@ agent-browser screenshot "$OUT/62-desktop-apple-music-blocks.png" >/dev/null 2>&
 echo "captured 62-desktop-apple-music-blocks"
 # 63 — the mobile Music hero (the localnav + dark canvas at 390px)
 capture_mobile "63-mobile-apple-music-hero" "/#/apple-music"
+
+# ---------- session-21: the S21-1 Music fixes + the D25 iCloud+ page ----------
+# Shots 56/60/62 re-capture after the S21-1 fixes (the 34px rings figure, the
+# dark localnav + the lead/copy trial-tile ladder, the alternating blocks).
+# Shots 64-68 pin the D25 page: the light hero with the large mark + subhead +
+# compact blue pill (64), the "Find your fit." plan-chips band (65), a mosaic
+# band close-up (66), the six-column scroll row (67) and the mobile hero (68).
+capture_desktop "56-desktop-apple-fitness-hero" "/#/apple-fitness"
+capture_desktop "60-desktop-apple-music-hero" "/#/apple-music"
+# 62 — the alternating blocks (the light Music Discovery tile re-shot)
+agent-browser open "$BASE/#/apple-music" >/dev/null 2>&1
+agent-browser set viewport 1440 900 >/dev/null 2>&1
+sleep 2
+agent-browser eval "document.querySelectorAll('.service-block')[1].scrollIntoView({ block: 'center' }); 'ok'" >/dev/null 2>&1
+sleep 1
+agent-browser screenshot "$OUT/62-desktop-apple-music-blocks.png" >/dev/null 2>&1
+echo "captured 62-desktop-apple-music-blocks"
+# 64 — the D25 iCloud+ hero (the 28px/600 mark + 72px/700 statement + subhead + blue pill)
+capture_desktop "64-desktop-icloud-hero" "/#/icloud"
+# 65 — the "Find your fit." plan-chips band (the five measured chips)
+agent-browser open "$BASE/#/icloud" >/dev/null 2>&1
+agent-browser set viewport 1440 900 >/dev/null 2>&1
+sleep 2
+agent-browser eval "document.querySelector('.service-plans').scrollIntoView({ block: 'center' }); 'ok'" >/dev/null 2>&1
+sleep 1
+agent-browser screenshot "$OUT/65-desktop-icloud-plans.png" >/dev/null 2>&1
+echo "captured 65-desktop-icloud-plans"
+# 66 — the first mosaic band (the bold-lead tiles)
+agent-browser open "$BASE/#/icloud" >/dev/null 2>&1
+agent-browser set viewport 1440 900 >/dev/null 2>&1
+sleep 2
+agent-browser eval "document.querySelector('.service-mosaic').scrollIntoView({ block: 'start' }); 'ok'" >/dev/null 2>&1
+sleep 1
+agent-browser screenshot "$OUT/66-desktop-icloud-mosaic.png" >/dev/null 2>&1
+echo "captured 66-desktop-icloud-mosaic"
+# 67 — the six-column scroll row (scrolled one column over)
+agent-browser open "$BASE/#/icloud" >/dev/null 2>&1
+agent-browser set viewport 1440 900 >/dev/null 2>&1
+sleep 2
+agent-browser eval "document.querySelector('.service-plans-scroll').scrollIntoView({ block: 'center' }); document.querySelector('.service-plans-scroll').scrollLeft = 300; 'ok'" >/dev/null 2>&1
+sleep 1
+agent-browser screenshot "$OUT/67-desktop-icloud-scroll-row.png" >/dev/null 2>&1
+echo "captured 67-desktop-icloud-scroll-row"
+# 68 — the mobile iCloud+ hero (the 24px mark + 40px statement at 390px)
+capture_mobile "68-mobile-icloud-hero" "/#/icloud"

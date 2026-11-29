@@ -19,10 +19,10 @@ Apple's proprietary assets were deliberately not copied or hot-linked.
 | Lint | `npm run lint` (ESLint 10 flat config — must exit 0) |
 | Typecheck (app) | `npm run typecheck` |
 | Typecheck (tests + configs) | `npm run typecheck:tests` |
-| Unit tests | `npm run test` (Vitest, jsdom — 20 files / 296 tests) |
+| Unit tests | `npm run test` (Vitest, jsdom — 20 files / 313 tests) |
 | Production build (single file → `dist/index.html`) | `npm run build` |
-| E2E suite (builds + serves `dist/` via `vite preview`) | `npm run test:e2e` (Playwright — 110 tests: 81 pins + 29 axe-core a11y scans) |
-| File-protocol smoke battery | `npm run test:smoke` (109 assertions over `dist/index.html`) |
+| E2E suite (builds + serves `dist/` via `vite preview`) | `npm run test:e2e` (Playwright — 113 tests: 83 pins + 30 axe-core a11y scans) |
+| File-protocol smoke battery | `npm run test:smoke` (120 assertions over `dist/index.html`) |
 | Regenerate `public/sitemap.xml` (612 routes) | `npm run sitemap` |
 | Clean gate order | `npm run lint && npm run typecheck && npm run typecheck:tests && npm run test && npm run build && npm run test:e2e && npm run test:smoke` |
 
@@ -43,9 +43,9 @@ npm run dev          # → http://localhost:5173
 
 ```bash
 npm run typecheck    # clean, no output
-npm run test         # 20 files / 296 tests passed
-npm run build        # dist/index.html (~694.93 kB single file)
-npm run test:e2e     # 110 passed (81 pins + 29 axe a11y scans)
+npm run test         # 20 files / 313 tests passed
+npm run build        # dist/index.html (~726.09 kB single file)
+npm run test:e2e     # 113 passed (83 pins + 30 axe a11y scans)
 ```
 
 Node.js ≥ 20 (verified on Node 24); npm is the package manager and `package-lock.json` is the lockfile.
@@ -118,17 +118,17 @@ Every rail is a CSS-keyframe marquee over the reference's own duplicated track, 
 section (and on hover/keyboard focus — a superset affordance over the reference's `tabindex="-1"`
 cards), honouring `prefers-reduced-motion`; the document title is the reference's measured
 "Entertainment - Services". Its chapternav chips and the flyout/footer/marketing/goto
-seeds that link the five measured services now route to the per-service pages
-below (session-17 D21 + session-18 D22 + session-19 D23) instead of the old info
+seeds that link the seven measured services all route to the per-service pages
+below (session-17 D21 through session-21 D25) instead of the old info
 placeholders.
 
 The per-service pages `#/apple-tv`, `#/apple-books`, `#/apple-arcade`,
-`#/apple-podcasts`, `#/apple-fitness` and `#/apple-music` are the reference's
-measured per-service destinations (session-17 D21 landed the TV + Books pair;
-session-18 D22 added Arcade + Podcasts; session-19 D23 added Fitness+;
-session-20 D24 added Music — together the six lightest de-seed sweeps of the
-services chapternav's seven chips; iCloud+ stays on its info page as the
-documented next-cycle candidate): Apple TV carries the iCloud+ promo strip, the 34px
+`#/apple-podcasts`, `#/apple-fitness`, `#/apple-music` and `#/icloud` are the
+reference's measured per-service destinations (session-17 D21 landed the TV +
+Books pair; session-18 D22 added Arcade + Podcasts; session-19 D23 added
+Fitness+; session-20 D24 added Music; session-21 D25 added iCloud+ — together
+the seven-chip family is complete, every de-seed sweep landed): Apple TV
+carries the iCloud+ promo strip, the 34px
 typographic mark + 64px/700 statement hero with white Stream now / Try it free
 pills, the five-statement band, the seven featured cards (badges + genre ·
 tagline), two auto-scrolling marquee rails (10 unique titles each, the same
@@ -160,10 +160,21 @@ trial-offer tiles with their footnote-marked pills, the six text blocks (the
 reference's video panels and 59-tile album parallax are D1 imagery), the
 devices band, the three-column plan table (Individual S$11.98 / Family
 S$20.98 / Student S$6.48 with their measured feature bullets), the 10-row FAQ
-and the working-with partners band, with 13 footnotes. All carry their
+and the working-with partners band, with 13 footnotes and the two song-credit
+lines. iCloud+ (session-21 D25) is the family's all-light finale — the light
+localnav with its blue Get-started pill (no ribbon), the light hero with the
+28px/600 mark above the 72px/700 statement and its marked 28px/600 subhead,
+the compact blue pill, the "Find your fit." plan-chips band (five measured
+storage plans from S$1.48 to S$84.98), the "New" promo panel, four mosaic
+feature bands (the reference's photo/video tiles are D1 imagery — the
+bold-lead text carries the tile, with the generated-email lines and the
+Messages chat bubbles as the measured text art), the six-column plan table
+in a horizontal scroll row (the reference's own scroll gallery, focusable per
+the accessibility rule), the 6-row FAQ and the closing Family-Sharing/Privacy
+tile pair on original-art gradients, with 7 footnotes. All carry their
 measured footnotes with real superscript markers, and the marquee state machine
 lives in one shared component (the session-18 extraction) used by the
-entertainment hub and all six service pages.
+entertainment hub and the rail-carrying service pages.
 
 The nav-main marketing pages are the reference's `/sg/{x}/` family (session-13: `#/mac`,
 `#/ipad`, `#/iphone`, `#/watch`, `#/vision`, `#/home` each render their measured chapternav

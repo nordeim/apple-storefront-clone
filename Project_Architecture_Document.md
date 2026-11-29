@@ -1,12 +1,60 @@
-# apple-storefront-clone — Master Project Architecture Document (PAD) v2.9
+# apple-storefront-clone — Master Project Architecture Document (PAD) v2.10
 
 **Classification:** Internal Engineering Reference
 **Status:** DEFINITIVE, PRODUCTION-LOCKED BLUEPRINT
 **Companion Document:** `README.md` (quick start), `AGENTS.md` (agent traps), `CLAUDE.md` (conventions), `docs/reference-investigation.md` (parity dossier)
-**Last Updated:** 2026-11-29 (session 19)
+**Last Updated:** 2026-11-29 (session 21)
 **Audience:** Senior Engineers, Tech Leads, DevOps, and Onboarding Engineers
 **Rule:** Every architectural decision in this document traces to a specific rationale.
 Nothing is here "because it's popular."
+
+#### Revision Block — v2.10 (the session-21 cycle — the S21-1 Music data debt + the D25 iCloud+ page)
+
+- `[FIX]` **The session-21 audit (0C/0H/11M/9L/4I) — the heaviest data-integrity
+  load in the cycle history: the D24 Music model was written with
+  uncaptured/approximated data on 8 of 13 footnotes and four bands**. Every
+  Medium re-verified LIVE before fixing (fresh as_loc=SG captures under
+  `.scratch/s21/`; the live pass also surfaced four further deviations in the
+  same bands — the trial-tile typography ladder, the missing Compare-plans
+  link, the FAQ answer colour and the mobile dark devices head — all fixed
+  with their seams open): the measured Shazam App Store id, the eight
+  footnote texts + the two song-credit lines (the new `credits` field), the
+  three-sentence working-with intro, the 10-name devices band with its store
+  links under CarPlay/Android/PC (the new `ServiceDevice.link`), the FAQ
+  second/third paragraphs + four answer links, the per-block light/dark
+  alternation (the theme field + the D1 light tile with the documented WCAG
+  deviation on the light copy), the 17px/600 trial-tile heads + the 28px/600
+  lead/copy ladder + the near-white capsule pills + the Compare-plans
+  scroll-to-plans link, the ac-localnav-dark band (the theme field + the
+  600-weight pill), the 70px/600 dark devices/FAQ heads, the 34px rings
+  figure, the capture script's four broken hover selectors (the never-shipped
+  S20-1 I-3 claim — evidence-integrity debt), and the nine Lows + three Infos.
+- `[FEAT]` **The D25 page — iCloud+, the seventh and final services chip**: the
+  NEW `plans` kind (the "Find your fit." band: the 56px/700 head + the marked
+  intro + the five measured chips S$1.48–S$84.98), the NEW `mosaic` kind (four
+  feature bands — the reference's photo/video tiles are D1 imagery, the
+  bold-lead text carries the tile with the generated-email lines and the
+  Messages chat bubbles as the measured text art — plus the closing
+  Family-Sharing/Privacy pair on original-art gradients), the promo panel
+  variant (the "New" band), the hero's markScale "large" + subhead + compact
+  blue pill, the six-column plan table in the horizontal scroll row (the
+  reference's own scroll gallery, focusable per the D14 rule, with the
+  bullets as footnote-parts arrays), the localnav blue pill, and the 16-site
+  de-seed sweep — sitemap +1 service −1 info = 612 idempotent (info 562).
+  The seven-chip family is complete.
+- `[FIG]` Gates this cycle: lint 0 errors (3 accepted warnings) · typecheck ×2
+  clean · unit **20 files / 313 tests** (+17: the 8 S21-1 model pins + the 9
+  D25 pins + the de-seed flips) · build **726.09 kB / 184.80 kB gzip** (CSS
+  85,021 bytes / 1,181 rules, all inside `@layer components`) · e2e
+  **113/113** (83 pins + 30 axe scans) · smoke **120/120**, zero console
+  errors — the FAIL count is now checked explicitly, not just the PASS count
+  (the fix tree shipped with two latent smoke FAILs the count-only check
+  missed; both caught at the feat-tree gate and fixed). 68 screenshots
+  (shots 56/60/62 re-captured + 64-68: the iCloud hero, the plans band, a
+  mosaic band, the scroll row, the mobile hero). F-2 (the store/category
+  rails' service-editorial card routing sweep) and F-3 (the per-service
+  localnav sweep for TV/Books/Arcade/Podcasts) remain the measured
+  next-cycle candidates.
 
 #### Revision Block — v2.9 (the session-20 cycle — the S20-1 fidelity debt + the D24 Music page)
 
@@ -1237,7 +1285,7 @@ credentials.
 
 | Category | Files | Tests | Location | Framework |
 |---|---|---|---|---|
-| Unit (seam) | 18 | 268 | `src/lib/*.test.ts` | Vitest 4 + jsdom |
+| Unit (seam) | 18 | 300 | `src/lib/*.test.ts` | Vitest 4 + jsdom |
 | Unit (component) | 2 | 8 | `src/components/{ErrorBoundary,ServiceSections}.test.tsx` | Vitest 4 + jsdom (React `act`) |
 | E2E — desktop | 1 | 9 | `tests/e2e/home.spec.ts` | Playwright (1440×900) |
 | E2E — mobile nav | 1 | 11 | `tests/e2e/mobile-navigation.spec.ts` | Playwright (iPhone 13 viewport, touch) |
@@ -1245,9 +1293,9 @@ credentials.
 | E2E — marketing | 1 | 9 | `tests/e2e/marketing.spec.ts` | Playwright (1440×900) |
 | E2E — goto | 1 | 9 | `tests/e2e/goto.spec.ts` | Playwright (1440×900 + 390×844) |
 | E2E — entertainment | 1 | 6 | `tests/e2e/entertainment.spec.ts` | Playwright (1440×900; the services family pins + the marquee state machine) |
-| E2E — service pages | 1 | 16 | `tests/e2e/service-pages.spec.ts` | Playwright (1440×900; the per-service family pins + the rail state machine, sessions 17–19 blocks) |
-| E2E — a11y scans | 1 | 28 | `tests/e2e/a11y.spec.ts` | Playwright + @axe-core/playwright (WCAG 2 A+AA) |
-| File:// smoke battery | 1 | 98 assertions | `tests/e2e/smoke.mjs` | Playwright library |
+| E2E — service pages | 1 | 21 | `tests/e2e/service-pages.spec.ts` | Playwright (1440×900; the per-service family pins + the rail state machine, sessions 17–21 blocks) |
+| E2E — a11y scans | 1 | 30 | `tests/e2e/a11y.spec.ts` | Playwright + @axe-core/playwright (WCAG 2 A+AA) |
+| File:// smoke battery | 1 | 120 assertions | `tests/e2e/smoke.mjs` | Playwright library |
 
 ### 7.2 Test Patterns
 
@@ -1264,10 +1312,10 @@ credentials.
 
 - [ ] `npm run lint` exit 0
 - [ ] `npm run typecheck` && `npm run typecheck:tests` clean
-- [ ] `npm run test` — 20 files / 276 tests
+- [ ] `npm run test` — 20 files / 313 tests
 - [ ] `npm run build` — single-file `dist/index.html`
-- [ ] `npm run test:e2e` — 106 passed (78 pins + 28 axe scans)
-- [ ] `npm run test:smoke` — 98 assertions, zero console errors
+- [ ] `npm run test:e2e` — 113 passed (83 pins + 30 axe scans)
+- [ ] `npm run test:smoke` — 120 assertions, zero FAIL lines, zero console errors
 - [ ] Docs touched in the same commit; counts in lockstep
 
 ---
@@ -1277,8 +1325,8 @@ credentials.
 ### 8.1 Production Build
 
 `npm run build` → `vite build` with `react()`, `@tailwindcss/vite`, and
-`viteSingleFile()` → **one artifact: `dist/index.html`** (measured 673.12 kB /
-171.89 kB gzip this cycle; CSS 73,782 bytes / 1,030 rules). No server bundle, no image
+`viteSingleFile()` → **one artifact: `dist/index.html`** (measured 726.09 kB /
+184.80 kB gzip this cycle; CSS 85,021 bytes / 1,181 rules). No server bundle, no image
 pipeline, no external requests.
 
 ### 8.2 Environment Variables
