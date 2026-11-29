@@ -1245,7 +1245,7 @@ const HOME_PAGE: MarketingPage = {
         { label: "Apple TV app", href: "#/info/apple-tv-app" },
         { label: "Apple TV", href: routeHref.service("apple-tv") },
         { label: "Home app", href: "#/info/home-app" },
-        { label: "Apple Music", href: "#/info/apple-music" },
+        { label: "Apple Music", href: routeHref.service("apple-music") },
         { label: "AirPlay", href: "#/info/airplay" },
       ],
     }
@@ -1271,7 +1271,6 @@ export const MARKETING_INFO_LABELS: readonly { label: string; href: string }[] =
   { label: "Apple at Work", href: "#/info/apple-at-work" },
   { label: "Apple Creator Studio", href: "#/info/apple-creator-studio" },
   { label: "Apple Intelligence and Siri", href: "#/info/apple-intelligence-and-siri" },
-  { label: "Apple Music", href: "#/info/apple-music" },
   { label: "Apple Pencil", href: "#/info/apple-pencil" },
   { label: "Apple TV app", href: "#/info/apple-tv-app" },
   // "Apple TV" itself left this directory in session-17 D21: it is a

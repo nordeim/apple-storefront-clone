@@ -324,3 +324,23 @@ agent-browser screenshot "$OUT/58-desktop-apple-fitness-activities.png" >/dev/nu
 echo "captured 58-desktop-apple-fitness-activities"
 # 59 — the mobile Fitness hero (the ink canvas + green pill at 390px)
 capture_mobile "59-mobile-apple-fitness-hero" "/#/apple-fitness"
+# 60 — the D24 Apple Music hero (the black canvas + 88px statement + light pill)
+capture_desktop "60-desktop-apple-music-hero" "/#/apple-music"
+# 61 — the Music plan table (the three measured columns + their footnote-marked pills)
+agent-browser open "$BASE/#/apple-music" >/dev/null 2>&1
+agent-browser set viewport 1440 900 >/dev/null 2>&1
+sleep 2
+agent-browser eval "document.querySelector('.service-plantable').scrollIntoView({ block: 'center' }); 'ok'" >/dev/null 2>&1
+sleep 1
+agent-browser screenshot "$OUT/61-desktop-apple-music-plan-table.png" >/dev/null 2>&1
+echo "captured 61-desktop-apple-music-plan-table"
+# 62 — the Music six-block band (the Listening Experience block)
+agent-browser open "$BASE/#/apple-music" >/dev/null 2>&1
+agent-browser set viewport 1440 900 >/dev/null 2>&1
+sleep 2
+agent-browser eval "document.querySelector('.service-block').scrollIntoView({ block: 'center' }); 'ok'" >/dev/null 2>&1
+sleep 1
+agent-browser screenshot "$OUT/62-desktop-apple-music-blocks.png" >/dev/null 2>&1
+echo "captured 62-desktop-apple-music-blocks"
+# 63 — the mobile Music hero (the localnav + dark canvas at 390px)
+capture_mobile "63-mobile-apple-music-hero" "/#/apple-music"

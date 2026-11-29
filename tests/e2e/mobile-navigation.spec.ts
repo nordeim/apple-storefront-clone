@@ -155,6 +155,7 @@ test.describe("mobile navigation (390×844, touch)", () => {
       "#/apple-arcade",
       "#/apple-podcasts",
       "#/apple-fitness",
+      "#/apple-music",
     ]) {
       await page.goto(r);
       await page.waitForTimeout(200);

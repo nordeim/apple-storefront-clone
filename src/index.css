@@ -911,6 +911,71 @@ body {
 .service-footnote { font: 400 12px/1.5 var(--font-text); color: #6e6e73; }
 .service-footnote + .service-footnote { margin-top: 10px; }
 .service-fn { font-size: 0.66em; }
+
+/* D24 Apple Music: the dark families — the reference's rgb(17,17,17) section
+   canvas over the black body, the near-white brand pills (rgb(245,245,247))
+   with their footnote markers INSIDE the anchors, the 88px/600 hero statement
+   (the xl scale), the six text blocks (the reference's video panels + the
+   59-tile album parallax are D1 imagery — the text blocks carry the band)
+   and the NEW plan-table family (the "Choose the plan" three-column table). */
+.service-pricing-dark { background: rgb(17, 17, 17); }
+.service-pricing-band-head { margin: 0 0 40px; font: 600 clamp(28px, 3.33vw, 48px)/1.08 var(--font-display); letter-spacing: -0.013em; color: #f5f5f7; text-align: center; }
+.service-pricing-dark .service-pricing-head { color: #f5f5f7; }
+.service-pricing-dark .service-pricing-copy { color: #a1a1a6; }
+.service-pill-light { display: inline-block; padding: 17px 30px; border-radius: 980px; background: #f5f5f7; color: #000; font: 600 17px/1.2 var(--font-text); text-decoration: none; }
+.service-pill-light:hover { background: #fff; }
+.service-hero-xl .service-hero-statement { font: 600 clamp(40px, 6.12vw, 88px)/1.02 var(--font-display); letter-spacing: -0.016em; }
+.service-hero-xl .service-hero-intro { font-weight: 600; }
+.service-ln-pill-neutral { background: #f5f5f7; color: #000; }
+.service-ln-pill-neutral:hover { background: #fff; }
+
+.service-page-dark { background: #000; color: #f5f5f7; }
+.service-page-dark .service-footnotes { background: #000; }
+.service-page-dark .service-footnote { color: #a1a1a6; }
+.service-blocks { padding: 88px 0; }
+.service-block + .service-block { margin-top: 88px; }
+.service-block-eyebrow { margin: 0 0 10px; font: 600 32px/1.1 var(--font-display); letter-spacing: -0.012em; color: #6e6e73; }
+.service-block-statement { margin: 0 0 22px; font: 600 clamp(36px, 4.86vw, 70px)/1.04 var(--font-display); letter-spacing: -0.015em; color: #f5f5f7; }
+.service-block-copy { max-width: 780px; margin: 0; font: 400 21px/1.45 var(--font-text); color: #a1a1a6; }
+.service-block-link { margin-right: 28px; font: 600 21px/1.4 var(--font-text); color: #2997ff; text-decoration: none; }
+.service-block-link:hover { text-decoration: underline; }
+.service-plantable { background: rgb(17, 17, 17); padding: 88px 0 96px; }
+.service-plantable-head { margin: 0 0 12px; font: 600 clamp(28px, 3.9vw, 56px)/1.05 var(--font-display); letter-spacing: -0.014em; color: #f5f5f7; text-align: center; }
+.service-plantable-lead { margin: 0 0 48px; font: 600 28px/1.2 var(--font-display); letter-spacing: -0.01em; color: #a1a1a6; text-align: center; }
+.service-plan-column { padding: 40px 28px; border-radius: 30px; background: rgba(245, 245, 247, 0.04); }
+.service-plan-name { margin: 0 0 10px; font: 600 28px/1.1 var(--font-display); letter-spacing: -0.01em; color: #f5f5f7; }
+.service-plan-price { margin: 0 0 20px; font: 400 28px/1.15 var(--font-text); color: #a1a1a6; }
+.service-plan-bullets { margin: 0 0 28px; padding: 0; list-style: none; }
+.service-plan-bullets li { margin: 10px 0; padding-left: 20px; font: 400 17px/1.45 var(--font-text); color: #f5f5f7; background: none; }
+.service-plan-bullets li::before { content: "\2713"; float: left; margin-left: -20px; color: #f5f5f7; }
+.service-plan-pill { display: inline-block; padding: 11px 21px; border-radius: 980px; background: #f5f5f7; color: #000; font: 400 17px/1.2 var(--font-text); text-decoration: none; }
+.service-plan-pill:hover { background: #fff; }
+.service-devices-dark { background: rgb(17, 17, 17); }
+.service-devices-dark .service-devices-head { color: #f5f5f7; }
+.service-devices-dark .service-device-name { color: #f5f5f7; }
+.service-devices-dark .service-device-links-head { color: #f5f5f7; }
+.service-devices-dark .service-device-link a { color: #2997ff; }
+.service-faq-dark { background: rgb(17, 17, 17); }
+.service-faq-dark .service-faq-head { color: #f5f5f7; }
+.service-faq-dark .service-faq-row { color: #f5f5f7; }
+.service-faq-dark .service-faq-panel { color: #a1a1a6; }
+.service-faq-dark .service-faq-link { color: #2997ff; }
+.service-partners-dark { background: #000; }
+.service-partners-dark .service-partners-head { color: #f5f5f7; }
+.service-partners-dark .service-partners-intro { color: #a1a1a6; }
+.service-partners-dark .service-partner a { color: #2997ff; }
+@media (max-width: 734px) {
+  .service-blocks { padding: 64px 0; }
+  .service-block + .service-block { margin-top: 64px; }
+  .service-block-copy { font-size: 17px; }
+  .service-block-link { font-size: 17px; margin-right: 20px; }
+  .service-plantable { padding: 64px 0 72px; }
+  .service-plantable-lead { font-size: 21px; }
+  .service-plan-column { padding: 32px 22px; }
+  .service-plan-price { font-size: 21px; }
+  .service-plan-bullets li { font-size: 15px; }
+}
+
 @media (max-width: 734px) {
   .service-hero { padding: 47px 0 53px; }
   .service-hero-statement { margin-top: 14px; }

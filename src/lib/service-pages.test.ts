@@ -22,8 +22,8 @@ const sections = (page: ServicePageData, kind: ServiceSection["kind"]) =>
   page.sections.filter((s) => s.kind === kind);
 
 describe("SERVICE_PAGES (the reference's measured per-service pages, session-17 D21)", () => {
-  it("models the page ids the services chapternav routes to", () => {
-    expect(Object.keys(SERVICE_PAGES)).toEqual(["apple-tv", "apple-books", "apple-arcade", "apple-podcasts", "apple-fitness"]);
+  it("models the six page ids the services chapternav routes to", () => {
+    expect(Object.keys(SERVICE_PAGES)).toEqual(["apple-tv", "apple-books", "apple-arcade", "apple-podcasts", "apple-fitness", "apple-music"]);
     expect(SERVICE_PAGES["apple-tv"]?.title).toBe("Apple TV");
     expect(SERVICE_PAGES["apple-books"]?.title).toBe("Apple Books");
   });
@@ -318,7 +318,7 @@ describe("SERVICE_PAGES (the reference's measured per-service pages, session-17 
   });
 
   it("keys the pages on the ids the router factory mints (looped)", () => {
-    expect(Object.keys(SERVICE_PAGES)).toEqual(["apple-tv", "apple-books", "apple-arcade", "apple-podcasts", "apple-fitness"]);
+    expect(Object.keys(SERVICE_PAGES)).toEqual(["apple-tv", "apple-books", "apple-arcade", "apple-podcasts", "apple-fitness", "apple-music"]);
     // looped from the router's own set — the I-3/I-6 class of guard: a new
     // id without both the model and the router wiring fails here
     for (const id of SERVICE_PAGE_IDS) {
@@ -375,8 +375,8 @@ describe("SERVICE_PAGES text fidelity (the S16 guard tier)", () => {
 });
 
 describe("SERVICE_PAGES (the session-18 D22 pair — Apple Arcade + Apple Podcasts)", () => {
-  it("models the five page ids the services chapternav routes to", () => {
-    expect(Object.keys(SERVICE_PAGES)).toEqual(["apple-tv", "apple-books", "apple-arcade", "apple-podcasts", "apple-fitness"]);
+  it("models the six page ids the services chapternav routes to", () => {
+    expect(Object.keys(SERVICE_PAGES)).toEqual(["apple-tv", "apple-books", "apple-arcade", "apple-podcasts", "apple-fitness", "apple-music"]);
     expect(SERVICE_PAGES["apple-arcade"]?.title).toBe("Apple Arcade");
     expect(SERVICE_PAGES["apple-podcasts"]?.title).toBe("Apple Podcasts");
   });
@@ -708,9 +708,9 @@ describe("SERVICE_PAGES D22 fidelity restoration (session-19 S19-1 — the audit
 });
 
 describe("SERVICE_PAGES (the session-19 D23 page — Apple Fitness+)", () => {
-  it("models the five page ids the services chapternav routes to", () => {
+  it("models the six page ids the services chapternav routes to", () => {
     expect(Object.keys(SERVICE_PAGES)).toEqual([
-      "apple-tv", "apple-books", "apple-arcade", "apple-podcasts", "apple-fitness",
+      "apple-tv", "apple-books", "apple-arcade", "apple-podcasts", "apple-fitness", "apple-music",
     ]);
     expect(SERVICE_PAGES["apple-fitness"]?.title).toBe("Apple Fitness+");
   });
@@ -857,7 +857,7 @@ describe("SERVICE_PAGES (the session-19 D23 page — Apple Fitness+)", () => {
     expect(closing.heading).toBe("Access over 100 million songs. Save and download Fitness+ playlists.");
     expect(closing.footnote).toBe("4");
     expect(closing.cta).toEqual({ label: "Try Apple Music free", href: "https://music.apple.com/sg/subscribe" });
-    expect(closing.link).toEqual({ label: "Learn more", href: "#/info/apple-music" });
+    expect(closing.link).toEqual({ label: "Learn more", href: "#/apple-music" });
   });
 
   it("models the five Fitness footnotes (the *, 1-4 marker set)", () => {
@@ -955,5 +955,143 @@ describe("SERVICE_PAGES (the session-20 S20-1 fixes — the D23 fidelity debt)",
     if (!row) throw new Error("missing the schedule row");
     expect(row.a).not.toMatch(/ {2,}/);
     expect(row.a).toContain("popular activities. You can");
+  });
+});
+
+describe("SERVICE_PAGES (the session-20 D24 page — Apple Music)", () => {
+  it("models the six page ids the services chapternav routes to", () => {
+    expect(Object.keys(SERVICE_PAGES)).toEqual([
+      "apple-tv", "apple-books", "apple-arcade", "apple-podcasts", "apple-fitness", "apple-music",
+    ]);
+    expect(SERVICE_PAGES["apple-music"]?.title).toBe("Apple Music");
+  });
+
+  it("models the Music localnav: the wordmark + the neutral nav pill (D24)", () => {
+    const mus = SERVICE_PAGES["apple-music"];
+    if (!mus) throw new Error("unreachable");
+    expect(mus.localnav).toEqual({
+      wordmark: "Apple Music",
+      cta: { label: "Try it free*", href: "https://music.apple.com/sg/home" },
+      pill: "neutral",
+    });
+  });
+
+  it("models the Music ribbon + the 88px dark hero with its intro parts (D24)", () => {
+    const mus = SERVICE_PAGES["apple-music"];
+    if (!mus) throw new Error("unreachable");
+    const promo = sections(mus, "promo")[0];
+    if (promo?.kind !== "promo") throw new Error("missing promo");
+    expect(promo.copy).toBe("Find live shows in your area with Concerts Near You.");
+    expect(promo.theme).toBeUndefined();
+    expect(promo.cta).toEqual({ label: "Learn more", href: "https://music.apple.com/sg/home" });
+    const hero = sections(mus, "hero")[0];
+    if (hero?.kind !== "hero") throw new Error("missing hero");
+    expect(hero.theme).toBe("dark");
+    expect(hero.statementScale).toBe("xl");
+    expect(hero.pill).toBe("light");
+    expect(hero.h1).toBe("Apple Music");
+    expect(hero.statement).toBe("All access. No ads. Sounds incredible.");
+    expect(hero.intro).toEqual([
+      "Immerse yourself in Spatial Audio with Dolby Atmos.",
+      { footnote: "1" },
+      " Get closer to the artists you love with exclusive interviews, live performances and tour updates near you. Enjoy it all with no distractions like podcasts and audiobooks. And of course, no ads. It\u2019s all about the music.",
+    ]);
+    expect(hero.ctas).toEqual([{ label: "Try it free*", href: "https://music.apple.com/sg/home" }]);
+  });
+
+  it("models the trial-offer tiles: four plans with their footnote-marked pills (D24)", () => {
+    const mus = SERVICE_PAGES["apple-music"];
+    if (!mus) throw new Error("unreachable");
+    const pricing = sections(mus, "pricing")[0];
+    if (pricing?.kind !== "pricing") throw new Error("missing pricing");
+    expect(pricing.heading).toBe("Start listening for free.");
+    expect(pricing.tiles).toHaveLength(4);
+    expect(pricing.tiles.map((t) => t.head)).toEqual(["New Subscriber", "Family Plan", "New Devices", "Student Plan"]);
+    expect(pricing.tiles[0]?.cta).toEqual({ label: "Try it free*", href: "https://music.apple.com/sg/home" });
+    expect(pricing.tiles[1]?.cta).toEqual({ label: "Try it free", footnote: "2", href: "https://music.apple.com/sg/subscribe" });
+    expect(pricing.tiles[2]?.cta).toEqual({ label: "Try it free", footnote: "3", href: "https://offers.applemusic.apple/en-sg/new-device-offer" });
+    expect(pricing.tiles[3]?.cta).toEqual({ label: "Try it free", footnote: "4", href: "https://music.apple.com/sg/student" });
+  });
+
+  it("models the six feature blocks with their statements + footnote-marked copy (D24)", () => {
+    const mus = SERVICE_PAGES["apple-music"];
+    if (!mus) throw new Error("unreachable");
+    const blocks = sections(mus, "blocks")[0];
+    if (blocks?.kind !== "blocks") throw new Error("missing blocks");
+    expect(blocks.items.map((i) => i.eyebrow)).toEqual([
+      "Listening Experience", "Music Discovery", "Exclusive Content",
+      "Apple Music Sing", "Shared Listening", "Shazam Music Discovery",
+    ]);
+    expect(blocks.items[0]?.statement).toBe("Music at its most immersive.");
+    expect(blocks.items[3]?.statement).toBe("It\u2019s not karaoke. It\u2019s way better.");
+    expect((blocks.items[0]?.copy ?? []).join("")).toContain("Spatial Audio with Dolby Atmos");
+    expect(blocks.items[0]?.copy).toContainEqual({ footnote: "5" });
+    expect(blocks.items[2]?.links).toEqual([
+      { label: "Listen to Apple Music Radio for free", footnote: "8", href: "https://music.apple.com/sg/radio" },
+    ]);
+    expect(blocks.items[5]?.links).toEqual([
+      { label: "Get the app", href: "https://apps.apple.com/sg/app/shazam-find-music-concerts/id255" },
+    ]);
+  });
+
+  it("models the devices band with its places-to-listen links head (D24)", () => {
+    const mus = SERVICE_PAGES["apple-music"];
+    if (!mus) throw new Error("unreachable");
+    const devices = sections(mus, "devices")[0];
+    if (devices?.kind !== "devices") throw new Error("missing devices");
+    expect(devices.heading).toBe("Listen to Apple Music on all your devices.");
+    expect(devices.devices.map((d) => d.name)).toEqual([
+      "iPhone", "iPad", "Apple Watch", "Mac", "Apple Vision Pro", "HomePod",
+    ]);
+    expect(devices.linksHead).toBe("Even more places to get Apple Music.");
+    expect(devices.links).toHaveLength(4);
+    expect(devices.links[0]).toEqual({ label: "Find compatible vehicles", href: "https://www.apple.com/sg/ios/carplay/available-models/" });
+  });
+
+  it("models the plan table: the lead + the three measured columns (D24)", () => {
+    const mus = SERVICE_PAGES["apple-music"];
+    if (!mus) throw new Error("unreachable");
+    const table = sections(mus, "plantable")[0];
+    if (table?.kind !== "plantable") throw new Error("missing plantable");
+    expect(table.heading).toBe("Choose the plan that\u2019s right for you.");
+    expect(table.lead).toBe("No commitment. Cancel at any time.");
+    expect(table.columns.map((c) => c.name)).toEqual(["Individual", "Family", "Student"]);
+    expect(table.columns[0]?.price).toBe("S$11.98/month, first month free for new subscribers.");
+    expect(table.columns[1]?.price).toBe("S$20.98/month, one month free for new subscribers.");
+    expect(table.columns[2]?.price).toBe("Extra savings at just S$6.48/month, first month free for new subscribers.");
+    expect(table.columns[0]?.bullets.slice(0, 2)).toEqual([
+      "Over 100 million songs, ad\u2011free and available to download for offline listening",
+      "Spatial Audio and lossless audio quality",
+    ]);
+    expect(table.columns[0]?.cta).toEqual({ label: "Try it free*", href: "https://music.apple.com/sg/subscribe" });
+    expect(table.columns[1]?.cta).toEqual({ label: "Try it free", footnote: "2", href: "https://music.apple.com/sg/subscribe" });
+    expect(table.columns[2]?.cta).toEqual({ label: "Try it free", footnote: "4", href: "https://music.apple.com/sg/student" });
+  });
+
+  it("models the 10-row FAQ with its answer links (D24)", () => {
+    const mus = SERVICE_PAGES["apple-music"];
+    if (!mus) throw new Error("unreachable");
+    const faq = sections(mus, "faq")[0];
+    if (faq?.kind !== "faq") throw new Error("missing faq");
+    expect(faq.rows).toHaveLength(10);
+    expect(faq.rows[0]?.q).toBe("What is Apple Music? Is it the same as iTunes?");
+    expect(faq.rows[8]?.q).toBe("Are there advertisements?");
+    expect(faq.rows[8]?.a).toBe("Apple Music has zero ads.");
+  });
+
+  it("models the working-with closing + the 13 footnotes (D24)", () => {
+    const mus = SERVICE_PAGES["apple-music"];
+    if (!mus) throw new Error("unreachable");
+    const working = sections(mus, "partners")[0];
+    if (working?.kind !== "partners") throw new Error("missing partners");
+    expect(working.heading).toBe("Working with Apple Music.");
+    expect(working.intro).toContain("Apple Music supports artists with tools to create");
+    expect(working.partners.map((l) => l.label)).toEqual([
+      "Apple Music for Artists",
+      "Apple Performance Partners Programme",
+    ]);
+    expect(mus.footnotes).toHaveLength(13);
+    expect(mus.footnotes.map((f) => f.marker)).toEqual(["*", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"]);
+    expect(mus.footnotes.find((f) => f.marker === "5")?.text).toContain("AutoMix requires a compatible Apple device");
   });
 });

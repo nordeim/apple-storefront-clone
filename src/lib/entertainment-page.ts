@@ -46,6 +46,7 @@ const info = (label: string): { label: string; href: string } => ({
  * of the id set). */
 const SERVICE_CHIPS: Readonly<Record<string, ServicePageId>> = {
   "Apple TV": "apple-tv",
+  "Apple Music": "apple-music",
   "Apple Books": "apple-books",
   "Apple Arcade": "apple-arcade",
   "Apple Podcasts": "apple-podcasts",
@@ -172,7 +173,7 @@ export const ENTERTAINMENT_PAGE: EntertainmentPageData = {
     subheadFootnote: "1",
     subheadAfter: " Zero ads.",
     primaryCta: { label: "Try it free", footnote: "2", href: "https://music.apple.com/sg/" },
-    learnCta: { label: "Learn more", href: info("Apple Music").href },
+    learnCta: { label: "Learn more", href: routeHref.service("apple-music") },
     cardCta: "Listen now",
     cards: [
       { title: "Best Songs of 2026", subtitle: "Apple Music", art: "#a5b8c3", href: "https://music.apple.com/sg/playlist/best-songs-of-2026/pl.d398088b5b114e038297c05d152ba1e4" },

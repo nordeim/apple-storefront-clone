@@ -71,7 +71,7 @@ export const AIRPODS_CHAPTERNAV: readonly AirPodsChapterLink[] = [
   { label: "AirPods Max", href: info("AirPods Max 2") },
   { label: "Compare", href: info("Compare AirPods") },
   { label: "Accessories", href: routeHref.store("accessories") },
-  { label: "Apple Music", href: info("Apple Music") },
+  { label: "Apple Music", href: routeHref.service("apple-music") },
 ];
 
 export const AIRPODS_HEROES: readonly AirPodsHero[] = [
@@ -180,7 +180,7 @@ export const AIRPODS_CONSIDER: { headline: string; features: readonly AirPodsFea
 export const AIRPODS_MUSIC: { label: string; desc: string; href: string } = {
   label: "Apple Music",
   desc: "Get three months of Apple Music free with your AirPods.",
-  href: info("Apple Music"),
+  href: routeHref.service("apple-music"),
 };
 
 /** Every info-routed label on the page — feeds the INFO_TITLES derivation so
@@ -196,7 +196,6 @@ const INFO_LABELS: readonly string[] = [
   "AirPods 5",
   "AirPods Max 2",
   "Compare AirPods",
-  "Apple Music",
   // the heroes' info-routed CTAs (the Pro 3 hero routes to the product)
   "Shop AirPods 5",
   "Shop AirPods Max 2",

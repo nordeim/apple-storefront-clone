@@ -84,6 +84,7 @@ const ServicePromo = memo(function ServicePromo({ section }: { section: Extract<
 const ServiceHero = memo(function ServiceHero({ section }: { section: Extract<ServiceSection, { kind: "hero" }> }) {
   const light = section.theme === "light";
   const ink = section.theme === "ink";
+  const xl = section.statementScale === "xl";
   const pillClass =
     section.pill === "blue"
       ? "service-pill-blue"
@@ -93,9 +94,11 @@ const ServiceHero = memo(function ServiceHero({ section }: { section: Extract<Se
           ? "service-pill-purple"
           : section.pill === "green"
             ? "service-pill-green"
-            : "service-pill";
+            : section.pill === "light"
+              ? "service-pill-light"
+              : "service-pill";
   return (
-    <section className={`service-hero${light ? " service-hero-blue" : ""}${ink ? " service-hero-ink" : ""}`}>
+    <section className={`service-hero${light ? " service-hero-blue" : ""}${ink ? " service-hero-ink" : ""}${xl ? " service-hero-xl" : ""}`}>
       <PageShell>
         <h1 className="service-hero-mark">{section.h1}</h1>
         <h2 className="service-hero-statement">{section.statement}</h2>
@@ -334,8 +337,9 @@ const ServiceStandaloneRails = memo(function ServiceStandaloneRails({ rails }: {
  * 17px grey copy, the small green mini-pill). */
 const ServicePricing = memo(function ServicePricing({ section }: { section: Extract<ServiceSection, { kind: "pricing" }> }) {
   return (
-    <section className="service-pricing">
+    <section className={`service-pricing${section.theme === "dark" ? " service-pricing-dark" : ""}`}>
       <PageShell narrow>
+        {section.heading ? <h2 className="service-pricing-band-head">{section.heading}</h2> : null}
         {section.statements ? (
           <div className="service-pricing-statements">
             {section.statements.map((statement: readonly ServiceTextPart[], i: number) => (
@@ -355,6 +359,73 @@ const ServicePricing = memo(function ServicePricing({ section }: { section: Extr
               <p className="m-0">
                 <a href={tile.cta.href} className="service-pricing-pill">
                   {tile.cta.label}
+                  {tile.cta.footnote ? <Footnote marker={tile.cta.footnote} /> : null}
+                </a>
+              </p>
+            </div>
+          ))}
+        </div>
+      </PageShell>
+    </section>
+  );
+});
+
+/** The six-block feature band (Music's cards family, D24): the eyebrow +
+ * statement pairs with the footnote-marked copy + the measured inline
+ * links (the reference's video panels + the 59-tile album parallax are
+ * D1 imagery — the text blocks carry the band). */
+const ServiceBlocks = memo(function ServiceBlocks({ section }: { section: Extract<ServiceSection, { kind: "blocks" }> }) {
+  const dark = section.theme === "dark";
+  return (
+    <section className={`service-blocks${dark ? " service-blocks-dark" : ""}`}>
+      <PageShell>
+        {section.items.map((item) => (
+          <div key={item.eyebrow} className="service-block">
+            <h3 className="service-block-eyebrow">{item.eyebrow}</h3>
+            <h4 className="service-block-statement">{item.statement}</h4>
+            <p className="service-block-copy">
+              <TextParts parts={item.copy} />
+            </p>
+            {item.links.length > 0 ? (
+              <p className="m-0">
+                {item.links.map((link) => (
+                  <a key={link.href} href={link.href} className="service-block-link">
+                    {link.label}
+                    {link.footnote ? <Footnote marker={link.footnote} /> : null}
+                  </a>
+                ))}
+              </p>
+            ) : null}
+          </div>
+        ))}
+      </PageShell>
+    </section>
+  );
+});
+
+/** The plan table (Music's "Choose the plan" family, D24): the 56px/600 head
+ * + the lead statement + the three measured columns (name, price, feature
+ * bullets, the footnote-marked trial pill). */
+const ServicePlanTable = memo(function ServicePlanTable({ section }: { section: Extract<ServiceSection, { kind: "plantable" }> }) {
+  return (
+    <section className="service-plantable">
+      <PageShell>
+        <h2 className="service-plantable-head">{section.heading}</h2>
+        <p className="service-plantable-lead">{section.lead}</p>
+        <div className="grid gap-6 tablet:grid-cols-3">
+          {section.columns.map((col) => (
+            <div key={col.name} className="service-plan-column">
+              <h3 className="service-plan-name">{col.name}</h3>
+              <p className="service-plan-price">{col.price}</p>
+              <ul className="service-plan-bullets">
+                {col.bullets.map((bullet) => (
+                  <li key={bullet}>{bullet}</li>
+                ))}
+              </ul>
+              <p className="m-0">
+                <a href={col.cta.href} className="service-plan-pill">
+                  {col.cta.label}
+                  {col.cta.footnote ? <Footnote marker={col.cta.footnote} /> : null}
                 </a>
               </p>
             </div>
@@ -368,7 +439,7 @@ const ServicePricing = memo(function ServicePricing({ section }: { section: Extr
 /** The device grid: heading + intro + the cells (divider + note aware). */
 const ServiceDevices = memo(function ServiceDevices({ section }: { section: Extract<ServiceSection, { kind: "devices" }> }) {
   return (
-    <section className="service-devices">
+    <section className={`service-devices${section.theme === "dark" ? " service-devices-dark" : ""}`}>
       <PageShell>
         <h2 className="service-devices-head">{section.heading}</h2>
         {section.intro ? <p className="service-devices-intro">{section.intro}</p> : null}
@@ -446,7 +517,7 @@ const ServiceFeatures = memo(function ServiceFeatures({ section }: { section: Ex
 const ServiceFaq = memo(function ServiceFaq({ section }: { section: Extract<ServiceSection, { kind: "faq" }> }) {
   const [open, setOpen] = useState<string | null>(null);
   return (
-    <section className="service-faq">
+    <section className={`service-faq${section.theme === "dark" ? " service-faq-dark" : ""}`}>
       <PageShell>
         <h2 className="service-faq-head">{section.heading}</h2>
         <ul role="list" className="m-0 list-none p-0">
@@ -526,7 +597,7 @@ const ServiceCrossSell = memo(function ServiceCrossSell({ section }: { section: 
 /** The Books partners band. */
 const ServicePartners = memo(function ServicePartners({ section }: { section: Extract<ServiceSection, { kind: "partners" }> }) {
   return (
-    <section className="service-partners">
+    <section className={`service-partners${section.theme === "dark" ? " service-partners-dark" : ""}`}>
       <PageShell>
         <h2 className="service-partners-head">{section.heading}</h2>
         <p className="service-partners-intro">{section.intro}</p>
@@ -603,7 +674,7 @@ const ServiceLocalNav = memo(function ServiceLocalNav({ page, localnav }: { page
         <a className="service-localnav-title" href={routeHref.service(page.id)}>
           {localnav.wordmark}
         </a>
-        <a className={`service-localnav-cta${localnav.pill === "green" ? " service-ln-pill-green" : ""}`} href={localnav.cta.href}>
+        <a className={`service-localnav-cta${localnav.pill === "green" ? " service-ln-pill-green" : ""}${localnav.pill === "neutral" ? " service-ln-pill-neutral" : ""}`} href={localnav.cta.href}>
           {localnav.cta.label}
         </a>
       </div>
@@ -700,6 +771,10 @@ export const ServiceSections = memo(function ServiceSections({ page }: { page: S
             ) : null;
           case "pricing":
             return <ServicePricing key={`pricing-${i}`} section={section} />;
+          case "blocks":
+            return <ServiceBlocks key={`blocks-${i}`} section={section} />;
+          case "plantable":
+            return <ServicePlanTable key={`plantable-${i}`} section={section} />;
           case "devices":
             return <ServiceDevices key={`devices-${i}`} section={section} />;
           case "features":

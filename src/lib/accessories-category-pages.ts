@@ -394,7 +394,7 @@ const IPHONE_PAGE: AccessoriesCategoryPage = {
         { kind: "card", label: "Beats Pill – Wireless Bluetooth® Speaker – Champagne Gold", price: "S$189.00", href: "#/info/beats-pill-wireless-bluetooth-speaker-champagne-gold" },
         { kind: "card", label: "HomePod - Midnight", price: "S$499.00", href: "#/info/homepod-midnight" },
         { kind: "card", badge: "New", label: "Beats 360 Over‑Ear Headphones – Cloud with Cloud Performance Knit Cushions", price: "S$429.00", href: "#/info/beats-360-over-ear-headphones-cloud-with-cloud-performance-knit-cushions" },
-        { kind: "promo", headline: "Apple Music", ctaLabel: "Learn more", href: "#/info/apple-music" },
+        { kind: "promo", headline: "Apple Music", ctaLabel: "Learn more", href: routeHref.service("apple-music") },
       ] },
       { label: "For Creators", cards: [
         { kind: "card", label: "ShiftCam SnapStand Max Full Height Mobile Tripod", price: "S$119.00", href: "#/info/shiftcam-snapstand-max-full-height-mobile-tripod" },
@@ -490,7 +490,7 @@ const WATCH_PAGE: AccessoriesCategoryPage = {
         { kind: "card", badge: "Only at Apple", label: "Scosche WatchIt Keychain Apple Watch Magnetic Fast Charger - White", price: "S$49.00", href: "#/info/scosche-watchit-keychain-apple-watch-magnetic-fast-charger-white" },
         { kind: "card", badge: "New", label: "49mm Translucent Grey Ocean Band - Black Titanium Finish", price: "S$139.00", href: "#/info/49mm-translucent-grey-ocean-band-black-titanium-finish" },
         { kind: "card", badge: "New", label: "40mm Chalk Calm Nike Sport Loop", price: "S$69.00", href: "#/info/40mm-chalk-calm-nike-sport-loop" },
-        { kind: "promo", headline: "Apple Music", ctaLabel: "Learn more", href: "#/info/apple-music" },
+        { kind: "promo", headline: "Apple Music", ctaLabel: "Learn more", href: routeHref.service("apple-music") },
       ] },
       { label: "Classic Style", cards: [
         { kind: "card", badge: "New", label: "46mm Dark Bronze Milanese Loop - S/M", price: "S$139.00", href: "#/info/46mm-dark-bronze-milanese-loop-s-m" },
@@ -674,7 +674,7 @@ const AIRPODS_PAGE: AccessoriesCategoryPage = {
         { kind: "card", label: "Belkin AirPods Cleaning Kit", price: "S$19.95", href: "#/info/belkin-airpods-cleaning-kit" },
         { kind: "card", label: "AirPods Pro 3 Ear Tips - 2 sets (XXS)", price: "S$15.00", href: "#/info/airpods-pro-3-ear-tips-2-sets-xxs" },
         { kind: "card", label: "Tech21 EvoClear Case for AirPods Pro 3", price: "S$49.00", href: "#/info/tech21-evoclear-case-for-airpods-pro-3" },
-        { kind: "promo", headline: "Apple Music", ctaLabel: "Learn more", href: "#/info/apple-music" },
+        { kind: "promo", headline: "Apple Music", ctaLabel: "Learn more", href: routeHref.service("apple-music") },
         { kind: "promo", eyebrow: "Compare", headline: "Which AirPods 5 are right for you?", ctaLabel: "Learn more", href: "#/info/which-airpods-5-are-right-for-you" },
       ] },
       { label: "Stay Charged", cards: [
@@ -984,7 +984,6 @@ const INFO_LABELS: readonly string[] = [
   "Beats Flex – All-Day Wireless Earphones - Yuzu Yellow",
   "Beats Pill – Wireless Bluetooth® Speaker – Champagne Gold",
   "HomePod - Midnight",
-  "Apple Music",
   "ShiftCam SnapStand Max Full Height Mobile Tripod",
   "Lightning to USB 3 Camera Adapter",
   "ShiftCam SnapTravel Kit Pro 2 Compact 3‑in‑1 Setup",

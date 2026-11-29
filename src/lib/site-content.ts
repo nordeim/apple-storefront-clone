@@ -219,7 +219,7 @@ export function flyoutSections(link: NavLinkSpec): FlyoutSection[] {
             // session-17 D21: Apple TV is a per-service page now (the
             // reference's own /sg/apple-tv/ destination)
             { label: "Apple TV", href: routeHref.service("apple-tv") },
-            ...["Home app", "Apple Music", "AirPlay"].map(infoLink),
+            ...["Home app", "Apple Music", "AirPlay"].map((l) => (l === "Apple Music" ? { label: l, href: routeHref.service("apple-music") } : infoLink(l))),
           ],
         },
       ];
@@ -232,7 +232,7 @@ export function flyoutSections(link: NavLinkSpec): FlyoutSection[] {
             // session-17 D21: Apple TV + Apple Books are per-service pages now;
             // session-18 D22: Apple Arcade + Apple Podcasts join them
             { label: "Apple TV", href: routeHref.service("apple-tv") },
-            { label: "Apple Music", href: infoLink("Apple Music").href },
+            { label: "Apple Music", href: routeHref.service("apple-music") },
             { label: "Apple Arcade", href: routeHref.service("apple-arcade") },
             { label: "Apple Fitness+", href: routeHref.service("apple-fitness") },
             { label: "Apple Podcasts", href: routeHref.service("apple-podcasts") },
@@ -379,7 +379,7 @@ export function flyoutSections(link: NavLinkSpec): FlyoutSection[] {
               ].map((l) => (l === "Apple Fitness+" ? { label: l, href: routeHref.service("apple-fitness") } : infoLink(l)))
             : c === "vision"
               ? ["Apple Vision Pro Support", "AppleCare", "visionOS 27", "Apple Vision Pro for Enterprise"].map(infoLink)
-              : ["AirPods Support", "AppleCare", "Hearing Health", "Apple Music", "Apple Fitness+"].map((l) => (l === "Apple Fitness+" ? { label: l, href: routeHref.service("apple-fitness") } : infoLink(l)));
+              : ["AirPods Support", "AppleCare", "Hearing Health", "Apple Music", "Apple Fitness+"].map((l) => (l === "Apple Fitness+" ? { label: l, href: routeHref.service("apple-fitness") } : l === "Apple Music" ? { label: l, href: routeHref.service("apple-music") } : infoLink(l)));
   return [
     { heading: `Explore ${link.label}`, links: explore },
     { heading: `Shop ${link.label}`, links: shop },
@@ -433,7 +433,7 @@ export const FOOTER_GROUPS: readonly (readonly FooterSection[])[] = [
       // session-18 D22: Apple Arcade + Apple Podcasts join them
       links: [
         { label: "Apple TV", href: routeHref.service("apple-tv") },
-        { label: "Apple Music", href: info("Apple Music").href },
+        { label: "Apple Music", href: routeHref.service("apple-music") },
         { label: "Apple Arcade", href: routeHref.service("apple-arcade") },
         { label: "Apple Fitness+", href: routeHref.service("apple-fitness") },
         { label: "Apple Podcasts", href: routeHref.service("apple-podcasts") },

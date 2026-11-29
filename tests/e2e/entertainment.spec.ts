@@ -23,6 +23,7 @@ test.describe("entertainment (the /sg/services/ family)", () => {
     await expect(chips.nth(1)).toHaveAttribute("href", "#/apple-tv");
     await expect(chips.nth(3)).toHaveAttribute("href", "#/apple-arcade");
     await expect(chips.nth(4)).toHaveAttribute("href", "#/apple-fitness");
+    await expect(chips.nth(2)).toHaveAttribute("href", "#/apple-music");
     await expect(chips.nth(5)).toHaveAttribute("href", "#/apple-podcasts");
     await expect(chips.nth(6)).toHaveAttribute("href", "#/apple-books");
     await expect(chips.first()).toHaveAttribute("href", "#/info/icloud");

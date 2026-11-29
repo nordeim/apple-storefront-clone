@@ -33,7 +33,7 @@ describe("AIRPODS_* (the reference's measured /sg/airpods/ marketing page)", () 
     expect(AIRPODS_CHAPTERNAV[1]?.href).toBe("#/product/airpods-pro-3");
     expect(AIRPODS_CHAPTERNAV[3]?.href).toBe("#/info/compare-airpods");
     expect(AIRPODS_CHAPTERNAV[4]?.href).toBe("#/store/accessories");
-    expect(AIRPODS_CHAPTERNAV[5]?.href).toBe("#/info/apple-music");
+    expect(AIRPODS_CHAPTERNAV[5]?.href).toBe("#/apple-music");
   });
 
   it("models the three measured heroes with the reference's themes and CTAs", () => {
@@ -128,7 +128,7 @@ describe("AIRPODS_* (the reference's measured /sg/airpods/ marketing page)", () 
   it("models the measured Apple Music promo", () => {
     expect(AIRPODS_MUSIC.label).toBe("Apple Music");
     expect(AIRPODS_MUSIC.desc).toContain("Get three months of Apple Music free");
-    expect(AIRPODS_MUSIC.href).toBe("#/info/apple-music");
+    expect(AIRPODS_MUSIC.href).toBe("#/apple-music");
     expect(routeable(AIRPODS_MUSIC.href)).toBe(true);
   });
 
