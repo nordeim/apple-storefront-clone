@@ -897,10 +897,13 @@ const ServiceLocalNav = memo(function ServiceLocalNav({ page, localnav }: { page
   // the measured in-page anchor (Arcade's #section-tryitfree) adapted per the
   // compare-link pattern: a valid route href + an intercepted scroll to the
   // hero band (F-3) — the hash router owns the hash either way
-  const scrollToTarget = localnav.scrollTarget
+  // the captured const keeps its narrowing inside the closure (the s23 L-3
+  // cleanup — the `as string` cast bypassed narrowing for no gain)
+  const scrollTarget = localnav.scrollTarget;
+  const scrollToTarget = scrollTarget
     ? (e: React.MouseEvent<HTMLAnchorElement>) => {
         e.preventDefault();
-        document.getElementById(localnav.scrollTarget as string)?.scrollIntoView({ behavior: "smooth" });
+        document.getElementById(scrollTarget)?.scrollIntoView({ behavior: "smooth" });
       }
     : undefined;
   const pillClass =

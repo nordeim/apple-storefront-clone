@@ -296,9 +296,29 @@ describe("SERVICE_PAGES (the reference's measured per-service pages, session-17 
   });
 
   it("strips every campaign-tracking query from the measured external links", () => {
+    // L-4 (s23): the walk covers every URL-shaped string — https AND the
+    // scheme hrefs (ibooks://, podcasts://), which the startsWith("https://")
+    // filter let escape the tier.
+    const isUrlShaped = (t: string): boolean => /^[a-z][a-z0-9+.-]*:\/\//i.test(t);
     for (const page of Object.values(SERVICE_PAGES)) {
-      for (const href of collectText(page).filter((t) => t.startsWith("https://"))) {
-        expect(href, `${page.id}: ${href}`).not.toMatch(/[?&](itscg|itsct|cmp|emc|cid)=/);
+      for (const href of collectText(page).filter((t) => isUrlShaped(t))) {
+        expect(href, `${page.id}: ${href}`).not.toMatch(/[?&](itscg|itsct|cmp|emc|cid|ct|pt|srid|campaign_id)=/);
+      }
+    }
+  });
+
+  it("pairs every localnav scrollTarget with the page's hero section (the L-3 guard, s23)", () => {
+    // The renderer intercepts the scrollTarget click and scrolls the hero the
+    // page renders (id="service-hero" on every kind: "hero" section). A model
+    // whose scrollTarget has no hero to scroll to degrades to a silent dead
+    // link — this pin walks the pairing contract so a future data edit cannot
+    // break it silently.
+    for (const page of Object.values(SERVICE_PAGES)) {
+      if (page.localnav?.scrollTarget) {
+        expect(
+          page.sections.some((s) => s.kind === "hero"),
+          `${page.id}: scrollTarget ${page.localnav.scrollTarget} needs a hero section`,
+        ).toBe(true);
       }
     }
   });
