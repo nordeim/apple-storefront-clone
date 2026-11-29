@@ -44,7 +44,7 @@ describe("siteRoutes", () => {
     }
   });
 
-  it("enumerates the per-service pages and de-lists their old info routes (session-17 D21 + D22 + D23 + D24)", () => {
+  it("enumerates the per-service pages and de-lists their old info routes (session-17 D21 through D25)", () => {
     const routes = siteRoutes();
     const paths = routes.map((r) => r.path);
     // the service routes — looped from the router's own ID set (the I-6 fix:
@@ -65,6 +65,7 @@ describe("siteRoutes", () => {
     expect(paths).not.toContain("/info/apple-podcasts");
     expect(paths).not.toContain("/info/apple-fitness-plus");
     expect(paths).not.toContain("/info/apple-music");
+    expect(paths).not.toContain("/info/icloud");
   });
 
   it("enumerates the seven per-category accessories grids (session-12 D16)", () => {

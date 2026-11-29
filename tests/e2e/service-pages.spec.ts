@@ -704,5 +704,15 @@ test.describe("service pages (the session-21 D25 page — iCloud+)", () => {
     // the 6-row FAQ + the seven footnotes
     await expect(page.locator(".service-faq-row")).toHaveCount(6);
     await expect(page.locator(".service-footnote")).toHaveCount(7);
+    // the s22 M-2 head weight: the measured 56px/700 (the Music page's own
+    // head stays 600 — the per-page knob)
+    const plantableHead = page.locator(".service-plantable-head");
+    await expect(plantableHead).toHaveClass(/service-plantable-head-700/);
+    await expect(plantableHead).toHaveCSS("font-weight", "700");
+    // the s22 M-5 steps: the Arcade row opens to its measured three-step list
+    await page.locator(".service-faq-row", { hasText: "Apple Arcade" }).click();
+    await expect(page.locator("ul.service-faq-steps li")).toHaveCount(3);
+    await expect(page.locator("ul.service-faq-steps li").first()).toContainText("On your iPhone or iPad:");
   });
 });
+

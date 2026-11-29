@@ -266,7 +266,7 @@ describe("ServiceSections session-20 fixes (the S20-1 renderers)", () => {
         kind: "closing",
         heading: "All the storage you need.",
         footnote: "*",
-        cta: { label: "Learn more", href: "#/info/icloud" },
+        cta: { label: "Learn more", href: "#/icloud" },
       },
     ]);
     const container = render(<ServiceSections page={model} />);
@@ -295,3 +295,104 @@ describe("ServiceSections session-20 fixes (the S20-1 renderers)", () => {
     expect(cta.textContent).toBe("Follow us");
   });
 });
+
+describe("ServiceSections session-22 fixes (the s22 renderers)", () => {
+  it("renders the mosaic lead marker INSIDE the strong lead (M-3)", () => {
+    const model = page("icloud", [
+      hero(1),
+      {
+        kind: "mosaic",
+        heading: "Stay connected.",
+        tiles: [
+          {
+            wide: true,
+            lead: "Apple\u00a0Invites.",
+            leadFootnote: "6",
+            copy: ["Create unique invitations for your biggest moments."],
+          },
+        ],
+      },
+    ]);
+    const container = render(<ServiceSections page={model} />);
+    const copy = container.querySelector(".service-mosaic-copy");
+    if (!copy) throw new Error("mosaic copy missing");
+    const strong = copy.querySelector("strong");
+    if (!strong) throw new Error("lead strong missing");
+    // the marker rides inside the strong, right after the lead
+    expect(strong.textContent?.replace(/\u00a0/g, " ")).toBe("Apple Invites.6 ");
+    expect(strong.querySelector("sup")?.textContent).toBe("6");
+  });
+
+  it("renders the mosaic section intro with its Visit link (M-4)", () => {
+    const model = page("icloud", [
+      hero(1),
+      {
+        kind: "mosaic",
+        heading: "Your everyday essentials, available everywhere.",
+        intro: {
+          lead: "iCloud.com.",
+          copy: ["Easily view, manage, edit and share what you have stored in iCloud."],
+          link: { label: "Visit iCloud.com", href: "https://www.icloud.com" },
+        },
+        tiles: [{ lead: "Notes.", copy: ["Jot down a quick to-do list."] }],
+      },
+    ]);
+    const container = render(<ServiceSections page={model} />);
+    const intro = container.querySelector(".service-mosaic-intro");
+    if (!intro) throw new Error("intro missing");
+    expect(intro.querySelector(".service-mosaic-copy strong")?.textContent).toBe("iCloud.com. ");
+    const link = intro.querySelector("a.service-mosaic-intro-link");
+    expect(link?.textContent).toBe("Visit iCloud.com");
+    expect(link?.getAttribute("href")).toBe("https://www.icloud.com");
+  });
+
+  it("renders the FAQ answer's step list (M-5)", () => {
+    const model = page("icloud", [
+      hero(1),
+      {
+        kind: "faq",
+        heading: "Questions.",
+        rows: [
+          {
+            q: "What is Apple Arcade?",
+            a: "You can find Apple Arcade on the Arcade tab of the App Store.",
+            footnote: null,
+            ctas: [],
+            steps: ["On your Mac: Open the App Store or Games app."],
+          },
+        ],
+      },
+    ]);
+    const container = render(<ServiceSections page={model} />);
+    const button = container.querySelector("button.service-faq-row");
+    if (!button) throw new Error("faq row missing");
+    act(() => { button.dispatchEvent(new MouseEvent("click", { bubbles: true })); });
+    const steps = container.querySelectorAll("ul.service-faq-steps li");
+    expect(steps.length).toBe(1);
+    expect(steps[0]?.textContent).toBe("On your Mac: Open the App Store or Games app.");
+  });
+
+  it("renders the 700-weight plan-table head only when the model pins it (M-2)", () => {
+    const plantable = (headWeight?: 700): Extract<ServiceSection, { kind: "plantable" }> => ({
+      kind: "plantable",
+      ...(headWeight ? { headWeight } : {}),
+      heading: "Choose the plan.",
+      lead: "Share with your family.",
+      columns: [{ name: "Free", price: "Free", bullets: [["Back up your data"]] }],
+    });
+    const with700 = render(<ServiceSections page={model2([plantable(700)])} />);
+    const head = with700.querySelector(".service-plantable-head");
+    expect(head?.className).toContain("service-plantable-head-700");
+    const without = render(<ServiceSections page={model2([plantable()])} />);
+    const head2 = without.querySelector(".service-plantable-head");
+    expect(head2?.className).not.toContain("service-plantable-head-700");
+  });
+});
+
+const model2 = (sections: readonly ServiceSection[]): ServicePageData => ({
+  id: "apple-music",
+  title: "Apple Music",
+  sections,
+  footnotes: [],
+});
+

@@ -488,6 +488,21 @@ const ServiceMosaic = memo(function ServiceMosaic({ section }: { section: Extrac
     <section className={`service-mosaic${light ? " service-mosaic-light" : ""}`}>
       <PageShell>
         {section.heading ? <h2 className="service-mosaic-head">{section.heading}</h2> : null}
+        {section.intro ? (
+          // the reference's intro-copy div (b2 — the s22 M-4 restoration):
+          // the bold-lead paragraph + its Visit link above the tiles
+          <div className="service-mosaic-intro">
+            <p className="service-mosaic-copy">
+              <strong>{section.intro.lead} </strong>
+              <TextParts parts={section.intro.copy} />
+            </p>
+            {section.intro.link ? (
+              <a href={section.intro.link.href} className="service-mosaic-intro-link">
+                {section.intro.link.label}
+              </a>
+            ) : null}
+          </div>
+        ) : null}
         <div className="service-mosaic-grid">
           {section.tiles.map((tile, idx) => (
             <div
@@ -506,7 +521,14 @@ const ServiceMosaic = memo(function ServiceMosaic({ section }: { section: Extrac
               ) : null}
               {tile.lead || tile.copy.length > 0 ? (
                 <p className="service-mosaic-copy">
-                  {tile.lead ? <strong>{tile.lead} </strong> : null}
+                  {/* the measured Apple Invites marker rides INSIDE the strong
+                      lead (the s22 M-3 restoration) */}
+                  {tile.lead ? (
+                    <strong>
+                      {tile.lead}
+                      {tile.leadFootnote ? <Footnote marker={tile.leadFootnote} /> : null}{" "}
+                    </strong>
+                  ) : null}
                   <TextParts parts={tile.copy} />
                 </p>
               ) : null}
@@ -558,7 +580,7 @@ const ServicePlanTable = memo(function ServicePlanTable({ section }: { section: 
   return (
     <section id="service-plan-table" className="service-plantable">
       <PageShell>
-        <h2 className="service-plantable-head">{section.heading}</h2>
+        <h2 className={`service-plantable-head${section.headWeight === 700 ? " service-plantable-head-700" : ""}`}>{section.heading}</h2>
         <p className="service-plantable-lead">{section.lead}</p>
         {section.layout === "scroll" ? (
           // the reference's own scroll gallery (D25): six columns in a
@@ -731,6 +753,15 @@ const ServiceFaq = memo(function ServiceFaq({ section }: { section: Extract<Serv
                       {row.a}
                       {row.footnote ? <Footnote marker={row.footnote} /> : null}
                     </p>
+                    {/* the measured step list under the answer (iCloud+'s Arcade
+                        row — the s22 M-5 restoration) */}
+                    {row.steps ? (
+                      <ul className="service-faq-steps">
+                        {row.steps.map((step) => (
+                          <li key={step}>{step}</li>
+                        ))}
+                      </ul>
+                    ) : null}
                     {row.ctas.length > 0 ? (
                       <p className="m-0">
                         {row.ctas.map((cta: ServiceLink) => (

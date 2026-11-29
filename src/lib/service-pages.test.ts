@@ -22,7 +22,7 @@ const sections = (page: ServicePageData, kind: ServiceSection["kind"]) =>
   page.sections.filter((s) => s.kind === kind);
 
 describe("SERVICE_PAGES (the reference's measured per-service pages, session-17 D21)", () => {
-  it("models the six page ids the services chapternav routes to", () => {
+  it("models the seven page ids the services chapternav routes to", () => {
     expect(Object.keys(SERVICE_PAGES)).toEqual(["apple-tv", "apple-books", "apple-arcade", "apple-podcasts", "apple-fitness", "apple-music", "icloud"]);
     expect(SERVICE_PAGES["apple-tv"]?.title).toBe("Apple TV");
     expect(SERVICE_PAGES["apple-books"]?.title).toBe("Apple Books");
@@ -333,6 +333,10 @@ describe("SERVICE_PAGES text fidelity (the S16 guard tier)", () => {
   it("no string joins words or sentences without a space (the br-join class, both directions)", () => {
     // the measured exception: the iCloud+ mosaic heading — the reference's own
     // <br>-split three-line h2 renders with no inter-line spaces (D25)
+    // the NBSP form of the br heading must NOT ship: the reference breaks its
+    // lines with explicit <br> elements; the clone's single-string heading needs
+    // the regular spaces to wrap at 390 (the s22 live verification caught the
+    // 578px unbreakable run the NBSPs created)
     const MEASURED_BR_HEADINGS = new Set(["More privacy.More protection.More peace of mind."]);
     const offenders = texts
       .filter((t) => !t.startsWith("http"))
@@ -379,7 +383,7 @@ describe("SERVICE_PAGES text fidelity (the S16 guard tier)", () => {
 });
 
 describe("SERVICE_PAGES (the session-18 D22 pair — Apple Arcade + Apple Podcasts)", () => {
-  it("models the six page ids the services chapternav routes to", () => {
+  it("models the seven page ids the services chapternav routes to", () => {
     expect(Object.keys(SERVICE_PAGES)).toEqual(["apple-tv", "apple-books", "apple-arcade", "apple-podcasts", "apple-fitness", "apple-music", "icloud"]);
     expect(SERVICE_PAGES["apple-arcade"]?.title).toBe("Apple Arcade");
     expect(SERVICE_PAGES["apple-podcasts"]?.title).toBe("Apple Podcasts");
@@ -712,7 +716,7 @@ describe("SERVICE_PAGES D22 fidelity restoration (session-19 S19-1 — the audit
 });
 
 describe("SERVICE_PAGES (the session-19 D23 page — Apple Fitness+)", () => {
-  it("models the six page ids the services chapternav routes to", () => {
+  it("models the seven page ids the services chapternav routes to", () => {
     expect(Object.keys(SERVICE_PAGES)).toEqual([
       "apple-tv", "apple-books", "apple-arcade", "apple-podcasts", "apple-fitness", "apple-music", "icloud",
     ]);
@@ -892,7 +896,7 @@ describe("SERVICE_PAGES (the session-20 S20-1 fixes — the D23 fidelity debt)",
     const fit = SERVICE_PAGES["apple-fitness"];
     if (!fit) throw new Error("unreachable");
     expect(fit.localnav).toEqual({
-      wordmark: "Apple Fitness+",
+      wordmark: "Apple Fitness+",
       cta: { label: "Try it free*", href: "https://fitness.apple.com/sg/subscribe" },
       pill: "green",
     });
@@ -963,7 +967,7 @@ describe("SERVICE_PAGES (the session-20 S20-1 fixes — the D23 fidelity debt)",
 });
 
 describe("SERVICE_PAGES (the session-20 D24 page — Apple Music)", () => {
-  it("models the six page ids the services chapternav routes to", () => {
+  it("models the seven page ids the services chapternav routes to", () => {
     expect(Object.keys(SERVICE_PAGES)).toEqual([
       "apple-tv", "apple-books", "apple-arcade", "apple-podcasts", "apple-fitness", "apple-music", "icloud",
     ]);
@@ -974,7 +978,7 @@ describe("SERVICE_PAGES (the session-20 D24 page — Apple Music)", () => {
     const mus = SERVICE_PAGES["apple-music"];
     if (!mus) throw new Error("unreachable");
     expect(mus.localnav).toEqual({
-      wordmark: "Apple Music",
+      wordmark: "Apple Music",
       cta: { label: "Try it free*", href: "https://music.apple.com/sg/home" },
       pill: "neutral",
       theme: "dark",
@@ -1060,7 +1064,7 @@ describe("SERVICE_PAGES (the session-20 D24 page — Apple Music)", () => {
     if (!mus) throw new Error("unreachable");
     const table = sections(mus, "plantable")[0];
     if (table?.kind !== "plantable") throw new Error("missing plantable");
-    expect(table.heading).toBe("Choose the plan that\u2019s right for you.");
+    expect(table.heading).toBe("Choose the plan that\u2019s right for you.");
     expect(table.lead).toBe("No commitment. Cancel at any time.");
     expect(table.columns.map((c) => c.name)).toEqual(["Individual", "Family", "Student"]);
     expect(table.columns[0]?.price).toBe("S$11.98/month, first month free for new subscribers.");
@@ -1198,7 +1202,7 @@ describe("SERVICE_PAGES (the session-21 S21-1 fixes — the D24 fidelity debt)",
     const mus = SERVICE_PAGES["apple-music"];
     if (!mus) throw new Error("unreachable");
     expect(mus.localnav).toEqual({
-      wordmark: "Apple Music",
+      wordmark: "Apple Music",
       cta: { label: "Try it free*", href: "https://music.apple.com/sg/home" },
       pill: "neutral",
       theme: "dark",
@@ -1235,9 +1239,9 @@ describe("SERVICE_PAGES (the session-21 D25 page — iCloud+)", () => {
     expect(hero.pillSize).toBe("compact");
     expect(hero.markScale).toBe("large");
     expect(hero.h1).toBe("iCloud+");
-    expect(hero.statement).toBe("All the storage you need. And then fun.");
+    expect(hero.statement).toBe("All the storage you need. And then fun.");
     expect(hero.subhead).toEqual([
-      "Subscribers get Apple TV and Apple Arcade included.",
+      "Subscribers get Apple TV and Apple Arcade included.",
       { footnote: "*" },
     ]);
     expect(hero.intro).toBeNull();
@@ -1255,7 +1259,7 @@ describe("SERVICE_PAGES (the session-21 D25 page — iCloud+)", () => {
     expect(plans.intro).toEqual([
       "iCloud automatically keeps all your photos, files and more backed up and available anywhere you go.",
       { footnote: "1" },
-      " And with iCloud+, you\u2019ll get additional storage and enhanced privacy features, and Apple TV and Apple Arcade included. You can even share your plan with up to five other family members at no extra cost.",
+      " And with iCloud+, you\u2019ll get additional storage and enhanced privacy features, and Apple TV and Apple Arcade included. You can even share your plan with up to five other family members at no extra cost.",
       { footnote: "2" },
     ]);
     expect(plans.chips.map((c) => c.name)).toEqual(["50GB", "200GB", "2TB", "6TB", "12TB"]);
@@ -1272,8 +1276,8 @@ describe("SERVICE_PAGES (the session-21 D25 page — iCloud+)", () => {
     const promo = sections(ic, "promo")[0];
     if (promo?.kind !== "promo") throw new Error("missing promo");
     expect(promo.eyebrow).toBe("New");
-    expect(promo.lead).toBe("Apple TV and Apple Arcade.");
-    expect(promo.copy).toContain("iCloud+ subscribers now get full access to all the exclusive shows and movies on Apple TV and hundreds of fun games on Apple Arcade \u2014 all without ads.");
+    expect(promo.lead).toBe("Apple TV and Apple Arcade.");
+    expect(promo.copy).toContain("iCloud+ subscribers now get full access to all the exclusive shows and movies on Apple TV and hundreds of fun games on Apple Arcade \u2014 all without ads.");
     expect(promo.footnote).toBe("*");
     expect(promo.cta).toBeNull();
     expect(promo.theme).toBe("light");
@@ -1287,7 +1291,7 @@ describe("SERVICE_PAGES (the session-21 D25 page — iCloud+)", () => {
     expect(mosaics).toHaveLength(5);
     const b1 = mosaics[0];
     if (b1?.kind !== "mosaic") throw new Error("missing mosaic");
-    expect(b1.heading).toBe("Everything that matters. Saved and sound.");
+    expect(b1.heading).toBe("Everything that matters. Saved and sound.");
     expect(b1.tiles.map((t) => t.lead)).toEqual([
       "iCloud\u00a0Photos.", "Shared Albums.", "iCloud\u00a0Drive.", "iCloud Backup.", "Restore.",
     ]);
@@ -1301,7 +1305,7 @@ describe("SERVICE_PAGES (the session-21 D25 page — iCloud+)", () => {
     expect(b3.heading).toBe("More privacy.More protection.More peace of mind.");
     expect(b3.tiles[1]?.art?.kind).toBe("emails");
     expect(b3.tiles[0]?.links).toEqual([
-      { label: "Learn how Private Relay protects your privacy online (PDF)", href: "https://www.apple.com/sg/icloud/docs/iCloud_Private_Relay_Overview_Dec2021.pdf" },
+      { label: "Learn how Private Relay protects your privacy online (PDF)", href: "https://www.apple.com/sg/icloud/docs/iCloud_Private_Relay_Overview_Dec2021.pdf" },
     ]);
     const b4 = mosaics[3];
     if (b4?.kind !== "mosaic") throw new Error("missing b4");
@@ -1313,8 +1317,8 @@ describe("SERVICE_PAGES (the session-21 D25 page — iCloud+)", () => {
     const closing = mosaics[4];
     if (closing?.kind !== "mosaic") throw new Error("missing closing");
     expect(closing.heading).toBeNull();
-    expect(closing.tiles.map((t) => t.head)).toEqual(["Family Sharing", "Privacy"]);
-    expect(closing.tiles[0]?.link).toEqual({ label: "Learn more about Family Sharing", href: "https://www.apple.com/sg/family-sharing/" });
+    expect(closing.tiles.map((t) => t.head)).toEqual(["Family Sharing", "Privacy"]);
+    expect(closing.tiles[0]?.link).toEqual({ label: "Learn more about Family Sharing", href: "https://www.apple.com/sg/family-sharing/" });
     expect(closing.tiles[1]?.link).toEqual({ label: "Learn more about Privacy", href: "https://www.apple.com/sg/privacy/" });
   });
 
@@ -1323,8 +1327,8 @@ describe("SERVICE_PAGES (the session-21 D25 page — iCloud+)", () => {
     if (!ic) throw new Error("unreachable");
     const table = sections(ic, "plantable")[0];
     if (table?.kind !== "plantable") throw new Error("missing plantable");
-    expect(table.heading).toBe("Choose the plan that\u2019s right for you.");
-    expect(table.lead).toBe("All iCloud+ plans can be shared with up to five other family members at no extra cost.");
+    expect(table.heading).toBe("Choose the plan that\u2019s right for you.");
+    expect(table.lead).toBe("All iCloud+ plans can be shared with up to five other family members at no extra cost.");
     expect(table.layout).toBe("scroll");
     expect(table.columns.map((c) => c.name)).toEqual([
       "iCloud 5GB", "iCloud+ 50GB", "iCloud+ 200GB", "iCloud+ 2TB", "iCloud+ 6TB", "iCloud+ 12TB",
@@ -1332,7 +1336,7 @@ describe("SERVICE_PAGES (the session-21 D25 page — iCloud+)", () => {
     expect(table.columns[0]?.price).toBe("Free");
     expect(table.columns[0]?.cta).toBeUndefined();
     expect(table.columns[0]?.bullets).toEqual([["Back up and sync your data across your devices", { footnote: "1" }]]);
-    expect(table.columns[1]?.bullets[1]).toEqual(["Apple TV and Apple Arcade included", { footnote: "*" }]);
+    expect(table.columns[1]?.bullets[1]).toEqual(["Apple TV and Apple Arcade included", { footnote: "*" }]);
     expect(table.columns[1]?.bullets[2]).toEqual(["iCloud Private Relay,", { footnote: "4" }, " Hide My Email and Custom Email Domain"]);
     expect(table.columns[3]?.price).toBe("S$13.98/month per month");
     expect(table.columns[5]?.cta?.label).toBe("Get started");
@@ -1346,16 +1350,16 @@ describe("SERVICE_PAGES (the session-21 D25 page — iCloud+)", () => {
     expect(faq.rows).toHaveLength(6);
     expect(faq.rows[0]?.q).toBe("What is iCloud+?");
     expect(faq.rows[2]?.ctas).toEqual([
-      { label: "Learn how to share iCloud storage with your family", href: "https://support.apple.com/en-sg/108783" },
+      { label: "Learn how to share iCloud storage with your family", href: "https://support.apple.com/en-sg/108783" },
     ]);
     expect(faq.rows[3]?.q).toBe("Is there a free version of iCloud?");
-    expect(faq.rows[4]?.a).toContain("Apple TV is included at no extra cost with your iCloud+ subscription.");
-    expect(faq.rows[4]?.a).toContain("Watch Apple TV on the Apple TV app, which is already on your favourite devices.");
+    expect(faq.rows[4]?.a).toContain("Apple TV is included at no extra cost with your iCloud+ subscription.");
+    expect(faq.rows[4]?.a).toContain("Watch Apple TV on the Apple TV app, which is already on your favourite devices.");
     expect(faq.rows[4]?.ctas).toEqual([
-      { label: "Learn more", href: "https://tv.apple.com/sg/channel/tvs.sbd.4000" },
-      { label: "Learn more", href: "https://support.apple.com/en-sg/guide/tvplus/welcome/web" },
+      { label: "Learn more", href: "https://tv.apple.com/sg/channel/tvs.sbd.4000" },
+      { label: "Learn more", href: "https://support.apple.com/en-sg/guide/tvplus/welcome/web" },
     ]);
-    expect(faq.rows[5]?.q).toBe("What is Apple Arcade and how do I access it?");
+    expect(faq.rows[5]?.q).toBe("What is Apple Arcade and how do I access it?");
     expect(ic.footnotes).toHaveLength(7);
     expect(ic.footnotes.map((f) => f.marker)).toEqual(["*", "1", "2", "3", "4", "5", "6"]);
     expect(ic.footnotes[0]?.text).toContain("Subscription required. The Apple TV subscription included with iCloud+");
@@ -1369,3 +1373,106 @@ describe("SERVICE_PAGES (the session-21 D25 page — iCloud+)", () => {
     }
   });
 });
+
+describe("SERVICE_PAGES (the session-22 fidelity fixes — the s22 audit M-1/M-2/M-3 + the NBSP census)", () => {
+  it("splits the HomeKit tile's copy at the measured mid-text footnote 5 (M-1)", () => {
+    const ic = SERVICE_PAGES["icloud"];
+    if (!ic) throw new Error("unreachable");
+    const b3 = sections(ic, "mosaic")[2];
+    if (b3?.kind !== "mosaic") throw new Error("missing b3");
+    const homekit = b3.tiles[2];
+    if (!homekit) throw new Error("missing homekit tile");
+    // the reference measures ONE marker, a sup directly after "from anywhere."
+    // (.scratch/s22/final-probe.json homekitFull + the innerHTML capture) —
+    // the shipped model baked the "5" into the copy string AND appended a
+    // trailing footnote part (a duplicated marker)
+    expect(homekit.copy).toEqual([
+      "Any activity detected by your security cameras will be recorded, analysed on your home hub device and uploaded to iCloud so you can view it in the Home app from anywhere.",
+      { footnote: "5" },
+      " Footage is end-to-end encrypted, so you can trust that only the people you choose can access it.",
+    ]);
+    expect(homekit.copy[0]).not.toContain("anywhere.5");
+  });
+
+  it("carries the measured 700-weight plan-table head on iCloud+ only (M-2)", () => {
+    const ic = SERVICE_PAGES["icloud"];
+    if (!ic) throw new Error("unreachable");
+    const table = sections(ic, "plantable")[0];
+    if (table?.kind !== "plantable") throw new Error("missing plantable");
+    expect(table.headWeight).toBe(700);
+    // Music's own head measures 56px/600 (music-reverify3) — the default
+    // stays 600 so the Music page is byte-stable
+    const music = SERVICE_PAGES["apple-music"];
+    if (!music) throw new Error("unreachable");
+    const musicTable = sections(music, "plantable")[0];
+    if (musicTable?.kind !== "plantable") throw new Error("missing music plantable");
+    expect(musicTable.headWeight).toBeUndefined();
+  });
+
+  it("carries the Apple Invites lead marker + the full measured copy (M-3)", () => {
+    const ic = SERVICE_PAGES["icloud"];
+    if (!ic) throw new Error("unreachable");
+    const b4 = sections(ic, "mosaic")[3];
+    if (b4?.kind !== "mosaic") throw new Error("missing b4");
+    const invites = b4.tiles[0];
+    if (!invites) throw new Error("missing invites tile");
+    // the reference renders the marker INSIDE the strong lead:
+    // <strong>Apple&nbsp;Invites.<sup>6</sup></strong> Create unique…
+    expect(invites.lead).toBe("Apple\u00a0Invites.");
+    expect(invites.leadFootnote).toBe("6");
+    // the shipped copy truncated at "…bring your event to life." — the
+    // measured copy continues through the iCloud+ subscription sentence
+    const joined = invites.copy.map((p) => (typeof p === "string" ? p : `{${p.footnote}}`)).join("");
+    expect(joined).toContain("Then send it to all your guests and track their RSVPs.");
+    expect(joined).toContain("It’s everything you need to get the party started, and it’s included in your iCloud+ subscription.");
+    expect(joined).toContain("Pick a background or use Apple\u00a0Intelligence to generate an image");
+    expect(joined).toContain("Use Apple\u00a0Music, Photos, Maps and more to bring your event to life.");
+  });
+
+  it("carries the b2 band's measured section intro with the Visit link (M-4)", () => {
+    const ic = SERVICE_PAGES["icloud"];
+    if (!ic) throw new Error("unreachable");
+    const b2 = sections(ic, "mosaic")[1];
+    if (b2?.kind !== "mosaic") throw new Error("missing b2");
+    expect(b2.heading).toBe("Your everyday essentials, available everywhere.");
+    expect(b2.intro?.lead).toBe("iCloud.com.");
+    expect(b2.intro?.copy).toEqual([
+      "Easily view, manage, edit and share what you have stored in iCloud from any browser, on any device. And with the iCloud for Windows app, you can access photos and files you’ve saved to iCloud directly from your\u00a0PC.",
+    ]);
+    expect(b2.intro?.link).toEqual({ label: "Visit iCloud.com", href: "https://www.icloud.com" });
+    // the six tiles stay as shipped
+    expect(b2.tiles).toHaveLength(6);
+  });
+
+  it("carries the Arcade FAQ answer's measured three-step list (M-5)", () => {
+    const ic = SERVICE_PAGES["icloud"];
+    if (!ic) throw new Error("unreachable");
+    const faq = sections(ic, "faq")[0];
+    if (faq?.kind !== "faq") throw new Error("missing faq");
+    const arcadeRow = faq.rows[5];
+    if (!arcadeRow) throw new Error("missing arcade row");
+    expect(arcadeRow.steps).toEqual([
+      "On your iPhone or iPad: Open the App\u00a0Store or Apple\u00a0Games app and go to the Arcade tab at the bottom of the\u00a0screen.",
+      "On your Mac: Open the App Store or Games app and go to the Arcade\u00a0tab.",
+      "On your Apple\u00a0TV\u00a04K: Open the Arcade app, or open the App\u00a0Store and go to the Arcade tab at the top of the\u00a0screen.",
+    ]);
+  });
+
+  it("preserves the measured NBSPs on the ladder heads (the s22 census, L-1)", () => {
+    const ic = SERVICE_PAGES["icloud"];
+    if (!ic) throw new Error("unreachable");
+    const hero = sections(ic, "hero")[0];
+    if (hero?.kind !== "hero") throw new Error("missing hero");
+    expect(hero.statement).toBe("All the storage you\u00a0need. And then fun.");
+    expect(hero.subhead).toContain("Subscribers get Apple TV and Apple Arcade included.");
+    const table = sections(ic, "plantable")[0];
+    if (table?.kind !== "plantable") throw new Error("missing plantable");
+    expect(table.heading).toBe("Choose the plan that\u2019s right for\u00a0you.");
+    expect(table.lead).toBe("All iCloud+ plans can be shared with up to five other family members at no extra\u00a0cost.");
+    const closing = sections(ic, "mosaic")[4];
+    if (closing?.kind !== "mosaic") throw new Error("missing closing");
+    expect(closing.tiles[0]?.head).toBe("Family\u00a0Sharing");
+    expect(closing.tiles[0]?.link?.label).toBe("Learn more about Family\u00a0Sharing");
+  });
+});
+

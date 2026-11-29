@@ -264,6 +264,10 @@ export interface ServiceFaqRow {
   a: string;
   footnote: string | null;
   ctas: readonly ServiceLink[];
+  /** The measured step list under the answer (iCloud+'s Arcade row renders
+   * a three-step "On your iPhone or iPad / On your Mac / On your Apple TV 4K"
+   * list — the s22 M-5 restoration). */
+  steps?: readonly string[];
 }
 
 export interface ServiceFaqSection {
@@ -322,6 +326,10 @@ export interface ServicePlansSection {
  * the text carries the tile). */
 export interface ServiceMosaicTile {
   lead: string;
+  /** The footnote marker riding INSIDE the strong lead (Apple Invites'
+   * measured "<strong>Apple\u00a0Invites.<sup>6</sup></strong> Create…"
+   * anatomy — the s22 M-3 restoration). */
+  leadFootnote?: string;
   copy: readonly ServiceTextPart[];
   /** Additional bold-lead blocks in the same tile (the Shared Albums tile
    * carries the Shared Photo Library block). */
@@ -348,6 +356,9 @@ export interface ServiceMosaicSection {
   kind: "mosaic";
   heading: string | null;
   theme?: "light";
+  /** The band's measured section intro (b2's "iCloud.com." intro-copy
+   * paragraph + its Visit link above the tiles — the s22 M-4 restoration). */
+  intro?: { lead: string; copy: readonly ServiceTextPart[]; link?: ServiceLink };
   tiles: readonly ServiceMosaicTile[];
 }
 /** One trial-offer tile (Fitness+ s0/s5): the 21px/600 dark head, the
@@ -415,6 +426,9 @@ export interface ServicePlanTableSection {
   /** "scroll" — iCloud+'s six-column horizontal scroll row (D25) vs the
    * default three-column grid (Music). */
   layout?: "scroll";
+  /** 700 — iCloud+'s measured 56px/700 head (28px/700 at 390) where Music's
+   * own head measures 56px/600 (the s22 M-2 per-page weight knob). */
+  headWeight?: 700;
   heading: string;
   lead: string;
   columns: readonly ServicePlanColumn[];
@@ -476,7 +490,11 @@ export interface ServiceLocalNav {
   cta: ServiceLink;
   /** The pill family: "green" — the Fitness+ brand green rgb(170,255,0);
    * "neutral" — Music's measured near-white pill rgb(245,245,247);
-   * "blue" — iCloud+'s measured #0071e3 pill (D25). */
+   * "blue" — iCloud+'s measured #0071e3 pill (D25); "white" — TV's measured
+   * white-gradient capsule with the 1px border (F-3); "orange" — Books'
+   * measured rgb(245,99,0) pill (F-3); "red" — Arcade's measured
+   * rgb(255,77,69) pill (F-3); "purple" — Podcasts' measured near-white pill
+   * with the rgb(169,69,227) text (F-3). */
   pill?: "green" | "neutral" | "blue";
   /** "dark" — Music's measured ac-localnav-dark band (the transparent band
    * over the black canvas + the white wordmark; S21-1 M-8). The default is
@@ -1052,7 +1070,7 @@ const APPLE_FITNESS_PAGE: ServicePageData = {
   id: "apple-fitness",
   title: "Apple Fitness+",
   localnav: {
-    wordmark: "Apple Fitness+",
+    wordmark: "Apple Fitness+",
     cta: { label: "Try it free*", href: "https://fitness.apple.com/sg/subscribe" },
     pill: "green",
   },
@@ -1336,7 +1354,7 @@ const APPLE_MUSIC_PAGE: ServicePageData = {
   title: "Apple Music",
   canvas: "dark",
   localnav: {
-    wordmark: "Apple Music",
+    wordmark: "Apple Music",
     cta: { label: "Try it free*", href: "https://music.apple.com/sg/home" },
     pill: "neutral",
     theme: "dark",
@@ -1465,7 +1483,7 @@ const APPLE_MUSIC_PAGE: ServicePageData = {
     },
     {
       kind: "plantable",
-      heading: "Choose the plan that\u2019s right for you.",
+      heading: "Choose the plan that\u2019s right for you.",
       lead: "No commitment. Cancel at any time.",
       columns: [
         {
@@ -1581,8 +1599,8 @@ const APPLE_ICLOUD_PAGE: ServicePageData = {
       pillSize: "compact",
       markScale: "large",
       h1: "iCloud+",
-      statement: "All the storage you need. And then fun.",
-      subhead: ["Subscribers get Apple TV and Apple Arcade included.", { footnote: "*" }],
+      statement: "All the storage you need. And then fun.",
+      subhead: ["Subscribers get Apple TV and Apple Arcade included.", { footnote: "*" }],
       intro: null,
       ctas: [{ label: "Get started", href: "https://icq.icloud.com/?context=ZXh0ZXJuYWxBcHBfY29tLmFwcGxlLm1vYmlsZXNhZmFyaV9hcHBsZS5jb20=" }],
     },
@@ -1592,7 +1610,7 @@ const APPLE_ICLOUD_PAGE: ServicePageData = {
       intro: [
         "iCloud automatically keeps all your photos, files and more backed up and available anywhere you go.",
         { footnote: "1" },
-        " And with iCloud+, you’ll get additional storage and enhanced privacy features, and Apple TV and Apple Arcade included. You can even share your plan with up to five other family members at no extra cost.",
+        " And with iCloud+, you’ll get additional storage and enhanced privacy features, and Apple TV and Apple Arcade included. You can even share your plan with up to five other family members at no extra cost.",
         { footnote: "2" },
       ],
       chips: [
@@ -1608,48 +1626,53 @@ const APPLE_ICLOUD_PAGE: ServicePageData = {
       variant: "panel",
       theme: "light",
       eyebrow: "New",
-      lead: "Apple TV and Apple Arcade.",
-      copy: "iCloud+ subscribers now get full access to all the exclusive shows and movies on Apple TV and hundreds of fun games on Apple Arcade — all without ads.",
+      lead: "Apple TV and Apple Arcade.",
+      copy: "iCloud+ subscribers now get full access to all the exclusive shows and movies on Apple TV and hundreds of fun games on Apple Arcade — all without ads.",
       footnote: "*",
       cta: null,
     },
     {
       kind: "mosaic",
       theme: "light",
-      heading: "Everything that matters. Saved and sound.",
+      heading: "Everything that matters. Saved and sound.",
       tiles: [
         {
           lead: "iCloud Photos.",
-          copy: ["Keep a lifetime of high-res photos and videos securely stored in iCloud — with space-saving versions on all your devices. So whether it’s a video of your daughter’s first steps or a portrait from her college graduation, every memory is accessible and shareable no matter where you are.", { footnote: "3" }],
+          copy: ["Keep a lifetime of high-res photos and videos securely stored in iCloud — with space-saving versions on all your devices. So whether it’s a video of your daughter’s first steps or a portrait from her college graduation, every memory is accessible and shareable no matter where you are.", { footnote: "3" }],
         },
         {
           lead: "Shared Albums.",
-          copy: ["Easily combine your and your friends’ road trip photos, or keep your family updated on the kids’ latest adventures. Everyone can add their own photos, videos and comments over time, anytime — including people on Android or Windows devices.", { footnote: "3" }],
+          copy: ["Easily combine your and your friends’ road trip photos, or keep your family updated on the kids’ latest adventures. Everyone can add their own photos, videos and comments over time, anytime — including people on Android or Windows devices.", { footnote: "3" }],
           extra: [
-            { lead: "Shared Photo Library.", copy: ["Share the photos and videos you want with up to five other people. Shared library content appears in Featured Photos and Memories so you can relive your adventures using photos everyone took."] },
+            { lead: "Shared Photo Library.", copy: ["Share the photos and videos you want with up to five other people. Shared library content appears in Featured Photos and Memories so you can relive your adventures using photos everyone took."] },
           ],
         },
         {
           lead: "iCloud Drive.",
-          copy: ["The files and folders you save are easy to get to and share, no matter which device you’re using. Access them all from the Files app on iOS and iPadOS, the Finder on your Mac, File Explorer for Windows PCs or iCloud.com."],
+          copy: ["The files and folders you save are easy to get to and share, no matter which device you’re using. Access them all from the Files app on iOS and iPadOS, the Finder on your Mac, File Explorer for Windows PCs or iCloud.com."],
         },
         {
           lead: "iCloud Backup.",
-          copy: ["The important data on your iPhone and iPad, including all your favourite apps, is automatically backed up whenever your device is connected to power and Wi-Fi — so your backup is always up to date.", { footnote: "1" }],
+          copy: ["The important data on your iPhone and iPad, including all your favourite apps, is automatically backed up whenever your device is connected to power and Wi-Fi — so your backup is always up to date.", { footnote: "1" }],
         },
         {
           lead: "Restore.",
-          copy: ["Seamlessly bring all your photos, files, contacts, apps, settings and more with you, so when you’re setting up a new device, it will feel as familiar as your old one."],
+          copy: ["Seamlessly bring all your photos, files, contacts, apps, settings and more with you, so when you’re setting up a new device, it will feel as familiar as your old one."],
         },
       ],
     },
     {
       kind: "mosaic",
       heading: "Your everyday essentials, available everywhere.",
+      intro: {
+        lead: "iCloud.com.",
+        copy: ["Easily view, manage, edit and share what you have stored in iCloud from any browser, on any device. And with the iCloud for Windows app, you can access photos and files you’ve saved to iCloud directly from your PC."],
+        link: { label: "Visit iCloud.com", href: "https://www.icloud.com" },
+      },
       tiles: [
         {
           lead: "Notes.",
-          copy: ["Jot down a quick to-do list on your Mac and open it on your iPhone while you’re out and about."],
+          copy: ["Jot down a quick to-do list on your Mac and open it on your iPhone while you’re out and about."],
         },
         {
           lead: "Calendar.",
@@ -1658,20 +1681,20 @@ const APPLE_ICLOUD_PAGE: ServicePageData = {
         {
           wide: true,
           lead: "Safari.",
-          copy: ["Your tabs and bookmarks stay up to date automatically, so you can switch devices and pick up your online shopping or school research project right where you left off."],
+          copy: ["Your tabs and bookmarks stay up to date automatically, so you can switch devices and pick up your online shopping or school research project right where you left off."],
         },
         {
           lead: "Passwords and Keychain.",
-          copy: ["Securely store your passwords and use AutoFill to make signing in to your favourite apps and websites simple."],
+          copy: ["Securely store your passwords and use AutoFill to make signing in to your favourite apps and websites simple."],
         },
         {
           lead: "Contacts.",
-          copy: ["Phone numbers and email addresses of your friends and family are kept in sync, so it’s easy to reach out to anyone from any device."],
+          copy: ["Phone numbers and email addresses of your friends and family are kept in sync, so it’s easy to reach out to anyone from any device."],
         },
         {
           wide: true,
           lead: "Collaboration.",
-          copy: ["Share files, folders, documents and more by sending a link. Control who can view, edit or share the work. And with live updates, you’ll see edits as they’re being made."],
+          copy: ["Share files, folders, documents and more by sending a link. Control who can view, edit or share the work. And with live updates, you’ll see edits as they’re being made."],
         },
       ],
     },
@@ -1682,22 +1705,26 @@ const APPLE_ICLOUD_PAGE: ServicePageData = {
       tiles: [
         {
           lead: "iCloud Private Relay.",
-          copy: ["Take your privacy to the next level when browsing with Safari. Prevent websites and network providers from building a profile about you based on your IP address, location and browsing history. Just turn it on and you’re instantly protected.", { footnote: "4" }],
+          copy: ["Take your privacy to the next level when browsing with Safari. Prevent websites and network providers from building a profile about you based on your IP address, location and browsing history. Just turn it on and you’re instantly protected.", { footnote: "4" }],
           links: [
-            { label: "Learn how Private Relay protects your privacy online (PDF)", href: "https://www.apple.com/sg/icloud/docs/iCloud_Private_Relay_Overview_Dec2021.pdf" },
+            { label: "Learn how Private Relay protects your privacy online (PDF)", href: "https://www.apple.com/sg/icloud/docs/iCloud_Private_Relay_Overview_Dec2021.pdf" },
           ],
         },
         {
           lead: "Hide My Email.",
-          copy: ["Generate unique, random email addresses that automatically forward to your personal inbox, so you don’t have to share your real email address when filling out a form on the web or signing up for a newsletter. You can even reply without sharing anything you don’t want to."],
+          copy: ["Generate unique, random email addresses that automatically forward to your personal inbox, so you don’t have to share your real email address when filling out a form on the web or signing up for a newsletter. You can even reply without sharing anything you don’t want to."],
           art: { kind: "emails", lines: ["stapled.11.rueful@icloud.com", "11lattes_besties@icloud.com", "golfer_11orbital@icloud.com"] },
         },
         {
           wide: true,
           lead: "HomeKit Secure Video.",
-          copy: ["Any activity detected by your security cameras will be recorded, analysed on your home hub device and uploaded to iCloud so you can view it in the Home app from anywhere.5 Footage is end-to-end encrypted, so you can trust that only the people you choose can access it.", { footnote: "5" }],
+          copy: [
+            "Any activity detected by your security cameras will be recorded, analysed on your home hub device and uploaded to iCloud so you can view it in the Home app from anywhere.",
+            { footnote: "5" },
+            " Footage is end-to-end encrypted, so you can trust that only the people you choose can access it.",
+          ],
           links: [
-            { label: "See compatible security cameras", href: "https://www.apple.com/sg/shop/goto/accessories/homekit?page=1&f=securitycam&fh=482b%2B463d" },
+            { label: "See compatible security cameras", href: "https://www.apple.com/sg/shop/goto/accessories/homekit?page=1&f=securitycam&fh=482b%2B463d" },
           ],
         },
       ],
@@ -1709,19 +1736,20 @@ const APPLE_ICLOUD_PAGE: ServicePageData = {
       tiles: [
         {
           wide: true,
-          lead: "Apple Invites.",
-          copy: ["Create unique invitations for your biggest moments. Pick a background or use Apple Intelligence to generate an image and design your invitation. Use Apple Music, Photos, Maps and more to bring your event to life."],
+          lead: "Apple Invites.",
+          leadFootnote: "6",
+          copy: ["Create unique invitations for your biggest moments. Pick a background or use Apple Intelligence to generate an image and design your invitation. Use Apple Music, Photos, Maps and more to bring your event to life. Then send it to all your guests and track their RSVPs. It’s everything you need to get the party started, and it’s included in your iCloud+ subscription."],
           links: [{ label: "Learn more", href: "https://learn.icloud.apple/invites" }],
         },
         {
           wide: true,
           lead: "iCloud Mail.",
-          copy: ["Seamless integration with the Mail app makes it easy to send and receive email from anywhere. Security features like spam protection and anti-phishing are built in to detect and block junk mail before it reaches your inbox. It’s simple to set up your own @icloud.com email address, and when you subscribe to iCloud+, you’ll be able to personalise your email with a custom domain."],
+          copy: ["Seamless integration with the Mail app makes it easy to send and receive email from anywhere. Security features like spam protection and anti-phishing are built in to detect and block junk mail before it reaches your inbox. It’s simple to set up your own @icloud.com email address, and when you subscribe to iCloud+, you’ll be able to personalise your email with a custom domain."],
         },
         {
           wide: true,
           lead: "Messages.",
-          copy: ["When you sync Messages in iCloud, your conversations always go smoothly since every message is backed up, end‑to‑end encrypted and kept in sync across all your devices."],
+          copy: ["When you sync Messages in iCloud, your conversations always go smoothly since every message is backed up, end‑to‑end encrypted and kept in sync across all your devices."],
           art: { kind: "chat", bubbles: [{ text: "Hey, you still there?", dark: true }, { text: "One sec. Moving to my iPhone.", dark: false }] },
         },
       ],
@@ -1729,8 +1757,9 @@ const APPLE_ICLOUD_PAGE: ServicePageData = {
     {
       kind: "plantable",
       layout: "scroll",
-      heading: "Choose the plan that’s right for you.",
-      lead: "All iCloud+ plans can be shared with up to five other family members at no extra cost.",
+      headWeight: 700,
+      heading: "Choose the plan that’s right for you.",
+      lead: "All iCloud+ plans can be shared with up to five other family members at no extra cost.",
       columns: [
         {
           name: "iCloud 5GB",
@@ -1744,10 +1773,10 @@ const APPLE_ICLOUD_PAGE: ServicePageData = {
           price: "S$1.48/month per month",
           bullets: [
             ["More storage for keeping your data backed up and synced"],
-            ["Apple TV and Apple Arcade included", { footnote: "*" }],
+            ["Apple TV and Apple Arcade included", { footnote: "*" }],
             ["iCloud Private Relay,", { footnote: "4" }, " Hide My Email and Custom Email Domain"],
             ["HomeKit Secure Video recordings for one camera", { footnote: "5" }],
-            ["Full access to Apple Invites to create unique invitations and manage events", { footnote: "6" }],
+            ["Full access to Apple Invites to create unique invitations and manage events", { footnote: "6" }],
             ["Share your iCloud+ plan with up to five other family members", { footnote: "2" }],
           ],
           cta: { label: "Get started", href: "https://icq.icloud.com/?context=ZXh0ZXJuYWxBcHBfY29tLmFwcGxlLm1vYmlsZXNhZmFyaV9hcHBsZS5jb20=" },
@@ -1792,12 +1821,16 @@ const APPLE_ICLOUD_PAGE: ServicePageData = {
       kind: "faq",
       heading: "Questions? Answers.",
       rows: [
-        { q: "What is iCloud+?", a: "iCloud+ is a premium subscription that includes Apple TV, Apple Arcade and additional storage to keep your photos, videos, files and more backed up and automatically available across your devices. It also includes access to event creation in Apple Invites, iCloud Private Relay, Hide My Email, Custom Email Domain and HomeKit Secure Video.", footnote: null, ctas: [] },
-        { q: "How do I upgrade to iCloud+?", a: "It’s easy. Just click one of the “Get started” links on this page, or go to iCloud Settings on your iPhone, iPad or Mac to upgrade to iCloud+.", footnote: null, ctas: [] },
-        { q: "Can my family share an iCloud+ plan?", a: "Yes. You can share any iCloud+ plan with up to five other people in your Family Sharing group at no additional cost. Apple TV and Apple Arcade are shared automatically. Sharing iCloud storage with your family requires quick additional setup — and each person’s files, documents and other personal information remain private and separate.", footnote: null, ctas: [{ label: "Learn how to share iCloud storage with your family", href: "https://support.apple.com/en-sg/108783" }] },
-        { q: "Is there a free version of iCloud?", a: "Yes. The first time you sign in to an iPhone, iPad or Mac with your Apple Account, you’ll get 5GB of free iCloud storage. This allows you to back up your data and keep your personal information in sync across your devices and at iCloud.com. To get additional storage for your data, as well as access to Apple TV, Apple Arcade and other premium features, simply upgrade to iCloud+.", footnote: null, ctas: [] },
-        { q: "What is Apple TV and how can I watch it?", a: "Apple TV is included at no extra cost with your iCloud+ subscription. It’s an all-original streaming service featuring hundreds of exclusive shows and movies — thrilling dramas, epic sci‑fi, feel-good comedies and more — with new releases every week. Watch Apple TV on the Apple TV app, which is already on your favourite devices. Just open the app, click or tap Apple TV and enjoy the shows and movies. You can also watch Apple TV on streaming platforms, popular smart TVs and AirPlay-enabled TVs with the Apple TV app — or watch online at tv.apple.com.", footnote: null, ctas: [{ label: "Learn more", href: "https://tv.apple.com/sg/channel/tvs.sbd.4000" }, { label: "Learn more", href: "https://support.apple.com/en-sg/guide/tvplus/welcome/web" }] },
-        { q: "What is Apple Arcade and how do I access it?", a: "Apple Arcade is included at no extra cost with your iCloud+ subscription. It’s a game subscription service that offers unlimited access to 200+ incredibly fun games — featuring new releases, award winners and beloved favourites from the App Store, all without ads or in-app purchases. You can play Apple Arcade games on iPhone, iPad, Mac and Apple TV 4K. You can find Apple Arcade on the Arcade tab of the App Store and Games app. You can also search the App Store and Games app for a specific Apple Arcade game.", footnote: null, ctas: [] },
+        { q: "What is iCloud+?", a: "iCloud+ is a premium subscription that includes Apple TV, Apple Arcade and additional storage to keep your photos, videos, files and more backed up and automatically available across your devices. It also includes access to event creation in Apple Invites, iCloud Private Relay, Hide My Email, Custom Email Domain and HomeKit Secure Video.", footnote: null, ctas: [] },
+        { q: "How do I upgrade to iCloud+?", a: "It’s easy. Just click one of the “Get started” links on this page, or go to iCloud Settings on your iPhone, iPad or Mac to upgrade to iCloud+.", footnote: null, ctas: [] },
+        { q: "Can my family share an iCloud+ plan?", a: "Yes. You can share any iCloud+ plan with up to five other people in your Family Sharing group at no additional cost. Apple TV and Apple Arcade are shared automatically. Sharing iCloud storage with your family requires quick additional setup — and each person’s files, documents and other personal information remain private and separate.", footnote: null, ctas: [{ label: "Learn how to share iCloud storage with your family", href: "https://support.apple.com/en-sg/108783" }] },
+        { q: "Is there a free version of iCloud?", a: "Yes. The first time you sign in to an iPhone, iPad or Mac with your Apple Account, you’ll get 5GB of free iCloud storage. This allows you to back up your data and keep your personal information in sync across your devices and at iCloud.com. To get additional storage for your data, as well as access to Apple TV, Apple Arcade and other premium features, simply upgrade to iCloud+.", footnote: null, ctas: [] },
+        { q: "What is Apple TV and how can I watch it?", a: "Apple TV is included at no extra cost with your iCloud+ subscription. It’s an all-original streaming service featuring hundreds of exclusive shows and movies — thrilling dramas, epic sci‑fi, feel-good comedies and more — with new releases every week. Watch Apple TV on the Apple TV app, which is already on your favourite devices. Just open the app, click or tap Apple TV and enjoy the shows and movies. You can also watch Apple TV on streaming platforms, popular smart TVs and AirPlay-enabled TVs with the Apple TV app — or watch online at tv.apple.com.", footnote: null, ctas: [{ label: "Learn more", href: "https://tv.apple.com/sg/channel/tvs.sbd.4000" }, { label: "Learn more", href: "https://support.apple.com/en-sg/guide/tvplus/welcome/web" }] },
+        { q: "What is Apple Arcade and how do I access it?", a: "Apple Arcade is included at no extra cost with your iCloud+ subscription. It’s a game subscription service that offers unlimited access to 200+ incredibly fun games — featuring new releases, award winners and beloved favourites from the App Store, all without ads or in-app purchases. You can play Apple Arcade games on iPhone, iPad, Mac and Apple TV 4K. You can find Apple Arcade on the Arcade tab of the App Store and Games app. You can also search the App Store and Games app for a specific Apple Arcade game.", footnote: null, ctas: [], steps: [
+          "On your iPhone or iPad: Open the App Store or Apple Games app and go to the Arcade tab at the bottom of the screen.",
+          "On your Mac: Open the App Store or Games app and go to the Arcade tab.",
+          "On your Apple TV 4K: Open the Arcade app, or open the App Store and go to the Arcade tab at the top of the screen.",
+        ] },
       ],
     },
     {
@@ -1805,17 +1838,17 @@ const APPLE_ICLOUD_PAGE: ServicePageData = {
       heading: null,
       tiles: [
         {
-          head: "Family Sharing",
+          head: "Family Sharing",
           artTile: "blue",
           lead: "",
-          copy: ["Share iCloud+ with up to five family members — with everyone’s personal photos and files kept separate."],
-          link: { label: "Learn more about Family Sharing", href: "https://www.apple.com/sg/family-sharing/" },
+          copy: ["Share iCloud+ with up to five family members — with everyone’s personal photos and files kept separate."],
+          link: { label: "Learn more about Family Sharing", href: "https://www.apple.com/sg/family-sharing/" },
         },
         {
           head: "Privacy",
           artTile: "teal",
           lead: "",
-          copy: ["Innovative features like two-factor authentication and Advanced Data Protection provide the highest level of cloud data security."],
+          copy: ["Innovative features like two-factor authentication and Advanced Data Protection provide the highest level of cloud data security."],
           link: { label: "Learn more about Privacy", href: "https://www.apple.com/sg/privacy/" },
         },
       ],
