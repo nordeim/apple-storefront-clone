@@ -1,4 +1,4 @@
-import { memo, useState } from "react";
+import { memo, useRef, useState, type KeyboardEvent } from "react";
 import type {
   FinancingPage,
   GotoQuickAnswer,
@@ -123,19 +123,23 @@ const FaqAccordion = memo(function FaqAccordion({
   groups: readonly { category: string; items: readonly { question: string; answer: string }[] }[];
 }) {
   const [filter, setFilter] = useState("All");
+  // S16-7: the open row is keyed on the composite "category/question" — a
+  // duplicate question across groups would otherwise expand simultaneously
+  // and collide as a React key
   const [open, setOpen] = useState<string | null>(null);
   const visibleGroups = filter === "All" ? groups : groups.filter((g) => g.category === filter);
   return (
     <section className="goto-section" id="goto-faq">
       <PageShell>
         <h2 className="goto-section-head">{heading}</h2>
-        <div role="tablist" aria-label="FAQ categories" className="marketing-tabs goto-faq-tabs">
+        {/* S16-6: the reference's filter chips are a chip row, not tabs —
+            toggle buttons with aria-pressed (a filter), not role=tab */}
+        <div aria-label="FAQ categories" className="marketing-tabs goto-faq-tabs">
           {chips.map((chip) => (
             <button
               key={chip}
               type="button"
-              role="tab"
-              aria-selected={chip === filter}
+              aria-pressed={chip === filter}
               className={`marketing-tab${chip === filter ? " marketing-tab-active" : ""}`}
               onClick={() => {
                 setFilter(chip);
@@ -151,16 +155,18 @@ const FaqAccordion = memo(function FaqAccordion({
             <h3 className="goto-faq-category">{group.category}</h3>
             <ul role="list" className="m-0 list-none p-0">
               {group.items.map((item) => {
-                const expanded = open === item.question;
+                const openKey = `${group.category}/${item.question}`;
+                const expanded = open === openKey;
+                const panelId = `goto-faq-panel-${group.category}-${item.question}`.replace(/\s+/g, "-");
                 return (
                   <li key={item.question} className="marketing-accordion-item">
                     <h4 className="m-0">
                       <button
                         type="button"
                         aria-expanded={expanded}
-                        aria-controls={expanded ? `goto-faq-panel-${item.question.length}-${group.items.indexOf(item)}` : undefined}
+                        aria-controls={expanded ? panelId : undefined}
                         className="marketing-accordion-row goto-faq-row"
-                        onClick={() => setOpen(expanded ? null : item.question)}
+                        onClick={() => setOpen(expanded ? null : openKey)}
                       >
                         {item.question}
                         <span aria-hidden="true" className="marketing-accordion-chevron">
@@ -170,7 +176,7 @@ const FaqAccordion = memo(function FaqAccordion({
                     </h4>
                     {expanded ? (
                       <div
-                        id={`goto-faq-panel-${item.question.length}-${group.items.indexOf(item)}`}
+                        id={panelId}
                         role="region"
                         className="marketing-accordion-panel goto-faq-panel"
                       >
@@ -275,8 +281,24 @@ export const FinancingView = memo(function FinancingView({ page }: { page: Finan
 
 export const PersonalSetupView = memo(function PersonalSetupView({ page }: { page: PersonalSetupPage }) {
   const [active, setActive] = useState(0);
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const tab = page.tabs[active];
   if (!tab) return null;
+  const onTabKeyDown = (e: KeyboardEvent<HTMLButtonElement>) => {
+    const delta = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+    if (e.key === "Home" || e.key === "End") {
+      e.preventDefault();
+      const target = e.key === "Home" ? 0 : page.tabs.length - 1;
+      setActive(target);
+      tabRefs.current[target]?.focus();
+      return;
+    }
+    if (delta === 0) return;
+    e.preventDefault();
+    const target = (active + delta + page.tabs.length) % page.tabs.length;
+    setActive(target);
+    tabRefs.current[target]?.focus();
+  };
   return (
     <>
       <section className="goto-hero">
@@ -284,15 +306,25 @@ export const PersonalSetupView = memo(function PersonalSetupView({ page }: { pag
           <h1 className="goto-hero-headline">{page.headline}</h1>
           <p className="goto-hero-intro">{page.intro}</p>
           <p className="goto-hero-explore">{page.exploreLabel}</p>
+          {/* S16-6: the full tabs pattern (the LineupGallery convention) —
+              tab ids, aria-controls only while the panel is mounted, the
+              tabpanel labelled by its tab, roving tabindex + Arrow keys */}
           <div role="tablist" aria-label="Session topics" className="marketing-tabs">
             {page.tabs.map((t, i) => (
               <button
                 key={t.chip}
+                ref={(el) => {
+                  tabRefs.current[i] = el;
+                }}
+                id={`goto-setup-tab-${i}`}
                 type="button"
                 role="tab"
                 aria-selected={i === active}
+                aria-controls={i === active ? "goto-setup-panel" : undefined}
+                tabIndex={i === active ? 0 : -1}
                 className={`marketing-tab${i === active ? " marketing-tab-active" : ""}`}
                 onClick={() => setActive(i)}
+                onKeyDown={onTabKeyDown}
               >
                 {t.chip}
               </button>
@@ -302,7 +334,8 @@ export const PersonalSetupView = memo(function PersonalSetupView({ page }: { pag
       </section>
       <section className="goto-section goto-plate">
         <PageShell>
-          <h2 className="goto-section-head">{tab.heading}</h2>
+          <div id="goto-setup-panel" role="tabpanel" aria-labelledby={`goto-setup-tab-${active}`}>
+            <h2 className="goto-section-head">{tab.heading}</h2>
           <p className="goto-section-intro">{tab.intro}</p>
           <ul role="list" className="m-0 grid list-none gap-5 p-0 tablet:grid-cols-2 wide:grid-cols-3">
             {tab.topics.map((topic) => (
@@ -315,6 +348,7 @@ export const PersonalSetupView = memo(function PersonalSetupView({ page }: { pag
               </li>
             ))}
           </ul>
+          </div>
         </PageShell>
       </section>
       <section className="goto-section">
@@ -373,7 +407,7 @@ export const ShoppingHelpView = memo(function ShoppingHelpView({ page }: { page:
         <PageShell>
           <h2 className="goto-section-head">{page.helpHeading}</h2>
           <p className="goto-section-intro">{page.helpCopy}</p>
-          <a href={page.helpCta.href} className="goto-pill-cta">
+          <a href={page.helpCta.href} className="marketing-buy-pill">
             {page.helpCta.label}
           </a>
         </PageShell>

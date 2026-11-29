@@ -194,7 +194,7 @@ export interface RefurbishedPage {
 
 export type GotoPageData = TradeInPage | FinancingPage | PersonalSetupPage | ShoppingHelpPage | RefurbishedPage;
 
-const formatRefurbishedPrice = (basePrice: number): string => `S$${(basePrice * 0.85).toLocaleString("en-SG", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+const formatRefurbishedPrice = (basePrice: number): string => `S$${(Math.round(basePrice * 85) / 100).toLocaleString("en-SG", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
 const refurbish = (id: string): RefurbishedCard => {
   const product = getProduct(id);

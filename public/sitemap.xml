@@ -481,11 +481,6 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
-    <loc>http://localhost:5173/#/info/apple-trade-in</loc>
-    <priority>0.3</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
     <loc>http://localhost:5173/#/info/apple-tv</loc>
     <priority>0.3</priority>
     <changefreq>monthly</changefreq>
@@ -1147,11 +1142,6 @@
   </url>
   <url>
     <loc>http://localhost:5173/#/info/explore-what-s-new-for-macos-27-golden-gate</loc>
-    <priority>0.3</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
-    <loc>http://localhost:5173/#/info/financing</loc>
     <priority>0.3</priority>
     <changefreq>monthly</changefreq>
   </url>
@@ -2111,11 +2101,6 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
-    <loc>http://localhost:5173/#/info/order-status</loc>
-    <priority>0.3</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
     <loc>http://localhost:5173/#/info/pay-0-interest-for-up-to-24-months</loc>
     <priority>0.3</priority>
     <changefreq>monthly</changefreq>
@@ -2132,11 +2117,6 @@
   </url>
   <url>
     <loc>http://localhost:5173/#/info/payment-security</loc>
-    <priority>0.3</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
-    <loc>http://localhost:5173/#/info/personal-setup</loc>
     <priority>0.3</priority>
     <changefreq>monthly</changefreq>
   </url>

@@ -169,12 +169,14 @@ describe("productPriceLabel", () => {
 });
 
 describe("STORE_QUICK_LINKS (the reference's measured store quick-links strip)", () => {
-  it("routes AirPods to the clone's category page and the rest to info pages", () => {
+  it("routes AirPods to the clone's category page and the rest to real destinations", () => {
     // The clone HAS the AirPods destination (the reference's quick link goes
-    // to /sg/airpods/); the other four labels are informational.
+    // to /sg/airpods/) and the goto destinations for Trade In (S16-2); the
+    // other three labels are informational.
     const airpods = STORE_QUICK_LINKS.find((l) => l.label === "AirPods");
     expect(airpods?.href).toBe("#/store/airpods");
-    for (const link of STORE_QUICK_LINKS.filter((l) => l.label !== "AirPods")) {
+    expect(STORE_QUICK_LINKS.find((l) => l.label === "Apple Trade In")?.href).toBe("#/trade-in");
+    for (const link of STORE_QUICK_LINKS.filter((l) => !["AirPods", "Apple Trade In"].includes(l.label))) {
       expect(link.href).toMatch(/^#\/info\//);
     }
   });

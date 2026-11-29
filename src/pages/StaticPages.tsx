@@ -36,7 +36,17 @@ export function EntertainmentPage() {
   );
 }
 
-const SUPPORT_TOPICS = ["Order Status", "Shopping Help", "Apple Trade In", "Financing", "Genius Bar", "Contact Apple"];
+// S16-2: the topic cards route to the clone's real destinations where they
+// exist (the goto family, the working order lookup on the Support page
+// itself) — generic info routes otherwise (D11).
+const SUPPORT_TOPICS: ReadonlyArray<{ label: string; href: string }> = [
+  { label: "Order Status", href: routeHref.support },
+  { label: "Shopping Help", href: routeHref.goto("shopping-help") },
+  { label: "Apple Trade In", href: routeHref.goto("trade-in") },
+  { label: "Financing", href: routeHref.goto("financing") },
+  { label: "Genius Bar", href: routeHref.info(slugify("Genius Bar")) },
+  { label: "Contact Apple", href: routeHref.info(slugify("Contact Apple")) },
+];
 
 export function SupportPage() {
   const { lastOrder } = useBag();
@@ -60,12 +70,12 @@ export function SupportPage() {
       <PageTitle sub="Get help with your order, your devices and your services.">Support</PageTitle>
       <ul className="m-0 mb-12 grid list-none gap-4 p-0 tablet:grid-cols-2 wide:grid-cols-3">
         {SUPPORT_TOPICS.map((t) => (
-          <li key={t}>
+          <li key={t.label}>
             <a
-              href={routeHref.info(slugify(t))}
+              href={t.href}
               className="block rounded-[20px] bg-[#f5f5f7] p-6 font-display text-xl font-semibold text-inherit no-underline hover:bg-[#ececf0]"
             >
-              {t}
+              {t.label}
             </a>
           </li>
         ))}

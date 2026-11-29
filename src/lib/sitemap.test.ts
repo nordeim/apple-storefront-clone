@@ -29,6 +29,20 @@ describe("siteRoutes", () => {
     expect(routes.find((r) => r.path === "/mac")?.priority).toBe(0.9);
   });
 
+  it("enumerates the five goto marketing pages (session-15 D18; the S16-3 pin)", () => {
+    const routes = siteRoutes();
+    const paths = routes.map((r) => r.path);
+    for (const p of ["trade-in", "financing", "personal-setup", "shopping-help", "refurbished"]) {
+      expect(paths).toContain(`/${p}`);
+    }
+    // the goto pages are monthly-cycled marketing destinations at 0.6
+    for (const p of ["trade-in", "refurbished"]) {
+      const route = routes.find((r) => r.path === `/${p}`);
+      expect(route?.priority, p).toBe(0.6);
+      expect(route?.changefreq, p).toBe("monthly");
+    }
+  });
+
   it("enumerates the seven per-category accessories grids (session-12 D16)", () => {
     const paths = siteRoutes().map((r) => r.path);
     for (const c of CATEGORIES) {

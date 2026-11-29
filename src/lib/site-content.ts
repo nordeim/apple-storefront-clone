@@ -148,7 +148,7 @@ export function flyoutSections(link: NavLinkSpec): FlyoutSection[] {
           heading: "Quick Links",
           links: [
             infoLink("Find a Store"),
-            infoLink("Order Status"),
+            { label: "Order Status", href: routeHref.support },
             // the reference's goto destinations (session-15 D18)
             { label: "Apple Trade In", href: routeHref.goto("trade-in") },
             { label: "Financing", href: routeHref.goto("financing") },
@@ -439,7 +439,7 @@ export const FOOTER_GROUPS: readonly (readonly FooterSection[])[] = [
         { label: "Certified Refurbished", href: routeHref.goto("refurbished") },
         { label: "Apple Trade In", href: routeHref.goto("trade-in") },
         { label: "Financing", href: routeHref.goto("financing") },
-        info("Order Status"),
+        { label: "Order Status", href: routeHref.support },
         { label: "Shopping Help", href: routeHref.goto("shopping-help") },
       ],
     },

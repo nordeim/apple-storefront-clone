@@ -142,7 +142,7 @@ const MAC_PAGE: AccessoriesCategoryPage = {
     items: [
       { headline: "Free delivery and pickup.", body: "Get free delivery or pick up at your Apple Store.", linkName: "Learn more", href: "#/info/free-delivery-and-pickup" },
       { headline: "Holiday Returns", body: "Free extended returns between now and 08/01", linkName: "Learn more", href: "#/info/holiday-returns" },
-      { headline: "Pay 0% interest for up to 24 months.", body: "With an eligible credit card, you can choose the financing option that works for you.", linkName: "Learn more", href: "#/info/financing" },
+      { headline: "Pay 0% interest for up to 24 months.", body: "With an eligible credit card, you can choose the financing option that works for you.", linkName: "Learn more", href: "#/financing" },
     ],
   },
   indexNav: {
@@ -272,7 +272,7 @@ const IPAD_PAGE: AccessoriesCategoryPage = {
     items: [
       { headline: "Free delivery and pickup.", body: "Get free delivery or pick up at your Apple Store.", linkName: "Learn more", href: "#/info/free-delivery-and-pickup" },
       { headline: "Holiday Returns", body: "Free extended returns between now and 08/01", linkName: "Learn more", href: "#/info/holiday-returns" },
-      { headline: "Pay 0% interest for up to 24 months.", body: "With an eligible credit card, you can choose the financing option that works for you.", linkName: "Learn more", href: "#/info/financing" },
+      { headline: "Pay 0% interest for up to 24 months.", body: "With an eligible credit card, you can choose the financing option that works for you.", linkName: "Learn more", href: "#/financing" },
       { headline: "Make them yours.", body: "Engrave selected products with your initials or favourite emoji — free. Only at Apple.", linkName: "Learn more", href: "#/info/make-them-yours" },
     ],
   },
@@ -413,7 +413,7 @@ const IPHONE_PAGE: AccessoriesCategoryPage = {
     items: [
       { headline: "Free delivery and pickup.", body: "Get free delivery or pick up at your Apple Store.", linkName: "Learn more", href: "#/info/free-delivery-and-pickup" },
       { headline: "Holiday Returns", body: "Free extended returns between now and 08/01", linkName: "Learn more", href: "#/info/holiday-returns" },
-      { headline: "Pay 0% interest for up to 24 months.", body: "With an eligible credit card, you can choose the financing option that works for you.", linkName: "Learn more", href: "#/info/financing" },
+      { headline: "Pay 0% interest for up to 24 months.", body: "With an eligible credit card, you can choose the financing option that works for you.", linkName: "Learn more", href: "#/financing" },
       { headline: "Make them yours.", body: "Engrave selected products with your initials or favourite emoji — free. Only at Apple.", linkName: "Learn more", href: "#/info/make-them-yours" },
     ],
   },
@@ -520,7 +520,7 @@ const WATCH_PAGE: AccessoriesCategoryPage = {
     items: [
       { headline: "Free delivery and pickup.", body: "Get free delivery or pick up at your Apple Store.", linkName: "Learn more", href: "#/info/free-delivery-and-pickup" },
       { headline: "Holiday Returns", body: "Free extended returns between now and 08/01", linkName: "Learn more", href: "#/info/holiday-returns" },
-      { headline: "Pay 0% interest for up to 24 months.", body: "With an eligible credit card, you can choose the financing option that works for you.", linkName: "Learn more", href: "#/info/financing" },
+      { headline: "Pay 0% interest for up to 24 months.", body: "With an eligible credit card, you can choose the financing option that works for you.", linkName: "Learn more", href: "#/financing" },
     ],
   },
   indexNav: {
@@ -607,7 +607,7 @@ const VISION_PAGE: AccessoriesCategoryPage = {
     items: [
       { headline: "Free delivery and pickup.", body: "Get free delivery or pick up at your Apple Store.", linkName: "Learn more", href: "#/info/free-delivery-and-pickup" },
       { headline: "Holiday Returns", body: "Free extended returns between now and 08/01", linkName: "Learn more", href: "#/info/holiday-returns" },
-      { headline: "Pay 0% interest for up to 24 months.", body: "With an eligible credit card, you can choose the financing option that works for you.", linkName: "Learn more", href: "#/info/financing" },
+      { headline: "Pay 0% interest for up to 24 months.", body: "With an eligible credit card, you can choose the financing option that works for you.", linkName: "Learn more", href: "#/financing" },
     ],
   },
   indexNav: {
@@ -699,7 +699,7 @@ const AIRPODS_PAGE: AccessoriesCategoryPage = {
       { headline: "Make them yours.", body: "Engrave selected products with your initials or favourite emoji — free. Only at Apple.", linkName: "Learn more", href: "#/info/make-them-yours" },
       { headline: "Free delivery and pickup.", body: "Get free delivery or pick up at your Apple Store.", linkName: "Learn more", href: "#/info/free-delivery-and-pickup" },
       { headline: "Holiday Returns", body: "Free extended returns between now and 08/01", linkName: "Learn more", href: "#/info/holiday-returns" },
-      { headline: "Pay 0% interest for up to 24 months.", body: "With an eligible credit card, you can choose the financing option that works for you.", linkName: "Learn more", href: "#/info/financing" },
+      { headline: "Pay 0% interest for up to 24 months.", body: "With an eligible credit card, you can choose the financing option that works for you.", linkName: "Learn more", href: "#/financing" },
     ],
   },
   indexNav: {
@@ -788,8 +788,8 @@ const HOME_PAGE: AccessoriesCategoryPage = {
     items: [
       { headline: "Free delivery and pickup.", body: "Get free delivery or pick up at your Apple Store.", linkName: "Learn more", href: "#/info/free-delivery-and-pickup" },
       { headline: "Holiday Returns", body: "Free extended returns between now and 08/01", linkName: "Learn more", href: "#/info/holiday-returns" },
-      { headline: "Pay 0% interest for up to 24 months.", body: "With an eligible credit card, you can choose the financing option that works for you.", linkName: "Learn more", href: "#/info/financing" },
-      { headline: "Free Personal Setup.", body: "Get help setting up your new device with free online Personal Setup.", linkName: "Learn more", href: "#/info/personal-setup" },
+      { headline: "Pay 0% interest for up to 24 months.", body: "With an eligible credit card, you can choose the financing option that works for you.", linkName: "Learn more", href: "#/financing" },
+      { headline: "Free Personal Setup.", body: "Get help setting up your new device with free online Personal Setup.", linkName: "Learn more", href: "#/personal-setup" },
     ],
   },
   indexNav: {
@@ -899,7 +899,6 @@ const INFO_LABELS: readonly string[] = [
   "Belkin BoostCharge Slim Magnetic Power Bank 5K with Stand",
   "Free delivery and pickup",
   "Holiday Returns",
-  "Financing",
   "AirTag Accessories",
   "Beats Accessories",
   "MacBook Neo Essentials",
@@ -1069,7 +1068,6 @@ const INFO_LABELS: readonly string[] = [
   "Nanoleaf Essentials Matter E27 Smart Bulb - Thread & Matter-Enabled Smart LED Light Bulb - White and Color (3 Pack)",
   "Aqara G100 Indoor Camera",
   "Aqara Presence Multi-Sensor FP300",
-  "Personal Setup",
   "Climate",
   "Home app",
 ];

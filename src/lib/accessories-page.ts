@@ -283,13 +283,13 @@ export const ACCESSORIES_VALUE_PROPS: { headline: string; items: readonly Access
       headline: "Pay 0% interest for up to 24 months.",
       body: "With an eligible credit card, you can choose the financing option that works for you.",
       linkName: "Learn more",
-      href: info("Financing"),
+      href: routeHref.goto("financing"),
     },
     {
       headline: "Free Personal Setup.",
       body: "Get help setting up your new device with free online Personal Setup.",
       linkName: "Learn more",
-      href: info("Personal Setup"),
+      href: routeHref.goto("personal-setup"),
     },
   ],
 };
@@ -350,8 +350,6 @@ const INFO_LABELS: readonly string[] = [
   // flyout's own labels \u2014 deduped by slug in INFO_TITLES)
   "Free delivery and pickup",
   "Holiday Returns",
-  "Financing",
-  "Personal Setup",
   // the chapter nav's two info-routed chips (the index nav's first group
   // mirrors the same hrefs) + the directory's category/explore labels
   "AirTag Accessories",

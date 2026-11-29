@@ -163,9 +163,10 @@ describe("ACCESSORIES_CATEGORY_PAGES (the reference's measured /sg/shop/{cat}/ac
         expect(routeable(item.href), item.headline).toBe(true);
       }
     }
-    // the financing/returns props reuse the flyout's own destinations (the
-    // all-page pattern — deduped by slug in INFO_TITLES)
-    expect(ACCESSORIES_CATEGORY_PAGES.mac.valueProps.items[2]?.href).toBe("#/info/financing");
+    // S16-2: the financing/returns props route to the clone's real goto
+    // destinations (the reference's own /sg/shop/browse/financing family —
+    // the flyout's pattern); the delivery prop keeps its info route
+    expect(ACCESSORIES_CATEGORY_PAGES.mac.valueProps.items[2]?.href).toBe("#/financing");
     expect(ACCESSORIES_CATEGORY_PAGES.mac.valueProps.items[0]?.href).toBe("#/info/free-delivery-and-pickup");
   });
 
@@ -259,7 +260,7 @@ describe("ACCESSORIES_CATEGORY_PAGES text fidelity (the S14-9 guard)", () => {
     // The session-15 audit: the surviving br-join class glues the lowercase
     // word to the LEFT of "&" — the inverse of the pattern above, which the
     // S14-9 regex could not see.
-    const offenders = texts.filter((t) => /[a-z]& /.test(t) || /[a-z]&[A-Z]/.test(t));
+    const offenders = texts.filter((t) => /[A-Za-z]& /.test(t) || /[A-Za-z]&[A-Z]/.test(t));
     expect(offenders).toEqual([]);
   });
 

@@ -73,7 +73,7 @@ export function Footer({ notes = [] }: { notes?: readonly string[] }) {
         <div className="border-t border-[#d2d2d7] pt-4 pb-1 max-md:border-t-0">
           <p className="m-0 mb-3">
             More ways to shop: <a href={routeHref.info("find-a-store")} className="underline">Find an Apple Store</a> or{" "}
-            <a href={routeHref.info("shopping-help")} className="underline">a retailer</a> near you. Or call{" "}
+            <a href={routeHref.goto("shopping-help")} className="underline">a retailer</a> near you. Or call{" "}
             <a href={SUPPORT_PHONE_TEL} className="underline">{SUPPORT_PHONE_DISPLAY}</a>.
           </p>
         </div>

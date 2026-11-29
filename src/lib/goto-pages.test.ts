@@ -102,11 +102,13 @@ describe("GOTO_PAGES structure (the five /sg/shop goto destinations, S15-3)", ()
     expect(page.shopChips.map((c) => c.label)).toEqual(["Mac", "iPad", "Watch", "HomePod", "Apple TV", "Accessories"]);
     expect(page.featured).toHaveLength(3);
     expect(page.tradeInCta.href).toBe("#/trade-in");
+    // S16-9: the 15% derivation pinned to literal strings (an independently
+    // computed expectation, not the implementation's own expression — a wrong
+    // multiplier would pass a mirrored assertion) — integer-cent math.
+    expect(page.featured.map((c) => c.price)).toEqual(["S$1,954.15", "S$2,804.15", "S$466.65"]);
     for (const card of page.featured) {
       const source = PRODUCTS.find((p) => card.name === `Refurbished ${p.name}`);
       expect(source, `${card.name} must derive from a catalog product`).toBeDefined();
-      const expected = `S$${((source as NonNullable<typeof source>).basePrice * 0.85).toLocaleString("en-SG", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-      expect(card.price).toBe(expected);
       expect(parseHash(card.learnHref)).toEqual({ name: "product", id: (source as NonNullable<typeof source>).id });
     }
     expect(page.whyCards).toHaveLength(2);
@@ -167,7 +169,7 @@ describe("GOTO_PAGES text fidelity (the S15 guard tier)", () => {
 
   it("no string joins words or sentences without a space (the br-join class)", () => {
     const offenders = texts.filter(
-      (t) => /[a-z]& /.test(t) || /[a-z]&[A-Z]/.test(t) || /&[A-Z]/.test(t) || /,[A-Z]/.test(t) || /[a-z]\.[A-Z]/.test(t),
+      (t) => /[A-Za-z]& /.test(t) || /[A-Za-z]&[A-Z]/.test(t) || /&[A-Z]/.test(t) || /,[A-Z]/.test(t) || /[a-z]\.[A-Z]/.test(t),
     );
     expect(offenders).toEqual([]);
   });

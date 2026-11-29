@@ -37,8 +37,9 @@ test("the Trade In FAQ accordion filters and expands (the mount/unmount contract
   await page.goto("/#/trade-in");
   await expect(page.getByRole("heading", { name: "More questions? More answers." })).toBeVisible();
 
-  // the seven filter chips: All + the six categories
-  const tabs = page.getByRole("tablist", { name: "FAQ categories" }).getByRole("tab");
+  // the seven filter chips: All + the six categories (S16-6: the reference's
+  // chips are a filter row — toggle buttons with aria-pressed, not tabs)
+  const tabs = page.getByLabel("FAQ categories").getByRole("button");
   await expect(tabs).toHaveText([
     "All",
     "Device Eligibility",
@@ -90,9 +91,20 @@ test("the Personal Setup page renders its topic tabs", async ({ page }) => {
   await expect(page).toHaveTitle("Personal Setup - Online Personal Sessions - Apple (Singapore)");
   await expect(page.getByRole("heading", { level: 1, name: "Join a Personal Setup session to get your new device ready." })).toBeVisible();
 
-  // the two topic tabs, seven cards each
+  // the two topic tabs, seven cards each (S16-6: the full tabs pattern —
+  // roving tabindex, aria-controls on the active tab only)
   const tabs = page.getByRole("tablist", { name: "Session topics" }).getByRole("tab");
   await expect(tabs).toHaveText(["Setup Focus", "Feature Focus"]);
+  await expect(tabs.nth(0)).toHaveAttribute("aria-controls", "goto-setup-panel");
+  await expect(tabs.nth(1)).toHaveAttribute("tabindex", "-1");
+  // Arrow keys move the active tab (the WAI-ARIA pattern)
+  await tabs.nth(0).focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("heading", { name: "Feature Focus. See what your device can do." })).toBeVisible();
+  await expect(tabs.nth(1)).toHaveAttribute("aria-controls", "goto-setup-panel");
+  await expect(tabs.nth(1)).toHaveAttribute("tabindex", "0");
+  await page.keyboard.press("ArrowLeft");
   await expect(page.getByRole("heading", { name: "Setup Focus. Get your new Apple device ready to use." })).toBeVisible();
   await expect(page.locator(".goto-topic-card")).toHaveCount(7);
 

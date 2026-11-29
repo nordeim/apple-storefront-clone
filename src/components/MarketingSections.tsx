@@ -198,7 +198,13 @@ export const MarketingCards = memo(function MarketingCards({
   id: number;
 }) {
   return (
-    <section aria-labelledby={`marketing-cards-heading-${id}`} className="marketing-section">
+    <section
+      // aria-labelledby only when the heading actually renders (the S15-9
+      // convention — a heading-less cards section must not ship a dangling
+      // idref)
+      aria-labelledby={section.heading ? `marketing-cards-heading-${id}` : undefined}
+      className="marketing-section"
+    >
       <div className="mx-auto max-w-[1024px] px-[22px]">
         {section.heading ? (
           <h2 id={`marketing-cards-heading-${id}`} className="marketing-section-header">

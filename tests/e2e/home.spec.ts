@@ -139,3 +139,26 @@ test.describe("home (desktop)", () => {
     expect(bad, bad.join(" | ")).toEqual([]);
   });
 });
+
+  // S16-1 (the session-16 H-1 regression pin): every #/info/ href rendered
+  // anywhere on the footer-bearing surfaces must land on a real info page —
+  // never the 404. The session-15 footer re-routing left two component-local
+  // info hrefs pointing at slugs that had left INFO_TITLES ("a retailer", the
+  // Support topics), and every gate stayed green because nothing followed
+  // them. This pin walks the whole rendered DOM and follows every unique
+  // info href, so the class cannot ship again.
+  test("every rendered #/info/ link resolves (no dead info hrefs)", async ({ page }) => {
+    const found = new Set<string>();
+    for (const hash of ["#/", "#/support", "#/mac"]) {
+      await page.goto("/" + hash);
+      await page.waitForTimeout(200);
+      for (const href of await page.locator("a[href^='#/info/']").evaluateAll((els) => els.map((e) => e.getAttribute("href")))) {
+        if (href) found.add(href);
+      }
+    }
+    expect(found.size).toBeGreaterThan(20); // the footer directory carries dozens
+    for (const href of found) {
+      await page.goto("/" + href);
+      await expect(page.getByRole("heading", { level: 1 }), href).not.toHaveText("We couldn’t find that page.");
+    }
+  });
