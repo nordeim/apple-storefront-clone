@@ -19,10 +19,10 @@ Apple's proprietary assets were deliberately not copied or hot-linked.
 | Lint | `npm run lint` (ESLint 10 flat config — must exit 0) |
 | Typecheck (app) | `npm run typecheck` |
 | Typecheck (tests + configs) | `npm run typecheck:tests` |
-| Unit tests | `npm run test` (Vitest, jsdom — 20 files / 313 tests) |
+| Unit tests | `npm run test` (Vitest, jsdom — 20 files / 330 tests) |
 | Production build (single file → `dist/index.html`) | `npm run build` |
-| E2E suite (builds + serves `dist/` via `vite preview`) | `npm run test:e2e` (Playwright — 113 tests: 83 pins + 30 axe-core a11y scans) |
-| File-protocol smoke battery | `npm run test:smoke` (120 assertions over `dist/index.html`) |
+| E2E suite (builds + serves `dist/` via `vite preview`) | `npm run test:e2e` (Playwright — 117 tests: 87 pins + 30 axe-core a11y scans) |
+| File-protocol smoke battery | `npm run test:smoke` (136 assertions over `dist/index.html`) |
 | Regenerate `public/sitemap.xml` (612 routes) | `npm run sitemap` |
 | Clean gate order | `npm run lint && npm run typecheck && npm run typecheck:tests && npm run test && npm run build && npm run test:e2e && npm run test:smoke` |
 
@@ -43,9 +43,9 @@ npm run dev          # → http://localhost:5173
 
 ```bash
 npm run typecheck    # clean, no output
-npm run test         # 20 files / 313 tests passed
-npm run build        # dist/index.html (~726.09 kB single file)
-npm run test:e2e     # 113 passed (83 pins + 30 axe a11y scans)
+npm run test         # 20 files / 330 tests passed
+npm run build        # dist/index.html (~729.04 kB single file)
+npm run test:e2e     # 117 passed (87 pins + 30 axe a11y scans)
 ```
 
 Node.js ≥ 20 (verified on Node 24); npm is the package manager and `package-lock.json` is the lockfile.
@@ -174,7 +174,17 @@ the accessibility rule), the 6-row FAQ and the closing Family-Sharing/Privacy
 tile pair on original-art gradients, with 7 footnotes. All carry their
 measured footnotes with real superscript markers, and the marquee state machine
 lives in one shared component (the session-18 extraction) used by the
-entertainment hub and the rail-carrying service pages.
+entertainment hub and the rail-carrying service pages. Every page of the
+seven-chip family now carries its measured localnav (session 22, F-3: the
+TV dark band with its white-gradient Stream-now capsule, the Books light band
+with its orange pill, the Arcade dark band with its red pill scrolling to the
+hero, the Podcasts dark band with its purple-on-white pill — the three
+sub-4.5:1 pills join the a11y spec's documented measured-reference
+exclusions), and the session-22 fidelity sweep restored the measured NBSP
+ladder on the iCloud+ page (the one br-join heading excepted — its line breaks
+are structural, not textual), the single mid-text HomeKit footnote marker, the
+Apple Invites marker + full copy, the b2 band's section intro with its Visit
+link, and the Arcade FAQ answer's three-step list.
 
 The nav-main marketing pages are the reference's `/sg/{x}/` family (session-13: `#/mac`,
 `#/ipad`, `#/iphone`, `#/watch`, `#/vision`, `#/home` each render their measured chapternav

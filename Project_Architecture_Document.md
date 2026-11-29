@@ -1,12 +1,64 @@
-# apple-storefront-clone — Master Project Architecture Document (PAD) v2.10
+# apple-storefront-clone — Master Project Architecture Document (PAD) v2.11
 
 **Classification:** Internal Engineering Reference
 **Status:** DEFINITIVE, PRODUCTION-LOCKED BLUEPRINT
 **Companion Document:** `README.md` (quick start), `AGENTS.md` (agent traps), `CLAUDE.md` (conventions), `docs/reference-investigation.md` (parity dossier)
-**Last Updated:** 2026-11-29 (session 21)
+**Last Updated:** 2026-11-29 (session 22)
 **Audience:** Senior Engineers, Tech Leads, DevOps, and Onboarding Engineers
 **Rule:** Every architectural decision in this document traces to a specific rationale.
 Nothing is here "because it's popular."
+
+#### Revision Block — v2.11 (the session-22 cycle — the s22 fidelity fixes + the F-3 localnav sweep)
+
+- `[FIX]` **The session-22 audit (0C/0H/5M/4L/4I after the HIGH's dismissal)
+  — plus the cycle's own encoded discovery: the M-11/I-3 "broken hover
+  selector" lineage across s20–s22 was a PHANTOM.** The bash tool's result
+  display strips the two-character sequence `[h`, so `a[href` renders as
+  `aref` in every rg/sed/cat readout; byte-level verification (python byte
+  counts + od byte lists, display-safe) proves the capture script has
+  carried the correct `nav a[href…]` selectors in every commit — 2 correct
+  at `e16a436`, 4 correct since `beb2e20`, zero `aref` bytes anywhere in
+  history. A control experiment reproduces the artifact deterministically.
+  The smoke battery now BYTE-verifies the hover selectors' attribute form
+  (immune to any rendering layer). The three Mediums re-verified LIVE
+  (fresh as_loc=SG captures under `.scratch/s22/`): the HomeKit tile's
+  duplicated footnote-5 marker (the baked plain-text + the trailing sup —
+  the reference carries one mid-text sup), the iCloud+ plan-table head's
+  600 weight where the reference measures 56px/700 (28px/700 at 390 —
+  Music's own head IS 600, so a per-page `headWeight` knob), and the Apple
+  Invites tile's dropped marker-6 + truncated copy. The s22 census surfaced
+  two further Mediums beyond the subagent audit: the b2 band's measured
+  section intro (the "iCloud.com." paragraph + its Visit link — dropped in
+  the D25 generation) and the Arcade FAQ answer's three-step list. The
+  NBSP pass restored ~25 measured strings (with one encoded exception: the
+  br-join heading keeps regular spaces — restoring its NBSPs created a
+  578px unbreakable run and a 145px overflow at 390, caught live); the
+  Lows (the sitemap de-list pin, the four "six page ids" test names, the
+  dead `#/info/icloud` mock, the `!important` pair) and the family
+  wordmark ink observation (rgb(0,0,0)/rgb(255,255,255) measured vs the
+  family #1d1d1f/#f5f5f7 — INFO) recorded.
+- `[FEAT]` **F-3 — the per-service localnav sweep: TV/Books/Arcade/Podcasts
+  (completing the seven-page family's measured top anatomy)**: the pill
+  union grows `"white" | "orange" | "red" | "purple"` (TV's white-gradient
+  capsule with its 1px border, Books' rgb(245,99,0), Arcade's
+  rgb(255,77,69), Podcasts' near-white with the rgb(169,69,227) text — the
+  three sub-4.5:1 pills documented as the a11y spec's measured-reference
+  exclusions), the measured NBSP wordmarks, and the Arcade pill's
+  scrollTarget adaptation of the reference's `#section-tryitfree` anchor
+  (the compare-link pattern: a valid route href + an intercepted
+  scrollIntoView on the hero, which gains `id="service-hero"`). Zero
+  sitemap delta (612/562 idempotent); F-2 (the store/category rails'
+  service-card routing sweep) stays the measured next-cycle candidate.
+- `[FIG]` Gates this cycle: lint 0 errors (3 accepted warnings) · typecheck ×2
+  clean · unit **20 files / 330 tests** (+17: the 6 fidelity pins + the
+  M-4/M-5 pins + the 5 F-3 localnav pins + the 6 component render pins) ·
+  build **729.04 kB / 185.72 kB gzip** (CSS 85,718 bytes / 1,192 rules, all
+  inside `@layer components` — the layering guard's selector list grew by
+  11) · e2e **117/117** (87 pins + 30 axe scans) · smoke **136/136**, zero
+  FAIL lines, zero console errors (the battery gains the capture-script
+  byte-verification guard + the four localnav probes + the s22 fix probes).
+  74 screenshots (shots 69-74: the four localnav bands + the b2 intro +
+  the Arcade FAQ steps).
 
 #### Revision Block — v2.10 (the session-21 cycle — the S21-1 Music data debt + the D25 iCloud+ page)
 
@@ -1295,7 +1347,7 @@ credentials.
 | E2E — entertainment | 1 | 6 | `tests/e2e/entertainment.spec.ts` | Playwright (1440×900; the services family pins + the marquee state machine) |
 | E2E — service pages | 1 | 21 | `tests/e2e/service-pages.spec.ts` | Playwright (1440×900; the per-service family pins + the rail state machine, sessions 17–21 blocks) |
 | E2E — a11y scans | 1 | 30 | `tests/e2e/a11y.spec.ts` | Playwright + @axe-core/playwright (WCAG 2 A+AA) |
-| File:// smoke battery | 1 | 120 assertions | `tests/e2e/smoke.mjs` | Playwright library |
+| File:// smoke battery | 1 | 136 assertions | `tests/e2e/smoke.mjs` | Playwright library |
 
 ### 7.2 Test Patterns
 
@@ -1312,10 +1364,10 @@ credentials.
 
 - [ ] `npm run lint` exit 0
 - [ ] `npm run typecheck` && `npm run typecheck:tests` clean
-- [ ] `npm run test` — 20 files / 313 tests
+- [ ] `npm run test` — 20 files / 330 tests
 - [ ] `npm run build` — single-file `dist/index.html`
 - [ ] `npm run test:e2e` — 113 passed (83 pins + 30 axe scans)
-- [ ] `npm run test:smoke` — 120 assertions, zero FAIL lines, zero console errors
+- [ ] `npm run test:smoke` — 136 assertions, zero FAIL lines, zero console errors
 - [ ] Docs touched in the same commit; counts in lockstep
 
 ---
@@ -1325,8 +1377,8 @@ credentials.
 ### 8.1 Production Build
 
 `npm run build` → `vite build` with `react()`, `@tailwindcss/vite`, and
-`viteSingleFile()` → **one artifact: `dist/index.html`** (measured 726.09 kB /
-184.80 kB gzip this cycle; CSS 85,021 bytes / 1,181 rules). No server bundle, no image
+`viteSingleFile()` → **one artifact: `dist/index.html`** (measured 729.04 kB /
+185.72 kB gzip this cycle; CSS 85,718 bytes / 1,192 rules). No server bundle, no image
 pipeline, no external requests.
 
 ### 8.2 Environment Variables
@@ -1400,14 +1452,14 @@ The full remediation history of this cycle: `docs/REMEDIATION_PLAN.md`.
 
 | File | Lines | Purpose |
 |---|---|---|
-| `src/lib/router.ts` | 147 | The hash-route grammar; every href factory + `hasBuyParam` + the per-category accessories view + the six marketing routes (D16/D17) |
-| `src/lib/route-title.ts` | 84 | The tab-title seam (full-form store labels, matching the h1; airpods/accessories + the seven accessories views + the six marketing pages carry their reference's own titles — D14/D15/D16/D17) |
+| `src/lib/router.ts` | 195 | The hash-route grammar; every href factory + `hasBuyParam` + the per-category accessories view + the six marketing routes (D16/D17) |
+| `src/lib/route-title.ts` | 112 | The tab-title seam (full-form store labels, matching the h1; airpods/accessories + the seven accessories views + the six marketing pages carry their reference's own titles — D14/D15/D16/D17) |
 | `src/lib/catalog.ts` | 362 | The typed catalog: 8 categories, 12 products, option matrices, search, the exported `DeviceCategoryId` |
 | `src/lib/cart.ts` | 103 | The bag reducer + price/line-key seam (`bagLineSummary`) |
 | `src/lib/checkout.ts` | 49 | Singapore checkout validation + order numbers |
-| `src/lib/sitemap.ts` | 84 | Route-set enumeration + sitemap.xml/robots.txt rendering (590 URLs — 4 bare + 16 store incl. the 7 accessories views + 6 marketing + 12 product + 552 info) |
-| `src/lib/site-content.ts` | 475 | Nav links (the device categories route to the marketing pages), the per-category flyout content model, footer directory, info-page map |
-| `src/index.css` | 619 | Tailwind v4 tokens + all component CSS (incl. the marketing-* family) + source scoping |
+| `src/lib/sitemap.ts` | 90 | Route-set enumeration + sitemap.xml/robots.txt rendering (612 URLs — 4 bare + 16 store incl. the 7 accessories views + 6 marketing + 5 goto + 7 service + 12 product + 562 info) |
+| `src/lib/site-content.ts` | 517 | Nav links (the device categories route to the marketing pages), the per-category flyout content model, footer directory, info-page map |
+| `src/index.css` | 1203 | Tailwind v4 tokens + all component CSS (incl. the marketing-* family) + source scoping |
 | `src/components/GlobalNav.tsx` | 253 | Desktop flyouts, mobile accordion menu, bag popover, search trigger |
 | `src/components/ProductArt.tsx` | 449 | The original SVG art library |
 | `src/components/EntertainmentGallery.tsx` | 153 | The TV+ gallery state machine (dwell, pause, keys) |
@@ -1427,10 +1479,10 @@ The full remediation history of this cycle: `docs/REMEDIATION_PLAN.md`.
 | `src/lib/slug.ts` | 9 | The one label→slug grammar (extracted session 9 to keep the module graph acyclic) |
 | `src/components/StoreRails.tsx` | 223 | The rail + quick-links rendering (measured card anatomy, theme-coloured editorial cards) + the category shelf family (CategoryShelves, the D12 product card with its Buy deep link) |
 | `src/pages/StorePage.tsx` | 169 | Store index (h1 → quick links → chips → rails → grid), the six device pages (h1 → chips → shelves → grid), the AirPods marketing page, the Accessories grid page and the seven per-category accessories grids (their measured sections → superset grid) |
-| `src/App.tsx` | 101 | Route switch, navigation side-effects, the page-level ErrorBoundary |
-| `tests/e2e/mobile-navigation.spec.ts` | 166 | The mobile-menu contract (bar layout, accordion, the v4 display trap) |
+| `src/App.tsx` | 115 | Route switch, navigation side-effects, the page-level ErrorBoundary |
+| `tests/e2e/mobile-navigation.spec.ts` | 178 | The mobile-menu contract (bar layout, accordion, the v4 display trap) |
 | `tests/e2e/marketing.spec.ts` | 86 | The nav-main marketing pins (the Mac model + the D10 Apple TV 4K derivation + the vision statement family) |
-| `tests/e2e/smoke.mjs` | 133 | The exhaustive file:// parity battery (45 assertions) |
+| `tests/e2e/smoke.mjs` | 235 | The exhaustive file:// parity battery (136 assertions + the capture-script selector byte-guard) |
 | `scripts/flyout-diff.mjs` | 73 | The standing flyout drift harness (Vite ssrLoadModule vs a saved reference extraction) |
 | `vite.config.ts` | 30 | Build pipeline + dep-scan scoping (ADR-003) |
 | `playwright.config.ts` | 47 | The two-project e2e harness over `vite preview` |

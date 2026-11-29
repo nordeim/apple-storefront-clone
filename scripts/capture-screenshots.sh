@@ -389,3 +389,32 @@ agent-browser screenshot "$OUT/67-desktop-icloud-scroll-row.png" >/dev/null 2>&1
 echo "captured 67-desktop-icloud-scroll-row"
 # 68 — the mobile iCloud+ hero (the 24px mark + 40px statement at 390px)
 capture_mobile "68-mobile-icloud-hero" "/#/icloud"
+
+# ---------- session-22: the F-3 localnav sweep + the s22 iCloud+ fidelity fixes ----------
+# Shots 69-72 pin the four measured localnavs (F-3): TV's dark band + the
+# white-gradient Stream-now capsule, Books' light band + the orange pill,
+# Arcade's dark band + the red pill (the in-page Get-started scroll), and
+# Podcasts' dark band + the purple-on-white pill. Shots 73-74 pin the s22
+# fidelity fixes on the iCloud+ page: the b2 band's restored section intro
+# (M-4, the "iCloud.com." paragraph + its Visit link) and the Arcade FAQ
+# row's restored three-step list (M-5, expanded).
+capture_desktop "69-desktop-apple-tv-localnav" "/#/apple-tv"
+capture_desktop "70-desktop-apple-books-localnav" "/#/apple-books"
+capture_desktop "71-desktop-apple-arcade-localnav" "/#/apple-arcade"
+capture_desktop "72-desktop-apple-podcasts-localnav" "/#/apple-podcasts"
+# 73 — the b2 band's section intro (the M-4 restoration: "iCloud.com." + the Visit link)
+agent-browser open "$BASE/#/icloud" >/dev/null 2>&1
+agent-browser set viewport 1440 900 >/dev/null 2>&1
+sleep 2
+agent-browser eval "document.querySelectorAll('.service-mosaic')[1].scrollIntoView({ block: 'start' }); 'ok'" >/dev/null 2>&1
+sleep 1
+agent-browser screenshot "$OUT/73-desktop-icloud-b2-intro.png" >/dev/null 2>&1
+echo "captured 73-desktop-icloud-b2-intro"
+# 74 — the Arcade FAQ row expanded to its three-step list (the M-5 restoration)
+agent-browser open "$BASE/#/icloud" >/dev/null 2>&1
+agent-browser set viewport 1440 900 >/dev/null 2>&1
+sleep 2
+agent-browser eval "document.querySelectorAll('button.service-faq-row')[5].scrollIntoView({ block: 'center' }); document.querySelectorAll('button.service-faq-row')[5].click(); 'ok'" >/dev/null 2>&1
+sleep 1
+agent-browser screenshot "$OUT/74-desktop-icloud-arcade-faq-steps.png" >/dev/null 2>&1
+echo "captured 74-desktop-icloud-arcade-faq-steps"

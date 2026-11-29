@@ -8,7 +8,7 @@ description: >
   to it. Covers the architecture, design tokens, the Tailwind v4 trap log, the
   three-tier test suite, the build/SEO posture, and the hard lessons of the 2026-11
   remediation cycle.
-version: 2.10.0
+version: 2.11.0
 last_updated: 2026-11-29
 tags: [react, vite, tailwindcss-v4, typescript, spa, e-commerce-clone, e2e-testing, accessibility]
 ---
@@ -48,7 +48,7 @@ entertainment/support pages. Philosophy:
 | TypeScript | 5.9.3 | `strict`, `noUnusedLocals/Parameters`, bundler resolution, `@/*` → `src/*` |
 | Vite | 7.3.7 | `react()` + `@tailwindcss/vite` + `viteSingleFile()`; dep scan pinned to `index.html` |
 | Tailwind CSS | 4.1.17 | CSS-first: `@theme` tokens in `src/index.css`; NO JS config; NO PostCSS config |
-| Vitest | 4.1.12 (jsdom 29.1.1) | 20 files / 313 tests (18 seam — incl. the goto-pages spec with its session-15 text-fidelity guard, the entertainment-page spec with its session-16 guard tier, the service-pages spec with its session-17..21 measured models + href round-trips + no-new-slugs guard + the D22-fidelity restoration tier, the store-rails, category-rails, airpods-page, accessories-page, accessories-category-pages and marketing-pages specs with their session-14 text-fidelity guards — + 2 render-level component specs, 8 cases: the ErrorBoundary + the service rails-grouping hostile shapes with the consecutive-headed-rails boundary) |
+| Vitest | 4.1.12 (jsdom 29.1.1) | 20 files / 330 tests (18 seam — incl. the goto-pages spec with its session-15 text-fidelity guard, the entertainment-page spec with its session-16 guard tier, the service-pages spec with its session-17..21 measured models + href round-trips + no-new-slugs guard + the D22-fidelity restoration tier, the store-rails, category-rails, airpods-page, accessories-page, accessories-category-pages and marketing-pages specs with their session-14 text-fidelity guards — + 2 render-level component specs, 8 cases: the ErrorBoundary + the service rails-grouping hostile shapes with the consecutive-headed-rails boundary) |
 | Playwright | 1.65.1 | 110 e2e over the production build (81 pins + 29 axe-core a11y scans); Chromium only (WebKit unavailable in the sandbox) |
 | axe-core | @axe-core/playwright ^4.14.1 (devDep) | WCAG 2 A+AA scan tier (`tests/e2e/a11y.spec.ts`); nothing ships in the single-file artifact |
 | ESLint | 10.15.0 (typescript-eslint 8.74.0) | Flat config; `skills/**` and `docs/**` ignored |
@@ -187,6 +187,16 @@ real screen readers (documented Unknown).
 
 ## §9 Anti-Patterns & Common Bugs (the trap log)
 
+0. **The tool-display artifact (the phantom-bug class).** The bash
+   tool's result display strips the two-character sequence `[h`, so
+   `a[href` renders as `aref` in every rg/sed/cat/python-print readout —
+   three cycles of audits (s20-s22) read the capture script's CORRECT
+   `nav a[href…]` hover selectors as broken `nav aref…` and filed
+   evidence-integrity findings against a bug that never existed. Fix:
+   byte-verify selector claims (python byte counts, od byte lists —
+   display-safe), never trust the rendered form of bracket-bearing
+   strings. The smoke battery byte-verifies the four hover selectors'
+   attribute form (the session-22 guard, immune to any rendering layer).
 1. **PostCSS config existence = outage.** The replaced Next.js app's
    `postcss.config.mjs` (referencing an uninstalled plugin) shipped inside the
    SPA tree and broke BOTH `npm run build` AND dev (dev served a blank page:
@@ -236,10 +246,10 @@ real screen readers (documented Unknown).
 
 ```bash
 npm run lint && npm run typecheck && npm run typecheck:tests   # 0 / clean / clean
-npm run test                       # 20 files / 313 tests
-npm run build                      # dist/index.html ~726.09 kB (CSS 85.0 kB)
-npm run test:e2e                   # 110/110 (81 pins + 29 axe scans)
-npm run test:smoke                 # 120 assertions, 0 console errors
+npm run test                       # 20 files / 330 tests
+npm run build                      # dist/index.html ~729.04 kB (CSS 85.8 kB)
+npm run test:e2e                   # 117/117 (87 pins + 30 axe scans)
+npm run test:smoke                 # 136 assertions, 0 console errors
 npm run sitemap                    # if routes changed: regenerate + re-check the
                                    #   count (612) and idempotency
 ```
@@ -248,6 +258,32 @@ Plus: counts swept in README/PAD/SKILL; no `TODO`/placeholder text; docs and
 code in the same commit; `git status` clean before the SSH-wrapper push.
 
 ## §12 Lessons Learnt (the 2026-11 remediation cycle)
+
+The session-22 additions (encoded this cycle):
+
+- **The rendered bash output lies about bracket-bearing strings.** The
+  display layer strips `[h`, so `a[href` reads as `aref` — and three cycles
+  of audits filed phantom evidence-integrity findings against a selector bug
+  that never existed (the s20 "I-3", the s21 "M-11", the s22 "H-1" — all the
+  same artifact, each "verified with my own eyes" through the same rendered
+  pipe). Byte-verify selector claims; the smoke battery now byte-checks the
+  hover selectors' attribute form.
+- **A faithful NBSP restoration can break the layout.** The reference's
+  br-join heading ("More privacy.More protection.More peace of mind.")
+  carries NBSPs because IT breaks the lines with explicit <br> elements; the
+  clone's single-string heading restored those NBSPs and turned the whole
+  three-segment run into one 578px unbreakable unit — a 145px horizontal
+  overflow at 390px that every unit/e2e gate missed (the mobile no-overflow
+  loop does not cover #/icloud) and only the live verification caught.
+  Measured-model fidelity is per-medium: text that exists FOR a layout
+  mechanism the clone does not replicate (br lines) keeps its clone-idiomatic
+  form, and the live 390px overflow check must run on every changed page.
+- **The capture pipeline's paragraph normalizer strips NBSPs silently.** The
+  s21 FAQ captures normalized whitespace, so the model's flattened NBSPs
+  looked capture-faithful until a fresh raw-textContent census (the s22
+  `nbsp-census.json`) proved the live page carries them. Capture scripts
+  that join text with `.replace(/\s+/g, ' ')` lose the measurement; keep
+  raw textContent and normalize only at the comparison boundary.
 
 1. **A wholesale code-drop is not a codebase.** Overwriting a tree while
    leaving the old app's configs in place produced a repo whose build was
@@ -551,9 +587,9 @@ lockfiles, running app) → IMPLEMENT (small typed test-backed increments) →
 VERIFY (the full gate, browser-verified UI) → DELIVER (atomic conventional
 commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
 
-## Appendix B — project_state (measured 2026-11-29, session 21)
+## Appendix B — project_state (measured 2026-11-29, session 22)
 
-- Unit: **20 files / 313 tests** (18 seam files — cart (+ `bagLineSummary`),
+- Unit: **20 files / 330 tests** (18 seam files — cart (+ `bagLineSummary`),
   catalog, checkout, the per-category flyout content model, home tiles,
   money, router (+ `hasBuyParam` + the per-category accessories view + the six
   D17 marketing routes + the five D18 goto routes), route-title (+ the seven D16
@@ -603,7 +639,7 @@ commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
   standalone-cta guard — the service-pages spec grows the D24 model block:
   the plan-table/blocks/plantable/canvas pins, the marked-link pills, the
   10-row FAQ, the 13 footnotes and the de-seed expectation updates)
-- E2e: **113 tests** (home 9 (incl. the S16-1 no-dead-info-links class guard),
+- E2e: **117 tests** (home 9 (incl. the S16-1 no-dead-info-links class guard),
   entertainment 6 (the measured model, the rails, the marquee state machine),
   service-pages 21 (the per-service family: the TV promo/hero/statements, the
   featured 7 + both rails 2×20 with each rail's own first card, the play/pause
@@ -632,7 +668,7 @@ commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
   over `vite preview --host 127.0.0.1:4173`; the a11y tier =
   `tests/e2e/a11y.spec.ts` (axe-core WCAG 2 A+AA, two measured-reference
   exclusions documented in the spec header)
-- Smoke: **120 assertions**, `file://dist/index.html`, 0 console errors — the
+- Smoke: **136 assertions**, `file://dist/index.html`, 0 console errors — the
   battery is now JSDoc-typed and covered by `typecheck:tests`; the green
   check counts the FAIL lines too (the session-21 lesson: the fix tree
   shipped two latent smoke FAILs a count-only check missed)
@@ -660,7 +696,7 @@ commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
   promo) — 564 info pages, 612 unchanged again: +1 service −1 info);
   robots.txt rendered by the same seam + generator (one `VITE_SITE_URL` stamps
   both; the value resolves from the shell or a `.env` file via Vite `loadEnv`)
-- Build: `dist/index.html` **726.09 kB / 184.80 kB gzip**; CSS **85,021 bytes /
+- Build: `dist/index.html` **729.04 kB / 185.72 kB gzip**; CSS **85,718 bytes /
   1,181 rules** (the session-17 `service-*` family added ~7.5 kB / 100 rules,
   the session-18 D22 block ~4 kB / 52 rules, the session-19 D23 families
   ~1.3 kB / 15 rules + the session-21 S21-1/D25 families ~6.3 kB / 84 rules,
@@ -738,6 +774,19 @@ commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
   click away via the flyouts' "Shop X" links, the marketing chapternav chips
   and the store chip row; every page closes with the superset "Shop X" band
 - Local PG 17 (optional): `postgresql://postgres:postgres@127.0.0.1:5432/app_db` — installed rootless, unused by the SPA
+- Localnav family (session 22, F-3): ALL seven per-service pages carry their
+  measured localnavs — Fitness green/Music neutral-dark/iCloud blue (s20-21)
+  + TV white-gradient (dark band, 1px border), Books orange (light band),
+  Arcade red (dark, the scrollTarget hero-scroll adaptation of the
+  reference's #section-tryitfree), Podcasts purple-on-white (dark) — the
+  three sub-4.5:1 pills are the a11y spec's documented measured-reference
+  exclusions (3.13/3.28/4.37:1 at 12px/400, re-measured live)
+- The s22 iCloud+ fidelity restorations: the measured NBSP ladder (~25
+  strings, the br-join heading excepted), the single mid-text HomeKit
+  marker-5, the Apple Invites marker-6 inside the strong lead + its full
+  copy, the b2 band's section intro ("iCloud.com." + the Visit link), the
+  Arcade FAQ answer's three-step list, and the 700-weight plan-table head
+  (the per-page headWeight knob — Music's own head stays 600)
 - Mobile nav parity (sessions 5–8 + 13 re-measure at 390×844): bar geometry byte-equal
   (logo x=0 w=48, Search x=246, Bag x=294, Menu x=342); all 11 accordion rows
   carry expand buttons; open/expand/navigate/close all verified live with zero
