@@ -1,12 +1,59 @@
-# apple-storefront-clone — Master Project Architecture Document (PAD) v2.14
+# apple-storefront-clone — Master Project Architecture Document (PAD) v2.15
 
 **Classification:** Internal Engineering Reference
 **Status:** DEFINITIVE, PRODUCTION-LOCKED BLUEPRINT
 **Companion Document:** `README.md` (quick start), `AGENTS.md` (agent traps), `CLAUDE.md` (conventions), `docs/reference-investigation.md` (parity dossier)
-**Last Updated:** 2026-11-30 (session 25)
+**Last Updated:** 2026-11-30 (session 26)
 **Audience:** Senior Engineers, Tech Leads, DevOps, and Onboarding Engineers
 **Rule:** Every architectural decision in this document traces to a specific rationale.
 Nothing is here "because it's popular."
+
+#### Revision Block — v2.15 (the session-26 cycle — the s25 Lows + the F-6 mac catalog line-up expansion)
+
+- `[FIX]` **The session-26 audit: 0C/0H/0M/2L/1I** — the fourth clean
+  increment in a row; both Lows were PAD §7.1 doc-count rows the F-5
+  increment's own tests had made stale (store-flow 19 vs 20; the seam row
+  316 vs 317 — swept, plus the same table's subsequent growth this cycle);
+  the Info closed by machine-pinning the sitemap's info-page split (546 was
+  doc prose only; the sentinel now guards both the 595 total and the 538
+  info count). No code findings — the s25 increment landed as claimed.
+- `[FEAT]` **F-6 landed: the mac catalog line-up expansion — the D29
+  ledger's named candidate** (fresh as_loc=SG captures; the reference's
+  buy-mac "All models." shelf carries nine models + the compare card while
+  the clone's mac catalog carried two). The clone's mac catalog grows 2 → 9
+  products in the reference's measured card order (MacBook Neo / Air / Pro
+  M6 / Pro PROLED / iMac / Mac mini / Mac Studio / Studio Display / Studio
+  Display XDR — the two existing Macs reordered M6-first to match the
+  measured order); every new model carries a working configurator and its
+  own hand-drawn SVG art (the D1 convention). The derived surfaces upgrade
+  through the established seams: the buy-mac first shelf reaches the full
+  ten-card measured line-up, the flyout family links / the store-rail
+  iMac and MacBook Neo cards / the marketing page's chapternav, fourteen
+  line-up tiles and closing directory all re-route from generated info
+  pages to the new product pages, and the measured NEW tags land in
+  PRODUCT_EYEBROWS. Prices stay the clone's illustrative demo data (D6,
+  one step below the reference's measured From prices — the two existing
+  Macs' documented convention).
+- `[SEO]` Sitemap **596 → 595 routes / 546 → 538 info pages** — the seven
+  new product routes join and the eight abandoned mac info routes de-list
+  (macbook-neo, macbook-air, macbook-air-13-a-n-d-1-5, imac, mac-mini,
+  mac-studio, studio-display, studio-display-xdr — collision-checked by
+  natural-label grep: no other seam seeds them; the Displays family label
+  stays seeded). The delta was measured after the change and matched the
+  derivation's prediction exactly.
+- Gates: lint 0 (+3 accepted) · typecheck ×2 · unit **20 files / 339** ·
+  build **741.34 kB / 188.52 kB gzip** (CSS 85,718 bytes / 1,192 rules) ·
+  e2e **121/121** (90 pins + 31 axe scans — the F-6 line-up render-path pin
+  + the mac-mini a11y route) · smoke **144/144** zero FAIL lines, zero
+  console errors (the two F-6 probes) · sitemap **595 routes / 538 info**
+  idempotent. 84 screenshots (shots 82-84: the ten-card buy-mac line-up,
+  the Mac mini configurator, the converted marketing mac line-up). Live
+  verification at 1440×900 and 390×844: the first shelf renders the full
+  line-up, the flyout/marketing/​store-rail links navigate to the new
+  product pages, the Mac mini configurator → bag walk completes, zero
+  horizontal overflow, zero console errors; the mobile navigation standing
+  focus ALL PASS (no Tailwind v4 display-toggling defect — the
+  React-state mounting contract holds).
 
 #### Revision Block — v2.14 (the session-25 cycle — the s24 Lows + the F-5 category-shelf re-measurement)
 
@@ -1251,11 +1298,11 @@ apple-storefront-clone/
 │   │                             marketing.spec.ts, goto.spec.ts, entertainment.spec.ts (the services family),
 │   │                             service-pages.spec.ts (the per-service family),
 │   │                             a11y.spec.ts (the axe-core scan tier),
-│   │                             smoke.mjs (the 140-assertion file:// battery)
+│   │                             smoke.mjs (the 144-assertion file:// battery)
 ├── scripts/
 │   └── build-sitemap.mjs       ← regenerates public/sitemap.xml + public/robots.txt from the seam
 ├── public/
-│   ├── sitemap.xml             ← 596 routes, generated (npm run sitemap)
+│   ├── sitemap.xml             ← 595 routes (538 info), generated (npm run sitemap)
 │   └── robots.txt              ← generated alongside the sitemap (same VITE_SITE_URL)
 ├── docs/                       ← reference-investigation.md (parity dossier), DEPLOYMENT.md,
 │                                 REMEDIATION_PLAN.md (this cycle's audits), screenshots/,
@@ -1457,17 +1504,17 @@ credentials.
 
 | Category | Files | Tests | Location | Framework |
 |---|---|---|---|---|
-| Unit (seam) | 18 | 317 | `src/lib/*.test.ts` | Vitest 4 + jsdom |
+| Unit (seam) | 18 | 320 | `src/lib/*.test.ts` | Vitest 4 + jsdom |
 | Unit (component) | 2 | 19 | `src/components/{ErrorBoundary,ServiceSections}.test.tsx` | Vitest 4 + jsdom (React `act`) |
 | E2E — desktop | 1 | 9 | `tests/e2e/home.spec.ts` | Playwright (1440×900) |
 | E2E — mobile nav | 1 | 11 | `tests/e2e/mobile-navigation.spec.ts` | Playwright (iPhone 13 viewport, touch) |
-| E2E — store flow | 1 | 20 | `tests/e2e/store-flow.spec.ts` | Playwright (1440×900) |
+| E2E — store flow | 1 | 21 | `tests/e2e/store-flow.spec.ts` | Playwright (1440×900) |
 | E2E — marketing | 1 | 9 | `tests/e2e/marketing.spec.ts` | Playwright (1440×900) |
 | E2E — goto | 1 | 9 | `tests/e2e/goto.spec.ts` | Playwright (1440×900 + 390×844) |
 | E2E — entertainment | 1 | 6 | `tests/e2e/entertainment.spec.ts` | Playwright (1440×900; the services family pins + the marquee state machine) |
 | E2E — service pages | 1 | 25 | `tests/e2e/service-pages.spec.ts` | Playwright (1440×900; the per-service family pins + the rail state machine, sessions 17–21 blocks) |
-| E2E — a11y scans | 1 | 30 | `tests/e2e/a11y.spec.ts` | Playwright + @axe-core/playwright (WCAG 2 A+AA) |
-| File:// smoke battery | 1 | 142 assertions | `tests/e2e/smoke.mjs` | Playwright library |
+| E2E — a11y scans | 1 | 31 | `tests/e2e/a11y.spec.ts` | Playwright + @axe-core/playwright (WCAG 2 A+AA) |
+| File:// smoke battery | 1 | 144 assertions | `tests/e2e/smoke.mjs` | Playwright library |
 
 ### 7.2 Test Patterns
 
@@ -1484,10 +1531,10 @@ credentials.
 
 - [ ] `npm run lint` exit 0
 - [ ] `npm run typecheck` && `npm run typecheck:tests` clean
-- [ ] `npm run test` — 20 files / 336 tests
+- [ ] `npm run test` — 20 files / 339 tests
 - [ ] `npm run build` — single-file `dist/index.html`
-- [ ] `npm run test:e2e` — 119 passed (89 pins + 30 axe scans)
-- [ ] `npm run test:smoke` — 142 assertions, zero FAIL lines, zero console errors
+- [ ] `npm run test:e2e` — 121 passed (90 pins + 31 axe scans)
+- [ ] `npm run test:smoke` — 144 assertions, zero FAIL lines, zero console errors
 - [ ] Docs touched in the same commit; counts in lockstep
 
 ---

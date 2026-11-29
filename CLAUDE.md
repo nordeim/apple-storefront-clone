@@ -111,10 +111,10 @@ connect to it): `bash docs/setup_pg_z.sh` — see `docs/DEPLOYMENT.md` §4.
 | `npm run preview` | Serve `dist/` (bind `--host 127.0.0.1`) |
 | `npm run lint` | ESLint 10 flat config — must exit 0 |
 | `npm run typecheck` / `npm run typecheck:tests` | `tsc --noEmit` (app / tests+configs) |
-| `npm run test` | Vitest run (20 files / 336 tests) |
-| `npm run test:e2e` | Playwright (119 tests: 89 pins + 30 axe-core a11y scans; builds + serves the artifact) |
-| `npm run test:smoke` | 142-assertion file:// battery over `dist/` |
-| `npm run sitemap` | Regenerate `public/sitemap.xml` + `public/robots.txt` (596 routes) |
+| `npm run test` | Vitest run (20 files / 339 tests) |
+| `npm run test:e2e` | Playwright (121 tests: 90 pins + 31 axe-core a11y scans; builds + serves the artifact) |
+| `npm run test:smoke` | 144-assertion file:// battery over `dist/` |
+| `npm run sitemap` | Regenerate `public/sitemap.xml` + `public/robots.txt` (595 routes / 538 info) |
 
 ## Testing Strategy
 
@@ -131,7 +131,7 @@ connect to it): `bash docs/setup_pg_z.sh` — see `docs/DEPLOYMENT.md` §4.
   horizontal overflow), `store-flow.spec.ts` (search → configurator → bag →
   checkout validation → confirmation → order lookup → hostile routes, plus the
   store index's seven measured editorial rails and quick-links strip), and
-  `a11y.spec.ts` (axe-core WCAG 2 A+AA scans — 28 routes plus mobile resting
+  `a11y.spec.ts` (axe-core WCAG 2 A+AA scans — 29 routes plus mobile resting
   and menu-open states; two measured-reference exclusions documented in the
   spec header).
 - **Smoke** — `tests/e2e/smoke.mjs`, the exhaustive file:// parity battery.

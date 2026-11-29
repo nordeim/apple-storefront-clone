@@ -19,11 +19,11 @@ Apple's proprietary assets were deliberately not copied or hot-linked.
 | Lint | `npm run lint` (ESLint 10 flat config — must exit 0) |
 | Typecheck (app) | `npm run typecheck` |
 | Typecheck (tests + configs) | `npm run typecheck:tests` |
-| Unit tests | `npm run test` (Vitest, jsdom — 20 files / 336 tests) |
+| Unit tests | `npm run test` (Vitest, jsdom — 20 files / 339 tests) |
 | Production build (single file → `dist/index.html`) | `npm run build` |
-| E2E suite (builds + serves `dist/` via `vite preview`) | `npm run test:e2e` (Playwright — 119 tests: 89 pins + 30 axe-core a11y scans) |
-| File-protocol smoke battery | `npm run test:smoke` (142 assertions over `dist/index.html`) |
-| Regenerate `public/sitemap.xml` (596 routes) | `npm run sitemap` |
+| E2E suite (builds + serves `dist/` via `vite preview`) | `npm run test:e2e` (Playwright — 121 tests: 90 pins + 31 axe-core a11y scans) |
+| File-protocol smoke battery | `npm run test:smoke` (144 assertions over `dist/index.html`) |
+| Regenerate `public/sitemap.xml` (595 routes) | `npm run sitemap` |
 | Clean gate order | `npm run lint && npm run typecheck && npm run typecheck:tests && npm run test && npm run build && npm run test:e2e && npm run test:smoke` |
 
 The Playwright E2E suite boots the production build (`npm run build` then `vite preview --host 127.0.0.1 --port 4173`),
@@ -43,9 +43,9 @@ npm run dev          # → http://localhost:5173
 
 ```bash
 npm run typecheck    # clean, no output
-npm run test         # 20 files / 336 tests passed
-npm run build        # dist/index.html (~728.64 kB single file)
-npm run test:e2e     # 119 passed (89 pins + 30 axe a11y scans)
+npm run test         # 20 files / 339 tests passed
+npm run build        # dist/index.html (~741.34 kB single file)
+npm run test:e2e     # 121 passed (90 pins + 31 axe a11y scans)
 ```
 
 Node.js ≥ 20 (verified on Node 24); npm is the package manager and `package-lock.json` is the lockfile.
@@ -87,7 +87,13 @@ accessory and service cards — the seasonal content sets re-measured live per t
 sweep: the four "Only at Apple." card sets carry the reference's current 5-6 cards (the
 pay-over-time and specialist-setup cards dropped this season), the Mac/iPad experience shelves
 dropped their APPLE AT WORK cards, the watch picks dropped the Hermès Rocabar strap, and the
-vision line-up shelf gained the ZEISS Optical Inserts card; the superset product grid follows below). The AirPods destination is
+vision line-up shelf gained the ZEISS Optical Inserts card; the session-26 F-6 sweep expanded the
+mac catalog to the reference's full nine-model line-up — MacBook Neo/Air/Pro M6/Pro PROLED/iMac/
+Mac mini/Mac Studio/Studio Display/Studio Display XDR in the reference's measured card order, so
+the buy-mac first shelf carries all ten measured cards and every new model's Buy pill opens a
+working configurator (the flyout family links, the marketing page's chapternav/tiles/directory and
+the store-rail cards re-route from generated info pages to the new product pages automatically);
+the superset product grid follows below). The AirPods destination is
 the reference's marketing page family (session-11: the six-link chapternav, the sr-only h1, three
 product heroes with the AirPods Pro 3 Buy deep-linking the working configurator, the four-column
 compare module, the five-card consider rail and the Apple Music promo — then the superset store
@@ -275,7 +281,7 @@ The app reads **no** environment variables. One optional variable drives the sit
 
 ## SEO
 
-`public/sitemap.xml` (596 routes) is generated from the tested `src/lib/sitemap.ts` seam — never a
+`public/sitemap.xml` (595 routes) is generated from the tested `src/lib/sitemap.ts` seam — never a
 hand-maintained list. `public/robots.txt` and `index.html` (OG/Twitter meta, JSON-LD WebSite+Organization)
 are part of the same deliverable — one `VITE_SITE_URL` value stamps both the sitemap's base and the
 robots.txt `Sitemap:` directive. Honest limitation: hash routing means search engines collapse every

@@ -480,3 +480,31 @@ agent-browser eval "document.querySelector('.store-rail').scrollIntoView({ block
 sleep 1
 agent-browser screenshot "$OUT/81-desktop-vision-zeiss-inserts.png" >/dev/null 2>&1
 echo "captured 81-desktop-vision-zeiss-inserts"
+
+# ---------- session-26: the F-6 mac catalog line-up expansion ----------
+# Shot 82 pins the buy-mac first shelf's full ten-card line-up (the
+# reference's measured order: MacBook Neo → Air → Pro M6 → Pro PROLED →
+# iMac → Mac mini → Mac Studio → Studio Display → Studio Display XDR →
+# the compare card — every card now a working configurator). Shot 83 pins
+# a new-model configurator page (Mac mini — the Buy deep-link target), and
+# shot 84 pins the marketing mac page's converted line-up gallery (the
+# nine productId tiles with the clone-priced cards + Buy pills).
+agent-browser open "$BASE/#/store/mac" >/dev/null 2>&1
+agent-browser set viewport 1440 900 >/dev/null 2>&1
+sleep 2
+agent-browser eval "document.querySelector('.store-rail').scrollIntoView({ block: 'start' }); 'ok'" >/dev/null 2>&1
+sleep 1
+agent-browser screenshot "$OUT/82-desktop-buymac-full-lineup.png" >/dev/null 2>&1
+echo "captured 82-desktop-buymac-full-lineup"
+agent-browser open "$BASE/#/product/mac-mini?buy" >/dev/null 2>&1
+agent-browser set viewport 1440 900 >/dev/null 2>&1
+sleep 2
+agent-browser screenshot "$OUT/83-desktop-mac-mini-configurator.png" >/dev/null 2>&1
+echo "captured 83-desktop-mac-mini-configurator"
+agent-browser open "$BASE/#/mac" >/dev/null 2>&1
+agent-browser set viewport 1440 900 >/dev/null 2>&1
+sleep 2
+agent-browser eval "document.querySelector('.marketing-tile') ? 'ok' : document.querySelector('[class*=marketing]').scrollIntoView({ block: 'start' }); 'ok'" >/dev/null 2>&1
+sleep 1
+agent-browser screenshot "$OUT/84-desktop-marketing-mac-lineup.png" >/dev/null 2>&1
+echo "captured 84-desktop-marketing-mac-lineup"
