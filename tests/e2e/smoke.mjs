@@ -112,6 +112,15 @@ await p.goto(url+'#/trade-in'); await p.reload(); await p.waitForTimeout(400);
 ok('goto trade-in renders', (await p.locator('.goto-hero-headline').count())===1 && (await p.title())==='Apple Trade In - Apple (Singapore)');
 await p.goto(url+'#/refurbished'); await p.reload(); await p.waitForTimeout(400);
 ok('goto refurbished featured grid', (await p.locator('.goto-featured-card').count())===3);
+// session-16 D20: the /sg/services/ family — the measured model + the
+// marquee rails (the reference's own duplicated tracks) + the pause button
+await p.goto(url+'#/entertainment'); await p.reload(); await p.waitForTimeout(400);
+ok('entertainment title', (await p.title())==='Entertainment - Services - Apple (Singapore)', await p.title());
+ok('entertainment hero', (await p.locator('h1').textContent()==='Meet the A-list of entertainment.'));
+ok('entertainment chapternav', (await p.locator('.entertainment-chapternav a').count())===7 && (await p.locator('.entertainment-chapternav a').first().textContent())==='iCloud+');
+ok('entertainment five rails', (await p.locator('.entertainment-service').count())===5 && (await p.locator('.entertainment-service').first().locator('.entertainment-card').count())===40 && (await p.locator('.entertainment-service').nth(3).locator('.entertainment-card').count())===54);
+await p.locator('.entertainment-marquee-toggle').first().click();
+ok('entertainment marquee pauses', (await p.locator('.entertainment-service').first().locator('.entertainment-marquee').getAttribute('data-paused'))==='true');
 // ---------- mobile
 p = await page({width:390,height:844}, {hasTouch:true});
 await p.goto(url); await p.waitForTimeout(500);

@@ -1,5 +1,6 @@
 import { CATEGORIES, PRODUCTS, type CategoryId } from "./catalog";
 import { routeHref, MARKETING_ROUTE_CATEGORIES, type MarketingCategoryId } from "./router";
+import { ENTERTAINMENT_INFO_LABELS } from "./entertainment-page";
 import { ACCESSORIES_INFO_LABELS } from "./accessories-page";
 import { ACCESSORIES_CATEGORY_INFO_LABELS } from "./accessories-category-pages";
 import { AIRPODS_INFO_LABELS } from "./airpods-page";
@@ -485,6 +486,7 @@ export const INFO_TITLES: ReadonlyMap<string, string> = new Map([
     ...ACCESSORIES_CATEGORY_INFO_LABELS,
     ...MARKETING_INFO_LABELS,
     ...GOTO_INFO_LABELS.map((label) => ({ label, href: routeHref.info(slugify(label)) })),
+    ...ENTERTAINMENT_INFO_LABELS,
   ]
     .filter(isInfoRouted)
     .map((l) => [slugify(l.label), l.label] as const),

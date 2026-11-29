@@ -228,3 +228,28 @@ capture_desktop "38-desktop-goto-personal-setup" "/#/personal-setup"
 capture_desktop "39-desktop-goto-shopping-help" "/#/shopping-help"
 capture_desktop "40-desktop-goto-refurbished" "/#/refurbished"
 capture_mobile "41-mobile-goto-trade-in" "/#/trade-in"
+
+# ---------- session-16: the /sg/services/ Entertainment family (D20) ----------
+# Shots 42-45 pin the rebuilt #/entertainment: the statement hero, a marquee
+# close-up (paused so the cards are stable), the Apple One section, the
+# mobile hero. Shot 46 pins the mobile entertainment marquee band.
+capture_desktop "42-desktop-entertainment-hero" "/#/entertainment"
+# 43 — the Apple TV marquee close-up (paused + scrolled to the rail)
+agent-browser open "$BASE/#/entertainment" >/dev/null 2>&1
+agent-browser set viewport 1440 900 >/dev/null 2>&1
+sleep 2
+agent-browser eval "document.querySelectorAll('.entertainment-marquee-toggle')[0].click(); 'paused'" >/dev/null 2>&1
+agent-browser eval "document.querySelector('.entertainment-marquee').scrollIntoView({ block: 'center' }); 'ok'" >/dev/null 2>&1
+sleep 1
+agent-browser screenshot "$OUT/43-desktop-entertainment-marquee.png" >/dev/null 2>&1
+echo "captured 43-desktop-entertainment-marquee"
+capture_desktop "44-desktop-entertainment-one" "/#/entertainment"
+# 45 — the Apple One section close-up (scrolled to the light band)
+agent-browser open "$BASE/#/entertainment" >/dev/null 2>&1
+agent-browser set viewport 1440 900 >/dev/null 2>&1
+sleep 2
+agent-browser eval "document.querySelector('.entertainment-one').scrollIntoView({ block: 'center' }); 'ok'" >/dev/null 2>&1
+sleep 1
+agent-browser screenshot "$OUT/45-desktop-entertainment-one-closeup.png" >/dev/null 2>&1
+echo "captured 45-desktop-entertainment-one-closeup"
+capture_mobile "46-mobile-entertainment-hero" "/#/entertainment"

@@ -1,40 +1,8 @@
 import { useState, type FormEvent } from "react";
-import { EntertainmentGallery } from "@/components/EntertainmentGallery";
 import { PageShell, PageTitle } from "@/components/PageShell";
 import { useBag } from "@/context/BagContext";
 import { ORDER_NO, routeHref } from "@/lib/router";
 import { INFO_TITLES, slugify, SUPPORT_PHONE_DISPLAY, SUPPORT_PHONE_TEL } from "@/lib/site-content";
-
-const SERVICES = [
-  { title: "Apple TV+", copy: "Award-winning originals, films and live sports." },
-  { title: "Apple Music", copy: "Over 100 million songs, ad-free, with lossless audio." },
-  { title: "Apple Arcade", copy: "Unlimited access to a catalogue of games with no ads." },
-  { title: "Apple Fitness+", copy: "Workouts and meditations for every level." },
-  { title: "Apple Podcasts", copy: "Shows from every genre, free to follow." },
-  { title: "Apple Books", copy: "Millions of titles, from bestsellers to audiobooks." },
-];
-
-export function EntertainmentPage() {
-  return (
-    <>
-      <PageShell>
-        <PageTitle sub="Stream, listen, play and read. All on Apple devices.">Entertainment</PageTitle>
-      </PageShell>
-      <EntertainmentGallery />
-      <PageShell>
-        <ul className="m-0 grid list-none gap-6 p-0 tablet:grid-cols-2 wide:grid-cols-3">
-          {SERVICES.map((s) => (
-            <li key={s.title} className="rounded-[20px] bg-[#f5f5f7] p-6">
-              <h2 className="m-0 mb-2 font-display text-2xl font-semibold tracking-normal">{s.title}</h2>
-              <p className="m-0 text-[15px] text-[#6e6e73]">{s.copy}</p>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-6 text-xs text-[#6e6e73]">A subscription is required for Apple TV.</p>
-      </PageShell>
-    </>
-  );
-}
 
 // S16-2: the topic cards route to the clone's real destinations where they
 // exist (the goto family, the working order lookup on the Support page

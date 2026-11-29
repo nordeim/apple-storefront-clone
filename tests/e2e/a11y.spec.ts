@@ -73,13 +73,21 @@ test.describe("a11y (axe-core WCAG 2 A+AA, desktop 1440×900)", () => {
   for (const route of ROUTES) {
     test(`axe: ${route.label} route has no violations`, async ({ page }) => {
       await page.goto("/" + route.hash);
-      // Home + entertainment carry the ribbon animation and autoplay gallery:
-      // settle both (2.6 s covers the 0.8s+1.6s ribbon) and pause the
-      // carousel so the active card cannot change mid-scan.
-      if (route.label === "home" || route.label === "entertainment") {
+      // Home carries the ribbon animation and autoplay gallery: settle both
+      // (2.6 s covers the 0.8s+1.6s ribbon) and pause the carousel so the
+      // active card cannot change mid-scan.
+      if (route.label === "home") {
         await page.locator(".gallery").scrollIntoViewIfNeeded();
         await page.waitForTimeout(2600);
         await page.getByRole("button", { name: "Pause Apple TV+ gallery" }).click();
+      }
+      // The services page (session-16 D20) carries five auto-scrolling
+      // marquees: pause every track so no card moves mid-scan.
+      if (route.label === "entertainment") {
+        for (const toggle of await page.locator(".entertainment-marquee-toggle").all()) {
+          await toggle.click();
+        }
+        await page.waitForTimeout(300);
       }
       await scan(page);
     });

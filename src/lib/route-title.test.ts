@@ -78,7 +78,8 @@ describe("routeTitle", () => {
   });
 
   it("titles the fixed pages", () => {
-    expect(routeTitle({ name: "entertainment" })).toBe(`Entertainment - ${SITE}`);
+    // the reference's measured /sg/services/ document title (session-16 D20)
+    expect(routeTitle({ name: "entertainment" })).toBe(`Entertainment - Services - ${SITE}`);
     expect(routeTitle({ name: "support" })).toBe(`Support - ${SITE}`);
     expect(routeTitle({ name: "not-found" })).toBe(`Page not found - ${SITE}`);
   });

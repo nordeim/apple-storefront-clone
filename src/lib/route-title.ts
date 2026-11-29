@@ -88,7 +88,8 @@ export function routeTitle(route: Route): string {
     case "search":
       return `${route.query.trim() ? `Search results for ${route.query.trim()}` : "Search"} - ${SITE}`;
     case "entertainment":
-      return `Entertainment - ${SITE}`;
+      // the reference's measured document title for /sg/services/ ("Entertainment - Services - Apple (SG)")
+      return `Entertainment - Services - ${SITE}`;
     case "support":
       return `Support - ${SITE}`;
     case "info":

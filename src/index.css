@@ -671,3 +671,97 @@ body {
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; transition-delay: 0ms !important; scroll-behavior: auto !important; }
 }
 }
+/* ---- entertainment: the /sg/services/ family (session-16 D20) ---- */
+.entertainment-hero { padding: 91px 0 100px; background: #000; }
+.entertainment-hero-headline { margin: 0; font: 700 clamp(44px, 7.4vw, 96px)/1 var(--font-display); letter-spacing: -0.014em; color: #f5f5f7; text-align: center; }
+.entertainment-hero-intro { max-width: 861px; margin: 18px auto 0; font: 400 clamp(17px, 2vw, 24px)/1.4 var(--font-text); color: #f5f5f7; text-align: center; }
+.entertainment-banner { background: #161617; padding: 34px 0; }
+.entertainment-banner-copy { margin: 12px 0 0; font: 400 19px/1.4 var(--font-text); color: #f5f5f7; text-align: center; }
+.entertainment-banner-copy a { color: #f5f5f7; text-decoration: underline; }
+.entertainment-banner-copy a:hover { color: #fff; }
+.entertainment-learn-light { color: #1d1d1f; text-decoration: underline; }
+.entertainment-learn-light:hover { color: #000; }
+.entertainment-banner-marks { display: none; margin: 0 0 14px; list-style: none; padding: 0; justify-content: center; gap: 18px; }
+.entertainment-banner-marks li { width: 26px; height: 26px; border-radius: 8px; background: #2c2c2e; }
+.entertainment-fn { font-size: 0.66em; }
+.entertainment-hero .entertainment-fn, .entertainment-banner .entertainment-fn { color: #f5f5f7; }
+/* the service sections: the reference's own anatomy — a dark promo head over
+   a light marquee band (the rail's card copy is dark ink on white) */
+.entertainment-service { background: #fff; }
+.entertainment-service-head { max-width: none; margin: 0 auto; padding: 66px 22px 50px; background: #000; }
+.entertainment-service[data-theme="light"] .entertainment-service-head { background: #fff; }
+.entertainment-mark-glyph { display: block; margin: 0 0 14px; width: 30px; height: 30px; border-radius: 9px; }
+.entertainment-mark-glyph[data-service="apple-tv"] { background: linear-gradient(135deg, #3a3a3c, #1c1c1e); }
+.entertainment-mark-glyph[data-service="apple-music"] { background: linear-gradient(135deg, #fa2d48, #98226a); }
+.entertainment-mark-glyph[data-service="apple-arcade"] { background: linear-gradient(135deg, #1d9bf0, #0b5cb0); }
+.entertainment-mark-glyph[data-service="apple-fitness"] { background: linear-gradient(135deg, #f5f5f7, #b9b9c0); }
+.entertainment-mark-glyph[data-service="apple-podcasts"] { background: linear-gradient(135deg, #b850bc, #5f2f8f); }
+.entertainment-service-head-inner { max-width: 654px; }
+.entertainment-service-name { margin: 0 0 6px; font: 600 17px/1.2 var(--font-display); letter-spacing: -0.01em; color: #f5f5f7; }
+.entertainment-service[data-theme="light"] .entertainment-service-name { color: #1d1d1f; }
+.entertainment-service-subhead { margin: 0 0 18px; font: 600 clamp(24px, 3.2vw, 40px)/1.16 var(--font-display); letter-spacing: -0.012em; color: #f5f5f7; }
+.entertainment-service[data-theme="light"] .entertainment-service-subhead { color: #1d1d1f; }
+.entertainment-service[data-theme="light"] .entertainment-fn { color: #6e6e73; }
+.entertainment-service-ctas { margin: 0; display: flex; align-items: center; gap: 16px; }
+.entertainment-pill { display: inline-block; padding: 12px 22px; border-radius: 980px; background: #f5f5f7; color: #000; font: 500 17px/1.2 var(--font-text); text-decoration: none; }
+.entertainment-pill:hover { background: #fff; }
+.entertainment-pill-ghost { display: inline-block; padding: 10px 22px; border-radius: 980px; border: 1px solid #f5f5f7; color: #f5f5f7; font: 500 17px/1.2 var(--font-text); text-decoration: none; }
+.entertainment-pill-ghost:hover { background: rgba(245, 245, 247, 0.12); }
+.entertainment-pill-dark { background: #1d1d1f; color: #fff; }
+.entertainment-pill-dark:hover { background: #000; }
+.entertainment-learn-light { font: 500 17px/1.2 var(--font-text); }
+.entertainment-one { background: #f5f5f7; padding: 63px 0; }
+.entertainment-one-marks { display: flex; gap: 26px; margin: 0 0 18px; list-style: none; padding: 0; }
+.entertainment-one-marks li { width: 34px; height: 20px; border-radius: 5px; background: #d2d2d7; }
+.entertainment-one-heading { max-width: 690px; margin: 0 0 14px; font: 600 clamp(24px, 3.2vw, 40px)/1.16 var(--font-display); letter-spacing: -0.012em; color: #1d1d1f; }
+.entertainment-one .entertainment-fn { color: #6e6e73; }
+.entertainment-one-cta { display: inline-block; padding: 12px 22px; border-radius: 980px; background: #1d1d1f; color: #fff; font: 500 17px/1.2 var(--font-text); text-decoration: none; }
+.entertainment-one-cta:hover { background: #000; }
+.entertainment-footnotes { background: #f5f5f7; padding: 0 0 63px; }
+.entertainment-footnote { font: 400 12px/1.5 var(--font-text); color: #6e6e73; }
+.entertainment-footnote + .entertainment-footnote { margin-top: 10px; }
+.entertainment-marquee { position: relative; padding: 6px 0 8px; background: #fff; }
+.entertainment-marquee-track { display: flex; gap: 24px; width: max-content; margin: 0; padding: 0; list-style: none; animation: entertainment-marquee-scroll linear infinite; }
+.entertainment-marquee[data-paused="true"] .entertainment-marquee-track { animation-play-state: paused; }
+.entertainment-marquee:hover .entertainment-marquee-track,
+.entertainment-marquee:focus-within .entertainment-marquee-track { animation-play-state: paused; }
+@keyframes entertainment-marquee-scroll { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 12px)); } }
+.entertainment-marquee-clip { overflow: hidden; }
+.entertainment-marquee-toggle { position: absolute; top: -50px; right: 18px; width: 34px; height: 34px; border: 1px solid rgba(245, 245, 247, 0.55); border-radius: 50%; background: transparent; cursor: pointer; }
+.entertainment-marquee-toggle::before { content: ""; display: block; margin: 10px auto; border-style: solid; }
+.entertainment-marquee[data-paused="false"] .entertainment-marquee-toggle::before { border-width: 6px 0 6px 10px; border-color: transparent transparent transparent #f5f5f7; }
+.entertainment-marquee[data-paused="true"] .entertainment-marquee-toggle::before { border-width: 8px 0 8px 11px; border-color: transparent #f5f5f7 transparent transparent; }
+.entertainment-service[data-theme="light"] .entertainment-marquee-toggle { border-color: #6e6e73; }
+.entertainment-service[data-theme="light"] .entertainment-marquee[data-paused="false"] .entertainment-marquee-toggle::before { border-color: transparent transparent transparent #1d1d1f; }
+.entertainment-service[data-theme="light"] .entertainment-marquee[data-paused="true"] .entertainment-marquee-toggle::before { border-color: transparent #1d1d1f transparent transparent; }
+.entertainment-card { list-style: none; }
+.entertainment-card a { display: block; text-decoration: none; }
+.entertainment-card-art { position: relative; width: 419px; height: 236px; border-radius: 6px; overflow: hidden; }
+.entertainment-card-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.42)); }
+.entertainment-card-cta { position: absolute; left: 14px; bottom: 12px; z-index: 1; font: 500 12px/1.2 var(--font-text); color: #fff; opacity: 0; transition: opacity 0.2s ease; }
+.entertainment-card a:hover .entertainment-card-cta,
+.entertainment-card a:focus-visible .entertainment-card-cta { opacity: 1; }
+.entertainment-card-title { margin: 10px 0 2px; font: 600 17px/1.3 var(--font-display); letter-spacing: -0.01em; color: #1d1d1f; }
+.entertainment-card-sub { margin: 0; font: 400 15px/1.3 var(--font-text); color: #6e6e73; }
+@media (max-width: 734px) {
+  .entertainment-hero { padding: 47px 0 53px; }
+  .entertainment-hero-intro { margin-top: 14px; }
+  .entertainment-banner { padding: 24px 0 28px; }
+  .entertainment-banner-marks { display: flex; }
+  .entertainment-banner-copy { text-align: left; }
+  .entertainment-service-head { padding: 44px 22px 36px; }
+  .entertainment-card-art { width: 241px; height: 136px; }
+  .entertainment-one-marks li { width: 28px; height: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .entertainment-marquee-track { animation: none; }
+}
+/* the services page's chapternav band — the reference's own dark strip
+   (bg rgb(1,1,1), h=116 desktop) with light chips on it */
+.entertainment-chapternav { background: #010101; padding: 26px 0 30px; }
+.accessories-chip-dark { display: inline-block; padding: 9px 18px; border-radius: 980px; background: #2c2c2e; color: #f5f5f7; font: 400 14px/1.2 var(--font-text); letter-spacing: -0.01em; text-decoration: none; white-space: nowrap; }
+.accessories-chip-dark:hover { background: #3a3a3c; }
+@media (max-width: 734px) {
+  .entertainment-chapternav { padding: 18px 0 22px; }
+  .accessories-chip-dark { padding: 7px 14px; font-size: 12px; }
+}
