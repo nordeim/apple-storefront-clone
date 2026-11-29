@@ -1,6 +1,7 @@
 // Browser smoke test. Needs: npm run build, plus 'npm i --no-save playwright' and 'npx playwright install chromium'.
 // Run from the repo root: node tests/e2e/smoke.mjs  (exits non-zero on any FAIL).
 import { chromium } from 'playwright';
+import { readFileSync } from 'node:fs';
 const url = `file://${process.cwd()}/dist/index.html`;
 const b = await chromium.launch();
 /** @type {string[]} */
@@ -141,6 +142,20 @@ ok('footer accordion expands', (await acc.getAttribute('aria-expanded'))==='true
 for (const r of ['#/store','#/bag','#/checkout','#/entertainment','#/support','#/product/macbook-pro-m6']) {
   await p.goto(url+r); await p.reload(); await p.waitForTimeout(150);
   ok('mobile no overflow '+r, await p.evaluate(()=>document.documentElement.scrollWidth <= window.innerWidth));
+}
+// ---------- build hygiene (session-17, M-1): every custom component rule must
+// ship INSIDE @layer components — an unlayered rule silently wins the cascade
+// over the layered utilities (AGENTS.md trap 5). Byte-check the single-file build.
+const html = readFileSync('dist/index.html', 'utf8');
+const lstart = html.indexOf('@layer components{');
+let ldepth = 0, lend = -1;
+for (let i = lstart; i < html.length; i++) {
+  if (html[i] === '{') ldepth++;
+  else if (html[i] === '}') { ldepth--; if (ldepth === 0) { lend = i; break; } }
+}
+for (const sel of ['.entertainment-hero{', '.entertainment-chapternav{']) {
+  const at = html.indexOf(sel);
+  ok('component css layered '+sel.slice(1, -1), lstart >= 0 && at > lstart && at < lend, 'at '+at+', layer '+lstart+'..'+lend);
 }
 console.log(results.join('\n'));
 console.log('console errors/warnings:', errors.length ? errors.join(' | ') : 'none');

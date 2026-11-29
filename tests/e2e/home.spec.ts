@@ -138,7 +138,6 @@ test.describe("home (desktop)", () => {
     await page.waitForTimeout(800);
     expect(bad, bad.join(" | ")).toEqual([]);
   });
-});
 
   // S16-1 (the session-16 H-1 regression pin): every #/info/ href rendered
   // anywhere on the footer-bearing surfaces must land on a real info page —
@@ -147,9 +146,13 @@ test.describe("home (desktop)", () => {
   // Support topics), and every gate stayed green because nothing followed
   // them. This pin walks the whole rendered DOM and follows every unique
   // info href, so the class cannot ship again.
+  // S17-2 (session-17 L-1): the walk now covers the whole class it claims —
+  // all six marketing routes (their chapternavs/directories carry
+  // component-local info links), the services entertainment page and the
+  // accessories store page — not just three surfaces.
   test("every rendered #/info/ link resolves (no dead info hrefs)", async ({ page }) => {
     const found = new Set<string>();
-    for (const hash of ["#/", "#/support", "#/mac"]) {
+    for (const hash of ["#/", "#/support", "#/mac", "#/ipad", "#/iphone", "#/watch", "#/vision", "#/home", "#/entertainment", "#/store/accessories"]) {
       await page.goto("/" + hash);
       await page.waitForTimeout(200);
       for (const href of await page.locator("a[href^='#/info/']").evaluateAll((els) => els.map((e) => e.getAttribute("href")))) {
@@ -162,3 +165,4 @@ test.describe("home (desktop)", () => {
       await expect(page.getByRole("heading", { level: 1 }), href).not.toHaveText("We couldn’t find that page.");
     }
   });
+});

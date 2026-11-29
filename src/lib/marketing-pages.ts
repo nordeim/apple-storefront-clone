@@ -32,6 +32,8 @@
  * the vision page rebuilt to the measured section structure). Pinned by
  * marketing-pages.test.ts — including the S14-3 text-fidelity guard.
  */
+import { routeHref } from "./router";
+
 import type { MarketingCategoryId } from "./router";
 
 export interface MarketingChapterChip {
@@ -384,9 +386,9 @@ const MAC_PAGE: MarketingPage = {
         { label: "Switch from PC to Mac", href: "#/info/switch-from-pc-to-mac" },
         { label: "Shop Mac", href: "#/store/mac" },
         { label: "Mac Accessories", href: "#/store/mac/accessories" },
-        { label: "Apple Trade In", href: "#/trade-in" },
-        { label: "Financing", href: "#/financing" },
-        { label: "Personal Setup", href: "#/personal-setup" },
+        { label: "Apple Trade In", href: routeHref.goto("trade-in") },
+        { label: "Financing", href: routeHref.goto("financing") },
+        { label: "Personal Setup", href: routeHref.goto("personal-setup") },
         { label: "Mac Support", href: "#/info/mac-support" },
         { label: "AppleCare", href: "#/info/applecare" },
         { label: "macOS 27", href: "#/info/macos-27" },
@@ -543,9 +545,9 @@ const IPAD_PAGE: MarketingPage = {
         { label: "Compare iPad", href: "#/info/compare-ipad" },
         { label: "Shop iPad", href: "#/store/ipad" },
         { label: "iPad Accessories", href: "#/store/ipad/accessories" },
-        { label: "Apple Trade In", href: "#/trade-in" },
-        { label: "Financing", href: "#/financing" },
-        { label: "Personal Setup", href: "#/personal-setup" },
+        { label: "Apple Trade In", href: routeHref.goto("trade-in") },
+        { label: "Financing", href: routeHref.goto("financing") },
+        { label: "Personal Setup", href: routeHref.goto("personal-setup") },
         { label: "iPad Support", href: "#/info/ipad-support" },
         { label: "AppleCare", href: "#/info/applecare" },
         { label: "iPadOS 27", href: "#/info/ipados-27" },
@@ -752,9 +754,9 @@ const IPHONE_PAGE: MarketingPage = {
         { label: "Switch from Android", href: "#/info/switch-from-android" },
         { label: "Shop iPhone", href: "#/store/iphone" },
         { label: "iPhone Accessories", href: "#/store/iphone/accessories" },
-        { label: "Apple Trade In", href: "#/trade-in" },
-        { label: "Financing", href: "#/financing" },
-        { label: "Personal Setup", href: "#/personal-setup" },
+        { label: "Apple Trade In", href: routeHref.goto("trade-in") },
+        { label: "Financing", href: routeHref.goto("financing") },
+        { label: "Personal Setup", href: routeHref.goto("personal-setup") },
         { label: "iPhone Support", href: "#/info/iphone-support" },
         { label: "AppleCare", href: "#/info/applecare" },
         { label: "iOS 27", href: "#/info/ios-27" },
@@ -895,9 +897,9 @@ const WATCH_PAGE: MarketingPage = {
         { label: "Shop Apple Watch", href: "#/store/watch" },
         { label: "Apple Watch Straps", href: "#/info/apple-watch-straps" },
         { label: "Apple Watch Accessories", href: "#/store/watch/accessories" },
-        { label: "Apple Trade In", href: "#/trade-in" },
-        { label: "Financing", href: "#/financing" },
-        { label: "Personal Setup", href: "#/personal-setup" },
+        { label: "Apple Trade In", href: routeHref.goto("trade-in") },
+        { label: "Financing", href: routeHref.goto("financing") },
+        { label: "Personal Setup", href: routeHref.goto("personal-setup") },
         { label: "Apple Watch Support", href: "#/info/apple-watch-support" },
         { label: "AppleCare", href: "#/info/applecare" },
         { label: "watchOS 27", href: "#/info/watchos-27" },
@@ -1237,7 +1239,7 @@ const HOME_PAGE: MarketingPage = {
         { label: "HomePod mini 2", href: "#/info/homepod-mini-2" },
         { label: "Shop Home", href: "#/store/home" },
         { label: "Shop Home Accessories", href: "#/store/home/accessories" },
-        { label: "Personal Setup", href: "#/personal-setup" },
+        { label: "Personal Setup", href: routeHref.goto("personal-setup") },
         { label: "Home Support", href: "#/info/home-support" },
         { label: "AppleCare for Apple TV", href: "#/info/applecare-for-apple-tv" },
         { label: "AppleCare for HomePod", href: "#/info/applecare-for-homepod" },

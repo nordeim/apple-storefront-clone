@@ -33,7 +33,12 @@ const ServiceMarkGlyph = memo(function ServiceMarkGlyph({ id }: { id: string }) 
  * by the button, on hover and on focus-within; the reduced-motion preference
  * starts it paused (the home gallery's convention). The clip wrapper carries
  * the overflow so the pause button can sit above the band (the reference's
- * own placement — inside the dark head region's bottom-right corner). */
+ * own placement — inside the dark head region's bottom-right corner).
+ *
+ * Under `prefers-reduced-motion: reduce` the Play button is a silent no-op by
+ * design: the index.css reduce block kills the track's `animation` outright,
+ * so un-pausing never restarts motion — the reduced-motion preference must
+ * win over the user toggle. */
 const ServiceRail = memo(function ServiceRail({ service }: { service: EntertainmentService }) {
   const reducedMotion = usePrefersReducedMotion();
   const [pausedByUser, setPausedByUser] = useState<boolean | null>(null);
@@ -123,7 +128,7 @@ export const EntertainmentSections = memo(function EntertainmentSections() {
         <ul role="list" className="m-0 flex list-none flex-wrap items-center justify-center gap-2 p-0">
           {page.chapternav.map((chip) => (
             <li key={chip.label} className="m-0 list-none">
-              <a href={chip.href} className="accessories-chip-dark">
+              <a href={chip.href} className="entertainment-chip-dark">
                 {chip.label}
               </a>
             </li>

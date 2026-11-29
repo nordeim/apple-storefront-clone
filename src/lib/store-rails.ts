@@ -260,7 +260,7 @@ export const STORE_QUICK_LINKS: readonly StoreQuickLink[] = [
   { label: "Find a Store", href: routeHref.info(slugify("Find a Store")) },
   { label: "AirPods", href: routeHref.store("airpods") },
   { label: "Apple Intelligence", href: routeHref.info(slugify("Apple Intelligence")) },
-  { label: "Apple Trade In", href: "#/trade-in" },
+  { label: "Apple Trade In", href: routeHref.goto("trade-in") },
 ];
 
 /** Every info-routed rail label — feeds the INFO_TITLES derivation so the

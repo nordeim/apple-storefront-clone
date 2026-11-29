@@ -25,18 +25,19 @@ import { slugify } from "./slug";
  * with its campaign-tracking query strings stripped.
  *
  * Routing rules (the established families): the seven chapternav chips and
- * every "Learn more" CTA route to info pages keyed by their labels (D11 —
- * the clone has no iCloud+/per-service pages; six of the seven labels are
- * already seeded by the flyout/footer, "iCloud+" is this seam's one new
- * slug); the primary CTAs and every card link to the reference's own
- * external service destinations (the home TV gallery's established
- * external-link pattern).
+ * every "Learn more" CTA route to info pages keyed by their labels (D11)
+ * — except Apple TV and Apple Books, which are per-service pages since
+ * session-17 D21 (`routeHref.service`); the five other services stay on
+ * their info pages as documented next-cycle candidates. The primary CTAs
+ * and every card link to the reference's own external service destinations
+ * (the home TV gallery's established external-link pattern).
  */
 
 const info = (label: string): { label: string; href: string } => ({
   label,
   href: routeHref.info(slugify(label)),
 });
+
 
 /** The hero: the reference's 96px statement h1 + intro paragraph. */
 export interface EntertainmentHero {

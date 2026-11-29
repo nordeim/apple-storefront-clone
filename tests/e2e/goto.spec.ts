@@ -51,10 +51,16 @@ test("the Trade In FAQ accordion filters and expands (the mount/unmount contract
   ]);
 
   // All shows the six category groups; the filter narrows to one
+  // S17-3 (session-17 L-2): pin the S16-6 aria-pressed toggle semantics — the
+  // chips are a filter row (pressed = active), not a tablist (aria-selected).
+  await expect(tabs.nth(0)).toHaveAttribute("aria-pressed", "true");
+  for (const i of [1, 2, 3, 4, 5, 6]) await expect(tabs.nth(i)).toHaveAttribute("aria-pressed", "false");
   await expect(page.locator(".goto-faq-category")).toHaveCount(6);
   await tabs.nth(6).click();
   await expect(page.locator(".goto-faq-category")).toHaveCount(1);
   await expect(page.locator(".goto-faq-category")).toHaveText("Recycling");
+  await expect(tabs.nth(6)).toHaveAttribute("aria-pressed", "true");
+  await expect(tabs.nth(0)).toHaveAttribute("aria-pressed", "false");
 
   // the accordion rows expand/collapse via React state (the v4 contract)
   const row = page.getByRole("button", { name: "Does Apple offer recycling?" });

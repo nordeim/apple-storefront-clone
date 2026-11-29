@@ -230,9 +230,10 @@ capture_desktop "40-desktop-goto-refurbished" "/#/refurbished"
 capture_mobile "41-mobile-goto-trade-in" "/#/trade-in"
 
 # ---------- session-16: the /sg/services/ Entertainment family (D20) ----------
-# Shots 42-45 pin the rebuilt #/entertainment: the statement hero, a marquee
-# close-up (paused so the cards are stable), the Apple One section, the
-# mobile hero. Shot 46 pins the mobile entertainment marquee band.
+# Shots 42-45 pin the rebuilt #/entertainment: the statement hero (42), the
+# Apple TV marquee close-up (43, paused so the cards are stable), the Apple
+# One section (44) and its light-band close-up (45). Shot 46 pins the mobile
+# entertainment hero.
 capture_desktop "42-desktop-entertainment-hero" "/#/entertainment"
 # 43 — the Apple TV marquee close-up (paused + scrolled to the rail)
 agent-browser open "$BASE/#/entertainment" >/dev/null 2>&1
@@ -253,3 +254,4 @@ sleep 1
 agent-browser screenshot "$OUT/45-desktop-entertainment-one-closeup.png" >/dev/null 2>&1
 echo "captured 45-desktop-entertainment-one-closeup"
 capture_mobile "46-mobile-entertainment-hero" "/#/entertainment"
+
