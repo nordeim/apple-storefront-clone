@@ -88,22 +88,43 @@ const GOLD: StoreRailTheme = { bg: "#fae492", fg: "#57161a" };
 const SAGE: StoreRailTheme = { bg: "#9bceaa", fg: "#1a4c44" };
 const NAVY: StoreRailTheme = { bg: "#113679", fg: "#b3ceea" };
 
+    /** The F-2 measured service-card destinations (s23, fresh as_loc=SG captures
+     * over the reference's /sg/shop/buy-* family — the old /sg/store/* URLs 404
+     * now): the deep-content trio the reference's seasonal rails route to, and
+     * the creator-studio marketing page (its itscg/itsct/ct/pt/srid campaign
+     * strings stripped per the convention). */
+    const MUSIC_OFFER_HREF = 'https://music.apple.com/sg/playlist/carols-covered/pl.bf978d2a2be54842a241d8dc5b0332fe';
+    const TV_OFFER_HREF = 'https://tv.apple.com/sg/movie/a-charlie-brown-christmas/umc.cmc.mbxalimrwrtq72wj4h601pyf';
+    const ARCADE_OFFER_HREF = 'https://apps.apple.com/sg/app/sneaky-sasquatch/id1098342019';
+    const CREATOR_STUDIO_HREF = 'https://www.apple.com/sg/apple-creator-studio/';
+    
 const editorialVariantCard = (
   variant: CategoryRailCardVariant,
   eyebrow: string | undefined,
   label: string,
   desc: string | undefined,
   theme?: StoreRailTheme,
-): CategoryRailCard => ({ eyebrow, label, desc, href: railCardHref(label), variant, theme });
+  href?: string,
+): CategoryRailCard => ({
+  eyebrow,
+  label,
+  desc,
+  // the F-2 sweep (s23): the trailing override carries the reference's
+  // measured destinations for the service-editorial cards; undefined keeps
+  // the railCardHref derivation.
+  href: href ?? railCardHref(label),
+  variant,
+  theme,
+});
 
-const editorialCard = (eyebrow: string | undefined, label: string, desc: string | undefined, theme?: StoreRailTheme): CategoryRailCard =>
-  editorialVariantCard("editorial", eyebrow, label, desc, theme);
-const editorialWideCard = (eyebrow: string | undefined, label: string, desc: string | undefined, theme?: StoreRailTheme): CategoryRailCard =>
-  editorialVariantCard("editorial-wide", eyebrow, label, desc, theme);
-const editorialShortCard = (eyebrow: string | undefined, label: string, desc: string | undefined, theme?: StoreRailTheme): CategoryRailCard =>
-  editorialVariantCard("editorial-short", eyebrow, label, desc, theme);
-const editorialShortWideCard = (eyebrow: string | undefined, label: string, desc: string | undefined, theme?: StoreRailTheme): CategoryRailCard =>
-  editorialVariantCard("editorial-short-wide", eyebrow, label, desc, theme);
+const editorialCard = (eyebrow: string | undefined, label: string, desc: string | undefined, theme?: StoreRailTheme, href?: string): CategoryRailCard =>
+  editorialVariantCard("editorial", eyebrow, label, desc, theme, href);
+const editorialWideCard = (eyebrow: string | undefined, label: string, desc: string | undefined, theme?: StoreRailTheme, href?: string): CategoryRailCard =>
+  editorialVariantCard("editorial-wide", eyebrow, label, desc, theme, href);
+const editorialShortCard = (eyebrow: string | undefined, label: string, desc: string | undefined, theme?: StoreRailTheme, href?: string): CategoryRailCard =>
+  editorialVariantCard("editorial-short", eyebrow, label, desc, theme, href);
+const editorialShortWideCard = (eyebrow: string | undefined, label: string, desc: string | undefined, theme?: StoreRailTheme, href?: string): CategoryRailCard =>
+  editorialVariantCard("editorial-short-wide", eyebrow, label, desc, theme, href);
 
 /** The reference's accessory recommendation cards: measured badge + label +
  * price, routed by the established rule (D11: measured text as content). */
@@ -161,7 +182,7 @@ export const CATEGORY_RAILS: Readonly<Record<CategoryId, readonly CategoryRail[]
     {
       header: "The Mac experience.",
       subhead: "Designed to connect with everything Apple.",
-      cards: [editorialWideCard(undefined, "Apple Intelligence and Siri AI. More personal. More powerful.", undefined), editorialWideCard("WHY MAC", "If you love iPhone, you’ll love Mac.", undefined), editorialWideCard("MACOS", "Explore what’s new for macOS 27 Golden Gate.", undefined), editorialWideCard("CONTINUITY", "Powerful alone. Superpowered together.", undefined), editorialCard("APPLE MUSIC", "Get 3 months of Apple Music free.", "Included with the purchase of selected Apple devices.", INK_ON_DARK), editorialCard("APPLE TV", "Get 3 months of Apple TV free when you buy an eligible Apple device.", undefined, WHITE_ON_BLACK), editorialCard("APPLE ARCADE", "Get 3 months of Apple Arcade free.", "Play Sneaky Sasquatch and over 200 fun games with no ads. Included with the purchase of selected Apple devices."), editorialWideCard("APPLE CREATOR STUDIO", "Get 3 months free when you buy a Mac.", "Apple Creator Studio includes Final Cut Pro, Logic Pro, Pixelmator Pro, supercharged productivity apps and more.", WHITE_ON_BLACK), editorialShortWideCard("APPLE AT COLLEGE", "Ace it all with Apple.", undefined, WHITE_ON_BLACK), editorialShortWideCard("APPLE AT WORK", "Power your workplace with Apple hardware, software and services.", undefined, WHITE_ON_BLACK), editorialWideCard("ICLOUD+", "All the storage you need. Now with Apple TV and Apple Arcade included.", undefined)],
+      cards: [editorialWideCard(undefined, "Apple Intelligence and Siri AI. More personal. More powerful.", undefined), editorialWideCard("WHY MAC", "If you love iPhone, you’ll love Mac.", undefined), editorialWideCard("MACOS", "Explore what’s new for macOS 27 Golden Gate.", undefined), editorialWideCard("CONTINUITY", "Powerful alone. Superpowered together.", undefined), editorialCard("APPLE MUSIC", "Get 3 months of Apple Music free.", "Included with the purchase of selected Apple devices.", INK_ON_DARK, MUSIC_OFFER_HREF), editorialCard("APPLE TV", "Get 3 months of Apple TV free when you buy an eligible Apple device.", undefined, WHITE_ON_BLACK, TV_OFFER_HREF), editorialCard("APPLE ARCADE", "Get 3 months of Apple Arcade free.", "Play Sneaky Sasquatch and over 200 fun games with no ads. Included with the purchase of selected Apple devices.", undefined, ARCADE_OFFER_HREF), editorialWideCard("APPLE CREATOR STUDIO", "Get 3 months free when you buy a Mac.", "Apple Creator Studio includes Final Cut Pro, Logic Pro, Pixelmator Pro, supercharged productivity apps and more.", WHITE_ON_BLACK, CREATOR_STUDIO_HREF), editorialShortWideCard("APPLE AT COLLEGE", "Ace it all with Apple.", undefined, WHITE_ON_BLACK), editorialShortWideCard("APPLE AT WORK", "Power your workplace with Apple hardware, software and services.", undefined, WHITE_ON_BLACK), editorialWideCard("ICLOUD+", "All the storage you need. Now with Apple TV and Apple Arcade included.", undefined, undefined, routeHref.service("icloud"))],
     },
     {
       header: "Savings and offers.",
@@ -199,7 +220,7 @@ export const CATEGORY_RAILS: Readonly<Record<CategoryId, readonly CategoryRail[]
     {
       header: "The iPad experience.",
       subhead: "Designed to connect with everything Apple.",
-      cards: [editorialWideCard("TODAY AT APPLE", "Join the fun at Apple Camp", "Create a helpful superhero in a free session on iPad. For kids 6–10."), editorialWideCard(undefined, "Apple Intelligence and Siri AI. Truly helpful. Truly yours.", undefined), editorialWideCard("IPADOS", "Powerfully redesigned. Game‑changing capabilities.", undefined), editorialWideCard("CONTINUITY", "Powerful alone. Superpowered together.", undefined), editorialCard("APPLE MUSIC", "Get 3 months of Apple Music free.", "Included with the purchase of selected Apple devices.", INK_ON_DARK), editorialCard("APPLE TV", "Get 3 months of Apple TV free when you buy an eligible Apple device.", undefined, WHITE_ON_BLACK), editorialCard("APPLE ARCADE", "Get 3 months of Apple Arcade free.", "Play Sneaky Sasquatch and over 200 fun games with no ads. Included with the purchase of selected Apple devices."), editorialWideCard("APPLE CREATOR STUDIO", "Get 3 months free when you buy an iPad.", "Apple Creator Studio includes Final Cut Pro, Logic Pro, Pixelmator Pro, supercharged productivity apps and more.", WHITE_ON_BLACK), editorialShortWideCard("APPLE AT COLLEGE", "Light in your backpack. Heavy on features.", undefined), editorialShortWideCard("APPLE AT WORK", "Breeze through your workflow.", undefined), editorialWideCard("ICLOUD+", "All the storage you need. Now with Apple TV and Apple Arcade included.", undefined), editorialWideCard("APPLE ONE", "Bundle multiple Apple services. And enjoy more for less.", undefined)],
+      cards: [editorialWideCard("TODAY AT APPLE", "Join the fun at Apple Camp", "Create a helpful superhero in a free session on iPad. For kids 6–10."), editorialWideCard(undefined, "Apple Intelligence and Siri AI. Truly helpful. Truly yours.", undefined), editorialWideCard("IPADOS", "Powerfully redesigned. Game‑changing capabilities.", undefined), editorialWideCard("CONTINUITY", "Powerful alone. Superpowered together.", undefined), editorialCard("APPLE MUSIC", "Get 3 months of Apple Music free.", "Included with the purchase of selected Apple devices.", INK_ON_DARK, MUSIC_OFFER_HREF), editorialCard("APPLE TV", "Get 3 months of Apple TV free when you buy an eligible Apple device.", undefined, WHITE_ON_BLACK, TV_OFFER_HREF), editorialCard("APPLE ARCADE", "Get 3 months of Apple Arcade free.", "Play Sneaky Sasquatch and over 200 fun games with no ads. Included with the purchase of selected Apple devices.", undefined, ARCADE_OFFER_HREF), editorialWideCard("APPLE CREATOR STUDIO", "Get 3 months free when you buy an iPad.", "Apple Creator Studio includes Final Cut Pro, Logic Pro, Pixelmator Pro, supercharged productivity apps and more.", WHITE_ON_BLACK, CREATOR_STUDIO_HREF), editorialShortWideCard("APPLE AT COLLEGE", "Light in your backpack. Heavy on features.", undefined), editorialShortWideCard("APPLE AT WORK", "Breeze through your workflow.", undefined), editorialWideCard("ICLOUD+", "All the storage you need. Now with Apple TV and Apple Arcade included.", undefined, undefined, routeHref.service("icloud")), editorialWideCard("APPLE ONE", "Bundle multiple Apple services. And enjoy more for less.", undefined, undefined, 'https://www.apple.com/sg/apple-one')],
     },
     {
       header: "Savings and offers.",
@@ -237,7 +258,7 @@ export const CATEGORY_RAILS: Readonly<Record<CategoryId, readonly CategoryRail[]
     {
       header: "The iPhone experience.",
       subhead: "Designed to connect with everything Apple.",
-      cards: [editorialWideCard(undefined, "Apple Intelligence and Siri AI. More personal. More powerful.", undefined), editorialWideCard("Better Together", "Designed to work together.", undefined), editorialWideCard(undefined, "You get more than an iPhone when you get an iPhone.", undefined), editorialCard("APPLE MUSIC", "Get 3 months of Apple Music free.", "Included with the purchase of selected Apple devices.", INK_ON_DARK), editorialCard("APPLE TV", "Get 3 months of Apple TV free when you buy an eligible Apple device.", undefined, WHITE_ON_BLACK), editorialCard("APPLE ARCADE", "Get 3 months of Apple Arcade free.", "Play Sneaky Sasquatch and over 200 fun games with no ads. Included with the purchase of selected Apple devices."), editorialWideCard("AIRPODS", "Magically connect to your iPhone.", undefined), editorialWideCard("CONTINUITY", "Powerful alone. Superpowered together.", undefined), editorialWideCard("CONTINUITY", "Powerful alone. Superpowered together.", undefined), editorialWideCard("AIRTAG", "The most findable AirTag yet.", undefined), editorialWideCard("ICLOUD+", "All the storage you need. Now with Apple TV and Apple Arcade included.", undefined)],
+      cards: [editorialWideCard(undefined, "Apple Intelligence and Siri AI. More personal. More powerful.", undefined), editorialWideCard("Better Together", "Designed to work together.", undefined), editorialWideCard(undefined, "You get more than an iPhone when you get an iPhone.", undefined), editorialCard("APPLE MUSIC", "Get 3 months of Apple Music free.", "Included with the purchase of selected Apple devices.", INK_ON_DARK, MUSIC_OFFER_HREF), editorialCard("APPLE TV", "Get 3 months of Apple TV free when you buy an eligible Apple device.", undefined, WHITE_ON_BLACK, TV_OFFER_HREF), editorialCard("APPLE ARCADE", "Get 3 months of Apple Arcade free.", "Play Sneaky Sasquatch and over 200 fun games with no ads. Included with the purchase of selected Apple devices.", undefined, ARCADE_OFFER_HREF), editorialWideCard("AIRPODS", "Magically connect to your iPhone.", undefined), editorialWideCard("CONTINUITY", "Powerful alone. Superpowered together.", undefined), editorialWideCard("CONTINUITY", "Powerful alone. Superpowered together.", undefined), editorialWideCard("AIRTAG", "The most findable AirTag yet.", undefined), editorialWideCard("ICLOUD+", "All the storage you need. Now with Apple TV and Apple Arcade included.", undefined, undefined, routeHref.service("icloud"))],
     },
   ],
   watch: [
@@ -270,7 +291,7 @@ export const CATEGORY_RAILS: Readonly<Record<CategoryId, readonly CategoryRail[]
     {
       header: "The Apple Watch experience.",
       subhead: "Designed to connect with everything Apple.",
-      cards: [editorialWideCard("HELPFUL AI TOOLS", "Make every day more effortless with Siri AI and Audio Intelligence.", undefined), editorialWideCard("WATCHOS 27", "Check out the latest Apple Watch features.", undefined, INK_51), editorialWideCard(undefined, "You get more than a watch when you get an Apple Watch.", undefined), editorialCard("APPLE MUSIC", "Get 3 months of Apple Music free.", "Included with the purchase of selected Apple devices.", INK_ON_DARK), editorialWideCard("APPLE FITNESS+", "Get three months of Apple Fitness+ free when you buy an Apple Watch.", undefined, WHITE_ON_BLACK), editorialWideCard("APPLE WATCH FOR RUNNERS", "Made to empower every runner.", undefined, WHITE_ON_BLACK), editorialWideCard("APPLE WATCH FOR YOUR KIDS", "Independence for them. Peace of mind for you.", undefined), editorialWideCard("APPLE MUSIC", "Get 3 months of Apple Music free with your Apple Watch.", undefined), editorialWideCard("CONTINUITY", "Power couple.", undefined), editorialWideCard("AIRPODS", "Magically connect to your Apple Watch.", undefined)],
+      cards: [editorialWideCard("HELPFUL AI TOOLS", "Make every day more effortless with Siri AI and Audio Intelligence.", undefined), editorialWideCard("WATCHOS 27", "Check out the latest Apple Watch features.", undefined, INK_51), editorialWideCard(undefined, "You get more than a watch when you get an Apple Watch.", undefined), editorialCard("APPLE MUSIC", "Get 3 months of Apple Music free.", "Included with the purchase of selected Apple devices.", INK_ON_DARK, MUSIC_OFFER_HREF), editorialWideCard("APPLE FITNESS+", "Get three months of Apple Fitness+ free when you buy an Apple Watch.", undefined, WHITE_ON_BLACK, routeHref.service("apple-fitness")), editorialWideCard("APPLE WATCH FOR RUNNERS", "Made to empower every runner.", undefined, WHITE_ON_BLACK), editorialWideCard("APPLE WATCH FOR YOUR KIDS", "Independence for them. Peace of mind for you.", undefined), editorialWideCard("APPLE MUSIC", "Get 3 months of Apple Music free with your Apple Watch.", undefined, undefined, routeHref.service("apple-music")), editorialWideCard("CONTINUITY", "Power couple.", undefined), editorialWideCard("AIRPODS", "Magically connect to your Apple Watch.", undefined)],
     },
     {
       header: "Setup and support.",
@@ -338,13 +359,13 @@ export const CATEGORY_RAILS: Readonly<Record<CategoryId, readonly CategoryRail[]
         // which contradicted this clone's From S$449 configurator).
         { eyebrow: "NEW", label: "Apple HomeView", href: railCardHref("Apple HomeView"), productId: "apple-homeview", variant: "editorial" },
         editorialWideCard("APPLE HOME SPECIALIST", "Shop one on one with a Specialist. Online or in a store.", undefined),
-        editorialWideCard("APPLE TV", "Watch new Apple Originals every month.", undefined, INK_51),
+        editorialWideCard("APPLE TV", "Watch new Apple Originals every month.", undefined, INK_51, 'https://tv.apple.com/sg/show/ted-lasso/umc.cmc.vtoh0mn0xn7t3c643xqonfzy'),
       ],
     },
     {
       header: "The Apple Home experience.",
       subhead: "Home. Made simple.",
-      cards: [editorialWideCard(undefined, "Easy setup. Simple controls. Smarter home.", "With Apple Home devices and accessories, it’s never been simpler to set up and control a connected home."), editorialWideCard("SIRI AI", "More personal. More powerful.", undefined), editorialWideCard("PRIVACY", "The privacy every home and everyone deserves.", undefined), editorialWideCard("ICLOUD+", "Upgrade to iCloud+ today.", "Upgrade to iCloud+ to access and review your HomeKit Secure Video footage from anywhere with the Home app.")],
+      cards: [editorialWideCard(undefined, "Easy setup. Simple controls. Smarter home.", "With Apple Home devices and accessories, it’s never been simpler to set up and control a connected home."), editorialWideCard("SIRI AI", "More personal. More powerful.", undefined), editorialWideCard("PRIVACY", "The privacy every home and everyone deserves.", undefined), editorialWideCard("ICLOUD+", "Upgrade to iCloud+ today.", "Upgrade to iCloud+ to access and review your HomeKit Secure Video footage from anywhere with the Home app.", undefined, routeHref.service("icloud"))],
     },
     {
       header: "Setup and support.",

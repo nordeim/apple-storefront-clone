@@ -356,11 +356,6 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
-    <loc>http://localhost:5173/#/info/all-the-storage-you-need-now-with-apple-tv-and-apple-arcade-included</loc>
-    <priority>0.3</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
     <loc>http://localhost:5173/#/info/anker-charger-50w-2-port</loc>
     <priority>0.3</priority>
     <changefreq>monthly</changefreq>
@@ -772,11 +767,6 @@
   </url>
   <url>
     <loc>http://localhost:5173/#/info/breeze-through-your-workflow</loc>
-    <priority>0.3</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
-    <loc>http://localhost:5173/#/info/bundle-multiple-apple-services-and-enjoy-more-for-less</loc>
     <priority>0.3</priority>
     <changefreq>monthly</changefreq>
   </url>
@@ -1216,36 +1206,6 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
-    <loc>http://localhost:5173/#/info/get-3-months-free-when-you-buy-a-mac</loc>
-    <priority>0.3</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
-    <loc>http://localhost:5173/#/info/get-3-months-free-when-you-buy-an-ipad</loc>
-    <priority>0.3</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
-    <loc>http://localhost:5173/#/info/get-3-months-of-apple-arcade-free</loc>
-    <priority>0.3</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
-    <loc>http://localhost:5173/#/info/get-3-months-of-apple-music-free</loc>
-    <priority>0.3</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
-    <loc>http://localhost:5173/#/info/get-3-months-of-apple-music-free-with-your-apple-watch</loc>
-    <priority>0.3</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
-    <loc>http://localhost:5173/#/info/get-3-months-of-apple-tv-free-when-you-buy-an-eligible-apple-device</loc>
-    <priority>0.3</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
     <loc>http://localhost:5173/#/info/get-accidental-damage-protection-and-expert-technical-support-from-apple</loc>
     <priority>0.3</priority>
     <changefreq>monthly</changefreq>
@@ -1272,11 +1232,6 @@
   </url>
   <url>
     <loc>http://localhost:5173/#/info/get-gifts-in-time-for-the-holidays-with-free-delivery-or-easy-pickup</loc>
-    <priority>0.3</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
-    <loc>http://localhost:5173/#/info/get-three-months-of-apple-fitness-free-when-you-buy-an-apple-watch</loc>
     <priority>0.3</priority>
     <changefreq>monthly</changefreq>
   </url>
@@ -2706,11 +2661,6 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
-    <loc>http://localhost:5173/#/info/upgrade-to-icloud-today</loc>
-    <priority>0.3</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
     <loc>http://localhost:5173/#/info/usb-c-digital-av-multiport-adapter</loc>
     <priority>0.3</priority>
     <changefreq>monthly</changefreq>
@@ -2772,11 +2722,6 @@
   </url>
   <url>
     <loc>http://localhost:5173/#/info/watch</loc>
-    <priority>0.3</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
-    <loc>http://localhost:5173/#/info/watch-new-apple-originals-every-month</loc>
     <priority>0.3</priority>
     <changefreq>monthly</changefreq>
   </url>

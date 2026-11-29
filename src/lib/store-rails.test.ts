@@ -16,18 +16,42 @@ describe("generated hrefs round-trip the router (the S10-1 drift guard)", () => 
     // Session-10 audit M-1: the href-shape regex alone let 9 over-long slugs
     // ship (the router's 60-char cap 404'd them). Every generated href must
     // survive parseHash — content, sitemap and router can never drift again.
+    // The F-2 split (s23): the three service cards carry the reference's
+    // measured external destinations — they join the tracking-strip tier
+    // instead of the parseHash walk (the service-pages convention).
     const hrefs = [
       ...STORE_RAILS.flatMap((rail) => rail.cards.map((card) => card.href)),
       ...STORE_QUICK_LINKS.map((l) => l.href),
     ];
     expect(hrefs.length).toBeGreaterThan(60);
     for (const href of hrefs) {
+      if (href.startsWith("https://")) {
+        expect(href).not.toMatch(/[?&](itscg|itsct|cmp|emc|cid|ct|pt|srid|campaign_id)=/);
+        continue;
+      }
       expect(parseHash(href).name).not.toBe("not-found");
     }
   });
 });
 
 describe("STORE_RAILS (the reference's measured store editorial rails)", () => {
+  it("routes the Home essentials. service cards to the reference's measured destinations (F-2, s23)", () => {
+    // Fresh as_loc=SG captures (.scratch/s23/rail-tiles.json): the reference
+    // routes the MUSIC/TV/ARCADE trio to deep content (the seasonal playlist/
+    // movie/game), not to the service marketing pages.
+    const home = STORE_RAILS.find((r) => r.header === "Home essentials.");
+    const byEyebrow = (eb: string) => home?.cards.find((c) => c.eyebrow === eb);
+    expect(byEyebrow("APPLE MUSIC")?.href).toBe(
+      "https://music.apple.com/sg/playlist/carols-covered/pl.bf978d2a2be54842a241d8dc5b0332fe",
+    );
+    expect(byEyebrow("APPLE TV")?.href).toBe(
+      "https://tv.apple.com/sg/movie/a-charlie-brown-christmas/umc.cmc.mbxalimrwrtq72wj4h601pyf",
+    );
+    expect(byEyebrow("APPLE ARCADE")?.href).toBe(
+      "https://apps.apple.com/sg/app/sneaky-sasquatch/id1098342019",
+    );
+  });
+
   it("carries the seven measured rail headers and subheads, in order", () => {
     expect(STORE_RAILS.map((r) => r.header)).toEqual([
       "The latest.",
@@ -52,7 +76,11 @@ describe("STORE_RAILS (the reference's measured store editorial rails)", () => {
   it("routes every card through the routeHref grammar", () => {
     for (const rail of STORE_RAILS) {
       for (const card of rail.cards) {
-        expect(card.href).toMatch(ROUTE_RE);
+        // the F-2 measured external destinations are not routeHref grammar —
+        // only the internal hrefs walk the shape regex
+        if (!card.href.startsWith("https://")) {
+          expect(card.href).toMatch(ROUTE_RE);
+        }
       }
     }
   });

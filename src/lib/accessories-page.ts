@@ -232,7 +232,7 @@ export const ACCESSORIES_CURATED: { headline: string; tabs: readonly Accessories
     cards: [
       { kind: "card", badge: undefined, label: "Belkin Ultra HD High Speed 4K / 8K HDMI Cable (2m)", price: "S$44.40", href: railCardHref("Belkin Ultra HD High Speed 4K / 8K HDMI Cable (2m)") },
       { kind: "card", badge: "New", label: "Siri Remote", price: "S$79.00", href: railCardHref("Siri Remote") },
-      { kind: "promo", eyebrow: "Apple TV", headline: "Get 3 months of Apple TV free when you buy an eligible Apple device.", ctaLabel: "Learn more", href: railCardHref("Get 3 months of Apple TV free when you buy an eligible Apple device.") },
+      { kind: "promo", eyebrow: "Apple TV", headline: "Get 3 months of Apple TV free when you buy an eligible Apple device.", ctaLabel: "Learn more", href: routeHref.service("apple-tv") },
       { kind: "promo", eyebrow: "Home Essentials", headline: "Gifts sweet gifts.", ctaLabel: "Learn more", href: railCardHref("Gifts sweet gifts.") },
       { kind: "card", badge: undefined, label: "Nanoleaf Essentials Matter E27 Smart Bulb - Thread & Matter-Enabled Smart LED Light Bulb - White and Color (3 Pack)", price: "S$79.70", href: railCardHref("Nanoleaf Essentials Matter E27 Smart Bulb - Thread & Matter-Enabled Smart LED Light Bulb - White and Color (3 Pack)") },
       { kind: "card", badge: undefined, label: "Beats Pill – Wireless Bluetooth® Speaker – Matt Black", price: "S$189.00", href: railCardHref("Beats Pill – Wireless Bluetooth® Speaker – Matt Black") },
@@ -341,10 +341,14 @@ const INFO_LABELS: readonly string[] = [
   "Shop Beats 360",
   "Made for iPhone Duo",
   "Shop AirPods 5",
-  // the curated grid: every info-routed card label + every promo headline
-  // (the three productId cards route to product pages, not info)
+  // the curated grid: every info-routed card label + every info-routed promo
+  // headline (the three productId cards route to product pages; the F-2 s23
+  // sweep re-routed the TV promo to the service page, so its headline drops
+  // from the derivation — the href filter keeps labels and routes in lockstep)
   ...ACCESSORIES_CURATED.tabs.flatMap((tab) =>
-    tab.cards.flatMap((item) => (item.kind === "promo" ? [item.headline] : item.productId === undefined ? [item.label] : [])),
+    tab.cards.flatMap((item) =>
+      item.href.startsWith("#/info/") ? (item.kind === "promo" ? [item.headline] : item.productId === undefined ? [item.label] : []) : [],
+    ),
   ),
   // the value props' destinations (Financing / Personal Setup reuse the
   // flyout's own labels \u2014 deduped by slug in INFO_TITLES)

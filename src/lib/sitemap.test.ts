@@ -66,6 +66,19 @@ describe("siteRoutes", () => {
     expect(paths).not.toContain("/info/apple-fitness-plus");
     expect(paths).not.toContain("/info/apple-music");
     expect(paths).not.toContain("/info/icloud");
+    // the F-2 s23 de-lists: the 11 service-card sentence slugs (the rails +
+    // the accessories promos re-routed to the measured destinations)
+    expect(paths).not.toContain("/info/get-3-months-of-apple-music-free");
+    expect(paths).not.toContain("/info/get-3-months-of-apple-tv-free-when-you-buy-an-eligible-apple-device");
+    expect(paths).not.toContain("/info/get-3-months-of-apple-arcade-free");
+    expect(paths).not.toContain("/info/all-the-storage-you-need-now-with-apple-tv-and-apple-arcade-included");
+    expect(paths).not.toContain("/info/bundle-multiple-apple-services-and-enjoy-more-for-less");
+    expect(paths).not.toContain("/info/get-three-months-of-apple-fitness-free-when-you-buy-an-apple-watch");
+    expect(paths).not.toContain("/info/get-3-months-of-apple-music-free-with-your-apple-watch");
+    expect(paths).not.toContain("/info/watch-new-apple-originals-every-month");
+    expect(paths).not.toContain("/info/upgrade-to-icloud-today");
+    expect(paths).not.toContain("/info/get-3-months-free-when-you-buy-a-mac");
+    expect(paths).not.toContain("/info/get-3-months-free-when-you-buy-an-ipad");
   });
 
   it("enumerates the seven per-category accessories grids (session-12 D16)", () => {
@@ -90,10 +103,12 @@ describe("siteRoutes", () => {
   });
 
   it("pins the route total — the count-lockstep sentinel (session-18 L-4)", () => {
-    // The docs' 612 claim machine-guarded: the last-cycle 613-vs-612 catch
+    // The docs' route count machine-guarded: the last-cycle 613-vs-612 catch
     // was a human comparison. A change here means the docs' route count is
     // stale the same commit it lands in — update all six docs together.
-    expect(siteRoutes()).toHaveLength(612);
+    // s23 F-2: 612 → 601 (the 11 service-card sentence slugs de-listed as the
+    // rails + accessories promos re-routed to the measured destinations).
+    expect(siteRoutes()).toHaveLength(601);
   });
 
   it("routes carry a priority in (0, 1] and a changefreq", () => {

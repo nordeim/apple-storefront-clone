@@ -78,6 +78,14 @@ ok('bag emptied', (await p.locator('.globalnav-badge').count())===0);
 const orderNo = (await p.getByTestId('order-number').textContent()) ?? '';
 await p.goto(url+'#/support'); await p.fill('#order-lookup', orderNo); await p.getByRole('button',{name:'Check'}).click();
 ok('order status lookup', await p.getByText(`Order ${orderNo} is confirmed`).isVisible());
+// session-23 F-2: the store + category service cards route to the measured
+// destinations (fresh as_loc=SG captures over the buy-page family)
+await p.goto(url+'#/store'); await p.reload(); await p.waitForTimeout(400);
+ok('store rail service cards (F-2)', (await p.locator('.rail-scroller').nth(4).locator('a', {hasText:'Get 3 months of Apple Music free.'}).getAttribute('href'))==='https://music.apple.com/sg/playlist/carols-covered/pl.bf978d2a2be54842a241d8dc5b0332fe' && (await p.locator('.rail-scroller').nth(4).locator('a', {hasText:'Get 3 months of Apple TV free'}).getAttribute('href'))==='https://tv.apple.com/sg/movie/a-charlie-brown-christmas/umc.cmc.mbxalimrwrtq72wj4h601pyf' && (await p.locator('.rail-scroller').nth(4).locator('a', {hasText:'Get 3 months of Apple Arcade free.'}).getAttribute('href'))==='https://apps.apple.com/sg/app/sneaky-sasquatch/id1098342019');
+await p.goto(url+'#/store/mac'); await p.reload(); await p.waitForTimeout(400);
+ok('mac shelf service cards (F-2)', (await p.locator('.rail-scroller').nth(5).locator('a', {hasText:'All the storage you need.'}).getAttribute('href'))==='#/icloud' && (await p.locator('.rail-scroller').nth(5).locator('a', {hasText:'Get 3 months free when you buy a Mac.'}).getAttribute('href'))==='https://www.apple.com/sg/apple-creator-studio/');
+await p.goto(url+'#/store/watch'); await p.reload(); await p.waitForTimeout(400);
+ok('watch shelf service cards (F-2)', (await p.locator('a', {hasText:'Get three months of Apple Fitness+ free'}).first().getAttribute('href'))==='#/apple-fitness' && (await p.locator('a', {hasText:'Get 3 months of Apple Music free with your Apple Watch.'}).first().getAttribute('href'))==='#/apple-music');
 // 404 / hostile routes
 await p.goto(url+'#/product/<img src=x onerror=alert(1)>'); await p.reload();
 ok('hostile product route -> 404', await p.getByText('We couldn’t find that page.').isVisible());

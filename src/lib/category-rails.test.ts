@@ -12,6 +12,47 @@ const allCards: readonly CategoryRailCard[] = (Object.values(CATEGORY_RAILS) as 
 );
 
 describe("CATEGORY_RAILS (the reference's measured category-page shelves)", () => {
+  it("routes the service-editorial cards to the reference's measured destinations (F-2, s23)", () => {
+    // Fresh as_loc=SG captures over the reference's buy-page family
+    // (.scratch/s23/buy-pages-service-cards.json): the MUSIC/TV/ARCADE trio
+    // routes to deep content; the ICLOUD+/FITNESS+ cards route to the service
+    // pages (the clone's own destinations); the CREATOR/ONE cards route to
+    // their marketing pages (tracking-stripped); the watch overlay card (the
+    // reference's /sg/shop/browse/overlay/watch/music) routes to the clone's
+    // Apple Music page — the overlay's content is the service's offer detail.
+    const byLabel = (label: string): CategoryRailCard | undefined =>
+      allCards.find((c) => c.label === label);
+    // the deep-content trio (shared across mac/ipad/iphone)
+    expect(byLabel("Get 3 months of Apple Music free.")?.href).toBe(
+      "https://music.apple.com/sg/playlist/carols-covered/pl.bf978d2a2be54842a241d8dc5b0332fe",
+    );
+    expect(byLabel("Get 3 months of Apple TV free when you buy an eligible Apple device.")?.href).toBe(
+      "https://tv.apple.com/sg/movie/a-charlie-brown-christmas/umc.cmc.mbxalimrwrtq72wj4h601pyf",
+    );
+    expect(byLabel("Get 3 months of Apple Arcade free.")?.href).toBe(
+      "https://apps.apple.com/sg/app/sneaky-sasquatch/id1098342019",
+    );
+    // the service destinations the clone models
+    expect(byLabel("All the storage you need. Now with Apple TV and Apple Arcade included.")?.href).toBe("#/icloud");
+    expect(byLabel("Get three months of Apple Fitness+ free when you buy an Apple Watch.")?.href).toBe("#/apple-fitness");
+    expect(byLabel("Upgrade to iCloud+ today.")?.href).toBe("#/icloud");
+    // the watch overlay card → the clone's Apple Music page
+    expect(byLabel("Get 3 months of Apple Music free with your Apple Watch.")?.href).toBe("#/apple-music");
+    // the marketing pages the clone does not model (measured, tracking-stripped)
+    expect(byLabel("Get 3 months free when you buy a Mac.")?.href).toBe("https://www.apple.com/sg/apple-creator-studio/");
+    expect(byLabel("Get 3 months free when you buy an iPad.")?.href).toBe("https://www.apple.com/sg/apple-creator-studio/");
+    expect(byLabel("Bundle multiple Apple services. And enjoy more for less.")?.href).toBe("https://www.apple.com/sg/apple-one");
+    // the home page's TV card → the measured Ted Lasso show link (stripped)
+    expect(byLabel("Watch new Apple Originals every month.")?.href).toBe(
+      "https://tv.apple.com/sg/show/ted-lasso/umc.cmc.vtoh0mn0xn7t3c643xqonfzy",
+    );
+    // the re-routed service cards: 20 sites (5 mac + 6 ipad + 4 iphone +
+    // 3 watch + 2 home) — everything else keeps the sentence-slug info
+    // derivation or product-routes by label (Apple HomeView)
+    const rerouted = allCards.filter((c) => !c.href.startsWith("#/info/") && !c.href.startsWith("#/product/"));
+    expect(rerouted.length).toBe(20);
+  });
+
   it("models the six device category pages with the measured shelf counts", () => {
     expect(Object.keys(CATEGORY_RAILS)).toEqual(["mac", "ipad", "iphone", "watch", "vision", "home", "airpods", "accessories"]);
     expect(CATEGORY_RAILS.mac.map((s) => s.header)).toEqual([
@@ -129,9 +170,19 @@ describe("CATEGORY_RAILS (the reference's measured category-page shelves)", () =
   });
 
   it("routes every content card through the established rule and round-trips the router", () => {
+    // The F-2 split (s23): the service-editorial cards carry the reference's
+    // measured external destinations (deep-content trio + creator-studio +
+    // apple-one + the Ted Lasso show link) — the two-tier guard mirrors the
+    // service-pages convention: internal hrefs round-trip parseHash, external
+    // hrefs are https and carry no campaign tracking.
+    const isExternal = (href: string): boolean => /^https:\/\//.test(href);
     expect(allCards.length).toBeGreaterThan(200);
     for (const card of allCards) {
-      expect(card.href).toMatch(/^#\/(product\/[a-z0-9-]+|info\/[a-z0-9-]+)$/);
+      if (isExternal(card.href)) {
+        expect(card.href, card.label).not.toMatch(/[?&](itscg|itsct|cmp|emc|cid|ct|pt|srid|campaign_id)=/);
+        continue;
+      }
+      expect(card.href).toMatch(/^#\/(product\/[a-z0-9-]+|info\/[a-z0-9-]+|icloud|apple-fitness|apple-music)$/);
       expect(routeable(card.href), card.label).toBe(true);
     }
     // catalog-matched content cards route to product pages; the rest to info pages

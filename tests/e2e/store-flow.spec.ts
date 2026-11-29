@@ -118,6 +118,21 @@ test.describe("store flow (desktop)", () => {
     await expect(headers.nth(4)).toHaveText(/Home essentials\. More room to amaze\./);
     await expect(headers.nth(5)).toHaveText(/Only at Apple\. The total package\./);
     await expect(headers.nth(6)).toHaveText(/Savings and offers\. Exclusive deals, special stores and more\./);
+    // The F-2 s23 sweep: the Home essentials. service cards route to the
+    // reference's measured deep-content destinations (fresh as_loc=SG capture).
+    const homeEssentials = page.locator(".rail-scroller").nth(4);
+    await expect(homeEssentials.locator("a", { hasText: "Get 3 months of Apple Music free." })).toHaveAttribute(
+      "href",
+      "https://music.apple.com/sg/playlist/carols-covered/pl.bf978d2a2be54842a241d8dc5b0332fe",
+    );
+    await expect(homeEssentials.locator("a", { hasText: "Get 3 months of Apple TV free" })).toHaveAttribute(
+      "href",
+      "https://tv.apple.com/sg/movie/a-charlie-brown-christmas/umc.cmc.mbxalimrwrtq72wj4h601pyf",
+    );
+    await expect(homeEssentials.locator("a", { hasText: "Get 3 months of Apple Arcade free." })).toHaveAttribute(
+      "href",
+      "https://apps.apple.com/sg/app/sneaky-sasquatch/id1098342019",
+    );
     // "The latest." carries the reference's twelve measured product cards.
     const latestCards = page.locator(".rail-scroller").first().locator("li");
     await expect(latestCards).toHaveCount(12);
@@ -160,6 +175,23 @@ test.describe("store flow (desktop)", () => {
     // COMPARE editorial card.
     const firstShelf = page.locator(".rail-scroller").first();
     await expect(firstShelf.locator("li")).toHaveCount(3);
+    // The F-2 s23 sweep: the "The Mac experience." shelf's service cards route
+    // to the measured destinations (the deep-content trio + the clone's iCloud
+    // service page + the creator-studio marketing page).
+    const macExperience = page.locator(".rail-scroller").nth(5);
+    await expect(macExperience.locator("a", { hasText: "Get 3 months of Apple Music free." })).toHaveAttribute(
+      "href",
+      "https://music.apple.com/sg/playlist/carols-covered/pl.bf978d2a2be54842a241d8dc5b0332fe",
+    );
+    await expect(macExperience.locator("a", { hasText: "Get 3 months of Apple TV free" })).toHaveAttribute(
+      "href",
+      "https://tv.apple.com/sg/movie/a-charlie-brown-christmas/umc.cmc.mbxalimrwrtq72wj4h601pyf",
+    );
+    await expect(macExperience.locator("a", { hasText: "All the storage you need." })).toHaveAttribute("href", "#/icloud");
+    await expect(macExperience.locator("a", { hasText: "Get 3 months free when you buy a Mac." })).toHaveAttribute(
+      "href",
+      "https://www.apple.com/sg/apple-creator-studio/",
+    );
     // The measured per-product tag renders on the MacBook Pro (M6) card.
     const proCard = firstShelf.locator("li").filter({ hasText: "NEW 14” WITH M6" }).first();
     await expect(proCard.getByText("NEW 14” WITH M6")).toBeVisible();
@@ -171,6 +203,12 @@ test.describe("store flow (desktop)", () => {
     await proCard.getByRole("link", { name: /Buy MacBook Pro/ }).click();
     await expect(page).toHaveURL(/#\/product\/macbook-pro-m6\?buy$/);
     await expect(page.locator("#configure-heading")).toBeFocused();
+    // The iCloud re-route navigates within the clone (the working service
+    // page) — verified last so the shelf assertions above keep their page.
+    await page.goto("/#/store/mac");
+    await page.locator(".rail-scroller").nth(5).locator("a", { hasText: "All the storage you need." }).click();
+    await expect(page).toHaveURL(/#\/icloud$/);
+    await expect(page.locator(".service-localnav-title")).toHaveText(/iCloud\+|iCloud/);
   });
 
   test("over-long rail labels navigate to their info page, not the 404", async ({ page }) => {
