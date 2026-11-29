@@ -1,3 +1,98 @@
+The workspace exists with prior work. Let me set up a task plan and check the current state.
+拉取操作引入了 `session_18.md`。现在我来审阅核心文档。
+现在让我来查看会话文档和工作日志。
+Current state is clear: HEAD `c6a9ca4` is the session-15 cycle close-out. This cycle is session 16. Let me read the SKILL file and the session-15 remediation plan section.
+Now let me validate the codebase structure and start environment setup in parallel.
+PostgreSQL is ready. Now running the baseline gates to verify the tree matches the docs.
+Build byte-matches docs (548.88 kB / 143.92 kB gzip, 616 routes). Now the e2e + smoke gates.
+All baseline gates green, byte-matching docs (17/205 unit, 78/78 e2e, 47/47 smoke, 548.88 kB, 616 routes, sitemap idempotent). Updating progress and moving to the audit phase.
+homenest 引用已存在。现在让我阅读 Web 应用审计技能，以启动只读审计子代理。
+Now launching the read-only audit subagent (web-application methodology, skills/ excluded) while I run the live-parity pass myself in parallel.
+The audit found real issues: **0 CRITICAL / 1 HIGH (2 instances: dead footer + Support links) / 3 MEDIUM / 5 LOW / 5 INFO**. Now the live-parity pass. Let me check the agent-browser tooling and start the dev server.
+A dev server from the sandbox's previous life is already running on 5173 from this repo. Let me kill my duplicate and use it.
+5173 is alive. Now the standing mobile navigation verification at 390×844 with agent-browser.
+Viewport is 390×844. Now measuring the mobile bar geometry against the pins.
+Bar geometry byte-equal to pins (logo x=0 w=48, Search x=246, Bag x=294, Menu x=342, 48px bar). Now the menu state machine.
+Mobile navigation CONFIRMED WORKING (bar byte-equal, 11 rows, accordion state machine, navigate→unmount, title update). Checking console errors, then measuring the reference's `/sg/services/` family.
+Full card models captured (TV 20, Music 7, Arcade 30, Fitness 27, Podcasts 26). Let me capture section themes/geometry and the clone's current entertainment page.
+The clone's current entertainment page is a home-grown placeholder. Let me measure the reference's service rail card anatomy before planning.
+The nav's Entertainment points to `/sg/entertainment/`, not `/sg/services/`. Let me check that page too — it may be the actual nav destination.
+Confirmed: `/sg/entertainment/` → `/sg/services/` — the clone's `#/entertainment` is this page. Now let me study the clone's existing seams to plan the implementation.
+Now let me study the remaining pieces I need: App.tsx wiring, the home gallery's play/pause pattern, and the a11y spec structure.
+I have the complete measured model. Let me finalize the card data extraction for the seam.
+Fitness dedupe dropped a legit duplicate-named workout (distinct hrefs). Let me rekey on href.
+The fitness card count varies between loads (54 vs 52 li). Let me re-measure from a fresh load to settle the count.
+Fitness = 27 cards with one same-named pair (distinct workouts). The measured model is settled. Now writing the session-16 remediation plan.
+Before writing the plan, let me check the footer's Entertainment group labels (INFO_TITLES overlaps) and the mobile spec's route list.
+All conventions studied. Writing the session-16 remediation plan now.
+Now validating the plan against the codebase before execution.
+Plan validated against the codebase — all target locations and test pins confirmed. Now **Phase 1: RED tests**. Starting with the H-1 regression pin.
+Now writing the S16-1 RED test — the no-dead-info-links regression pin.
+RED confirmed — the pin catches the two dead links. Now the S16-1/S16-2 fixes.
+Now the S16-2 sweep across the seams — the marketing closing directories, store quick link, accessories value props, and the flyout/footer Order Status.
+Now the flyout + footer "Order Status" re-routes in site-content.ts:
+Typecheck clean. Now updating the expected-routing pins (the 5 expected failures).
+The set-equality guards are doing their job. Now updating the seam INFO_LABELS exports and their pins.
+The three specs pass (their earlier failure was the module-load error from the string-call). Now the 5 pin updates.
+Now the set-equality guard updates — let me see how the expected sets are derived in those tests.
+All green. Now S16-3 — the sitemap goto enumeration pin (with a mutation check to prove it pins).
+Mutation check proves the pin (fails when the loop is removed). Now S16-10 — the separator guard extension, RED by injection first.
+Guard RED-proven by injection. Now S16-9 — the refurbish integer-cent derivation.
+Now the component-level fixes: S16-5 (MarketingCards aria), S16-6 (goto tablists), S16-7 (FAQ keys), S16-8 (CSS dedupe). Let me read the affected regions.
+Now S16-6's second half — the Personal Setup topic tabs upgraded to the full WAI-ARIA tabs pattern (roving tabindex + arrow keys + tabpanel wiring):
+Now S16-8 — the goto CSS dedupe.
+Audit fixes S16-1..10 done (206 unit tests green). Now the parity feature — S16-11: the entertainment seam. First, build the complete card dataset.
+The palettes list is 2× duplicated (marquee track); fixing the pairing:
+Correct counts (20/7/30/27/26). Now generating the seam file.
+Refining the model — footnote markers must be separate fields (rendered as `<sup>`), not inline:
+Now writing the seam spec first (RED — the seam doesn't exist yet), then the seam file.
+RED confirmed. Now the seam implementation:
+Four issues to fix: the CTA context-label model, the typographic apostrophe, and two guard refinements (R&B genre + URLs). Fixing:
+Seam green (11/11). Now wiring INFO_TITLES + route title:
+Now the renderer — `EntertainmentSections.tsx` with the marquee family:
+18 files / 217 tests. Now the sitemap + build + live check:
+Net delta explained: −4 slugs (icloud was already seeded by the flyout). 616 → 612 routes. Now build + live check:
+Page renders with zero errors. One semantic refinement: the h2 should be the visible service name (not sr-only) — matching the reference's own hierarchy.
+The ErrorBoundary caught a render crash. Let me find the cause:
+Source is clean — the crash was a stale HMR state. Hard reload:
+The leftover dev server serves stale transforms. Restarting it:
+Stale history — current loads are clean. Now the e2e spec (S16-13):
+Test-scoping fixes (the NBSP is the reference's own measured text; the sup marker is inside the h2):
+All 6 pass. Now check the goto e2e pins against the S16-6 aria changes, and extend the smoke battery:
+Now extending the smoke battery's entertainment assertions:
+52/52 smoke. Now the full e2e suite:
+The a11y spec's entertainment special-case pins the old page. Updating it for the new marquee family:
+The dark-section links fail contrast. Let me measure the reference's own link color on its services page:
+The reference uses a white pill + white text button — not blue links. Verifying across sections and the banner:
+Let me look at the actual visual — screenshot the reference's TV section:
+Let me crop the card region to see the copy area truth:
+The rails sit on a light band. Let me measure the exact split geometry:
+Full visual truth established: dark promo head (h2 white) + white marquee band (dark-ink titles), white/dark pills, podcasts section light-themed. Restructuring the renderer and CSS:
+Now rewriting the entertainment CSS block with the measured anatomy:
+All green (axe clean). Now the full clean gate:
+3 flakes in the full gate (passed in isolation). Investigating:
+Real bug found (not flake): the chapternav class rename broke the test selector, and `overflow:hidden` clips the absolutely-positioned toggle. Fixing both:
+Let me get the exact failing elements with a direct axe scan:
+The failures are the card subs — the reference's own gray fails AA. Using the clone's established accessible secondary token (#6e6e73, Apple's own color, 4.7:1):
+Axe clean. Now the full gate again:
+Full gate green — 85/85 e2e, 217 unit. Verifying smoke count + sitemap idempotency + collecting the final figures:
+Final figures collected. Now the live mobile verification + visual check:
+Structural parity confirmed (the D1 artwork delta is the documented deviation). Now the screenshots — extending the capture script:
+46 PNGs. Verifying the new shots' content:
+Screenshots verified with real content. Now the docs lockstep sweep — finding all stale figures:
+DEPLOYMENT clean. Now the PAD — the v2.5 revision block, §8.1, tree, and the M-3 correction:
+The bash quoting broke (apostrophe). Using a script file instead:
+Now adding the PAD v2.5 revision block and updating the header:
+PAD complete. Now the SKILL.md sweep:
+Lesson 23 added. Now the README "What is in it" paragraph + the reference-investigation dossier:
+The ledger rows landed mid-table (before session-5). Moving them to the table's end:
+Ledger fixed. Now the README "What is in it" paragraph:
+.env.example verified unchanged-correct. Confirming zero env reads, then writing the worklog:
+Now the session log (docs/session_19.md):
+Final gate re-run before committing:
+Commit 1 accidentally includes the feature files — resetting for proper atomic groups:
+The index.css in commit 1 mixes the entertainment CSS. Redoing the split properly:
+
 工作区完好无损 —— session 的工作树中所有更改均未提交。让我看看整体情况，包括完整的未追踪文件列表和文档，以重建预期的提交分组。
 Shell 的 cwd 在两次调用之间被重置了——我每次都需要明确的路径。让我重新检查一下实际的 repo 状态。
 现在真正的状态已经清晰了：所有 53 个路径都未在 `main @ c6a9ca4` 分支上提交。让我重建来自会话日志、整改计划和工作日志 (worklog) 的预期原子提交分组。
