@@ -716,3 +716,76 @@ test.describe("service pages (the session-21 D25 page — iCloud+)", () => {
   });
 });
 
+test.describe("the session-22 F-3 localnav sweep (TV/Books/Arcade/Podcasts)", () => {
+  test("Apple TV carries the dark localnav with the white-gradient Stream-now pill", async ({ page }) => {
+    await page.goto("/#/apple-tv");
+    const nav = page.locator("nav.service-localnav");
+    await expect(nav).toHaveCount(1);
+    await expect(nav).toHaveClass(/service-localnav-dark/);
+    const wordmark = nav.locator(".service-localnav-title");
+    await expect(wordmark).toHaveText("Apple TV");
+    await expect(wordmark).toHaveAttribute("href", "#/apple-tv");
+    await expect(wordmark).toHaveCSS("color", "rgb(245, 245, 247)");
+    const pill = nav.locator(".service-localnav-cta");
+    await expect(pill).toHaveText("Stream now");
+    await expect(pill).toHaveClass(/service-ln-pill-white/);
+    await expect(pill).toHaveCSS("background-image", /linear-gradient/);
+    await expect(pill).toHaveCSS("color", "rgb(29, 29, 31)");
+  });
+
+  test("Apple Books carries the light localnav with the orange Open-the-app pill", async ({ page }) => {
+    await page.goto("/#/apple-books");
+    const nav = page.locator("nav.service-localnav");
+    await expect(nav).toHaveCount(1);
+    await expect(nav).not.toHaveClass(/service-localnav-dark/);
+    const wordmark = nav.locator(".service-localnav-title");
+    await expect(wordmark).toHaveText("Apple Books");
+    await expect(wordmark).toHaveAttribute("href", "#/apple-books");
+    // the family CSS wordmark ink (#1d1d1f) — the reference measures pure
+    // rgb(0,0,0) on its light bands (the INFO-class family deviation,
+    // recorded in the session-22 ledger; #1d1d1f ships family-wide since S20-1)
+    await expect(wordmark).toHaveCSS("color", "rgb(29, 29, 31)");
+    const pill = nav.locator(".service-localnav-cta");
+    await expect(pill).toHaveText("Open the app");
+    await expect(pill).toHaveClass(/service-ln-pill-orange/);
+    await expect(pill).toHaveCSS("background-color", "rgb(245, 99, 0)");
+  });
+
+  test("Apple Arcade carries the dark localnav with the red pill scrolling to the hero", async ({ page }) => {
+    await page.goto("/#/apple-arcade");
+    const nav = page.locator("nav.service-localnav");
+    await expect(nav).toHaveCount(1);
+    await expect(nav).toHaveClass(/service-localnav-dark/);
+    const wordmark = nav.locator(".service-localnav-title");
+    await expect(wordmark).toHaveText("Apple Arcade");
+    await expect(wordmark).toHaveAttribute("href", "#/apple-arcade");
+    const pill = nav.locator(".service-localnav-cta");
+    await expect(pill).toHaveText("Get started");
+    await expect(pill).toHaveClass(/service-ln-pill-red/);
+    await expect(pill).toHaveCSS("background-color", "rgb(255, 77, 69)");
+    // the measured in-page anchor adapted: scroll back to the hero without
+    // routing (the hash stays on the page — no 404, the compare-link pattern)
+    await page.evaluate(() => window.scrollTo(0, 2200));
+    await pill.click();
+    await page.waitForTimeout(900);
+    expect(page.url()).toContain("#/apple-arcade");
+    const heroBox = await page.locator("#service-hero").boundingBox();
+    expect(heroBox && heroBox.y + heroBox.height > 0 && heroBox.y < 900, "hero back in view").toBeTruthy();
+    await expect(page.locator("#service-hero")).toBeInViewport();
+  });
+
+  test("Apple Podcasts carries the dark localnav with the purple-on-white pill", async ({ page }) => {
+    await page.goto("/#/apple-podcasts");
+    const nav = page.locator("nav.service-localnav");
+    await expect(nav).toHaveCount(1);
+    await expect(nav).toHaveClass(/service-localnav-dark/);
+    const wordmark = nav.locator(".service-localnav-title");
+    await expect(wordmark).toHaveText("Apple Podcasts");
+    await expect(wordmark).toHaveAttribute("href", "#/apple-podcasts");
+    const pill = nav.locator(".service-localnav-cta");
+    await expect(pill).toHaveText("Open the app");
+    await expect(pill).toHaveClass(/service-ln-pill-purple/);
+    await expect(pill).toHaveCSS("background-color", "rgb(251, 251, 253)");
+    await expect(pill).toHaveCSS("color", "rgb(169, 69, 227)");
+  });
+});

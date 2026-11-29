@@ -117,7 +117,7 @@ const ServiceHero = memo(function ServiceHero({ section }: { section: Extract<Se
               ? "service-pill-light"
               : "service-pill";
   return (
-    <section className={`service-hero${light ? " service-hero-blue" : ""}${ink ? " service-hero-ink" : ""}${xl ? " service-hero-xl" : ""}${section.markScale === "large" ? " service-hero-mark-large" : ""}`}>
+    <section id="service-hero" className={`service-hero${light ? " service-hero-blue" : ""}${ink ? " service-hero-ink" : ""}${xl ? " service-hero-xl" : ""}${section.markScale === "large" ? " service-hero-mark-large" : ""}`}>
       <PageShell>
         <h1 className="service-hero-mark">{section.h1}</h1>
         <h2 className="service-hero-statement">{section.statement}</h2>
@@ -894,13 +894,38 @@ const ServiceFootnotes = memo(function ServiceFootnotes({ footnotes, credits }: 
  * right edge, sticky below the clone's globalnav with the near-white
  * scrim the reference paints in its sticking state. */
 const ServiceLocalNav = memo(function ServiceLocalNav({ page, localnav }: { page: ServicePageData; localnav: ServiceLocalNav }) {
+  // the measured in-page anchor (Arcade's #section-tryitfree) adapted per the
+  // compare-link pattern: a valid route href + an intercepted scroll to the
+  // hero band (F-3) — the hash router owns the hash either way
+  const scrollToTarget = localnav.scrollTarget
+    ? (e: React.MouseEvent<HTMLAnchorElement>) => {
+        e.preventDefault();
+        document.getElementById(localnav.scrollTarget as string)?.scrollIntoView({ behavior: "smooth" });
+      }
+    : undefined;
+  const pillClass =
+    localnav.pill === "green"
+      ? " service-ln-pill-green"
+      : localnav.pill === "neutral"
+        ? " service-ln-pill-neutral"
+        : localnav.pill === "blue"
+          ? " service-ln-pill-blue"
+          : localnav.pill === "white"
+            ? " service-ln-pill-white"
+            : localnav.pill === "orange"
+              ? " service-ln-pill-orange"
+              : localnav.pill === "red"
+                ? " service-ln-pill-red"
+                : localnav.pill === "purple"
+                  ? " service-ln-pill-purple"
+                  : "";
   return (
     <nav className={`service-localnav${localnav.theme === "dark" ? " service-localnav-dark" : ""}`} aria-label="Local">
       <div className="service-localnav-shell">
         <a className="service-localnav-title" href={routeHref.service(page.id)}>
           {localnav.wordmark}
         </a>
-        <a className={`service-localnav-cta${localnav.pill === "green" ? " service-ln-pill-green" : ""}${localnav.pill === "neutral" ? " service-ln-pill-neutral" : ""}${localnav.pill === "blue" ? " service-ln-pill-blue" : ""}`} href={localnav.cta.href}>
+        <a className={`service-localnav-cta${pillClass}`} href={localnav.cta.href} onClick={scrollToTarget}>
           {localnav.cta.label}
         </a>
       </div>

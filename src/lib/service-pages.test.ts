@@ -1476,3 +1476,61 @@ describe("SERVICE_PAGES (the session-22 fidelity fixes — the s22 audit M-1/M-2
   });
 });
 
+describe("SERVICE_PAGES (the session-22 F-3 localnav sweep — TV/Books/Arcade/Podcasts)", () => {
+  it("carries the Apple TV dark localnav with the white-gradient Stream-now pill", () => {
+    const tv = SERVICE_PAGES["apple-tv"];
+    if (!tv) throw new Error("unreachable");
+    expect(tv.localnav).toEqual({
+      wordmark: "Apple TV",
+      cta: { label: "Stream now", href: "https://tv.apple.com/sg/channel/tvs.sbd.4000" },
+      pill: "white",
+      theme: "dark",
+    });
+  });
+
+  it("carries the Apple Books light localnav with the orange Open-the-app pill", () => {
+    const books = SERVICE_PAGES["apple-books"];
+    if (!books) throw new Error("unreachable");
+    expect(books.localnav).toEqual({
+      wordmark: "Apple Books",
+      cta: { label: "Open the app", href: "ibooks://" },
+      pill: "orange",
+    });
+  });
+
+  it("carries the Apple Arcade dark localnav with the red Get-started pill + the hero scroll", () => {
+    const arcade = SERVICE_PAGES["apple-arcade"];
+    if (!arcade) throw new Error("unreachable");
+    expect(arcade.localnav).toEqual({
+      wordmark: "Apple Arcade",
+      cta: { label: "Get started", href: "#/apple-arcade" },
+      pill: "red",
+      theme: "dark",
+      scrollTarget: "service-hero",
+    });
+  });
+
+  it("carries the Apple Podcasts dark localnav with the purple-on-white Open-the-app pill", () => {
+    const podcasts = SERVICE_PAGES["apple-podcasts"];
+    if (!podcasts) throw new Error("unreachable");
+    expect(podcasts.localnav).toEqual({
+      wordmark: "Apple Podcasts",
+      cta: { label: "Open the app", href: "podcasts://" },
+      pill: "purple",
+      theme: "dark",
+    });
+  });
+
+  it("keeps the three shipped localnavs byte-stable (Fitness/Music/iCloud)", () => {
+    const fitness = SERVICE_PAGES["apple-fitness"];
+    const music = SERVICE_PAGES["apple-music"];
+    const icloud = SERVICE_PAGES["icloud"];
+    if (!fitness || !music || !icloud) throw new Error("unreachable");
+    expect(fitness.localnav?.pill).toBe("green");
+    expect(fitness.localnav?.theme).toBeUndefined();
+    expect(music.localnav?.pill).toBe("neutral");
+    expect(music.localnav?.theme).toBe("dark");
+    expect(icloud.localnav?.pill).toBe("blue");
+    expect(icloud.localnav?.scrollTarget).toBeUndefined();
+  });
+});

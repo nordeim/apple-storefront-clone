@@ -495,7 +495,11 @@ export interface ServiceLocalNav {
    * measured rgb(245,99,0) pill (F-3); "red" — Arcade's measured
    * rgb(255,77,69) pill (F-3); "purple" — Podcasts' measured near-white pill
    * with the rgb(169,69,227) text (F-3). */
-  pill?: "green" | "neutral" | "blue";
+  pill?: "green" | "neutral" | "blue" | "white" | "orange" | "red" | "purple";
+  /** The measured in-page anchor adapted clone-idiomatically (Arcade's
+   * "#section-tryitfree" → the compare-link pattern: a valid route href +
+   * an intercepted scroll to this element id — the hero band, F-3). */
+  scrollTarget?: string;
   /** "dark" — Music's measured ac-localnav-dark band (the transparent band
    * over the black canvas + the white wordmark; S21-1 M-8). The default is
    * the light band (Fitness+'s near-white scrim + dark wordmark). */
@@ -534,6 +538,12 @@ export type ServicePages = Record<ServicePageId, ServicePageData>;
 const APPLE_TV_PAGE: ServicePageData = {
   id: "apple-tv",
   title: "Apple TV",
+  localnav: {
+    wordmark: "Apple TV",
+    cta: { label: "Stream now", href: "https://tv.apple.com/sg/channel/tvs.sbd.4000" },
+    pill: "white",
+    theme: "dark",
+  },
   sections: [
     {
       kind: "promo",
@@ -690,6 +700,11 @@ const APPLE_TV_PAGE: ServicePageData = {
 const APPLE_BOOKS_PAGE: ServicePageData = {
   id: "apple-books",
   title: "Apple Books",
+  localnav: {
+    wordmark: "Apple Books",
+    cta: { label: "Open the app", href: "ibooks://" },
+    pill: "orange",
+  },
   sections: [
     {
       kind: "hero",
@@ -769,6 +784,13 @@ const APPLE_BOOKS_PAGE: ServicePageData = {
 const APPLE_ARCADE_PAGE: ServicePageData = {
   id: "apple-arcade",
   title: "Apple Arcade",
+  localnav: {
+    wordmark: "Apple Arcade",
+    cta: { label: "Get started", href: "#/apple-arcade" },
+    pill: "red",
+    theme: "dark",
+    scrollTarget: "service-hero",
+  },
   sections: [
     {
       kind: "promo",
@@ -932,6 +954,12 @@ const APPLE_ARCADE_PAGE: ServicePageData = {
 const APPLE_PODCASTS_PAGE: ServicePageData = {
   id: "apple-podcasts",
   title: "Apple Podcasts",
+  localnav: {
+    wordmark: "Apple Podcasts",
+    cta: { label: "Open the app", href: "podcasts://" },
+    pill: "purple",
+    theme: "dark",
+  },
   sections: [
     {
       kind: "hero",

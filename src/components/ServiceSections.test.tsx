@@ -396,3 +396,60 @@ const model2 = (sections: readonly ServiceSection[]): ServicePageData => ({
   footnotes: [],
 });
 
+describe("ServiceSections F-3 localnav sweep (session-22)", () => {
+  it("renders the four measured pill variants + the dark band classes", () => {
+    const variants: Array<{ pill: NonNullable<ServicePageData["localnav"]>["pill"]; theme?: "dark"; cls: string }> = [
+      { pill: "white", theme: "dark", cls: "service-ln-pill-white" },
+      { pill: "orange", cls: "service-ln-pill-orange" },
+      { pill: "red", theme: "dark", cls: "service-ln-pill-red" },
+      { pill: "purple", theme: "dark", cls: "service-ln-pill-purple" },
+    ];
+    for (const v of variants) {
+      const model = page("apple-tv", [
+        hero(1),
+      ]);
+      model.localnav = { wordmark: "Apple TV", cta: { label: "Go", href: "https://example.com/x" }, pill: v.pill, ...(v.theme ? { theme: v.theme } : {}) };
+      const container = render(<ServiceSections page={model} />);
+      const nav = container.querySelector("nav.service-localnav");
+      if (!nav) throw new Error("localnav missing for " + String(v.pill));
+      expect(nav.className, String(v.pill)).toContain(v.theme === "dark" ? "service-localnav-dark" : "service-localnav");
+      expect(nav.querySelector("a.service-localnav-cta")?.className, String(v.pill)).toContain(v.cls);
+    }
+  });
+
+  it("intercepts the scroll-target pill: no navigation, scrollIntoView on the hero (Arcade)", () => {
+    const scrolls: Element[] = [];
+    const spy = Element.prototype.scrollIntoView;
+    Element.prototype.scrollIntoView = function (this: Element) { scrolls.push(this); };
+    try {
+      const model = page("apple-arcade", [
+        hero(1),
+        {
+          kind: "faq",
+          heading: "Questions.",
+          rows: [],
+        },
+      ]);
+      model.localnav = {
+        wordmark: "Apple Arcade",
+        cta: { label: "Get started", href: "#/apple-arcade" },
+        pill: "red",
+        theme: "dark",
+        scrollTarget: "service-hero",
+      };
+      const container = render(<ServiceSections page={model} />);
+      const heroEl = container.querySelector("section#service-hero");
+      if (!heroEl) throw new Error("hero id missing");
+      const pill = container.querySelector("a.service-localnav-cta");
+      if (!pill) throw new Error("pill missing");
+      expect(pill.className).toContain("service-ln-pill-red");
+      act(() => {
+        pill.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
+      });
+      expect(scrolls.length).toBe(1);
+      expect(scrolls[0]?.id).toBe("service-hero");
+    } finally {
+      Element.prototype.scrollIntoView = spy;
+    }
+  });
+});
