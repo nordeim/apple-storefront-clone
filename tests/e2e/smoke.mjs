@@ -164,10 +164,18 @@ for (let i = lstart; i < html.length; i++) {
   if (html[i] === '{') ldepth++;
   else if (html[i] === '}') { ldepth--; if (ldepth === 0) { lend = i; break; } }
 }
-for (const sel of ['.entertainment-hero{', '.entertainment-chapternav{', '.service-hero{', '.service-promo{']) {
+for (const sel of ['.entertainment-hero{', '.entertainment-chapternav{', '.service-hero{', '.service-promo{', '.service-statements{', '.service-faq{', '.service-rails{', '.entertainment-card{', '.entertainment-marquee{']) {
   const at = html.indexOf(sel);
   ok('component css layered '+sel.slice(1, -1), lstart >= 0 && at > lstart && at < lend, 'at '+at+', layer '+lstart+'..'+lend);
 }
+// session-18 I-8: the guard sampled 4 selectors — a rule APPENDED after the
+// layer's closing brace (index.css appends are the M-1 defect class) would
+// pass unless a probed selector moved. The compiled sheet emits @layer
+// utilities right after components; assert NOTHING unlayered sits between
+// the two blocks — an appended-after-the-layer rule would surface here.
+const ustart = html.indexOf('@layer utilities{', lend);
+const between = html.slice(lend + 1, ustart).trim();
+ok('nothing unlayered after the components layer (before utilities)', ustart > lend && between === '', `between=${JSON.stringify(between.slice(0, 60))}`);
 console.log(results.join('\n'));
 console.log('console errors/warnings:', errors.length ? errors.join(' | ') : 'none');
 await b.close();

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { CATEGORIES, PRODUCTS } from "./catalog";
 import { INFO_TITLES } from "./site-content";
+import { SERVICE_PAGE_IDS } from "./router";
 import { buildSitemapXml, renderRobots, siteRoutes } from "./sitemap";
 
 describe("siteRoutes", () => {
@@ -46,9 +47,12 @@ describe("siteRoutes", () => {
   it("enumerates the two per-service pages and de-lists their old info routes (session-17 D21)", () => {
     const routes = siteRoutes();
     const paths = routes.map((r) => r.path);
-    // the two new service routes — the entertainment family's 0.6/weekly
-    for (const p of ["apple-tv", "apple-books"]) {
-      expect(paths).toContain(`/${p}`);
+    // the service routes — looped from the router's own ID set (the I-6 fix:
+    // a future id added to SERVICE_PAGE_IDS without router/sitemap wiring
+    // fails this pin instead of silently de-listing), the entertainment
+    // family's 0.6/weekly convention
+    for (const p of SERVICE_PAGE_IDS) {
+      expect(paths, p).toContain(`/${p}`);
       const route = routes.find((r) => r.path === `/${p}`);
       expect(route?.priority, p).toBe(0.6);
       expect(route?.changefreq, p).toBe("weekly");
@@ -78,6 +82,13 @@ describe("siteRoutes", () => {
     // same comparator as the seam's sort — locale-safe, not code-unit order
     const sorted = [...paths].sort((a, b) => a.localeCompare(b));
     expect(paths).toEqual(sorted);
+  });
+
+  it("pins the route total — the count-lockstep sentinel (session-18 L-4)", () => {
+    // The docs' 612 claim machine-guarded: the last-cycle 613-vs-612 catch
+    // was a human comparison. A change here means the docs' route count is
+    // stale the same commit it lands in — update all six docs together.
+    expect(siteRoutes()).toHaveLength(612);
   });
 
   it("routes carry a priority in (0, 1] and a changefreq", () => {

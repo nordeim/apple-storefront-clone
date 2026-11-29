@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { NAV_LINKS } from "./site-content";
-import { flyoutSections, INFO_TITLES, STORE_CHIPS, type FlyoutSection } from "./site-content";
+import { FOOTER_GROUPS, flyoutSections, INFO_TITLES, LEGAL_LINKS, STORE_CHIPS, type FlyoutSection } from "./site-content";
 import { parseHash, routeHref } from "./router";
 
 const nav = (id: string) => {
@@ -427,6 +427,23 @@ describe("router round-trip (the S10-1 dead-route guard, seam-wide)", () => {
     for (const href of new Set(hrefs)) {
       const route = parseHash(href);
       expect(route.name, `dead href: ${href}`).not.toBe("not-found");
+    }
+  });
+
+  it("every footer group and legal href resolves through parseHash (session-18 I-5)", () => {
+    // The I-5 gap: the footer carries the inline service re-routes (the
+    // entertainment group's chips route to #/apple-tv etc.) but was never
+    // round-tripped — its hrefs had no positive pin anywhere. Same guard
+    // shape as the flyout/nav walk above it.
+    const hrefs: string[] = [];
+    for (const group of FOOTER_GROUPS) {
+      for (const section of group) hrefs.push(...section.links.map((l) => l.href));
+    }
+    for (const link of LEGAL_LINKS) hrefs.push(link.href);
+    expect(hrefs.length).toBeGreaterThan(20);
+    for (const href of new Set(hrefs)) {
+      const route = parseHash(href);
+      expect(route.name, `dead footer href: ${href}`).not.toBe("not-found");
     }
   });
 

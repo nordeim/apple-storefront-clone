@@ -133,8 +133,15 @@ describe("parseHash", () => {
 
   it("rejects trailing segments and unknown service pages (S17-9)", () => {
     expect(parseHash("#/apple-tv/4k")).toEqual({ name: "not-found" });
+    // apple-music is unknown TODAY and keeps this pin honest until the Music
+    // page lands (then this line flips to a positive pin — the guard working).
     expect(parseHash("#/apple-music")).toEqual({ name: "not-found" });
+    // apple-fitness-plus was never a real slug (slugify drops the "+" — the
+    // seeded one is apple-fitness), so it pins nothing; apple-television is
+    // the deliberate never-real slug (session-18 I-7): no service will ever
+    // be named "Apple Television", so this stays a hostile-route pin.
     expect(parseHash("#/apple-fitness-plus")).toEqual({ name: "not-found" });
+    expect(parseHash("#/apple-television")).toEqual({ name: "not-found" });
   });
 
   it("rejects trailing segments on the goto heads and unknown goto pages (S15-1)", () => {

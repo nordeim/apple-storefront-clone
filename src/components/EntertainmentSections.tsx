@@ -1,6 +1,6 @@
-import { memo, useState } from "react";
+import { memo } from "react";
 import { PageShell } from "./PageShell";
-import { usePrefersReducedMotion } from "@/hooks/browser";
+import { MarqueeRail } from "./MarqueeRail";
 import {
   ENTERTAINMENT_PAGE,
   type EntertainmentService,
@@ -29,40 +29,18 @@ const ServiceMarkGlyph = memo(function ServiceMarkGlyph({ id }: { id: string }) 
   return <span aria-hidden="true" className="entertainment-mark-glyph" data-service={id} />;
 });
 
-/** A marquee rail: the card list duplicated once (the seamless loop), paused
- * by the button, on hover and on focus-within; the reduced-motion preference
- * starts it paused (the home gallery's convention). The clip wrapper carries
- * the overflow so the pause button can sit above the band (the reference's
- * own placement — inside the dark head region's bottom-right corner).
- *
- * Under `prefers-reduced-motion: reduce` the Play button is a silent no-op by
- * design: the index.css reduce block kills the track's `animation` outright,
- * so un-pausing never restarts motion — the reduced-motion preference must
- * win over the user toggle. */
+/** A marquee rail: the shared MarqueeRail state machine (the L-3 extraction)
+ * with this family's contextual aria-labels; the clip wrapper carries the
+ * overflow so the pause button can sit above the band (the reference's own
+ * placement — inside the dark head region's bottom-right corner). */
 const ServiceRail = memo(function ServiceRail({ service }: { service: EntertainmentService }) {
-  const reducedMotion = usePrefersReducedMotion();
-  const [pausedByUser, setPausedByUser] = useState<boolean | null>(null);
-  const paused = pausedByUser ?? reducedMotion;
   return (
-    <div className="entertainment-marquee" data-paused={paused ? "true" : "false"}>
-      <button
-        type="button"
-        className="entertainment-marquee-toggle"
-        aria-label={paused ? `Play ${service.name} gallery` : `Pause ${service.name} video and gallery`}
-        onClick={() => setPausedByUser(!paused)}
-      />
-      <div className="entertainment-marquee-clip">
-        <ul
-          role="list"
-          className="entertainment-marquee-track"
-          style={{ animationDuration: `${service.cards.length * 4}s` }}
-        >
-          {[...service.cards, ...service.cards].map((card, i) => (
-            <MarqueeCard key={`${card.href}-${i}`} card={card} cta={service.cardCta} />
-          ))}
-        </ul>
-      </div>
-    </div>
+    <MarqueeRail
+      items={service.cards}
+      ariaPlay={`Play ${service.name} gallery`}
+      ariaPause={`Pause ${service.name} video and gallery`}
+      renderCard={(card, i) => <MarqueeCard key={`${card.href}-${i}`} card={card} cta={service.cardCta} />}
+    />
   );
 });
 

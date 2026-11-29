@@ -1,6 +1,6 @@
 import { memo, useState } from "react";
 import { PageShell } from "@/components/PageShell";
-import { usePrefersReducedMotion } from "@/hooks/browser";
+import { MarqueeRail } from "@/components/MarqueeRail";
 import type { ServiceLink, ServicePageData, ServiceSection } from "@/lib/service-pages";
 
 /**
@@ -112,38 +112,26 @@ const ServiceRailCard = memo(function ServiceRailCard({ card }: { card: Extract<
   );
 });
 
-/** The marquee rail: the entertainment seam's track/pause state machine,
- * verbatim (duplicated titles, hover/focus-within pause, reduced-motion
- * start-paused) — same DOM contracts, scoped `service-` extra classes. */
+/** The marquee rail: the shared MarqueeRail state machine (the L-3
+ * extraction) with this family's positional aria-labels, scoped `service-`
+ * extra classes on the card. */
 const ServicePageRail = memo(function ServicePageRail({ cards, id }: { cards: Extract<ServiceSection, { kind: "rail" }>["cards"]; id: number }) {
-  const reducedMotion = usePrefersReducedMotion();
-  const [pausedByUser, setPausedByUser] = useState<boolean | null>(null);
-  const paused = pausedByUser ?? reducedMotion;
   return (
-    <div className="entertainment-marquee service-rail" data-paused={paused ? "true" : "false"}>
-      <button
-        type="button"
-        className="entertainment-marquee-toggle"
-        aria-label={paused ? `Play gallery ${id}` : `Pause gallery ${id}`}
-        onClick={() => setPausedByUser(!paused)}
-      />
-      <div className="entertainment-marquee-clip">
-        <ul
-          role="list"
-          className="entertainment-marquee-track"
-          style={{ animationDuration: `${cards.length * 4}s` }}
-        >
-          {[...cards, ...cards].map((card, i) => (
-            <ServiceRailCard key={`${card.href}-${i}`} card={card} />
-          ))}
-        </ul>
-      </div>
-    </div>
+    <MarqueeRail
+      items={cards}
+      className="entertainment-marquee service-rail"
+      ariaPlay={`Play gallery ${id}`}
+      ariaPause={`Pause gallery ${id}`}
+      renderCard={(card, i) => <ServiceRailCard key={`${card.href}-${i}`} card={card} />}
+    />
   );
 });
 
-/** The black rails section: the featured family + both marquee rails. */
+/** The black rails section: the featured family + both marquee rails. The
+ * CTA paragraph renders only when the rails carry one (the I-2 fix: a rail
+ * set without a CTA no longer emits a href-less "#" anchor). */
 const ServiceRails = memo(function ServiceRails({ featured, rails }: { featured: Extract<ServiceSection, { kind: "featured" }>; rails: readonly Extract<ServiceSection, { kind: "rail" }>[] }) {
+  const cta = rails.find((rail) => rail.cta)?.cta;
   return (
     <section className="service-rails" aria-label="Apple Originals">
       <PageShell>
@@ -154,15 +142,17 @@ const ServiceRails = memo(function ServiceRails({ featured, rails }: { featured:
         </ul>
       </PageShell>
       {rails.map((rail, i) => (
-        <ServicePageRail key={rail.cta.href + i} cards={rail.cards} id={i + 1} />
+        <ServicePageRail key={rail.cards[0]?.href ?? `rail-${i}`} cards={rail.cards} id={i + 1} />
       ))}
-      <PageShell>
-        <p className="m-0 text-center">
-          <a href={rails[0]?.cta.href ?? "#"} className="service-rail-cta">
-            {rails[0]?.cta.label}
-          </a>
-        </p>
-      </PageShell>
+      {cta ? (
+        <PageShell>
+          <p className="m-0 text-center">
+            <a href={cta.href} className="service-rail-cta">
+              {cta.label}
+            </a>
+          </p>
+        </PageShell>
+      ) : null}
     </section>
   );
 });
@@ -399,6 +389,13 @@ export const ServiceSections = memo(function ServiceSections({ page }: { page: S
             return <ServicePartners key={`partners-${i}`} section={section} />;
           case "closing":
             return <ServiceClosing key={`closing-${i}`} section={section} />;
+          default: {
+            // the I-1 compile-time exhaustiveness guard: a new section kind
+            // added to the model without a renderer branch fails HERE at
+            // typecheck instead of rendering nothing silently.
+            const _exhaustive: never = section;
+            return _exhaustive;
+          }
         }
       })}
       <ServiceFootnotes footnotes={page.footnotes} />

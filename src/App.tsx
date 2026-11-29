@@ -53,6 +53,13 @@ function RouteView({ route }: { route: Route }) {
       return <InfoPage slug={route.slug} />;
     case "not-found":
       return <NotFoundPage />;
+    default: {
+      // the I-1 compile-time exhaustiveness guard — parseHash is the only
+      // Route producer, so a new route name added there without an App
+      // branch fails typecheck here instead of rendering nothing.
+      const _exhaustive: never = route;
+      return _exhaustive;
+    }
   }
 }
 

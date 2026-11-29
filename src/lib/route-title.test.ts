@@ -108,4 +108,12 @@ describe("routeTitle", () => {
     expect(routeTitle({ name: "goto", page: "shopping-help" })).toBe(`Help - ${SITE}`);
     expect(routeTitle({ name: "goto", page: "refurbished" })).toBe(`Certified Refurbished Products - ${SITE}`);
   });
+
+  it("titles the per-service pages with the reference's measured document titles (S18-1, D21)", () => {
+    // The reference's per-service document titles ("/sg/apple-tv/" is
+    // "Apple TV - Apple (SG)") in the clone's site-suffix form — the L-2
+    // unit pin (the titles were previously pinned only at e2e/smoke).
+    expect(routeTitle({ name: "service", page: "apple-tv" })).toBe(`Apple TV - ${SITE}`);
+    expect(routeTitle({ name: "service", page: "apple-books" })).toBe(`Apple Books - ${SITE}`);
+  });
 });

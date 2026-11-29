@@ -239,9 +239,9 @@ npm run lint && npm run typecheck && npm run typecheck:tests   # 0 / clean / cle
 npm run test                       # 19 files / 239 tests
 npm run build                      # dist/index.html ~609.91 kB (CSS 68.3 kB)
 npm run test:e2e                   # 93/93 (68 pins + 25 axe scans)
-npm run test:smoke                 # 52 assertions, 0 console errors
+npm run test:smoke                 # 65 assertions, 0 console errors
 npm run sitemap                    # if routes changed: regenerate + re-check the
-                                   #   count (616) and idempotency
+                                   #   count (612) and idempotency
 ```
 
 Plus: counts swept in README/PAD/SKILL; no `TODO`/placeholder text; docs and

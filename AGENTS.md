@@ -74,7 +74,7 @@ shell wins — the `.env.example` `cp` flow works as documented). See `.env.exam
 - E2E pins four contracts: reference tokens (computed styles), the mobile navigation state machine
   (390×844 touch viewport — bar layout, accordion menu, sub-link navigation), the store flow
   (search → configurator → bag → checkout → confirmation → order lookup, incl. hostile routes rendered
-  as text), and the axe-core WCAG 2 A+AA a11y scans (`a11y.spec.ts` — twenty-one routes + mobile resting/menu-open states
+  as text), and the axe-core WCAG 2 A+AA a11y scans (`a11y.spec.ts` — twenty-three routes + mobile resting/menu-open states
   states; two measured-reference exclusions documented in the spec header).
-- `tests/e2e/smoke.mjs` is the exhaustive file:// battery (52 assertions) kept as the parity net;
+- `tests/e2e/smoke.mjs` is the exhaustive file:// battery (65 assertions) kept as the parity net;
   it needs `npm run build` first and uses the same Playwright Chromium as the spec suite.

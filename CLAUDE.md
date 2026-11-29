@@ -131,7 +131,7 @@ connect to it): `bash docs/setup_pg_z.sh` — see `docs/DEPLOYMENT.md` §4.
   horizontal overflow), `store-flow.spec.ts` (search → configurator → bag →
   checkout validation → confirmation → order lookup → hostile routes, plus the
   store index's seven measured editorial rails and quick-links strip), and
-  `a11y.spec.ts` (axe-core WCAG 2 A+AA scans — twenty-one routes plus mobile resting
+  `a11y.spec.ts` (axe-core WCAG 2 A+AA scans — twenty-three routes plus mobile resting
   and menu-open states; two measured-reference exclusions documented in the
   spec header).
 - **Smoke** — `tests/e2e/smoke.mjs`, the exhaustive file:// parity battery.
