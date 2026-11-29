@@ -82,6 +82,10 @@ ok('order status lookup', await p.getByText(`Order ${orderNo} is confirmed`).isV
 // destinations (fresh as_loc=SG captures over the buy-page family)
 await p.goto(url+'#/store'); await p.reload(); await p.waitForTimeout(400);
 ok('store rail service cards (F-2)', (await p.locator('.rail-scroller').nth(4).locator('a', {hasText:'Get 3 months of Apple Music free.'}).getAttribute('href'))==='https://music.apple.com/sg/playlist/carols-covered/pl.bf978d2a2be54842a241d8dc5b0332fe' && (await p.locator('.rail-scroller').nth(4).locator('a', {hasText:'Get 3 months of Apple TV free'}).getAttribute('href'))==='https://tv.apple.com/sg/movie/a-charlie-brown-christmas/umc.cmc.mbxalimrwrtq72wj4h601pyf' && (await p.locator('.rail-scroller').nth(4).locator('a', {hasText:'Get 3 months of Apple Arcade free.'}).getAttribute('href'))==='https://apps.apple.com/sg/app/sneaky-sasquatch/id1098342019');
+// session-24 F-4: the seasonal rail placement re-measured — the
+// Personalisation. editorial cards interleave and Only at Apple. carries
+// the reference's current seven cards
+ok('store rail seasonal placement (F-4)', (await p.locator('.rail-scroller').nth(1).locator('li').count())===10 && ((await p.locator('.rail-scroller').nth(1).locator('li').nth(1).textContent()) ?? '').includes('AirPods Pro 3') && (await p.locator('.rail-scroller').nth(5).locator('li').count())===7 && !(await p.locator('.rail-scroller').nth(5).locator('li').filter({hasText:'Pay in full or pay over time'}).count()));
 await p.goto(url+'#/store/mac'); await p.reload(); await p.waitForTimeout(400);
 ok('mac shelf service cards (F-2)', (await p.locator('.rail-scroller').nth(5).locator('a', {hasText:'All the storage you need.'}).getAttribute('href'))==='#/icloud' && (await p.locator('.rail-scroller').nth(5).locator('a', {hasText:'Get 3 months free when you buy a Mac.'}).getAttribute('href'))==='https://www.apple.com/sg/apple-creator-studio/');
 await p.goto(url+'#/store/watch'); await p.reload(); await p.waitForTimeout(400);

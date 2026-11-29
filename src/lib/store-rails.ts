@@ -10,6 +10,13 @@ import { slugify } from "./slug";
  * "Personalisation." / "Holiday picks." / "Colourful finds." /
  * "Home essentials." / "Only at Apple." / "Savings and offers."
  *
+ * F-4 (s24): the seasonal card placement re-measured live 2026-11-30 —
+ * the headers/subheads and the RAIL_HEADER_COLOR were byte-stable, but the
+ * card ORDER drifted in Personalisation./Holiday picks./Home essentials.
+ * (the editorial cards now interleave with the accessory cards) and the
+ * Only at Apple. card SET shrank 9 → 7 (the reference dropped the
+ * pay-over-time and specialist-setup cards this season).
+ *
  * Routing follows the flyout rule (deviation D4/D6, the `familyLink` pattern):
  * a reference label that names one of THIS clone's catalog products routes to
  * its product page — everything else routes to a generated info page. Prices on
@@ -171,14 +178,17 @@ export const STORE_RAILS: readonly StoreRail[] = [
     header: "Personalisation.",
     subhead: "Leave a lasting impression.",
     cards: [
+      // F-4 (s24): the reference's seasonal placement — the editorial cards
+      // interleave with the accessory cards (fresh capture, DOM order =
+      // visual order verified monotonic)
       editorialCard("FREE ENGRAVING", "It’s your thought that counts.", undefined, INK_ON_DARK),
-      editorialCard(undefined, "Style an Apple Watch just for them.", "Select a case. Pick a strap. Make their Apple Watch unique.", INK),
-      editorialCard(undefined, "Customise their Mac.", "Choose the chip, memory, storage and even colour.", INK_ON_DARK),
       accessoryCard("AirPods Pro 3 - Free engraving", "S$349.00"),
       accessoryCard("iPad", "From S$649"),
       accessoryCard("AirTag 4 pack - Free engraving", "S$149.00"),
+      editorialCard(undefined, "Style an Apple Watch just for them.", "Select a case. Pick a strap. Make their Apple Watch unique.", INK),
       accessoryCard("46mm Magenta Sport Loop - New", "S$69.00"),
       accessoryCard("Belkin BoostCharge Pro Power Bank 10K with Apple Watch Charger", "S$139.00"),
+      editorialCard(undefined, "Customise their Mac.", "Choose the chip, memory, storage and even colour.", INK_ON_DARK),
       accessoryCard("MacBook Neo", "From S$999"),
       accessoryCard("Belkin UltraCharge Pro 20K Power Bank with Integrated Cable", "S$139.00"),
     ],
@@ -187,8 +197,8 @@ export const STORE_RAILS: readonly StoreRail[] = [
     header: "Holiday picks.",
     subhead: "Get them all decked out.",
     cards: [
+      // F-4 (s24): the ALL ACCESSORIES editorial moved to the rail's end
       editorialCard("HOLIDAY ACCESSORIES", "Everything’s better together.", undefined, INK_ON_DARK),
-      editorialCard("ALL ACCESSORIES", "Make their joy full.", undefined, INK),
       accessoryCard("iPhone 18 Pro - New", "From S$1,899"),
       accessoryCard("Tech21 FlexPulse Fauxven Art Case for iPhone 17 (MagSafe compatible)", "S$69.00"),
       accessoryCard("iPhone 17", "From S$1,449"),
@@ -199,6 +209,7 @@ export const STORE_RAILS: readonly StoreRail[] = [
       accessoryCard("mophie Knit Air Folio Case for 11‑inch iPad Air - Only at Apple", "S$109.00"),
       accessoryCard("Smart Folio for iPad mini (A20 Pro) - Taupe - New", "S$119.00"),
       accessoryCard("Rains 14” Utility Sleeve for MacBook and iPad - Only at Apple", "S$139.00"),
+      editorialCard("ALL ACCESSORIES", "Make their joy full.", undefined, INK),
     ],
   },
   {
@@ -221,17 +232,19 @@ export const STORE_RAILS: readonly StoreRail[] = [
     header: "Home essentials.",
     subhead: "More room to amaze.",
     cards: [
+      // F-4 (s24): the four service-editorial cards interleave with the
+      // accessory cards instead of following the HOME APP card as a block
       editorialCard("APPLE HOME APP", "See how one app can control your entire home.", undefined, WHITE_ON_BLACK),
-      editorialCard("APPLE MUSIC", "Get 3 months of Apple Music free.", "Included with the purchase of selected Apple devices.", INK_ON_DARK, MUSIC_OFFER_HREF),
-      editorialCard("APPLE TV", "Get 3 months of Apple TV free when you buy an eligible Apple device.", undefined, WHITE_ON_BLACK, TV_OFFER_HREF),
-      editorialCard("APPLE ARCADE", "Get 3 months of Apple Arcade free.", "Play Sneaky Sasquatch and over 200 fun games with no ads. Included with the purchase of selected Apple devices.", INK, ARCADE_OFFER_HREF),
       accessoryCard("Apple HomeView - New", "From S$399"),
       accessoryCard("HomePod mini 2 - Green - New", "S$199.00"),
       accessoryCard("HomePod - White", "S$499.00"),
+      editorialCard("APPLE MUSIC", "Get 3 months of Apple Music free.", "Included with the purchase of selected Apple devices.", INK_ON_DARK, MUSIC_OFFER_HREF),
       accessoryCard("AirPods 5 - New", "S$199.00"),
       accessoryCard("AirPods Pro 3 - Free engraving", "S$349.00"),
       accessoryCard("AirPods Max 2 - Orange - Free engraving", "S$749.00"),
+      editorialCard("APPLE TV", "Get 3 months of Apple TV free when you buy an eligible Apple device.", undefined, WHITE_ON_BLACK, TV_OFFER_HREF),
       accessoryCard("Apple TV 4K - New", "S$399.00"),
+      editorialCard("APPLE ARCADE", "Get 3 months of Apple Arcade free.", "Play Sneaky Sasquatch and over 200 fun games with no ads. Included with the purchase of selected Apple devices.", INK, ARCADE_OFFER_HREF),
       accessoryCard("Backbone One Mobile Gaming Controller (USB-C) - 2nd Generation", "S$190.75"),
     ],
   },
@@ -239,11 +252,12 @@ export const STORE_RAILS: readonly StoreRail[] = [
     header: "Only at Apple.",
     subhead: "The total package.",
     cards: [
+      // F-4 (s24): 9 → 7 — the reference dropped the pay-over-time and
+      // specialist-setup cards this season (the surviving seven's themes are
+      // byte-stable vs the s9 measurement)
       editorialCard("APPLE STORE APP", "Put your bow on it.", "Make the gift unmistakably theirs with a personalised message created especially for them.", { bg: "#fae492", fg: "#57161a" }),
       editorialCard(undefined, "Trade in your device, get credit towards a new one.", undefined, { bg: "#420052", fg: "#c4b8eb" }),
-      editorialCard(undefined, "Pay in full or pay over time. Your choice.", undefined, { bg: "#c4b8eb", fg: "#420052" }),
       editorialCard(undefined, "Free extended returns between now and 8/1/2027.", undefined, { bg: "#9bceaa", fg: "#1a4c44" }),
-      editorialCard(undefined, "Set up your new device with help from a Specialist.", undefined, { bg: "#113679", fg: "#b3ceea" }),
       editorialCard("TODAY AT APPLE", "Join the fun at Apple Camp", "Create a helpful superhero in a free session on iPad. For kids 6–10.", INK),
       editorialCard(undefined, "Get gifts in time for the holidays with free delivery or easy pickup.", undefined, { bg: "#71cfff", fg: "#00224d" }),
       editorialCard("APPLE SPECIALIST", "Find gifts with an Apple Specialist in a store or online.", undefined, { bg: "#ffc1db", fg: "#5a122c" }),

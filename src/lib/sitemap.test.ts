@@ -79,6 +79,10 @@ describe("siteRoutes", () => {
     expect(paths).not.toContain("/info/upgrade-to-icloud-today");
     expect(paths).not.toContain("/info/get-3-months-free-when-you-buy-a-mac");
     expect(paths).not.toContain("/info/get-3-months-free-when-you-buy-an-ipad");
+    // NOTE (F-4, s24): the Only-at-Apple store-rail drops do NOT de-list their
+    // sentence slugs — the category pages' "Only at Apple." shelves still
+    // seed both (the category-shelf re-measurement is the next cycle's
+    // candidate). The sentinel below stays 601 until that sweep lands.
   });
 
   it("enumerates the seven per-category accessories grids (session-12 D16)", () => {
@@ -108,6 +112,10 @@ describe("siteRoutes", () => {
     // stale the same commit it lands in — update all six docs together.
     // s23 F-2: 612 → 601 (the 11 service-card sentence slugs de-listed as the
     // rails + accessories promos re-routed to the measured destinations).
+    // s24 F-4: unchanged at 601 — the two dropped Only-at-Apple store cards'
+    // slugs stay seeded by the category shelves' own "Only at Apple."
+    // card sets (collision measured after the change; the category-shelf
+    // re-measurement is the next cycle's candidate).
     expect(siteRoutes()).toHaveLength(601);
   });
 

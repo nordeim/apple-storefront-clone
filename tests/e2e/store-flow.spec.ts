@@ -144,6 +144,28 @@ test.describe("store flow (desktop)", () => {
     await expect(page.getByRole("heading", { level: 1, name: "iPhone 18 Pro" })).toBeVisible();
   });
 
+  test("the seasonal rail placement matches the re-measured reference (F-4)", async ({ page }) => {
+    // Fresh as_loc=SG capture (s24): the reference interleaves the
+    // Personalisation. editorial cards with the accessory cards, and the
+    // Only at Apple. rail carries seven cards (the pay-over-time and
+    // specialist-setup cards dropped this season). The DOM order pin guards
+    // the render path against any future re-sorting of the model.
+    await page.goto("/#/store");
+    const personalisation = page.locator(".rail-scroller").nth(1).locator("li");
+    await expect(personalisation).toHaveCount(10);
+    await expect(personalisation.locator("a").first()).toHaveText(/It’s your thought that counts\./);
+    // position 2 and 3 are the AirPods Pro 3 / iPad accessory cards — the
+    // editorial pair no longer leads the rail as a block
+    await expect(personalisation.nth(1).locator("a")).toHaveText(/AirPods Pro 3/);
+    await expect(personalisation.nth(2).locator("a")).toHaveText(/iPad/);
+    await expect(personalisation.nth(4).locator("a")).toHaveText(/Style an Apple Watch just for them\./);
+    const onlyAtApple = page.locator(".rail-scroller").nth(5).locator("li");
+    await expect(onlyAtApple).toHaveCount(7);
+    await expect(onlyAtApple.filter({ hasText: "Pay in full or pay over time" })).toHaveCount(0);
+    await expect(onlyAtApple.filter({ hasText: "Set up your new device with help from a Specialist" })).toHaveCount(0);
+    await expect(onlyAtApple.locator("a").first()).toHaveText(/Put your bow on it\./);
+  });
+
   test("store quick-links strip renders between the h1 and the chip row", async ({ page }) => {
     // The reference's measured store-page order: h1 → quick links → chips.
     await page.goto("/#/store");

@@ -143,7 +143,7 @@ describe("STORE_RAILS (the reference's measured store editorial rails)", () => {
     expect(byHeader("Holiday picks.")?.cards).toHaveLength(12);
     expect(byHeader("Colourful finds.")?.cards).toHaveLength(10);
     expect(byHeader("Home essentials.")?.cards).toHaveLength(12);
-    expect(byHeader("Only at Apple.")?.cards).toHaveLength(9);
+    expect(byHeader("Only at Apple.")?.cards).toHaveLength(7);
     expect(byHeader("Savings and offers.")?.cards).toHaveLength(3);
     // eyebrow content is the measured capture, byte-equal on the first cards
     const personalisation = byHeader("Personalisation.");
@@ -161,6 +161,79 @@ describe("STORE_RAILS (the reference's measured store editorial rails)", () => {
         if (card.productId) expect(card.desc).toBeUndefined();
       }
     }
+  });
+
+  // F-4 (s24): the reference's seasonal rail placement re-measured live
+  // (fresh as_loc=SG capture under .scratch/s24/, 1440×900; DOM order
+  // verified monotonic against the cards' bounding boxes). The rail
+  // headers/subheads and the RAIL_HEADER_COLOR were byte-stable; the card
+  // ORDER drifted in three rails and the Only at Apple. card SET shrank
+  // 9 → 7 (the reference dropped the pay-over-time and specialist-setup
+  // cards this season).
+  it("carries the reference's re-measured card order (F-4, s24)", () => {
+    const byHeader = (h: string) => STORE_RAILS.find((r) => r.header === h);
+    // Personalisation. — the editorial pair now interleaves with the
+    // accessory cards instead of leading the rail in a block
+    expect(byHeader("Personalisation.")?.cards.map((c) => c.label)).toEqual([
+      "It’s your thought that counts.",
+      "AirPods Pro 3 - Free engraving",
+      "iPad",
+      "AirTag 4 pack - Free engraving",
+      "Style an Apple Watch just for them.",
+      "46mm Magenta Sport Loop - New",
+      "Belkin BoostCharge Pro Power Bank 10K with Apple Watch Charger",
+      "Customise their Mac.",
+      "MacBook Neo",
+      "Belkin UltraCharge Pro 20K Power Bank with Integrated Cable",
+    ]);
+    // Holiday picks. — the ALL ACCESSORIES editorial moved to the rail's end
+    expect(byHeader("Holiday picks.")?.cards.map((c) => c.label)).toEqual([
+      "Everything’s better together.",
+      "iPhone 18 Pro - New",
+      "Tech21 FlexPulse Fauxven Art Case for iPhone 17 (MagSafe compatible)",
+      "iPhone 17",
+      "MOFT Snap Field MagSafe Wallet Stand - Only at Apple",
+      "Powerbeats Pro 2 – High-Performance Earbuds – Quick Sand",
+      "AirTag FineWoven Key Ring – Dark Olive - New",
+      "ShiftCam SnapPocket Light 2 Magnetic LED Ring Light - New",
+      "mophie Knit Air Folio Case for 11‑inch iPad Air - Only at Apple",
+      "Smart Folio for iPad mini (A20 Pro) - Taupe - New",
+      "Rains 14” Utility Sleeve for MacBook and iPad - Only at Apple",
+      "Make their joy full.",
+    ]);
+    // Home essentials. — the four service-editorial cards interleave with
+    // the accessory cards instead of following the HOME APP card as a block
+    expect(byHeader("Home essentials.")?.cards.map((c) => c.label)).toEqual([
+      "See how one app can control your entire home.",
+      "Apple HomeView - New",
+      "HomePod mini 2 - Green - New",
+      "HomePod - White",
+      "Get 3 months of Apple Music free.",
+      "AirPods 5 - New",
+      "AirPods Pro 3 - Free engraving",
+      "AirPods Max 2 - Orange - Free engraving",
+      "Get 3 months of Apple TV free when you buy an eligible Apple device.",
+      "Apple TV 4K - New",
+      "Get 3 months of Apple Arcade free.",
+      "Backbone One Mobile Gaming Controller (USB-C) - 2nd Generation",
+    ]);
+  });
+
+  it("carries the reference's re-measured Only at Apple. card set (F-4, s24)", () => {
+    // 9 → 7: the reference dropped "Pay in full or pay over time. Your
+    // choice." and "Set up your new device with help from a Specialist."
+    // this season; the surviving seven keep their order and themes
+    // (byte-stable vs the s9 measurement).
+    const only = STORE_RAILS.find((r) => r.header === "Only at Apple.");
+    expect(only?.cards.map((c) => c.label)).toEqual([
+      "Put your bow on it.",
+      "Trade in your device, get credit towards a new one.",
+      "Free extended returns between now and 8/1/2027.",
+      "Join the fun at Apple Camp",
+      "Get gifts in time for the holidays with free delivery or easy pickup.",
+      "Find gifts with an Apple Specialist in a store or online.",
+      "Get expert service and support at the Genius Bar.",
+    ]);
   });
 });
 
