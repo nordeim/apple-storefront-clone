@@ -1,4 +1,4 @@
-import { routeHref } from "./router";
+import { routeHref, type ServicePageId } from "./router";
 import { slugify } from "./slug";
 
 /**
@@ -38,12 +38,17 @@ const info = (label: string): { label: string; href: string } => ({
   href: routeHref.info(slugify(label)),
 });
 
-/** The chapternav chip router (session-17 D21): Apple TV and Apple Books are
- * per-service pages now; the five services still awaiting their measured
- * models stay on the info pages. */
-const SERVICE_CHIPS: Readonly<Record<string, "apple-tv" | "apple-books">> = {
+/** The chapternav chip router (session-17 D21 + session-18 D22): the four
+ * measured per-service pages route to their service routes; the three
+ * services still awaiting their measured models (iCloud+, Music, Fitness+)
+ * stay on the info pages. Keyed on the router's own ServicePageId — the
+ * single source (the session-18 I-3 fix: this was the third hand-kept copy
+ * of the id set). */
+const SERVICE_CHIPS: Readonly<Record<string, ServicePageId>> = {
   "Apple TV": "apple-tv",
   "Apple Books": "apple-books",
+  "Apple Arcade": "apple-arcade",
+  "Apple Podcasts": "apple-podcasts",
 };
 const chip = (label: string): { label: string; href: string } =>
   label in SERVICE_CHIPS
@@ -183,7 +188,7 @@ export const ENTERTAINMENT_PAGE: EntertainmentPageData = {
     name: "Apple Arcade",
     subhead: "The best collection of mobile games, now in the Apple Games app.",
     primaryCta: { label: "Get the app", href: "https://apps.apple.com/sg/arcade" },
-    learnCta: { label: "Learn more", href: info("Apple Arcade").href },
+    learnCta: { label: "Learn more", href: routeHref.service("apple-arcade") },
     cardCta: "Play now",
     cards: [
       { title: "NFL Retro Bowl '27", subtitle: "Sports", art: "#006f36", href: "https://apps.apple.com/sg/app/nfl-retro-bowl-27/id6476767864" },
@@ -260,7 +265,7 @@ export const ENTERTAINMENT_PAGE: EntertainmentPageData = {
     name: "Apple Podcasts",
     subhead: "Millions of programmes, from the biggest names to the best independents.",
     primaryCta: { label: "Open the app", href: "https://podcasts.apple.com/sg/" },
-    learnCta: { label: "Learn more", href: info("Apple Podcasts").href },
+    learnCta: { label: "Learn more", href: routeHref.service("apple-podcasts") },
     cardCta: "Listen now",
     cards: [
       { title: "Global News Podcast", subtitle: "BBC World Service", art: "#b31011", href: "https://podcasts.apple.com/sg/podcast/global-news-podcast/id135067274" },

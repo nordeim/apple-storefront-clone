@@ -17,9 +17,12 @@ test.describe("entertainment (the /sg/services/ family)", () => {
     await expect(chips).toHaveCount(7);
     await expect(chips.first()).toHaveText("iCloud+");
     await expect(chips.nth(6)).toHaveText("Apple Books");
-    // session-17 D21: the Apple TV + Apple Books chips route to the
-    // per-service pages now; the five other services stay on info pages
+    // session-17 D21 + session-18 D22: the Apple TV, Apple Books, Apple Arcade
+    // and Apple Podcasts chips route to the per-service pages now; the three
+    // other services stay on info pages
     await expect(chips.nth(1)).toHaveAttribute("href", "#/apple-tv");
+    await expect(chips.nth(3)).toHaveAttribute("href", "#/apple-arcade");
+    await expect(chips.nth(5)).toHaveAttribute("href", "#/apple-podcasts");
     await expect(chips.nth(6)).toHaveAttribute("href", "#/apple-books");
     await expect(chips.first()).toHaveAttribute("href", "#/info/icloud");
     // the dark banner strip with its footnote marker and the Learn-more CTA
@@ -55,6 +58,16 @@ test.describe("entertainment (the /sg/services/ family)", () => {
     // the try-it-free CTAs carry their own markers
     const fitnessCta = sections.nth(3).locator(".entertainment-service-ctas a", { hasText: "Try it free" });
     await expect(fitnessCta.locator("sup")).toHaveText("3");
+    // session-18 D22: the Arcade + Podcasts sections' Learn-more CTAs now
+    // route to the per-service pages (their info slugs are de-listed)
+    await expect(sections.nth(2).locator(".entertainment-service-ctas a", { hasText: "Learn more" })).toHaveAttribute(
+      "href",
+      "#/apple-arcade",
+    );
+    await expect(sections.nth(4).locator(".entertainment-service-ctas a", { hasText: "Learn more" })).toHaveAttribute(
+      "href",
+      "#/apple-podcasts",
+    );
   });
 
   test("renders the five marquee rails with the measured card counts and first-card anatomy", async ({ page }) => {

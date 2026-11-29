@@ -6,7 +6,17 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
+    <loc>http://localhost:5173/#/apple-arcade</loc>
+    <priority>0.6</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
     <loc>http://localhost:5173/#/apple-books</loc>
+    <priority>0.6</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>http://localhost:5173/#/apple-podcasts</loc>
     <priority>0.6</priority>
     <changefreq>weekly</changefreq>
   </url>
@@ -381,11 +391,6 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
-    <loc>http://localhost:5173/#/info/apple-arcade</loc>
-    <priority>0.3</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
     <loc>http://localhost:5173/#/info/apple-at-work</loc>
     <priority>0.3</priority>
     <changefreq>monthly</changefreq>
@@ -467,11 +472,6 @@
   </url>
   <url>
     <loc>http://localhost:5173/#/info/apple-pencil-usb-c</loc>
-    <priority>0.3</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
-    <loc>http://localhost:5173/#/info/apple-podcasts</loc>
     <priority>0.3</priority>
     <changefreq>monthly</changefreq>
   </url>

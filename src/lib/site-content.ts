@@ -229,9 +229,13 @@ export function flyoutSections(link: NavLinkSpec): FlyoutSection[] {
           heading: "Explore Entertainment",
           links: [
             { label: "Explore Entertainment", href: routeHref.entertainment },
-            // session-17 D21: Apple TV + Apple Books are per-service pages now
+            // session-17 D21: Apple TV + Apple Books are per-service pages now;
+            // session-18 D22: Apple Arcade + Apple Podcasts join them
             { label: "Apple TV", href: routeHref.service("apple-tv") },
-            ...["Apple Music", "Apple Arcade", "Apple Fitness+", "Apple Podcasts"].map(infoLink),
+            { label: "Apple Music", href: infoLink("Apple Music").href },
+            { label: "Apple Arcade", href: routeHref.service("apple-arcade") },
+            { label: "Apple Fitness+", href: infoLink("Apple Fitness+").href },
+            { label: "Apple Podcasts", href: routeHref.service("apple-podcasts") },
             { label: "Apple Books", href: routeHref.service("apple-books") },
             infoLink("App Store"),
           ],
@@ -425,10 +429,14 @@ export const FOOTER_GROUPS: readonly (readonly FooterSection[])[] = [
     { title: "Account", links: [info("Manage Your Apple Account"), info("Apple Store Account"), info("iCloud.com")] },
     {
       title: "Entertainment",
-      // session-17 D21: Apple TV + Apple Books are per-service pages now
+      // session-17 D21: Apple TV + Apple Books are per-service pages now;
+      // session-18 D22: Apple Arcade + Apple Podcasts join them
       links: [
         { label: "Apple TV", href: routeHref.service("apple-tv") },
-        ...["Apple Music", "Apple Arcade", "Apple Fitness+", "Apple Podcasts"].map(info),
+        { label: "Apple Music", href: info("Apple Music").href },
+        { label: "Apple Arcade", href: routeHref.service("apple-arcade") },
+        { label: "Apple Fitness+", href: info("Apple Fitness+").href },
+        { label: "Apple Podcasts", href: routeHref.service("apple-podcasts") },
         { label: "Apple Books", href: routeHref.service("apple-books") },
         info("App Store"),
       ],

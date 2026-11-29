@@ -152,6 +152,8 @@ test.describe("mobile navigation (390×844, touch)", () => {
       // session-17: the per-service pages (the rails scroll horizontally)
       "#/apple-tv",
       "#/apple-books",
+      "#/apple-arcade",
+      "#/apple-podcasts",
     ]) {
       await page.goto(r);
       await page.waitForTimeout(200);

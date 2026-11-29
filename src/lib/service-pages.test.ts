@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseHash, routeHref } from "./router";
+import { parseHash, routeHref, SERVICE_PAGE_IDS } from "./router";
 import { MARKETING_INFO_LABELS } from "./marketing-pages";
 import {
   SERVICE_INFO_LABELS,
@@ -22,8 +22,8 @@ const sections = (page: ServicePageData, kind: ServiceSection["kind"]) =>
   page.sections.filter((s) => s.kind === kind);
 
 describe("SERVICE_PAGES (the reference's measured per-service pages, session-17 D21)", () => {
-  it("models the two page ids the services chapternav routes to", () => {
-    expect(Object.keys(SERVICE_PAGES)).toEqual(["apple-tv", "apple-books"]);
+  it("models the page ids the services chapternav routes to", () => {
+    expect(Object.keys(SERVICE_PAGES)).toEqual(["apple-tv", "apple-books", "apple-arcade", "apple-podcasts"]);
     expect(SERVICE_PAGES["apple-tv"]?.title).toBe("Apple TV");
     expect(SERVICE_PAGES["apple-books"]?.title).toBe("Apple Books");
   });
@@ -212,12 +212,11 @@ describe("SERVICE_PAGES (the reference's measured per-service pages, session-17 
     expect(hero.theme).toBe("light");
     expect(hero.h1).toBe("Apple Books");
     expect(hero.statement).toBe("Read and discover. All in one app.");
-    expect(hero.intro).toMatchObject({
-      pre:
-        "Apple Books is the single destination for you to find and dive into ebooks you love and will love next. Browse curated collections and get personalised recommendations. Share your books with up to five family members.",
-      footnote: "*",
-      post: "All with no subscription or monthly commitment.",
-    });
+    expect(hero.intro).toEqual([
+      "Apple Books is the single destination for you to find and dive into ebooks you love and will love next. Browse curated collections and get personalised recommendations. Share your books with up to five family members.",
+      { footnote: "*" },
+      "All with no subscription or monthly commitment.",
+    ]);
     // D21 deviation: the reference's CTA is an ibooks:// scheme link (not
     // web-navigable in the SPA); the pill routes to the services family page.
     expect(hero.ctas).toEqual([{ label: "Open the app", href: "#/entertainment" }]);
@@ -317,10 +316,13 @@ describe("SERVICE_PAGES (the reference's measured per-service pages, session-17 
     expect(SERVICE_INFO_LABELS.map((l) => l.href)).not.toContain("#/info/apple-books");
   });
 
-  it("keys the two pages on the ids the router factory mints", () => {
-    expect(Object.keys(SERVICE_PAGES)).toEqual(["apple-tv", "apple-books"]);
-    expect(parseHash(routeHref.service("apple-tv")).name).toBe("service");
-    expect(parseHash(routeHref.service("apple-books")).name).toBe("service");
+  it("keys the pages on the ids the router factory mints (looped)", () => {
+    expect(Object.keys(SERVICE_PAGES)).toEqual(["apple-tv", "apple-books", "apple-arcade", "apple-podcasts"]);
+    // looped from the router's own set — the I-3/I-6 class of guard: a new
+    // id without both the model and the router wiring fails here
+    for (const id of SERVICE_PAGE_IDS) {
+      expect(parseHash(routeHref.service(id)).name).toBe("service");
+    }
   });
 });
 
@@ -341,5 +343,247 @@ describe("SERVICE_PAGES text fidelity (the S16 guard tier)", () => {
       .filter((t) => !t.startsWith("http"))
       .filter((t) => /[a-z]$/i.test(t) && t.length >= 30 && /\S{28,}$/.test(t) && !/[.!?…:;”)]$/.test(t) && t.split(" ").length === 1);
     expect(offenders).toEqual([]);
+  });
+});
+
+describe("SERVICE_PAGES (the session-18 D22 pair — Apple Arcade + Apple Podcasts)", () => {
+  it("models the four page ids the services chapternav routes to", () => {
+    expect(Object.keys(SERVICE_PAGES)).toEqual(["apple-tv", "apple-books", "apple-arcade", "apple-podcasts"]);
+    expect(SERVICE_PAGES["apple-arcade"]?.title).toBe("Apple Arcade");
+    expect(SERVICE_PAGES["apple-podcasts"]?.title).toBe("Apple Podcasts");
+  });
+
+  it("models the Arcade promo (its own word order) and the red-pill hero", () => {
+    const arc = SERVICE_PAGES["apple-arcade"];
+    if (!arc) throw new Error("unreachable");
+    const promo = sections(arc, "promo")[0];
+    // the reference's own word order differs from TV's strip (Arcade first)
+    expect(promo && promo.kind === "promo" ? promo.copy : "").toBe(
+      "Subscribe to iCloud+ and get Apple Arcade and Apple TV included.",
+    );
+    const hero = sections(arc, "hero")[0];
+    expect(hero?.kind === "hero" ? hero.theme : "").toBe("dark");
+    expect(hero?.kind === "hero" ? hero.pill : "").toBe("red");
+    expect(hero?.kind === "hero" ? hero.h1 : "").toBe("Apple Arcade");
+    expect(hero?.kind === "hero" ? hero.statement : "").toBe("Apple Arcade is open");
+    // the reference's href is the in-page #section-tryitfree anchor (a modal
+    // target, not web-navigable in the hash router) — the D22 deviation:
+    // routes to the iCloud+ info page, the page's own subscription model
+    expect(hero?.kind === "hero" ? hero.ctas : []).toEqual([
+      { label: "Get started", href: "#/info/icloud" },
+    ]);
+  });
+
+  it("models the six stacked value-props (the red 51px heads + dark tails)", () => {
+    const arc = SERVICE_PAGES["apple-arcade"];
+    if (!arc) throw new Error("unreachable");
+    const vp = sections(arc, "valueprops")[0];
+    if (vp?.kind !== "valueprops") throw new Error("missing valueprops");
+    expect(vp.items).toHaveLength(6);
+    expect(vp.items[0]).toEqual({ head: "Fun for all. All on iPhone.", copy: "Enjoy hundreds of games.", footnote: null });
+    expect(vp.items[2]).toEqual({ head: "No ads.", copy: "No in-app purchases. No interruptions.", footnote: null });
+    expect(vp.items[4]).toEqual({
+      head: "Apple Arcade is only available",
+      copy: "with an iCloud+ subscription.",
+      footnote: "*",
+    });
+    expect(vp.items[5]).toEqual({
+      head: null,
+      copy: "Look for the Apple Arcade icon in the App Store and the Apple Games app.",
+      footnote: null,
+    });
+  });
+
+  it("models the Arcade games river: the light wide featured band + 3 marquee rails of 10", () => {
+    const arc = SERVICE_PAGES["apple-arcade"];
+    if (!arc) throw new Error("unreachable");
+    const featured = sections(arc, "featured")[0];
+    if (featured?.kind !== "featured") throw new Error("missing featured");
+    expect(featured.heading).toBe("Action. Adventure. Puzzles. Let the gaming begin.");
+    expect(featured.theme).toBe("light");
+    expect(featured.wide).toBe(true);
+    expect(featured.cards).toHaveLength(1);
+    expect(featured.cards[0]).toMatchObject({
+      title: "Sneaky Sasquatch",
+      genre: "Adventure",
+      ctaLabel: "Get started",
+      href: "https://apps.apple.com/sg/app/sneaky-sasquatch/id1465346522",
+    });
+    const rails = sections(arc, "rail");
+    expect(rails).toHaveLength(3);
+    for (const rail of rails) {
+      if (rail.kind !== "rail") throw new Error("unreachable");
+      expect(rail.cards).toHaveLength(10);
+      expect(rail.heading).toBeNull();
+      expect(rail.theme).toBe("light");
+      expect(rail.cta).toBeNull();
+    }
+    const first = rails[0];
+    if (first?.kind !== "rail") throw new Error("unreachable");
+    expect(first.cards[0]).toMatchObject({
+      badge: "Sports",
+      title: "NFL Retro Bowl '27",
+      cta: "Get started",
+      href: "https://apps.apple.com/sg/app/nfl-retro-bowl-27/id6476767864",
+    });
+    // the badge taxonomy is the reference's own (11 measured categories)
+    expect(new Set(rails.flatMap((r) => (r.kind === "rail" ? r.cards.map((c) => c.badge) : []))).size).toBe(11);
+    // every card carries a badge + cta + an external apps.apple.com href
+    for (const r of rails) {
+      if (r.kind !== "rail") continue;
+      for (const c of r.cards) {
+        expect(c.badge, c.title).toBeTruthy();
+        expect(c.cta).toBe("Get started");
+        expect(c.href).toMatch(/^https:\/\/apps\.apple\.com\/sg\/app\/[a-z0-9-]+\/id\d+$/);
+      }
+    }
+  });
+
+  it("models the Arcade Games-app band (dark features), the 5-device grid and the 9-row FAQ", () => {
+    const arc = SERVICE_PAGES["apple-arcade"];
+    if (!arc) throw new Error("unreachable");
+    const feat = sections(arc, "features")[0];
+    if (feat?.kind !== "features") throw new Error("missing features");
+    expect(feat.theme).toBe("dark");
+    expect(feat.heading).toBe("Your new destination for Apple Arcade.");
+    expect(feat.intro).toEqual([
+      "The Apple Games app puts all your games from the App Store and Apple Arcade in one place. Get personalised recommendations based on what you and your friends are playing. Play head-to-head or compete in solo challenges. Catch in-game events and see your friends\u2019 latest achievements. And you can even connect a controller to get the most out of each game.",
+      { footnote: "1" },
+    ]);
+    expect(feat.cta).toEqual({ label: "Learn more", href: "https://games.apple.com/sg/home" });
+    expect(feat.items.map((i) => i.h3)).toEqual(["Game your way.", "Play with friends.", "Explore endless titles."]);
+    const devices = sections(arc, "devices")[0];
+    if (devices?.kind !== "devices") throw new Error("missing devices");
+    expect(devices.devices.map((d) => d.name)).toEqual(["iPhone", "iPad", "Mac", "Apple TV 4K", "Apple Vision Pro"]);
+    expect(devices.links).toEqual([]);
+    const faq = sections(arc, "faq")[0];
+    if (faq?.kind !== "faq") throw new Error("missing faq");
+    expect(faq.rows).toHaveLength(9);
+    expect(faq.rows[3]?.q).toBe("Where do I find Apple Arcade?");
+    expect(faq.rows[3]?.ctas).toEqual([
+      { label: "the Arcade tab", href: "#/entertainment" },
+      { label: "App Store", href: "https://apps.apple.com/sg/arcade" },
+      { label: "Games app", href: "https://games.apple.com/sg/arcade" },
+    ]);
+  });
+
+  it("models the Arcade closing band and its four footnotes", () => {
+    const arc = SERVICE_PAGES["apple-arcade"];
+    if (!arc) throw new Error("unreachable");
+    const closing = sections(arc, "closing")[0];
+    expect(closing?.kind === "closing" ? closing.heading : "").toBe(
+      "All the storage you need. Now with Apple TV and Apple Arcade included.",
+    );
+    expect(closing?.kind === "closing" ? closing.cta : null).toEqual({
+      label: "Learn more",
+      href: "#/info/icloud",
+    });
+    expect(arc.footnotes.map((f) => f.marker)).toEqual(["*", "1", "2", "3"]);
+    expect(arc.footnotes[1]?.text).toContain("Challenges in Game Center require all players to be using iPhone with iOS 26");
+  });
+
+  it("models the Podcasts hero: the purple pill + the three-marker intro", () => {
+    const pod = SERVICE_PAGES["apple-podcasts"];
+    if (!pod) throw new Error("unreachable");
+    const hero = sections(pod, "hero")[0];
+    if (hero?.kind !== "hero") throw new Error("missing hero");
+    expect(hero.theme).toBe("dark");
+    expect(hero.pill).toBe("purple");
+    expect(hero.h1).toBe("Apple Podcasts");
+    expect(hero.statement).toBe("Listen, watch or read. Now we\u2019re talking.");
+    expect(hero.intro).toEqual([
+      "Enjoy the shows you like, the way you like, with the app built just for podcasts. Discover immersive stories with video,",
+      { footnote: "1" },
+      " unlock premium content and customise your experience with new playback controls and Enhance Dialogue.",
+      { footnote: "2" },
+      " Everything syncs across your Apple devices so you never miss a moment, at home or on the go.",
+      { footnote: "3" },
+    ]);
+    // the reference href is a podcasts:// scheme link (the Books ibooks://
+    // D21 precedent — not web-navigable in the SPA; the services hub instead)
+    expect(hero.ctas).toEqual([{ label: "Open the app", href: "#/entertainment" }]);
+  });
+
+  it("models the Podcasts standalone rails: one heading, two marquee rails of 12", () => {
+    const pod = SERVICE_PAGES["apple-podcasts"];
+    if (!pod) throw new Error("unreachable");
+    const rails = sections(pod, "rail");
+    expect(rails).toHaveLength(2);
+    const first = rails[0];
+    if (first?.kind !== "rail") throw new Error("unreachable");
+    expect(first.heading).toBe("Hand-picked. For every passion.");
+    expect(first.intro).toEqual([
+      "Immerse yourself in stories that will challenge your mind and capture your heart. Explore new interests and stay on top of what\u2019s trending. Our global catalogue features leading voices on the topics you care about \u2014 from the biggest names to independent creators.",
+    ]);
+    expect(first.theme).toBe("dark");
+    const second = rails[1];
+    if (second?.kind !== "rail") throw new Error("unreachable");
+    expect(second.heading).toBeNull();
+    for (const rail of rails) {
+      if (rail.kind !== "rail") throw new Error("unreachable");
+      expect(rail.cards).toHaveLength(12);
+      expect(rail.cta).toBeNull();
+      for (const c of rail.cards) {
+        expect(c.badge, c.title).toBeNull();
+        expect(c.subtitle, c.title).toBeTruthy();
+        expect(c.cta).toBe("Listen now");
+        // the measured catalogue includes URL-encoded Chinese slugs (SG-local shows)
+        expect(c.href).toMatch(/^https:\/\/podcasts\.apple\.com\/sg\/podcast\/[a-zA-Z0-9%-]+\/id\d+$/);
+      }
+    }
+    expect(first.cards[0]).toMatchObject({
+      title: "Global News Podcast",
+      subtitle: "BBC World Service",
+      art: "rgb(179, 16, 17)",
+    });
+  });
+
+  it("models the Podcasts feature band (7 blocks, the icon-join normalized)", () => {
+    const pod = SERVICE_PAGES["apple-podcasts"];
+    if (!pod) throw new Error("unreachable");
+    const band = sections(pod, "band")[0];
+    if (band?.kind !== "band") throw new Error("missing band");
+    expect(band.items).toHaveLength(7);
+    expect(band.items.map((i) => i.h2)).toEqual([
+      "Hello, video.",
+      "Transcripts put it all in writing.",
+      "Precise audio control. You heard that right.",
+      "Catch up on your commute.",
+      "Subscribe for even more of what you love.",
+      // the reference's own DOM joins this without the space (an inline icon
+      // artifact — the S14-3 normalization lesson, documented in the model)
+      "Personalised discovery.",
+      "Share your voice. Find your audience.",
+    ]);
+    expect(band.items[2]?.parts).toEqual([
+      "Use Enhance Dialogue to hear the voices in your shows more clearly.",
+      { footnote: "2" },
+      " Adjust the playback speed to listen at your own pace. Slow it down to focus or speed it up to save time. And you can customise and save your preferred settings for different podcasts.",
+    ]);
+  });
+
+  it("models the Podcasts devices band (8 devices + the links head) and the 11-row FAQ", () => {
+    const pod = SERVICE_PAGES["apple-podcasts"];
+    if (!pod) throw new Error("unreachable");
+    const devices = sections(pod, "devices")[0];
+    if (devices?.kind !== "devices") throw new Error("missing devices");
+    expect(devices.heading).toBe("Stories that go everywhere.");
+    expect(devices.devices.map((d) => d.name)).toEqual([
+      "iPhone", "CarPlay", "HomePod", "Mac", "iPad", "Apple Watch", "Apple TV 4K", "Apple Vision Pro",
+    ]);
+    expect(devices.linksHead).toBe("More places to listen.");
+    expect(devices.links).toEqual([{ label: "podcasts.apple.com", href: "https://podcasts.apple.com" }]);
+    const faq = sections(pod, "faq")[0];
+    if (faq?.kind !== "faq") throw new Error("missing faq");
+    expect(faq.rows).toHaveLength(11);
+    expect(faq.rows[0]?.q).toBe("What is Apple Podcasts?");
+    expect(faq.rows[10]?.q).toBe("Can I start a podcast?");
+  });
+
+  it("models the Podcasts seven footnotes (the 1\u20137 marker order)", () => {
+    const pod = SERVICE_PAGES["apple-podcasts"];
+    if (!pod) throw new Error("unreachable");
+    expect(pod.footnotes.map((f) => f.marker)).toEqual(["1", "2", "3", "4", "5", "6", "7"]);
+    expect(pod.footnotes[4]?.text).toContain("CarPlay support is either standard or available as an option on many new 2016 cars");
   });
 });

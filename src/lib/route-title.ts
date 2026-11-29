@@ -1,5 +1,6 @@
 import { getProduct, type CategoryId } from "./catalog";
 import type { GotoPageId, MarketingCategoryId, Route, ServicePageId } from "./router";
+import { SERVICE_PAGES, type ServicePageData } from "./service-pages";
 import { INFO_TITLES } from "./site-content";
 
 const SITE = "Apple (Singapore)";
@@ -64,13 +65,14 @@ const GOTO_PAGE_TITLES: Readonly<Record<GotoPageId, string>> = {
   refurbished: "Certified Refurbished Products",
 };
 
-/** The per-service pages' reference document titles ("Apple TV - Apple (SG)",
- * "Apple Books - Apple (SG)" — /sg/apple-tv/, /sg/apple-books/) in the clone's
- * site-suffix form. */
-const SERVICE_PAGE_TITLES: Readonly<Record<ServicePageId, string>> = {
-  "apple-tv": "Apple TV",
-  "apple-books": "Apple Books",
-};
+/** The per-service pages' reference document titles ("Apple Arcade - Apple
+ * (SG)" — /sg/apple-arcade/) in the clone's site-suffix form, derived from
+ * the measured models themselves (the session-18 I-3 fix: the titles are
+ * SERVICE_PAGES' own title fields, so a new page's title can't drift from
+ * its model). */
+const SERVICE_PAGE_TITLES: Readonly<Record<ServicePageId, string>> = Object.fromEntries(
+  (Object.entries(SERVICE_PAGES) as [ServicePageId, ServicePageData][]).map(([id, page]) => [id, page.title]),
+) as Readonly<Record<ServicePageId, string>>;
 
 export function routeTitle(route: Route): string {
   switch (route.name) {

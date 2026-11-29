@@ -133,6 +133,17 @@ ok('apple-tv closing', (await p.locator('.service-closing-pill').getAttribute('h
 await p.goto(url+'#/apple-books'); await p.reload(); await p.waitForTimeout(400);
 ok('apple-books title', (await p.title())==='Apple Books - Apple (Singapore)', await p.title());
 ok('apple-books sections', (await p.locator('h1').textContent())==='Apple Books' && (await p.locator('.service-feature').count())===2 && (await p.locator('.service-device').count())===6 && (await p.locator('.service-faq-row').count())===3 && (await p.locator('.service-partner').count())===2);
+// ---------- the session-18 D22 pair (Arcade + Podcasts)
+await p.goto(url+'#/apple-arcade'); await p.reload(); await p.waitForTimeout(400);
+ok('apple-arcade title', (await p.title())==='Apple Arcade - Apple (Singapore)', await p.title());
+ok('apple-arcade hero', (await p.locator('h1').textContent())==='Apple Arcade' && (await p.locator('.service-hero-statement').textContent())==='Apple Arcade is open' && (await p.locator('.service-pill-red').count())===1 && (await p.locator('.service-pill-red').getAttribute('href'))==='#/info/icloud');
+ok('apple-arcade sections', (await p.locator('.service-valueprop').count())===6 && (await p.locator('.service-featured-wide').count())===1 && (await p.locator('.service-rail').count())===3 && (await p.locator('.service-feature').count())===3 && (await p.locator('.service-device').count())===5 && (await p.locator('.service-faq-row').count())===9 && (await p.locator('.service-footnote').count())===4);
+ok('apple-arcade rails cards', (await p.locator('.service-rail').first().locator('.entertainment-card').count())===20 && (await p.locator('.service-rail').first().locator('.service-rail-badge').first().textContent())==='Sports');
+await p.goto(url+'#/apple-podcasts'); await p.reload(); await p.waitForTimeout(400);
+ok('apple-podcasts title', (await p.title())==='Apple Podcasts - Apple (Singapore)', await p.title());
+ok('apple-podcasts hero', (await p.locator('h1').textContent())==='Apple Podcasts' && (await p.locator('.service-hero-statement').textContent())==='Listen, watch or read. Now we\u2019re talking.' && (await p.locator('.service-pill-purple').getAttribute('href'))==='#/entertainment');
+ok('apple-podcasts sections', (await p.locator('.service-rail').count())===2 && (await p.locator('.service-band-head').count())===7 && (await p.locator('.service-device').count())===8 && (await p.locator('.service-faq-row').count())===11 && (await p.locator('.service-footnote').count())===7 && (await p.locator('.service-device-links-head').textContent())==='More places to listen.');
+ok('apple-podcasts rail cards', (await p.locator('.service-rail').first().locator('.entertainment-card').count())===24 && (await p.locator('.service-rail').first().locator('.service-rail-title').first().textContent())==='Global News Podcast' && (await p.locator('.service-rail').first().locator('.service-rail-sub').first().textContent())==='BBC World Service');
 // ---------- mobile
 p = await page({width:390,height:844}, {hasTouch:true});
 await p.goto(url); await p.waitForTimeout(500);
@@ -150,7 +161,7 @@ await p.locator('.footer').scrollIntoViewIfNeeded();
 const acc = p.locator('.footer button[aria-expanded]').first();
 await acc.click();
 ok('footer accordion expands', (await acc.getAttribute('aria-expanded'))==='true');
-for (const r of ['#/store','#/bag','#/checkout','#/entertainment','#/support','#/product/macbook-pro-m6','#/apple-tv','#/apple-books']) {
+for (const r of ['#/store','#/bag','#/checkout','#/entertainment','#/support','#/product/macbook-pro-m6','#/apple-tv','#/apple-books','#/apple-arcade','#/apple-podcasts']) {
   await p.goto(url+r); await p.reload(); await p.waitForTimeout(150);
   ok('mobile no overflow '+r, await p.evaluate(()=>document.documentElement.scrollWidth <= window.innerWidth));
 }
@@ -164,7 +175,7 @@ for (let i = lstart; i < html.length; i++) {
   if (html[i] === '{') ldepth++;
   else if (html[i] === '}') { ldepth--; if (ldepth === 0) { lend = i; break; } }
 }
-for (const sel of ['.entertainment-hero{', '.entertainment-chapternav{', '.service-hero{', '.service-promo{', '.service-statements{', '.service-faq{', '.service-rails{', '.entertainment-card{', '.entertainment-marquee{']) {
+for (const sel of ['.entertainment-hero{', '.entertainment-chapternav{', '.service-hero{', '.service-promo{', '.service-statements{', '.service-faq{', '.service-rails{', '.entertainment-card{', '.entertainment-marquee{', '.service-pill-red{', '.service-pill-purple{', '.service-valueprops{', '.service-band{', '.service-rails-light{', '.service-features-dark{', '.service-device-links-head{']) {
   const at = html.indexOf(sel);
   ok('component css layered '+sel.slice(1, -1), lstart >= 0 && at > lstart && at < lend, 'at '+at+', layer '+lstart+'..'+lend);
 }

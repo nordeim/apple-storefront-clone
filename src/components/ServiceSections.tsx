@@ -1,7 +1,7 @@
 import { memo, useState } from "react";
 import { PageShell } from "@/components/PageShell";
 import { MarqueeRail } from "@/components/MarqueeRail";
-import type { ServiceLink, ServicePageData, ServiceSection } from "@/lib/service-pages";
+import type { ServiceLink, ServicePageData, ServiceSection, ServiceTextPart } from "@/lib/service-pages";
 
 /**
  * The per-service page family's renderers (session-17 D21) — the measured
@@ -24,6 +24,22 @@ const Footnote = memo(function Footnote({ marker }: { marker: string }) {
   return <sup className="service-fn">{marker}</sup>;
 });
 
+/** Running text with inline footnote markers (the parts array): strings
+ * render verbatim, `{ footnote }` objects render as real <sup> markers. */
+const TextParts = memo(function TextParts({ parts }: { parts: readonly ServiceTextPart[] }) {
+  return (
+    <>
+      {parts.map((part, i) =>
+        typeof part === "string" ? (
+          <span key={i}>{part}</span>
+        ) : (
+          <Footnote key={i} marker={part.footnote} />
+        ),
+      )}
+    </>
+  );
+});
+
 /** The promo strip: the reference's small white band above the hero. */
 const ServicePromo = memo(function ServicePromo({ section }: { section: Extract<ServiceSection, { kind: "promo" }> }) {
   return (
@@ -37,10 +53,21 @@ const ServicePromo = memo(function ServicePromo({ section }: { section: Extract<
   );
 });
 
-/** The hero: the 34px typographic mark + the statement h2 + the pills. The
- * dark theme (TV) ships the white pills; the light theme (Books) the blue. */
+/** The hero: the 34px typographic mark + the statement h2 + the brand pill.
+ * The dark theme (TV/Arcade/Podcasts) is the black band; the light theme
+ * (Books) the white one. The pill is per-service (the model's `pill` field):
+ * TV white, Books blue gradient, Arcade the Games red, Podcasts the
+ * white pill with the Podcasts purple text. */
 const ServiceHero = memo(function ServiceHero({ section }: { section: Extract<ServiceSection, { kind: "hero" }> }) {
   const light = section.theme === "light";
+  const pillClass =
+    section.pill === "blue"
+      ? "service-pill-blue"
+      : section.pill === "red"
+        ? "service-pill-red"
+        : section.pill === "purple"
+          ? "service-pill-purple"
+          : "service-pill";
   return (
     <section className={`service-hero${light ? " service-hero-blue" : ""}`}>
       <PageShell>
@@ -48,14 +75,13 @@ const ServiceHero = memo(function ServiceHero({ section }: { section: Extract<Se
         <h2 className="service-hero-statement">{section.statement}</h2>
         {section.intro ? (
           <p className="service-hero-intro">
-            {section.intro.pre}
-            <Footnote marker={section.intro.footnote} /> {section.intro.post}
+            <TextParts parts={section.intro} />
           </p>
         ) : null}
         {section.ctas.length > 0 ? (
           <p className="service-hero-pills">
             {section.ctas.map((cta) => (
-              <a key={cta.label} href={cta.href} className={light ? "service-pill-blue" : "service-pill"}>
+              <a key={cta.label} href={cta.href} className={pillClass}>
                 {cta.label}
               </a>
             ))}
@@ -82,31 +108,93 @@ const ServiceStatements = memo(function ServiceStatements({ section }: { section
   );
 });
 
-/** One featured card: the art tile + badge + title + genre · tagline + CTA. */
-const FeaturedCard = memo(function FeaturedCard({ card }: { card: Extract<ServiceSection, { kind: "featured" }>["cards"][number] }) {
+/** The stacked value-props band (Arcade s1): full-width two-line statements —
+ * the 51px red head line then the 51px dark continuation, per the measured
+ * `<strong>`+`<br>` anatomy on the reference's light band. */
+const ServiceValueProps = memo(function ServiceValueProps({ section }: { section: Extract<ServiceSection, { kind: "valueprops" }> }) {
+  return (
+    <section className="service-valueprops">
+      <PageShell narrow>
+        {section.items.map((item, i) => (
+          <p key={item.copy} className="service-valueprop">
+            {item.head ? <strong className="service-valueprop-head">{item.head}</strong> : null}
+            {item.head ? <br /> : null}
+            {item.copy}
+            {item.footnote ? <Footnote marker={item.footnote} /> : null}
+            {i < section.items.length - 1 ? <span aria-hidden="true" className="service-valueprop-gap" /> : null}
+          </p>
+        ))}
+      </PageShell>
+    </section>
+  );
+});
+
+/** The dark feature band (Podcasts s2): repeated 51px h2 blocks with 21px
+ * running copy + inline markers. The reference's device mocks are images
+ * (D1 — text-only blocks, the Books experience precedent). */
+const ServiceBand = memo(function ServiceBand({ section }: { section: Extract<ServiceSection, { kind: "band" }> }) {
+  return (
+    <section className="service-band">
+      {section.items.map((item) => (
+        <div key={item.h2} className="service-band-block">
+          <PageShell narrow>
+            <h2 className="service-band-head">{item.h2}</h2>
+            <p className="service-band-copy">
+              <TextParts parts={item.parts} />
+            </p>
+          </PageShell>
+        </div>
+      ))}
+    </section>
+  );
+});
+
+/** One featured card. The default (TV) shape: the 16:10 art tile + hover CTA +
+ * title + genre · tagline. The wide shape (Arcade's games river): the
+ * 1080×334 banner with the genre line, the title and the visible white
+ * "Get started" pill over the art. */
+const FeaturedCard = memo(function FeaturedCard({ card, wide }: { card: Extract<ServiceSection, { kind: "featured" }>["cards"][number]; wide: boolean }) {
+  if (wide) {
+    return (
+      <li className="service-featured-card service-featured-wide">
+        <a href={card.href}>
+          <div className="service-featured-art" style={{ background: card.art }}>
+            <p className="service-featured-genre">{card.genre}</p>
+          </div>
+          <div className="service-featured-wide-body">
+            <h3 className="service-featured-title">{card.title}</h3>
+            <span className="service-featured-pill">{card.ctaLabel}</span>
+          </div>
+        </a>
+      </li>
+    );
+  }
   return (
     <li className="service-featured-card">
       <a href={card.href}>
         <div className="service-featured-art" style={{ background: card.art }}>
           {card.badge ? <span className="service-featured-badge">{card.badge}</span> : null}
-          <span className="service-featured-cta">Stream now</span>
+          <span className="service-featured-cta">{card.ctaLabel}</span>
         </div>
         <p className="service-featured-title">{card.title}</p>
-        <p className="service-featured-meta">
-          {card.genre} · {card.tagline}
-        </p>
+        {card.tagline ? <p className="service-featured-meta">{card.genre} · {card.tagline}</p> : <p className="service-featured-meta">{card.genre}</p>}
       </a>
     </li>
   );
 });
 
-/** One marquee-rail card (the entertainment DOM contract: title + art tile). */
+/** One marquee-rail card (the entertainment DOM contract: art tile + title;
+ * Arcade's cards carry the category badge + the "Get started" CTA text,
+ * Podcasts' the artist subtitle + "Listen now"). */
 const ServiceRailCard = memo(function ServiceRailCard({ card }: { card: Extract<ServiceSection, { kind: "rail" }>["cards"][number] }) {
   return (
     <li className="entertainment-card service-rail-card">
       <a href={card.href}>
         <div className="entertainment-card-art service-rail-art" style={{ background: card.art }} />
+        {card.badge ? <p className="service-rail-badge">{card.badge}</p> : null}
         <p className="entertainment-card-title service-rail-title">{card.title}</p>
+        {card.subtitle ? <p className="entertainment-card-sub service-rail-sub">{card.subtitle}</p> : null}
+        {card.cta ? <p className="service-rail-cta-text">{card.cta}</p> : null}
       </a>
     </li>
   );
@@ -127,20 +215,65 @@ const ServicePageRail = memo(function ServicePageRail({ cards, id }: { cards: Ex
   );
 });
 
-/** The black rails section: the featured family + both marquee rails. The
- * CTA paragraph renders only when the rails carry one (the I-2 fix: a rail
- * set without a CTA no longer emits a href-less "#" anchor). */
+/** The rails section: TV's black featured band + marquee rails, or Arcade's
+ * light games river (the wide banner + 3 category rails under its own head).
+ * The CTA paragraph renders only when the rails carry one (the I-2 fix). */
 const ServiceRails = memo(function ServiceRails({ featured, rails }: { featured: Extract<ServiceSection, { kind: "featured" }>; rails: readonly Extract<ServiceSection, { kind: "rail" }>[] }) {
   const cta = rails.find((rail) => rail.cta)?.cta;
+  const light = featured.theme === "light";
   return (
-    <section className="service-rails" aria-label="Apple Originals">
+    <section className={`service-rails${light ? " service-rails-light" : ""}`} aria-label={featured.heading ?? "Apple Originals"}>
       <PageShell>
-        <ul role="list" className="m-0 grid list-none grid-cols-2 gap-6 p-0 tablet:grid-cols-3 desktop:grid-cols-4">
+        {featured.heading ? <h2 className="service-rails-head">{featured.heading}</h2> : null}
+        {featured.intro ? (
+          <p className="service-rails-intro">
+            <TextParts parts={featured.intro} />
+          </p>
+        ) : null}
+        <ul
+          role="list"
+          className={`m-0 grid list-none gap-6 p-0 ${featured.wide ? "grid-cols-1" : "grid-cols-2 tablet:grid-cols-3 desktop:grid-cols-4"}`}
+        >
           {featured.cards.map((card) => (
-            <FeaturedCard key={card.href} card={card} />
+            <FeaturedCard key={card.href} card={card} wide={featured.wide} />
           ))}
         </ul>
       </PageShell>
+      {rails.map((rail, i) => (
+        <ServicePageRail key={rail.cards[0]?.href ?? `rail-${i}`} cards={rail.cards} id={i + 1} />
+      ))}
+      {cta ? (
+        <PageShell>
+          <p className="m-0 text-center">
+            <a href={cta.href} className="service-rail-cta">
+              {cta.label}
+            </a>
+          </p>
+        </PageShell>
+      ) : null}
+    </section>
+  );
+});
+
+/** The standalone rails band (Podcasts s1): a rail group WITHOUT a featured
+ * wrapper renders its own heading + intro (the I-2 fix made load-bearing —
+ * the first rail of a group carries the head, the rest follow bare). */
+const ServiceStandaloneRails = memo(function ServiceStandaloneRails({ rails }: { rails: readonly Extract<ServiceSection, { kind: "rail" }>[] }) {
+  const head = rails[0];
+  const light = head.theme === "light";
+  const cta = rails.find((rail) => rail.cta)?.cta;
+  return (
+    <section className={`service-rails${light ? " service-rails-light" : ""}`} aria-label={head.heading ?? "Gallery"}>
+      {head.heading ? (
+        <PageShell>
+          <h2 className="service-rails-head">{head.heading}</h2>
+          {head.intro ? (
+            <p className="service-rails-intro">
+              <TextParts parts={head.intro} />
+            </p>
+          ) : null}
+        </PageShell>
+      ) : null}
       {rails.map((rail, i) => (
         <ServicePageRail key={rail.cards[0]?.href ?? `rail-${i}`} cards={rail.cards} id={i + 1} />
       ))}
@@ -180,26 +313,37 @@ const ServiceDevices = memo(function ServiceDevices({ section }: { section: Extr
           ))}
         </ul>
         {section.links.length > 0 ? (
-          <ul role="list" className="m-0 mt-8 list-none p-0 text-center">
-            {section.links.map((link) => (
-              <li key={link.label + link.href} className="service-device-link">
-                <a href={link.href}>{link.label}</a>
-              </li>
-            ))}
-          </ul>
+          <>
+            {section.linksHead ? <h3 className="service-device-links-head">{section.linksHead}</h3> : null}
+            <ul role="list" className="m-0 mt-8 list-none p-0 text-center">
+              {section.links.map((link) => (
+                <li key={link.label + link.href} className="service-device-link">
+                  <a href={link.href}>{link.label}</a>
+                </li>
+              ))}
+            </ul>
+          </>
         ) : null}
       </PageShell>
     </section>
   );
 });
 
-/** The Books experience feature pair. */
+/** The feature-pair family: Books' light experience pair, or Arcade's dark
+ * Games-app band (the 90px head, the 24px intro, the 3-column inline-strong
+ * bullets, the external Learn-more pill). */
 const ServiceFeatures = memo(function ServiceFeatures({ section }: { section: Extract<ServiceSection, { kind: "features" }> }) {
+  const dark = section.theme === "dark";
   return (
-    <section className="service-features">
+    <section className={`service-features${dark ? " service-features-dark" : ""}`}>
       <PageShell>
         <h2 className="service-features-head">{section.heading}</h2>
-        <div className="grid gap-10 tablet:grid-cols-2">
+        {section.intro ? (
+          <p className="service-features-intro">
+            <TextParts parts={section.intro} />
+          </p>
+        ) : null}
+        <div className={`grid gap-10 ${dark ? "tablet:grid-cols-3" : "tablet:grid-cols-2"}`}>
           {section.items.map((item) => (
             <div key={item.h3} className="service-feature">
               <h3 className="service-feature-head">{item.h3}</h3>
@@ -207,6 +351,13 @@ const ServiceFeatures = memo(function ServiceFeatures({ section }: { section: Ex
             </div>
           ))}
         </div>
+        {section.cta ? (
+          <p className="m-0 mt-10 text-center">
+            <a href={section.cta.href} className="service-features-cta-pill">
+              {section.cta.label}
+            </a>
+          </p>
+        ) : null}
       </PageShell>
     </section>
   );
@@ -350,11 +501,33 @@ const ServiceFootnotes = memo(function ServiceFootnotes({ footnotes }: { footnot
   );
 });
 
-/** The whole page family — the measured section sequence. The featured
- * section renders with the marquee rails that follow it in the model (the
- * reference's one black rails section); the rail entries themselves are
- * consumed by that wrapper and render nothing on their own. */
+/** The whole page family — the measured section sequence. Featured sections
+ * render with the marquee rails that FOLLOW them in the model (the grouped
+ * rails section, TV/Arcade); a rail group with no preceding featured renders
+ * standalone under its own heading (Podcasts — the I-2 fix made
+ * load-bearing). The grouping walks the sequence once: consecutive rails
+ * after a featured belong to it, every other run of rails is standalone. */
 export const ServiceSections = memo(function ServiceSections({ page }: { page: ServicePageData }) {
+  const railsAfterFeatured = new Set<number>();
+  const standaloneRails = new Map<number, number[]>(); // first rail index -> rail indices
+  let pendingFeatured = -1;
+  let pendingStandalone: number[] = [];
+  page.sections.forEach((section, i) => {
+    if (section.kind === "featured") {
+      pendingFeatured = i;
+      pendingStandalone = [];
+    } else if (section.kind === "rail") {
+      if (pendingFeatured >= 0) railsAfterFeatured.add(i);
+      else if (pendingStandalone.length === 0) pendingStandalone = [i];
+      else pendingStandalone.push(i);
+    } else {
+      if (pendingStandalone.length > 0) standaloneRails.set(pendingStandalone[0], pendingStandalone);
+      pendingStandalone = [];
+      pendingFeatured = -1;
+    }
+  });
+  if (pendingStandalone.length > 0) standaloneRails.set(pendingStandalone[0], pendingStandalone);
+
   return (
     <>
       {page.sections.map((section, i) => {
@@ -365,18 +538,30 @@ export const ServiceSections = memo(function ServiceSections({ page }: { page: S
             return <ServiceHero key={`hero-${i}`} section={section} />;
           case "statements":
             return <ServiceStatements key={`statements-${i}`} section={section} />;
+          case "valueprops":
+            return <ServiceValueProps key={`valueprops-${i}`} section={section} />;
+          case "band":
+            return <ServiceBand key={`band-${i}`} section={section} />;
           case "featured":
             return (
               <ServiceRails
                 key={`rails-${i}`}
                 featured={section}
                 rails={page.sections.filter(
-                  (s): s is Extract<ServiceSection, { kind: "rail" }> => s.kind === "rail",
+                  (s, j): s is Extract<ServiceSection, { kind: "rail" }> => s.kind === "rail" && railsAfterFeatured.has(j),
                 )}
               />
             );
           case "rail":
-            return null; // consumed by the featured wrapper above
+            // consumed by the featured wrapper; a standalone group renders at its first rail
+            return standaloneRails.get(i) ? (
+              <ServiceStandaloneRails
+                key={`standalone-${i}`}
+                rails={page.sections.filter(
+                  (s, j): s is Extract<ServiceSection, { kind: "rail" }> => s.kind === "rail" && (standaloneRails.get(i) ?? []).includes(j),
+                )}
+              />
+            ) : null;
           case "devices":
             return <ServiceDevices key={`devices-${i}`} section={section} />;
           case "features":

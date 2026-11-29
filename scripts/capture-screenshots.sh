@@ -271,3 +271,30 @@ agent-browser screenshot "$OUT/48-desktop-apple-tv-marquee.png" >/dev/null 2>&1
 echo "captured 48-desktop-apple-tv-marquee"
 capture_desktop "49-desktop-apple-books-hero" "/#/apple-books"
 capture_mobile "50-mobile-apple-tv-hero" "/#/apple-tv"
+
+# ---------- session-18: the D22 service pair (Apple Arcade + Apple Podcasts) ----------
+# Shots 51-55 pin the two new pages: the Arcade red-pill hero with the value
+# props below (51), the light games river close-up (52, paused + scrolled to
+# the first rail), the dark Games-app band (53), the Podcasts purple-pill hero
+# with its standalone rails (54) and the mobile Arcade hero (55).
+capture_desktop "51-desktop-apple-arcade-hero" "/#/apple-arcade"
+# 52 — the light games river close-up (paused + scrolled to the first rail)
+agent-browser open "$BASE/#/apple-arcade" >/dev/null 2>&1
+agent-browser set viewport 1440 900 >/dev/null 2>&1
+sleep 2
+agent-browser eval "document.querySelectorAll('.service-rail .entertainment-marquee-toggle')[0].click(); 'paused'" >/dev/null 2>&1
+agent-browser eval "document.querySelector('.service-rail').scrollIntoView({ block: 'center' }); 'ok'" >/dev/null 2>&1
+sleep 1
+agent-browser screenshot "$OUT/52-desktop-apple-arcade-river.png" >/dev/null 2>&1
+echo "captured 52-desktop-apple-arcade-river"
+# 53 — the dark Games-app band (scrolled to the 90px head)
+agent-browser open "$BASE/#/apple-arcade" >/dev/null 2>&1
+agent-browser set viewport 1440 900 >/dev/null 2>&1
+sleep 2
+agent-browser eval "document.querySelector('.service-features-dark').scrollIntoView({ block: 'center' }); 'ok'" >/dev/null 2>&1
+sleep 1
+agent-browser screenshot "$OUT/53-desktop-apple-arcade-games-band.png" >/dev/null 2>&1
+echo "captured 53-desktop-apple-arcade-games-band"
+# 54 — the Podcasts purple-pill hero with the standalone rails band below
+capture_desktop "54-desktop-apple-podcasts-hero" "/#/apple-podcasts"
+capture_mobile "55-mobile-apple-arcade-hero" "/#/apple-arcade"

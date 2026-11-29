@@ -153,3 +153,171 @@ test.describe("service pages (the per-service family, session-17 D21)", () => {
     await expect(page.locator(".service-footnote")).toHaveCount(1);
   });
 });
+
+test.describe("service pages (the session-18 D22 pair — Apple Arcade + Apple Podcasts)", () => {
+  test("Apple Arcade renders the promo, the red-pill hero and the value props", async ({ page }) => {
+    await page.goto("/#/apple-arcade");
+    await expect(page).toHaveTitle("Apple Arcade - Apple (Singapore)");
+    await expect(page.locator(".service-promo")).toContainText(
+      "Subscribe to iCloud+ and get Apple Arcade and Apple TV included.",
+    );
+    await expect(page.getByRole("heading", { level: 1, name: "Apple Arcade" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 2, name: "Apple Arcade is open" })).toBeVisible();
+    // the Games-red pill routes to the iCloud+ info page (the D22 deviation —
+    // the reference's #section-tryitfree modal anchor is not web-navigable)
+    const pill = page.locator(".service-pill-red");
+    await expect(pill).toHaveCount(1);
+    await expect(pill).toHaveAttribute("href", "#/info/icloud");
+    await expect(pill).toHaveText("Get started");
+    // the six stacked value props: the red 51px heads + the dark tails
+    const vp = page.locator(".service-valueprop");
+    await expect(vp).toHaveCount(6);
+    await expect(vp.first()).toContainText("Fun for all. All on iPhone.");
+    await expect(vp.first().locator(".service-valueprop-head")).toHaveText("Fun for all. All on iPhone.");
+    await expect(vp.nth(4)).toContainText("with an iCloud+ subscription.");
+  });
+
+  test("Apple Arcade carries the light games river: the wide banner + 3 marquee rails", async ({ page }) => {
+    await page.goto("/#/apple-arcade");
+    await expect(
+      page.getByRole("heading", { level: 2, name: "Action. Adventure. Puzzles. Let the gaming begin." }),
+    ).toBeVisible();
+    // the wide featured banner: genre + title + the white Get-started pill
+    const wide = page.locator(".service-featured-wide");
+    await expect(wide).toHaveCount(1);
+    await expect(wide.locator(".service-featured-genre")).toHaveText("Adventure");
+    await expect(wide.locator(".service-featured-title")).toHaveText("Sneaky Sasquatch");
+    await expect(wide.locator(".service-featured-pill")).toHaveText("Get started");
+    await expect(wide.locator("a")).toHaveAttribute(
+      "href",
+      "https://apps.apple.com/sg/app/sneaky-sasquatch/id1465346522",
+    );
+    // the section renders on the light band
+    await expect(page.locator(".service-rails-light")).toHaveCount(1);
+    // three rails, each 10 unique cards duplicated into 20 track entries
+    const rails = page.locator(".service-rail");
+    await expect(rails).toHaveCount(3);
+    for (const rail of await rails.all()) {
+      await expect(rail.locator(".entertainment-card")).toHaveCount(20);
+    }
+    // the first card: the measured category badge + game title + CTA text
+    const first = rails.first().locator(".entertainment-card").first();
+    await expect(first.locator(".service-rail-badge")).toHaveText("Sports");
+    await expect(first.locator(".service-rail-title")).toHaveText("NFL Retro Bowl '27");
+    await expect(first.locator(".service-rail-cta-text")).toHaveText("Get started");
+    await expect(first.locator("a")).toHaveAttribute(
+      "href",
+      "https://apps.apple.com/sg/app/nfl-retro-bowl-27/id6476767864",
+    );
+  });
+
+  test("Apple Arcade models the dark Games-app band, the device grid and the FAQ", async ({ page }) => {
+    await page.goto("/#/apple-arcade");
+    await expect(
+      page.getByRole("heading", { level: 2, name: "Your new destination for Apple Arcade." }),
+    ).toBeVisible();
+    await expect(page.locator(".service-features-intro")).toContainText(
+      "puts all your games from the App Store and Apple Arcade in one place",
+    );
+    // the three-column bullet band (the inline-strong heads)
+    const feats = page.locator(".service-feature");
+    await expect(feats).toHaveCount(3);
+    await expect(feats.first().locator(".service-feature-head")).toHaveText("Game your way.");
+    await expect(feats.nth(2).locator(".service-feature-copy")).toContainText("rediscover older titles");
+    // the external Learn-more pill
+    await expect(page.locator(".service-features-cta-pill")).toHaveAttribute(
+      "href",
+      "https://games.apple.com/sg/home",
+    );
+    // the five-device grid
+    const devices = page.locator(".service-device");
+    await expect(devices).toHaveCount(5);
+    await expect(devices.last().locator(".service-device-name")).toHaveText("Apple Vision Pro");
+    // the 9-row FAQ + the Q4 links (the re-routed in-page anchor)
+    const rows = page.locator(".service-faq-row");
+    await expect(rows).toHaveCount(9);
+    const row = page.getByRole("button", { name: "What does it cost?" });
+    await row.click();
+    await expect(page.locator(".service-faq-panel").first()).toContainText(
+      "Apple Arcade is included with an iCloud+ subscription.",
+    );
+    // the closing band + the four measured footnotes
+    await expect(page.locator(".service-closing-pill")).toHaveAttribute("href", "#/info/icloud");
+    await expect(page.locator(".service-footnote")).toHaveCount(4);
+  });
+
+  test("Apple Podcasts renders the purple-pill hero and the standalone rails band", async ({ page }) => {
+    await page.goto("/#/apple-podcasts");
+    await expect(page).toHaveTitle("Apple Podcasts - Apple (Singapore)");
+    await expect(page.getByRole("heading", { level: 1, name: "Apple Podcasts" })).toBeVisible();
+    await expect(
+      page.getByRole("heading", { level: 2, name: "Listen, watch or read. Now we’re talking." }),
+    ).toBeVisible();
+    await expect(page.locator(".service-hero-intro")).toContainText(
+      "the app built just for podcasts",
+    );
+    // D22 deviation (the Books ibooks:// precedent): the podcasts:// CTA
+    // routes to the services hub
+    await expect(page.locator(".service-pill-purple")).toHaveAttribute("href", "#/entertainment");
+    await expect(page.locator(".service-pill-purple")).toHaveText("Open the app");
+    // the standalone rails: the band's own heading + intro, then two rails
+    await expect(
+      page.getByRole("heading", { level: 2, name: "Hand-picked. For every passion." }),
+    ).toBeVisible();
+    await expect(page.locator(".service-rails-intro")).toContainText(
+      "Immerse yourself in stories that will challenge your mind",
+    );
+    const rails = page.locator(".service-rail");
+    await expect(rails).toHaveCount(2);
+    for (const rail of await rails.all()) {
+      await expect(rail.locator(".entertainment-card")).toHaveCount(24);
+    }
+    // the first card: show title + artist subtitle + the Listen-now CTA
+    const first = rails.first().locator(".entertainment-card").first();
+    await expect(first.locator(".service-rail-title")).toHaveText("Global News Podcast");
+    await expect(first.locator(".service-rail-sub")).toHaveText("BBC World Service");
+    await expect(first.locator(".service-rail-cta-text")).toHaveText("Listen now");
+  });
+
+  test("Apple Podcasts carries the feature band, the devices grid and the FAQ", async ({ page }) => {
+    await page.goto("/#/apple-podcasts");
+    // the seven-block feature band (the icon-join normalized)
+    const heads = page.locator(".service-band-head");
+    await expect(heads).toHaveCount(7);
+    await expect(heads.first()).toHaveText("Hello, video.");
+    await expect(heads.nth(5)).toHaveText("Personalised discovery.");
+    await expect(heads.last()).toHaveText("Share your voice. Find your audience.");
+    await expect(page.locator(".service-band-copy").first()).toContainText(
+      "Watch podcasts in full screen",
+    );
+    // the eight-device grid + the links head + the external web link
+    const devices = page.locator(".service-device");
+    await expect(devices).toHaveCount(8);
+    await expect(devices.first().locator(".service-device-name")).toHaveText("iPhone");
+    await expect(devices.nth(1).locator(".service-device-name")).toHaveText("CarPlay");
+    await expect(page.locator(".service-device-links-head")).toHaveText("More places to listen.");
+    await expect(page.locator(".service-device-link a")).toHaveAttribute(
+      "href",
+      "https://podcasts.apple.com",
+    );
+    // the 11-row FAQ + the seven footnotes
+    const rows = page.locator(".service-faq-row");
+    await expect(rows).toHaveCount(11);
+    const row = page.getByRole("button", { name: "What is Apple Podcasts?" });
+    await row.click();
+    await expect(page.locator(".service-faq-panel").first()).toContainText(
+      "the best app for finding, following, and listening",
+    );
+    await expect(page.locator(".service-footnote")).toHaveCount(7);
+  });
+
+  test("the Podcasts marquee pauses on toggle (the shared state machine)", async ({ page }) => {
+    await page.goto("/#/apple-podcasts");
+    const rail = page.locator(".service-rail").first();
+    await expect(rail).toHaveAttribute("data-paused", "false");
+    await rail.locator(".entertainment-marquee-toggle").click();
+    await expect(rail).toHaveAttribute("data-paused", "true");
+    await rail.locator(".entertainment-marquee-toggle").click();
+    await expect(rail).toHaveAttribute("data-paused", "false");
+  });
+});

@@ -51,6 +51,12 @@ export interface ServiceLink {
   href: string;
 }
 
+/** Running text with inline footnote markers: plain strings render as text,
+ * `{ footnote }` objects render as real <sup> markers. The Books hero's
+ * mid-paragraph marker and the Podcasts hero's three markers (session-18
+ * D22) share the shape — the reference's own inline sup nodes. */
+export type ServiceTextPart = string | { footnote: string };
+
 /** The page-top promo strip (the reference's iCloud+ cross-sell). */
 export interface ServicePromoSection {
   kind: "promo";
@@ -59,16 +65,20 @@ export interface ServicePromoSection {
   cta: ServiceLink;
 }
 
-/** The typographic hero: the service mark + its statement + the white pills. */
+/** The typographic hero: the service mark + its statement + the pills. */
 export interface ServiceHeroSection {
   kind: "hero";
-  /** "dark" — the TV family (black, white pills); "light" — the Books
-   * family (white, the blue gradient pill). */
+  /** "dark" — the TV/Arcade/Podcasts family (black); "light" — the Books
+   * family (white). */
   theme: "dark" | "light";
+  /** The pill family (each service's own brand pill): TV white, Books blue
+   * gradient, Arcade the Games red, Podcasts white-on-purple-text. */
+  pill: "white" | "blue" | "red" | "purple";
   h1: string;
   statement: string;
-  /** Null on TV (its intro is the promo strip above); pre/sup/post on Books. */
-  intro: null | { pre: string; footnote: string; post: string };
+  /** Null on TV/Arcade (the promo strip above carries the intro); Books and
+   * Podcasts carry the measured intro with its inline footnote markers. */
+  intro: null | readonly ServiceTextPart[];
   ctas: readonly ServiceLink[];
 }
 
@@ -88,27 +98,75 @@ export interface ServiceFeaturedCard {
   title: string;
   badge: string | null;
   genre: string;
-  tagline: string;
+  tagline: string | null;
+  /** The card CTA's measured label ("Stream now" on TV, "Get started" on
+   * Arcade's wide banner). */
+  ctaLabel: string;
   art: string;
   href: string;
 }
 
+/** The featured-card family — TV's 4-col grid of 16:10 cards, or Arcade's
+ * single wide banner (1080×334) under its own section head (the games
+ * river's "Action. Adventure. Puzzles." band). */
 export interface ServiceFeaturedSection {
   kind: "featured";
+  heading: string | null;
+  intro: readonly ServiceTextPart[] | null;
+  /** "dark" — the TV rails section; "light" — Arcade's light river band. */
+  theme: "dark" | "light";
+  wide: boolean;
   cards: readonly ServiceFeaturedCard[];
 }
 
-/** One marquee-rail card (the shared track/pause pattern). */
+/** One marquee-rail card (the shared track/pause pattern). Arcade's cards
+ * carry the category badge ("Sports"/"Family"/…) + the "Get started" CTA
+ * label; Podcasts' carry the artist subtitle + "Listen now". */
 export interface ServiceRailCard {
   title: string;
+  subtitle: string | null;
+  badge: string | null;
+  cta: string | null;
   art: string;
   href: string;
 }
 
+/** A marquee rail — standalone (Podcasts' "Hand-picked." band renders its own
+ * heading + intro) or grouped after a featured section (TV, Arcade). */
 export interface ServiceRailSection {
   kind: "rail";
+  heading: string | null;
+  intro: readonly ServiceTextPart[] | null;
+  theme: "dark" | "light";
   cards: readonly ServiceRailCard[];
-  cta: ServiceLink;
+  cta: ServiceLink | null;
+}
+
+/** The stacked value-props band (Arcade s1): full-width statements with the
+ * 51px red head line and the 51px dark continuation line, per the measured
+ * `<strong>`+`<br>` anatomy. */
+export interface ServiceValueProp {
+  head: string | null;
+  copy: string;
+  footnote: string | null;
+}
+
+export interface ServiceValuePropsSection {
+  kind: "valueprops";
+  items: readonly ServiceValueProp[];
+}
+
+/** The dark feature band (Podcasts s2): repeated 51px h2 blocks with 21px
+ * running copy and inline footnote markers. The reference's device mocks are
+ * images (D1: text-only blocks, the Books experience precedent). */
+export interface ServiceBandItem {
+  h2: string;
+  parts: readonly ServiceTextPart[];
+}
+
+export interface ServiceBandSection {
+  kind: "band";
+  items: readonly ServiceBandItem[];
 }
 
 /** One device-grid cell; note renders under the name, divider above it. */
@@ -124,9 +182,14 @@ export interface ServiceDevicesSection {
   intro: string | null;
   devices: readonly ServiceDevice[];
   links: readonly ServiceLink[];
+  /** The sub-head above the platform links (Podcasts' "More places to
+   * listen."; null where the links render bare). */
+  linksHead: string | null;
 }
 
-/** The Books experience feature pair. */
+/** The feature-pair family: Books' light experience pair, or Arcade's dark
+ * Games-app band (the 90px head + 24px intro + the 3-column inline-strong
+ * bullets + the external Learn-more pill). */
 export interface ServiceFeature {
   h3: string;
   copy: string;
@@ -134,7 +197,10 @@ export interface ServiceFeature {
 
 export interface ServiceFeaturesSection {
   kind: "features";
+  theme: "light" | "dark";
   heading: string;
+  intro: readonly ServiceTextPart[] | null;
+  cta: ServiceLink | null;
   items: readonly ServiceFeature[];
 }
 
@@ -185,10 +251,12 @@ export type ServiceSection =
   | ServicePromoSection
   | ServiceHeroSection
   | ServiceStatementsSection
+  | ServiceValuePropsSection
   | ServiceFeaturedSection
   | ServiceRailSection
   | ServiceDevicesSection
   | ServiceFeaturesSection
+  | ServiceBandSection
   | ServiceFaqSection
   | ServiceCrossSellSection
   | ServicePartnersSection
@@ -207,13 +275,18 @@ export interface ServicePageData {
   footnotes: readonly ServiceFootnote[];
 }
 
-/** The two per-service pages (the lightest, renderer-richest pair — D21). */
-export type ServicePageId = "apple-tv" | "apple-books";
+/**
+ * The per-service page ids, keyed on the router's own ServicePageId — the
+ * single source (the session-18 I-3 fix: the seam previously re-declared
+ * the union, and entertainment-page.ts kept a third copy of the set; the
+ * compile step now forces every consumer to stay in sync).
+ */
+import type { ServicePageId } from "./router";
 
-export interface ServicePages {
-  "apple-tv": ServicePageData;
-  "apple-books": ServicePageData;
-}
+export type { ServicePageId };
+
+/** The four measured pages, keyed on the ids the router factory mints. */
+export type ServicePages = Record<ServicePageId, ServicePageData>;
 
 const APPLE_TV_PAGE: ServicePageData = {
   id: "apple-tv",
@@ -228,6 +301,7 @@ const APPLE_TV_PAGE: ServicePageData = {
     {
       kind: "hero",
       theme: "dark",
+      pill: "white",
       h1: "Apple TV",
       statement: "All Apple Originals. Streaming only on Apple TV.",
       intro: null,
@@ -248,45 +322,55 @@ const APPLE_TV_PAGE: ServicePageData = {
     },
     {
       kind: "featured",
+      heading: null,
+      intro: null,
+      theme: "dark",
+      wide: false,
       cards: [
-        { title: "Way of the Warrior Kid", badge: "New Release", genre: "Drama", tagline: "It takes a hero to train one.", art: "rgb(27,21,12)", href: "https://tv.apple.com/sg/movie/way-of-the-warrior-kid/umc.cmc.21vzhs44oeejdkoxenkcdmre0" },
-        { title: "Stick", badge: null, genre: "Comedy", tagline: "Take another swing.", art: "rgb(192,216,226)", href: "https://tv.apple.com/sg/show/stick/umc.cmc.52w04zy67tiv11p8xvbc57wmc" },
-        { title: "Nocturne", badge: "New Episode", genre: "Crime", tagline: "The only way to save a villain\u2019s missing victim is to get close enough to risk becoming one.", art: "rgb(110,98,79)", href: "https://tv.apple.com/sg/show/nocturne/umc.cmc.4cfsq1juke72zutv5xp0pw3rj" },
-        { title: "12 12 12", badge: "New Episode", genre: "Crime", tagline: "12 months to plan. 12 hours to execute. 12 days to escape.", art: "rgb(212,244,248)", href: "https://tv.apple.com/sg/show/12-12-12/umc.cmc.2xeasogpeiwbaegczytrdg1uh" },
-        { title: "Ted Lasso", badge: "4 Emmy\u00ae wins including Outstanding Comedy", genre: "Comedy", tagline: "The hit comedy is back and Tedder than ever.", art: "rgb(58,74,84)", href: "https://tv.apple.com/sg/show/ted-lasso/umc.cmc.vtoh0mn0xn7t3c643xqonfzy" },
-        { title: "Slow Horses", badge: null, genre: "Thriller", tagline: "MI5\u2019s most unruly spies are back and under attack.", art: "rgb(44,48,52)", href: "https://tv.apple.com/sg/show/slow-horses/umc.cmc.2szz3fdt71tl1ulnbp8utgq5o" },
-        { title: "Silo", badge: null, genre: "Sci-Fi", tagline: "The truth lies in the past.", art: "rgb(93,102,108)", href: "https://tv.apple.com/sg/show/silo/umc.cmc.3yksgc857px0k0rqe5zd4jice" },
+        { title: "Way of the Warrior Kid", badge: "New Release", genre: "Drama", tagline: "It takes a hero to train one.", ctaLabel: "Stream now",  art: "rgb(27,21,12)", href: "https://tv.apple.com/sg/movie/way-of-the-warrior-kid/umc.cmc.21vzhs44oeejdkoxenkcdmre0" },
+        { title: "Stick", badge: null, genre: "Comedy", tagline: "Take another swing.", ctaLabel: "Stream now",  art: "rgb(192,216,226)", href: "https://tv.apple.com/sg/show/stick/umc.cmc.52w04zy67tiv11p8xvbc57wmc" },
+        { title: "Nocturne", badge: "New Episode", genre: "Crime", tagline: "The only way to save a villain\u2019s missing victim is to get close enough to risk becoming one.", ctaLabel: "Stream now",  art: "rgb(110,98,79)", href: "https://tv.apple.com/sg/show/nocturne/umc.cmc.4cfsq1juke72zutv5xp0pw3rj" },
+        { title: "12 12 12", badge: "New Episode", genre: "Crime", tagline: "12 months to plan. 12 hours to execute. 12 days to escape.", ctaLabel: "Stream now",  art: "rgb(212,244,248)", href: "https://tv.apple.com/sg/show/12-12-12/umc.cmc.2xeasogpeiwbaegczytrdg1uh" },
+        { title: "Ted Lasso", badge: "4 Emmy\u00ae wins including Outstanding Comedy", genre: "Comedy", tagline: "The hit comedy is back and Tedder than ever.", ctaLabel: "Stream now",  art: "rgb(58,74,84)", href: "https://tv.apple.com/sg/show/ted-lasso/umc.cmc.vtoh0mn0xn7t3c643xqonfzy" },
+        { title: "Slow Horses", badge: null, genre: "Thriller", tagline: "MI5\u2019s most unruly spies are back and under attack.", ctaLabel: "Stream now",  art: "rgb(44,48,52)", href: "https://tv.apple.com/sg/show/slow-horses/umc.cmc.2szz3fdt71tl1ulnbp8utgq5o" },
+        { title: "Silo", badge: null, genre: "Sci-Fi", tagline: "The truth lies in the past.", ctaLabel: "Stream now",  art: "rgb(93,102,108)", href: "https://tv.apple.com/sg/show/silo/umc.cmc.3yksgc857px0k0rqe5zd4jice" },
       ],
     },
     {
       kind: "rail",
+      heading: null,
+      intro: null,
+      theme: "dark",
       cards: [
-        { title: "Timberlake", art: "rgb(52,44,36)", href: "https://tv.apple.com/sg/show/timberlake/umc.cmc.4v3f5oodan8l5jvjcj6lo8j34" },
-        { title: "Bad Monkey", art: "rgb(38,64,46)", href: "https://tv.apple.com/sg/show/bad-monkey/umc.cmc.2qoep59s6qukjonprttysfs8x" },
-        { title: "Snoopy Presents: 12 Days of Snoopy", art: "rgb(216,86,72)", href: "https://tv.apple.com/sg/movie/snoopy-presents-12-days-of-snoopy/umc.cmc.7js98w9pfzw394wpm8da3cuzq" },
-        { title: "Way of the Warrior Kid", art: "rgb(27,21,12)", href: "https://tv.apple.com/sg/movie/way-of-the-warrior-kid/umc.cmc.21vzhs44oeejdkoxenkcdmre0" },
-        { title: "Stick", art: "rgb(192,216,226)", href: "https://tv.apple.com/sg/show/stick/umc.cmc.52w04zy67tiv11p8xvbc57wmc" },
-        { title: "Awkwafina: The Unlikely Cook", art: "rgb(116,84,60)", href: "https://tv.apple.com/sg/show/awkwafina-the-unlikely-cook/umc.cmc.1fhnal2vix2077ouh1hjy2eoc" },
-        { title: "Small Prophets", art: "rgb(64,88,104)", href: "https://tv.apple.com/sg/show/small-prophets/umc.cmc.6x0wb0zjilppb9tlwlva08izm" },
-        { title: "Nocturne", art: "rgb(110,98,79)", href: "https://tv.apple.com/sg/show/nocturne/umc.cmc.4cfsq1juke72zutv5xp0pw3rj" },
-        { title: "Tenzing", art: "rgb(146,150,148)", href: "https://tv.apple.com/sg/movie/tenzing/umc.cmc.6lic0hhuxkrbem0n29vzjopii" },
-        { title: "Where\u2019s Wanda?", art: "rgb(91,84,68)", href: "https://tv.apple.com/sg/show/wheres-wanda/umc.cmc.k92ure4ft8lmbfhynpk3xpb4" },
+        { title: "Timberlake", subtitle: null, badge: null, cta: null, art: "rgb(52,44,36)", href: "https://tv.apple.com/sg/show/timberlake/umc.cmc.4v3f5oodan8l5jvjcj6lo8j34" },
+        { title: "Bad Monkey", subtitle: null, badge: null, cta: null, art: "rgb(38,64,46)", href: "https://tv.apple.com/sg/show/bad-monkey/umc.cmc.2qoep59s6qukjonprttysfs8x" },
+        { title: "Snoopy Presents: 12 Days of Snoopy", subtitle: null, badge: null, cta: null, art: "rgb(216,86,72)", href: "https://tv.apple.com/sg/movie/snoopy-presents-12-days-of-snoopy/umc.cmc.7js98w9pfzw394wpm8da3cuzq" },
+        { title: "Way of the Warrior Kid", subtitle: null, badge: null, cta: null, art: "rgb(27,21,12)", href: "https://tv.apple.com/sg/movie/way-of-the-warrior-kid/umc.cmc.21vzhs44oeejdkoxenkcdmre0" },
+        { title: "Stick", subtitle: null, badge: null, cta: null, art: "rgb(192,216,226)", href: "https://tv.apple.com/sg/show/stick/umc.cmc.52w04zy67tiv11p8xvbc57wmc" },
+        { title: "Awkwafina: The Unlikely Cook", subtitle: null, badge: null, cta: null, art: "rgb(116,84,60)", href: "https://tv.apple.com/sg/show/awkwafina-the-unlikely-cook/umc.cmc.1fhnal2vix2077ouh1hjy2eoc" },
+        { title: "Small Prophets", subtitle: null, badge: null, cta: null, art: "rgb(64,88,104)", href: "https://tv.apple.com/sg/show/small-prophets/umc.cmc.6x0wb0zjilppb9tlwlva08izm" },
+        { title: "Nocturne", subtitle: null, badge: null, cta: null, art: "rgb(110,98,79)", href: "https://tv.apple.com/sg/show/nocturne/umc.cmc.4cfsq1juke72zutv5xp0pw3rj" },
+        { title: "Tenzing", subtitle: null, badge: null, cta: null, art: "rgb(146,150,148)", href: "https://tv.apple.com/sg/movie/tenzing/umc.cmc.6lic0hhuxkrbem0n29vzjopii" },
+        { title: "Where\u2019s Wanda?", subtitle: null, badge: null, cta: null, art: "rgb(91,84,68)", href: "https://tv.apple.com/sg/show/wheres-wanda/umc.cmc.k92ure4ft8lmbfhynpk3xpb4" },
       ],
       cta: { label: "See full line-up", href: "https://tv.apple.com/sg/channel/tvs.sbd.4000" },
     },
     {
       kind: "rail",
+      heading: null,
+      intro: null,
+      theme: "dark",
       cards: [
-        { title: "The Sisters Grimm", art: "rgb(96,72,88)", href: "https://tv.apple.com/sg/show/the-sisters-grimm/umc.cmc.2hc9ggvxaqddv779k4zupmrw" },
-        { title: "Knife Edge: Chasing Michelin Stars", art: "rgb(70,62,54)", href: "https://tv.apple.com/sg/show/knife-edge-chasing-michelin-stars/umc.cmc.2yhce9h11ctctdi23b29k1ek3" },
-        { title: "The Last First: Winter K2", art: "rgb(158,172,186)", href: "https://tv.apple.com/sg/movie/the-last-first-winter-k2/umc.cmc.3qvemsb6f04actuyzdporeelt" },
-        { title: "Brothers", art: "rgb(88,60,48)", href: "https://tv.apple.com/sg/show/brothers/umc.cmc.17g1y5mzqp92sc0ge1c0hdorg" },
-        { title: "Last Seen", art: "rgb(48,56,64)", href: "https://tv.apple.com/sg/show/last-seen/umc.cmc.4pbw9c936a4pigdvsg23u2bsa" },
-        { title: "Neuromancer", art: "rgb(40,84,92)", href: "https://tv.apple.com/sg/show/neuromancer/umc.cmc.ym2z4w07kwsi1wywwxtyckr" },
-        { title: "Matchbox The Movie", art: "rgb(84,92,72)", href: "https://tv.apple.com/sg/movie/matchbox-the-movie/umc.cmc.31qa8j1tn2cnpyk3fx43w928d" },
-        { title: "Dark Matter", art: "rgb(36,44,66)", href: "https://tv.apple.com/sg/show/dark-matter/umc.cmc.4luj45vtqpmjsvb6sc2675oeg" },
-        { title: "Stillwater", art: "rgb(110,124,116)", href: "https://tv.apple.com/sg/show/stillwater/umc.cmc.3czcagetjq31vvbgkkyp1xiao" },
-        { title: "Women in Blue", art: "rgb(60,76,104)", href: "https://tv.apple.com/sg/show/women-in-blue/umc.cmc.73wmdmkfpta5ul1vbwckmme39" },
+        { title: "The Sisters Grimm", subtitle: null, badge: null, cta: null, art: "rgb(96,72,88)", href: "https://tv.apple.com/sg/show/the-sisters-grimm/umc.cmc.2hc9ggvxaqddv779k4zupmrw" },
+        { title: "Knife Edge: Chasing Michelin Stars", subtitle: null, badge: null, cta: null, art: "rgb(70,62,54)", href: "https://tv.apple.com/sg/show/knife-edge-chasing-michelin-stars/umc.cmc.2yhce9h11ctctdi23b29k1ek3" },
+        { title: "The Last First: Winter K2", subtitle: null, badge: null, cta: null, art: "rgb(158,172,186)", href: "https://tv.apple.com/sg/movie/the-last-first-winter-k2/umc.cmc.3qvemsb6f04actuyzdporeelt" },
+        { title: "Brothers", subtitle: null, badge: null, cta: null, art: "rgb(88,60,48)", href: "https://tv.apple.com/sg/show/brothers/umc.cmc.17g1y5mzqp92sc0ge1c0hdorg" },
+        { title: "Last Seen", subtitle: null, badge: null, cta: null, art: "rgb(48,56,64)", href: "https://tv.apple.com/sg/show/last-seen/umc.cmc.4pbw9c936a4pigdvsg23u2bsa" },
+        { title: "Neuromancer", subtitle: null, badge: null, cta: null, art: "rgb(40,84,92)", href: "https://tv.apple.com/sg/show/neuromancer/umc.cmc.ym2z4w07kwsi1wywwxtyckr" },
+        { title: "Matchbox The Movie", subtitle: null, badge: null, cta: null, art: "rgb(84,92,72)", href: "https://tv.apple.com/sg/movie/matchbox-the-movie/umc.cmc.31qa8j1tn2cnpyk3fx43w928d" },
+        { title: "Dark Matter", subtitle: null, badge: null, cta: null, art: "rgb(36,44,66)", href: "https://tv.apple.com/sg/show/dark-matter/umc.cmc.4luj45vtqpmjsvb6sc2675oeg" },
+        { title: "Stillwater", subtitle: null, badge: null, cta: null, art: "rgb(110,124,116)", href: "https://tv.apple.com/sg/show/stillwater/umc.cmc.3czcagetjq31vvbgkkyp1xiao" },
+        { title: "Women in Blue", subtitle: null, badge: null, cta: null, art: "rgb(60,76,104)", href: "https://tv.apple.com/sg/show/women-in-blue/umc.cmc.73wmdmkfpta5ul1vbwckmme39" },
       ],
       cta: { label: "See full line-up", href: "https://tv.apple.com/sg/channel/tvs.sbd.4000" },
     },
@@ -312,6 +396,7 @@ const APPLE_TV_PAGE: ServicePageData = {
         { name: "Hisense", note: null, divider: null },
         { name: "TCL", note: null, divider: null },
       ],
+      linksHead: null,
       links: [
         { label: "tv.apple.com/sg", href: "https://tv.apple.com/sg/" },
         { label: "Download on Google Play", href: "https://play.google.com/store/apps/details?id=com.apple.atve.androidtv.appletv" },
@@ -364,18 +449,22 @@ const APPLE_BOOKS_PAGE: ServicePageData = {
     {
       kind: "hero",
       theme: "light",
+      pill: "blue",
       h1: "Apple Books",
       statement: "Read and discover. All in one app.",
-      intro: {
-        pre: "Apple Books is the single destination for you to find and dive into ebooks you love and will love next. Browse curated collections and get personalised recommendations. Share your books with up to five family members.",
-        footnote: "*",
-        post: "All with no subscription or monthly commitment.",
-      },
+      intro: [
+        "Apple Books is the single destination for you to find and dive into ebooks you love and will love next. Browse curated collections and get personalised recommendations. Share your books with up to five family members.",
+        { footnote: "*" },
+        "All with no subscription or monthly commitment.",
+      ],
       ctas: [{ label: "Open the app", href: routeHref.entertainment }],
     },
     {
       kind: "features",
+      theme: "light",
       heading: "A novel reading experience.",
+      intro: null,
+      cta: null,
       items: [
         { h3: "Reach your page-turning potential.", copy: "Track your reading progress and celebrate achievements with Reading Goals \u2014 whether that\u2019s how much you read in a day, a new streak record or how many books you\u2019ve read this year. And get encouragement to reach your daily goals." },
         { h3: "Pick up where you left off.", copy: "iCloud syncs your progress. So even when you switch devices, you\u2019ll pick up where you left off. And download your Apple Books titles to your device for offline reading." },
@@ -393,6 +482,7 @@ const APPLE_BOOKS_PAGE: ServicePageData = {
         { name: "CarPlay", note: null, divider: null },
         { name: "Apple Vision Pro", note: null, divider: null },
       ],
+      linksHead: null,
       links: [],
     },
     {
@@ -419,10 +509,298 @@ const APPLE_BOOKS_PAGE: ServicePageData = {
   ],
 };
 
-/** Both measured models, keyed on the ids the router factory mints. */
+/**
+ * The Apple Arcade page (session-18 D22) — the measured /sg/apple-arcade/ model.
+ * Provenance: .scratch/s18/ captures (arcade.json, arcade-detail.json, arcade-model.json,
+ * arts.json — the picture-element background colours are the reference's own measured
+ * inline palette hints, the same class the entertainment seam models). D1: the wordmark, the
+ * game key art and the Games-app icon are images on the reference — the hero renders the
+ * typographic mark + the full accessible h1 statement; the rail cards render the measured
+ * palette tiles. D22 routing deviations (both documented in the plan): the hero's
+ * "Get started" reference href is the in-page #section-tryitfree modal target — it routes to
+ * the iCloud+ info page, the page's own subscription model; the FAQ's "the Arcade tab"
+ * in-page anchor routes to the services hub where the Arcade section lives.
+ */
+const APPLE_ARCADE_PAGE: ServicePageData = {
+  id: "apple-arcade",
+  title: "Apple Arcade",
+  sections: [
+    {
+      kind: "promo",
+      copy: "Subscribe to iCloud+ and get Apple Arcade and Apple TV included.",
+      footnote: "*",
+      cta: { label: "Learn more", href: info("iCloud+").href },
+    },
+    {
+      kind: "hero",
+      theme: "dark",
+      pill: "red",
+      h1: "Apple Arcade",
+      statement: "Apple Arcade is open",
+      intro: null,
+      ctas: [{ label: "Get started", href: info("iCloud+").href }],
+    },
+    {
+      kind: "valueprops",
+      items: [
+        { head: "Fun for all. All on iPhone.", copy: "Enjoy hundreds of games.", footnote: null },
+        { head: "Play online or offline", copy: "across your Apple devices.", footnote: null },
+        { head: "No ads.", copy: "No in-app purchases. No interruptions.", footnote: null },
+        { head: "Share your membership", copy: "with up to five people.", footnote: null },
+        { head: "Apple Arcade is only available", copy: "with an iCloud+ subscription.", footnote: "*" },
+        { head: null, copy: "Look for the Apple Arcade icon in the App Store and the Apple Games app.", footnote: null },
+      ],
+    },
+    {
+      kind: "featured",
+      heading: "Action. Adventure. Puzzles. Let the gaming begin.",
+      intro: ["Apple Arcade gives you unlimited, uninterrupted access to the games you love. Brain teasers, magical quests, endless runners, action-packed sports, beloved classics and more — with amazing new releases and updates added all the time. It’s the most fun place on your phone, ready to enjoy whenever and wherever."],
+      theme: "light",
+      wide: true,
+      cards: [
+        { title: "Sneaky Sasquatch", badge: null, genre: "Adventure", tagline: null, ctaLabel: "Get started", art: "rgb(14, 15, 38)", href: "https://apps.apple.com/sg/app/sneaky-sasquatch/id1465346522" },
+      ],
+    },
+    {
+      kind: "rail",
+      heading: null,
+      intro: null,
+      theme: "light",
+      cards: [
+          { title: "NFL Retro Bowl '27", subtitle: null, badge: "Sports", cta: "Get started", art: "rgb(0, 110, 53)", href: "https://apps.apple.com/sg/app/nfl-retro-bowl-27/id6476767864" },
+          { title: "Hello Kitty Island Adventure", subtitle: null, badge: "Family", cta: "Get started", art: "rgb(244, 248, 251)", href: "https://apps.apple.com/sg/app/hello-kitty-island-adventure/id1553505132" },
+          { title: "PowerWash Simulator", subtitle: null, badge: "Casual", cta: "Get started", art: "rgb(159, 198, 244)", href: "https://apps.apple.com/sg/app/powerwash-simulator/id6477445344" },
+          { title: "Madden NFL 27 Arcade Edition", subtitle: null, badge: "Sports", cta: "Get started", art: "rgb(31, 15, 15)", href: "https://apps.apple.com/sg/app/madden-nfl-27-arcade-edition/id6755553408" },
+          { title: "Sneaky Sasquatch", subtitle: null, badge: "Adventure", cta: "Get started", art: "rgb(14, 15, 38)", href: "https://apps.apple.com/sg/app/sneaky-sasquatch/id1098342019" },
+          { title: "Subway Surfers+", subtitle: null, badge: "Action", cta: "Get started", art: "rgb(219, 251, 249)", href: "https://apps.apple.com/sg/app/subway-surfers/id6744608300" },
+          { title: "Solitaire by MobilityWare+", subtitle: null, badge: "Card", cta: "Get started", art: "rgb(12, 25, 10)", href: "https://apps.apple.com/sg/app/solitaire-by-mobilityware/id1556715867" },
+          { title: "Sudoku by MobilityWare+", subtitle: null, badge: "Puzzle", cta: "Get started", art: "rgb(40, 167, 157)", href: "https://apps.apple.com/sg/app/sudoku-by-mobilityware/id1556715970" },
+          { title: "NBA 2K27 Arcade Edition", subtitle: null, badge: "Sports", cta: "Get started", art: "rgb(5, 16, 28)", href: "https://apps.apple.com/sg/app/nba-2k27-arcade-edition/id6760640090" },
+          { title: "Football Manager 27 Touch", subtitle: null, badge: "Sports", cta: "Get started", art: "rgb(55, 58, 63)", href: "https://apps.apple.com/sg/app/football-manager-27-touch/id1626267810" },
+      ],
+      cta: null,
+    },
+    {
+      kind: "rail",
+      heading: null,
+      intro: null,
+      theme: "light",
+      cards: [
+          { title: "PGA TOUR Pro Golf", subtitle: null, badge: "Sports", cta: "Get started", art: "rgb(20, 20, 20)", href: "https://apps.apple.com/sg/app/pga-tour-pro-golf/id6545262709" },
+          { title: "Crossword Jam+", subtitle: null, badge: "Word", cta: "Get started", art: "rgb(0, 22, 24)", href: "https://apps.apple.com/sg/app/crossword-jam/id6448909510" },
+          { title: "Suika Game+", subtitle: null, badge: "Casual", cta: "Get started", art: "rgb(249, 214, 139)", href: "https://apps.apple.com/sg/app/suika-game/id6741622025" },
+          { title: "Disney Dreamlight Valley", subtitle: null, badge: "Simulation", cta: "Get started", art: "rgb(48, 55, 150)", href: "https://apps.apple.com/sg/app/disney-dreamlight-valley/id6456945575" },
+          { title: "Bloons TD 6+", subtitle: null, badge: "Strategy", cta: "Get started", art: "rgb(65, 129, 35)", href: "https://apps.apple.com/sg/app/bloons-td-6/id1584423325" },
+          { title: "Crossy Road Castle", subtitle: null, badge: "Action", cta: "Get started", art: "rgb(92, 215, 242)", href: "https://apps.apple.com/sg/app/crossy-road-castle/id1478978570" },
+          { title: "My Talking Angela 2+", subtitle: null, badge: "Role-Playing", cta: "Get started", art: "rgb(237, 214, 237)", href: "https://apps.apple.com/sg/app/my-talking-angela-2/id6446493209" },
+          { title: "Toca Boca Jr Classics", subtitle: null, badge: "Family", cta: "Get started", art: "rgb(125, 208, 111)", href: "https://apps.apple.com/sg/app/toca-boca-jr-classics/id6741918757" },
+          { title: "Angry Birds Reloaded", subtitle: null, badge: "Action", cta: "Get started", art: "rgb(230, 160, 104)", href: "https://apps.apple.com/sg/app/angry-birds-reloaded/id1539172625" },
+          { title: "Spider Solitaire: Card Game+", subtitle: null, badge: "Card", cta: "Get started", art: "rgb(14, 14, 13)", href: "https://apps.apple.com/sg/app/spider-solitaire-card-game/id1620202619" },
+      ],
+      cta: null,
+    },
+    {
+      kind: "rail",
+      heading: null,
+      intro: null,
+      theme: "light",
+      cards: [
+          { title: "Fruit Ninja Classic+", subtitle: null, badge: "Casual", cta: "Get started", art: "rgb(168, 214, 109)", href: "https://apps.apple.com/sg/app/fruit-ninja-classic/id1552127102" },
+          { title: "Sonic Dream Team", subtitle: null, badge: "Action", cta: "Get started", art: "rgb(149, 186, 230)", href: "https://apps.apple.com/sg/app/sonic-dream-team/id1609094795" },
+          { title: "Crayola Create and Play+", subtitle: null, badge: "Family", cta: "Get started", art: "rgb(53, 157, 30)", href: "https://apps.apple.com/sg/app/crayola-create-and-play/id1576250960" },
+          { title: "Skate City: New York", subtitle: null, badge: "Action", cta: "Get started", art: "rgb(2, 18, 92)", href: "https://apps.apple.com/sg/app/skate-city-new-york/id6448986810" },
+          { title: "Goat Simulator+", subtitle: null, badge: "Simulation", cta: "Get started", art: "rgb(103, 140, 180)", href: "https://apps.apple.com/sg/app/goat-simulator/id1605596993" },
+          { title: "Mini Motorways", subtitle: null, badge: "Strategy", cta: "Get started", art: "rgb(226, 64, 76)", href: "https://apps.apple.com/sg/app/mini-motorways/id1453901000" },
+          { title: "Snake.io+", subtitle: null, badge: "Action", cta: "Get started", art: "rgb(127, 183, 198)", href: "https://apps.apple.com/sg/app/snake-io/id6443553808" },
+          { title: "Pusheen's Place", subtitle: null, badge: "Casual", cta: "Get started", art: "rgb(221, 241, 242)", href: "https://apps.apple.com/sg/app/pusheens-place/id6502513973" },
+          { title: "WHAT THE CLASH?", subtitle: null, badge: "Action", cta: "Get started", art: "rgb(229, 152, 79)", href: "https://apps.apple.com/sg/app/what-the-clash/id1668359542" },
+          { title: "Flow Free+", subtitle: null, badge: "Puzzle", cta: "Get started", art: "rgb(0, 0, 0)", href: "https://apps.apple.com/sg/app/flow-free/id6746876060" },
+      ],
+      cta: null,
+    },
+    {
+      kind: "features",
+      theme: "dark",
+      heading: "Your new destination for Apple Arcade.",
+      intro: ["The Apple Games app puts all your games from the App Store and Apple Arcade in one place. Get personalised recommendations based on what you and your friends are playing. Play head-to-head or compete in solo challenges. Catch in-game events and see your friends’ latest achievements. And you can even connect a controller to get the most out of each game.", { footnote: "1" }],
+      cta: { label: "Learn more", href: "https://games.apple.com/sg/home" },
+      items: [
+        { h3: "Game your way.", copy: "Explore titles curated just for you. Find every game you’ve downloaded from the App Store in the library. And check out challenges, leaderboards, in-game events and new game recommendations based on what you and your friends already play." },
+        { h3: "Play with friends.", copy: "Experience social features that make gaming more fun. Find out what your friends and family are playing and join them in favourite games like What the Car? or Jetpack Joyride 2. Invite your friends to a challenge. And show off your achievements on leaderboards." },
+        { h3: "Explore endless titles.", copy: "Discover new games in your personalised feed. Search for games and add them to your library in just a few taps. And browse all the games you’ve ever downloaded to jump into your favourites — or rediscover older titles, like Fruit Ninja.1" },
+      ],
+    },
+    {
+      kind: "devices",
+      heading: "Play across your devices.",
+      intro: null,
+      devices: [
+        { name: "iPhone", note: null, divider: null },
+        { name: "iPad", note: null, divider: null },
+        { name: "Mac", note: null, divider: null },
+        { name: "Apple TV 4K", note: null, divider: null },
+        { name: "Apple Vision Pro", note: null, divider: null },
+      ],
+      links: [],
+      linksHead: null,
+    },
+    {
+      kind: "faq",
+      heading: "Questions? Answers.",
+      rows: [
+        { q: "What is Apple Arcade?", a: "Apple Arcade is a game subscription service that offers unlimited access to hundreds of premium games — featuring new releases, award winners and beloved favourites from the App Store, all without ads or in-app purchases. You can play Apple Arcade games on iPhone, iPad, Mac, Apple TV 4K and Apple Vision Pro.", footnote: null, ctas: [] },
+        { q: "What games are included?", a: "Every Apple Arcade game is hand-picked to bring together an incredible variety of games for all play styles and generations. Types of games include action, puzzle, strategy, adventure, simulation, board, card, sport and more.", footnote: null, ctas: [{ label: "the Arcade tab", href: "#/entertainment" }, { label: "App Store", href: "https://apps.apple.com/sg/arcade" }, { label: "Games app", href: "https://games.apple.com/sg/arcade" }] },
+        { q: "How often are new games added?", a: "New games and content updates are added to Apple Arcade all the time. To preview upcoming releases, look for the Coming Soon section in the Arcade tab on the App Store and Games app.", footnote: null, ctas: [{ label: "the Arcade tab", href: "#/entertainment" }, { label: "App Store", href: "https://apps.apple.com/sg/arcade" }, { label: "Games app", href: "https://games.apple.com/sg/arcade" }] },
+        { q: "Where do I find Apple Arcade?", a: "You can find Apple Arcade on the Arcade tab of the App Store and Games app. You can also search the App Store and Games app for a specific Apple Arcade game.", footnote: null, ctas: [{ label: "the Arcade tab", href: "#/entertainment" }, { label: "App Store", href: "https://apps.apple.com/sg/arcade" }, { label: "Games app", href: "https://games.apple.com/sg/arcade" }] },
+        { q: "What does it cost?", a: "Apple Arcade is included with an iCloud+ subscription.", footnote: null, ctas: [] },
+        { q: "How do I subscribe to Apple Arcade?", a: "You can now access Apple Arcade with an iCloud+ subscription. Go to iCloud Settings on your iPhone, iPad, Mac or Apple TV 4K to upgrade to iCloud+.", footnote: null, ctas: [] },
+        { q: "What if I’m already subscribed to Apple Arcade, iCloud+ or Apple One?", a: "If you currently subscribe to Apple Arcade individually but not iCloud+, you’ll be notified via push notification and email that you’re now subscribed to iCloud+, and you’ll continue to have uninterrupted access to Apple Arcade through your new iCloud+ subscription. Your existing individual Apple Arcade subscription will be cancelled as it’s no longer needed. Your game progress and saves are preserved, and there’s no interruption to your access.", footnote: null, ctas: [] },
+        { q: "Can I play with a controller?", a: "You sure can. If you see a controller icon on a game’s App Store product page, the game has controller support. You can use a game controller to play many games in Apple Arcade. And some games on Apple TV 4K require one. Learn how to connect a wireless controller", footnote: null, ctas: [{ label: "Learn how to connect a wireless controller", href: "https://support.apple.com/en-sg/HT210414?cid=general-applearcade-marcom-08192025" }] },
+        { q: "Do I lose my games if I cancel my subscription to iCloud+?", a: "Yes, you will lose access to Apple Arcade games with a cancelled subscription. However, if you have iCloud enabled, your game progress will be available if you resubscribe.", footnote: null, ctas: [] },
+      ],
+    },
+    {
+      kind: "closing",
+      heading: "All the storage you need. Now with Apple TV and Apple Arcade included.",
+      footnote: "*",
+      cta: { label: "Learn more", href: info("iCloud+").href },
+    },
+  ],
+  footnotes: [
+    { marker: "*", text: "Subscription required. For iCloud feature and system requirements, see support.apple.com/en-sg/118308. Some features require a Wi-Fi connection. Access to some services is limited to 10 devices. Some features are not available in all countries or regions. The Apple TV subscription included with iCloud+ does not include third-party branded subscription services or content available for rental or purchase in the Apple TV app." },
+    { marker: "1", text: "Challenges in Game Center require all players to be using iPhone with iOS 26, iPad with iPadOS 26 or Mac with macOS Tahoe. Some Games app features require you and your friends to have Game Center accounts, privacy settings set to allow activity sharing and games that support Game Center. The Games app only includes those games downloaded from the App Store or Apple Arcade. Game controllers work with selected games and are sold separately. Availability may vary by country or region." },
+    { marker: "2", text: "Some content may not be available in all areas or on all devices." },
+    { marker: "3", text: "Game controllers work with selected games and are sold separately. Availability may vary by country or region." },
+  ],
+};
+
+/**
+ * The Apple Podcasts page (session-18 D22) — the measured /sg/apple-podcasts/ model.
+ * Provenance: .scratch/s18/ (podcasts.json, podcasts-model.json, arts.json). D1: the show
+ * key art and the device mocks are images on the reference — the cards render the measured
+ * palette tiles, the feature band renders text-only blocks (the Books experience precedent).
+ * The reference's "Personaliseddiscovery." h2 joins through an inline icon (no space) —
+ * normalized to "Personalised discovery." per the S14-3 lesson, documented in the spec.
+ */
+const APPLE_PODCASTS_PAGE: ServicePageData = {
+  id: "apple-podcasts",
+  title: "Apple Podcasts",
+  sections: [
+    {
+      kind: "hero",
+      theme: "dark",
+      pill: "purple",
+      h1: "Apple Podcasts",
+      statement: "Listen, watch or read. Now we’re talking.",
+      intro: ["Enjoy the shows you like, the way you like, with the app built just for podcasts. Discover immersive stories with video,", { footnote: "1" }, " unlock premium content and customise your experience with new playback controls and Enhance Dialogue.", { footnote: "2" }, " Everything syncs across your Apple devices so you never miss a moment, at home or on the go.", { footnote: "3" }],
+      ctas: [{ label: "Open the app", href: routeHref.entertainment }],
+    },
+    {
+      kind: "rail",
+      heading: "Hand-picked. For every passion.",
+      intro: ["Immerse yourself in stories that will challenge your mind and capture your heart. Explore new interests and stay on top of what’s trending. Our global catalogue features leading voices on the topics you care about — from the biggest names to independent creators."],
+      theme: "dark",
+      cards: [
+          { title: "Global News Podcast", subtitle: "BBC World Service", badge: null, cta: "Listen now", art: "rgb(179, 16, 17)", href: "https://podcasts.apple.com/sg/podcast/global-news-podcast/id135067274" },
+          { title: "The Diary Of A CEO with Steven Bartlett", subtitle: "DOAC", badge: null, cta: "Listen now", art: "rgb(0, 0, 0)", href: "https://podcasts.apple.com/sg/podcast/the-diary-of-a-ceo-with-steven-bartlett/id1291423644" },
+          { title: "Yah Lah But", subtitle: "Ministry of Funny", badge: null, cta: "Listen now", art: "rgb(54, 14, 22)", href: "https://podcasts.apple.com/sg/podcast/yah-lah-but/id1359672301" },
+          { title: "The Rest Is History", subtitle: "Goalhanger", badge: null, cta: "Listen now", art: "rgb(122, 26, 53)", href: "https://podcasts.apple.com/sg/podcast/the-rest-is-history/id1537788786" },
+          { title: "The Daily", subtitle: "The New York Times", badge: null, cta: "Listen now", art: "rgb(10, 95, 187)", href: "https://podcasts.apple.com/sg/podcast/the-daily/id1200361736" },
+          { title: "Economist Podcasts", subtitle: "The Economist", badge: null, cta: "Listen now", art: "rgb(246, 66, 59)", href: "https://podcasts.apple.com/sg/podcast/economist-podcasts/id151230264" },
+          { title: "Joel Osteen Podcast", subtitle: "iHeartPodcasts", badge: null, cta: "Listen now", art: "rgb(216, 214, 217)", href: "https://podcasts.apple.com/sg/podcast/joel-osteen-podcast/id137254859" },
+          { title: "声动早咖啡", subtitle: "声动活泼", badge: null, cta: "Listen now", art: "rgb(254, 219, 16)", href: "https://podcasts.apple.com/sg/podcast/%E5%A3%B0%E5%8A%A8%E6%97%A9%E5%92%96%E5%95%A1/id1573189055" },
+          { title: "Rotten Mango", subtitle: "Stephanie Soo", badge: null, cta: "Listen now", art: "rgb(49, 10, 19)", href: "https://podcasts.apple.com/sg/podcast/rotten-mango/id1517954480" },
+          { title: "Freakonomics Radio", subtitle: "Freakonomics Radio + Stitcher", badge: null, cta: "Listen now", art: "rgb(255, 255, 255)", href: "https://podcasts.apple.com/sg/podcast/freakonomics-radio/id354668519" },
+          { title: "FT News Briefing", subtitle: "Financial Times", badge: null, cta: "Listen now", art: "rgb(247, 106, 57)", href: "https://podcasts.apple.com/sg/podcast/ft-news-briefing/id1438449989" },
+          { title: "The Rest Is Politics", subtitle: "Goalhanger", badge: null, cta: "Listen now", art: "rgb(35, 30, 19)", href: "https://podcasts.apple.com/sg/podcast/the-rest-is-politics/id1611374685" },
+      ],
+      cta: null,
+    },
+    {
+      kind: "rail",
+      heading: null,
+      intro: null,
+      theme: "dark",
+      cards: [
+          { title: "The Mel Robbins Podcast", subtitle: "Mel Robbins", badge: null, cta: "Listen now", art: "rgb(255, 255, 255)", href: "https://podcasts.apple.com/sg/podcast/the-mel-robbins-podcast/id1646101002" },
+          { title: "The Joe Rogan ExperienceExplicit", subtitle: "Explicit", badge: null, cta: "Listen now", art: "rgb(255, 255, 255)", href: "https://podcasts.apple.com/sg/podcast/the-joe-rogan-experience/id360084272" },
+          { title: "TED Talks Daily", subtitle: "TED", badge: null, cta: "Listen now", art: "rgb(255, 255, 255)", href: "https://podcasts.apple.com/sg/podcast/ted-talks-daily/id160904630" },
+          { title: "好味小姐開束縛我還你原形", subtitle: "好味小姐", badge: null, cta: "Listen now", art: "rgb(181, 181, 176)", href: "https://podcasts.apple.com/sg/podcast/%E5%A5%BD%E5%91%B3%E5%B0%8F%E5%A7%90%E9%96%8B%E6%9D%9F%E7%B8%9B%E6%88%91%E9%82%84%E4%BD%A0%E5%8E%9F%E5%BD%A2/id1522773953" },
+          { title: "Odd Lots", subtitle: "Bloomberg", badge: null, cta: "Listen now", art: "rgb(1, 1, 4)", href: "https://podcasts.apple.com/sg/podcast/odd-lots/id1056200096" },
+          { title: "Bloomberg Daybreak: Asia Edition", subtitle: "Bloomberg", badge: null, cta: "Listen now", art: "rgb(129, 227, 207)", href: "https://podcasts.apple.com/sg/podcast/bloomberg-daybreak-asia-edition/id1663863437" },
+          { title: "Timothy Keller Sermons Podcast by Gospel in Life", subtitle: "Tim Keller", badge: null, cta: "Listen now", art: "rgb(236, 242, 246)", href: "https://podcasts.apple.com/sg/podcast/timothy-keller-sermons-podcast-by-gospel-in-life/id352660924" },
+          { title: "The Daily Ketchup", subtitle: "The Daily Ketchup", badge: null, cta: "Listen now", art: "rgb(238, 185, 81)", href: "https://podcasts.apple.com/sg/podcast/the-daily-ketchup/id1568791647" },
+          { title: "凹凸电波Explicit", subtitle: "Explicit", badge: null, cta: "Listen now", art: "rgb(255, 7, 54)", href: "https://podcasts.apple.com/sg/podcast/%E5%87%B9%E5%87%B8%E7%94%B5%E6%B3%A2/id1455784513" },
+          { title: "知行小酒馆", subtitle: "有知有行", badge: null, cta: "Listen now", art: "rgb(158, 73, 70)", href: "https://podcasts.apple.com/sg/podcast/%E7%9F%A5%E8%A1%8C%E5%B0%8F%E9%85%92%E9%A6%86/id1559695855" },
+          { title: "Motley Fool Hidden Gems Investing", subtitle: "The Motley Fool", badge: null, cta: "Listen now", art: "rgb(0, 0, 0)", href: "https://podcasts.apple.com/sg/podcast/motley-fool-hidden-gems-investing/id306106212" },
+          { title: "All-In with Chamath, Jason, Sacks & Friedberg", subtitle: "All-In Podcast, LLC", badge: null, cta: "Listen now", art: "rgb(3, 3, 3)", href: "https://podcasts.apple.com/sg/podcast/all-in-with-chamath-jason-sacks-friedberg/id1502871393" },
+      ],
+      cta: null,
+    },
+    {
+      kind: "band",
+      items: [
+        { h2: "Hello, video.", parts: ["Watch podcasts in full screen, go Picture in Picture while multitasking and seamlessly switch to audio whenever you want. Video quality adapts to your connection when you’re on the move — so you enjoy smooth playback wherever you go.", { footnote: "1" }] },
+        { h2: "Transcripts put it all in writing.", parts: ["Read along as you listen to podcasts, or view the full text on its own. Search to find your favourite moments, explore by chapter or tap a paragraph to jump to that point in an episode.", { footnote: "4" }, " And dive deeper into the conversation with timely, related content that appears right in the transcript."] },
+        { h2: "Precise audio control. You heard that right.", parts: ["Use Enhance Dialogue to hear the voices in your shows more clearly.", { footnote: "2" }, " Adjust the playback speed to listen at your own pace. Slow it down to focus or speed it up to save time. And you can customise and save your preferred settings for different podcasts."] },
+        { h2: "Catch up on your commute.", parts: ["CarPlay lets you listen seamlessly from your iPhone in your car, bringing the same in‑depth experience to your vehicle’s built‑in controls.", { footnote: "5" }, " You can even ask Siri to play the latest episode or control playback. And Apple Podcasts comes pre-installed in selected car models."] },
+        { h2: "Subscribe for even more of what you love.", parts: ["Unlock ad-free listening, bonus content, unreleased episodes and more subscriber‑only benefits from your favourite shows and creators.", { footnote: "6" }, " You can also connect your subscriptions from Apple Music and top apps on the App Store to access all your premium audio content in one place."] },
+        { h2: "Personalised discovery.", parts: ["Customised recommendations make it easy to find new shows based on what you already love."] },
+        { h2: "Share your voice. Find your audience.", parts: ["Apple Podcasts gives creators powerful tools to enhance production, track analytics and connect with audiences through paid subscriptions. With resources for publishing and discovery, creators have everything they need to launch and grow their shows."] },
+      ],
+    },
+    {
+      kind: "devices",
+      heading: "Stories that go everywhere.",
+      intro: "Find the Apple Podcasts app on all your favourite Apple devices or listen on the web at podcasts.apple.com. You can even download shows to your Apple Podcasts library and listen offline.",
+      devices: [
+        { name: "iPhone", note: null, divider: null },
+        { name: "CarPlay", note: null, divider: null },
+        { name: "HomePod", note: null, divider: null },
+        { name: "Mac", note: null, divider: null },
+        { name: "iPad", note: null, divider: null },
+        { name: "Apple Watch", note: null, divider: null },
+        { name: "Apple TV 4K", note: null, divider: null },
+        { name: "Apple Vision Pro", note: null, divider: null },
+      ],
+      links: [{ label: "podcasts.apple.com", href: "https://podcasts.apple.com" }],
+      linksHead: "More places to listen.",
+    },
+    {
+      kind: "faq",
+      heading: "Questions? Answers.",
+      rows: [
+        { q: "What is Apple Podcasts?", a: "Apple Podcasts is the best app for finding, following, and listening to millions of the world’s most popular podcasts. And you can also easily discover new shows through expert curation.", footnote: null, ctas: [] },
+        { q: "Where can I listen?", a: "Apple Podcasts is already installed on all your favourite Apple devices, including iPhone, Mac, iPad, Apple Watch, Apple TV 4K and Apple Vision Pro. You can also listen with CarPlay, HomePod, a variety of smart speakers and selected car systems.", footnote: null, ctas: [] },
+        { q: "How do I listen in my car?", a: "CarPlay lets you connect your iPhone to your car’s built-in display and is available in over 800 different models. CarPlay makes it easy to access Apple Podcasts on your vehicle’s touchscreen or with Siri. Apple Podcasts also comes pre-installed in selected cars.", footnote: null, ctas: [] },
+        { q: "What does it cost?", a: "Apple Podcasts offers millions of programmes completely free. And some publishers offer premium programmes, episodes and channels that can be purchased through a monthly or annual subscription.", footnote: null, ctas: [] },
+        { q: "What is Apple Podcasts Subscriptions?", a: "Apple Podcasts Subscriptions is a global marketplace for you to discover premium subscriptions offered by your favourite creators. As part of your premium subscription, you get access to a variety of benefits curated by creators, such as access to additional content, ad-free listening and early or exclusive access to new series.", footnote: null, ctas: [] },
+        { q: "How do I connect my App Store subscriptions to Apple Podcasts?", a: "Apple Podcasts automatically recognises eligible subscriptions from the App Store and adds the corresponding episodes to your Apple Podcasts library. You can also connect your subscriptions manually by signing in to your account from an app’s channel page in Apple Podcasts.", footnote: null, ctas: [] },
+        { q: "How do I manage my podcast subscriptions?", a: "All your subscriptions are managed in your account settings. In Apple Podcasts on iPhone and iPad, tap your profile and select Subscriptions. In System Settings on Mac, click Apple Account, then click Media & Purchases and select Subscriptions > Manage. For each subscription, you can switch from monthly to annual if it is offered. If you do not want to renew your subscription, you must cancel it at least a day before the renewal date. If you cancel, you can still access your subscription until the date displayed on the screen.", footnote: null, ctas: [] },
+        { q: "How does my podcast subscription support creators?", a: "When you subscribe to a podcast, 70 per cent of your subscription fee (minus applicable taxes) goes directly to the creator. Creators’ net revenue increases to 85 per cent (minus applicable taxes) after a subscriber accumulates one year of paid service. Creators set the price for monthly or annual subscriptions, which include ad-free listening, early access, additional episodes and more. 100 per cent of other podcast revenue — including any ad revenue — goes to the creator.", footnote: null, ctas: [] },
+        { q: "Can I share my subscriptions with my family?", a: "Of course. You can share your Apple Podcasts Subscriptions with up to five people through Family Sharing.", footnote: "7", ctas: [] },
+        { q: "Can I download and listen offline?", a: "Yes. You can download any podcast episode and listen to it offline. New episodes from programmes you follow will be automatically downloaded. And you can find all your downloaded episodes in your library in the Downloaded section.", footnote: null, ctas: [] },
+        { q: "Can I start a podcast?", a: "For sure. If you want to create your own programme and publish it on Apple Podcasts, check out the resources available at podcasters.apple.com.", footnote: null, ctas: [{ label: "podcasters.apple.com", href: "https://podcasters.apple.com" }] },
+      ],
+    },
+  ],
+  footnotes: [
+    { marker: "1", text: "Support for video podcasts varies by title. Availability may vary by country or region and device. Requires a compatible Apple device running iOS 26.4, iPadOS 26.4 or visionOS 26.4 or later, or the latest version of Apple Podcasts for the web." },
+    { marker: "2", text: "Enhance Dialogue requires a compatible Apple device with iOS 26 or iPadOS 26 or later." },
+    { marker: "3", text: "Apple Account and Internet access required; data fees may apply." },
+    { marker: "4", text: "Transcripts are only supported in selected languages. For more information, see podcasters.apple.com/support/5316-transcripts-on-apple-podcasts." },
+    { marker: "5", text: "CarPlay support is either standard or available as an option on many new 2016 cars and later, with some manufacturers offering software updates for earlier models. Some models may support CarPlay only in certain configurations, and not all models are available in all areas. CarPlay support is subject to change. See your dealer for details." },
+    { marker: "6", text: "Subscriptions are in-app purchases. Prices may vary and are set by podcast creators." },
+    { marker: "7", text: "Requires Family Sharing. See apple.com/sg/family-sharing for more information." },
+  ],
+};
+
+/** The measured pages, keyed on the ids the router factory mints. */
 export const SERVICE_PAGES: ServicePages = {
   "apple-tv": APPLE_TV_PAGE,
   "apple-books": APPLE_BOOKS_PAGE,
+  "apple-arcade": APPLE_ARCADE_PAGE,
+  "apple-podcasts": APPLE_PODCASTS_PAGE,
 };
 
 /** Every info-routed label this seam renders — feeds the INFO_TITLES
