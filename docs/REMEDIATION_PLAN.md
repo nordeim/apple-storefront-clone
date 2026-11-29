@@ -1219,3 +1219,158 @@ candidate (the clone's `#/entertainment` page already covers the family honestly
 - The FAQ accordion mounts/unmounts panels via React state (the pinned mobile-nav contract) — never a JS-toggled display utility (the Tailwind v4 trap). The topic grids follow the LineupGallery tabs convention (`aria-expanded` on chips is NOT used; tablist semantics where the reference uses them).
 - Blast radius: `src/lib/router.ts`, `src/lib/route-title.ts`, `src/lib/goto-pages.ts` (new), `src/lib/site-content.ts`, `src/lib/sitemap.ts`, `src/pages/GotoPage.tsx` (new), `src/components/GotoSections.tsx` (new), `src/components/MarketingSections.tsx` (L-1/L-2), `src/lib/accessories-category-pages.ts` (M-1), `src/index.css` (goto-* component classes), `src/App.tsx` (one case), the specs (router, route-title, goto-pages, accessories-category-pages, site-content, sitemap, marketing-pages untouched) + the two new e2e specs. Zero config changes; zero dependency changes.
 - Count lockstep will move: unit +~20 (the goto seam spec + the router/title additions + the guard), e2e +~14 (the goto pins + the a11y additions), sitemap +5 goto routes −5 info routes + the goto seam's info labels (measured at gate time), build grows with the seam payload (measured at gate time). The S15-15 sweep covers all six docs in the same commits.
+
+# Remediation Plan — session 16 (the services Entertainment family, S16-*)
+
+**Mode C audit → remediation (cycle 16).** Baseline: pulled tree @ `c6a9ca4` (the session-15 tree
++ the session-15 logs) — every documented gate re-ran green byte-matching (lint 0 + 3 accepted ·
+typechecks ×2 · 17/205 unit · 548.88 kB / 143.92 kB gzip build · 78/78 e2e · 47/47 smoke, zero
+console errors · 616-route sitemap idempotent · PG 17 already running and accepting connections).
+Audit (read-only subagent, web-application methodology, `skills/` excluded): **0 CRITICAL / 1 HIGH
+(2 instances) / 3 MEDIUM / 5 LOW / 5 INFO** — the goto family itself verified clean end-to-end
+(FAQ complete, round-trips, aria, 15% arithmetic, CSS, every current-claim figure reproduced), but
+the footer/flyout re-routing introduced two user-facing 404s and left the D11 migration
+half-done. Mobile navigation re-confirmed working at 390×844 (bar byte-equal: logo x=0 w=48,
+Search x=246, Bag x=294, Menu x=342, 48px bar; menu top=48 h=796 rgba(22,22,23,.98); 11 rows;
+accordion expansion + sub-link navigate → `#/mac` + title update + unmount; zero console errors —
+the mount/unmount pattern holds, no Tailwind v4 display-toggling defect).
+
+## Audit findings (session 16)
+
+| # | Severity | Finding |
+|---|---|---|
+| H-1 | HIGH | Two dead links (404s) introduced by the session-15 INFO_TITLES change: the site-wide footer's "a retailer" link (`Footer.tsx:76` → `#/info/shopping-help`) and the Support page's "Shopping Help" topic card (`StaticPages.tsx:39` → same slug). The slug left `INFO_TITLES` when the footer label re-routed to `routeHref.goto("shopping-help")`, but these two component-local hrefs still build the info form. `parseHash` still parses it (shape-valid) so `InfoPage` degrades to the 404 page. Proven by the old-vs-new sitemap slug diff; the literal exists in the built bundle. No test follows either link — both regressed through a fully-green gate |
+| M-1 | MEDIUM | The D11 re-routing was applied to the footer/flyouts only: the six marketing pages' closing directories (`marketing-pages.ts`, 11 raw `#/info/apple-trade-in\|financing\|personal-setup` hrefs), the store index quick link "Apple Trade In" (`store-rails.ts:263`), the accessories page's value props (`accessories-page.ts` `info("Financing")`/`info("Personal Setup")`), the seven per-category accessories value props (`accessories-category-pages.ts` ×8) and the Support topics (`StaticPages.tsx`) still route the exact labels the clone now ships real pages for to placeholder info pages — and their seeds keep the `apple-trade-in`/`financing`/`personal-setup` slugs alive in the sitemap as shadow duplicates |
+| M-2 | MEDIUM | `sitemap.test.ts` gained no goto-route enumeration case (sessions 12/13 added one per new family) — deleting `GOTO_PAGE_IDS` from `siteRoutes()` would pass the whole unit suite |
+| M-3 | MEDIUM | Four current-claim passages (worklog Task 127, PAD revision block, SKILL sitemap note) state "five labels left the info set"; the sitemap slug diff proves only two did (shopping-help, certified-refurbished) — the other three stayed via the un-migrated M-1 seams |
+| L-1 | LOW | `AGENTS.md`/`CLAUDE.md` still describe the axe tier as "sixteen routes" while shipping 21 routes + 2 mobile states (both files also state 23 elsewhere — internally contradictory; trap T7's sweep list names only README/PAD/SKILL) |
+| L-2 | LOW | `MarketingCards` keeps the unconditional `aria-labelledby` the S15-9 fix removed from `StatementSection` — harmless today (no cards section carries `heading: null`) but a latent dangling idref |
+| L-3 | LOW | The goto tablists (Personal Setup topic tabs, FAQ filter chips) implement `role="tab"` + `aria-selected` only — no tab ids, no `aria-controls`, no tabpanel wiring, no arrow-key navigation (the marketing LineupGallery family implements the full pattern); the FAQ chips are a filter, not tabs |
+| L-4 | LOW | The FAQ accordion state and React keys are keyed on question text; the panel id derives from question length + per-group `indexOf` — a duplicate question across groups would collide (latent; today's 13 questions are unique) |
+| L-5 | LOW | Goto CSS: a dead `background: #fff` selector list at `index.css:637` (the base rule at :636 already sets it) and `.goto-pill-cta` duplicating `.marketing-buy-pill` declaration-for-declaration |
+| I-1..I-5 | INFO | flyout/footer "Order Status" still info-routed while the clone ships the working `#/support` lookup (D11's superset choice) · the refurbish derivation multiplies in float then rounds via Intl (exact for the three integer base prices; integer-cent math is exact for any future entry) · the featured-price unit assertion mirrors the implementation's expression · majors deliberately behind (tailwind 4.1.17→4.3.5, TS 5.9.3→7, jsdom 29→31 — 0 vulnerabilities) · the S14-9 separator guard is one-sided for case (`[a-z]&` misses "TV& Bar"; no such string exists in the tree) |
+
+## The cycle's parity feature (D20) — the /sg/services/ Entertainment family
+
+The named next-cycle candidate from sessions 14/15, measured in full this cycle from the live
+reference (`/sg/services/` — the nav's Entertainment destination; `/sg/entertainment/` redirects
+there; captures under `.scratch/s16/`, agent-browser + structured DOM probes):
+
+| Region | Measured structure |
+|---|---|
+| Route/title | `#/entertainment` (unchanged route) — document title "Entertainment - Services - Apple (SG)" → the clone's measured-title convention "Entertainment - Services - Apple (Singapore)" |
+| Chapternav | 7 chips: iCloud+, Apple TV, Apple Music, Apple Arcade, Apple Fitness+, Apple Podcasts, Apple Books (all info-routed per D11 — six labels already seed INFO_TITLES via the flyout/footer; "iCloud+" is the one new slug) |
+| Hero (black, 492px) | h1 "Meet the A-list of entertainment." (96px, centered) + copy (24px, centered, max-w 861): "Award‑winning movies. Binge‑worthy programmes. Your favourite music mastered in Spatial Audio. And the most epic collection of mobile games. The best entertainment and experiences live here — only on Apple." (U+2011 measured verbatim) |
+| Apple One banner (rgb(22,22,23), 148px) | 6 service brand marks + "Get Apple TV and Apple Arcade with an iCloud+ subscription.*" + "Learn more" → /sg/icloud/ (info route iCloud+) |
+| Apple TV section (dark, 855px) | brand mark + h2 "Apple&nbsp;TV" (17px) + h3 "Stream award-winning Apple Originals on every screen." (40px) + CTAs "Get started" (external) + "Learn more" (info Apple TV) + marquee rail: 20 cards (title + genre) |
+| Apple Music section (dark, 855px) | h2 "Apple Music" + h3 "All music. Highest audio quality.¹ Zero ads." + "Try it free²" (external) + "Learn more" (info) + 7 playlist cards (playlist + curator/genre) |
+| Apple Arcade section (dark, 855px) | h2 "Apple Arcade" + h3 "The best collection of mobile games, now in the Apple Games app." + "Get the app" (external) + "Learn more" (info) + 30 game cards (title + genre) |
+| Apple Fitness+ section (dark, 855px) | h2 "Apple Fitness+" + h3 "From Strength to Meditation, there's something for everyone." + "Try it free³" (external) + "Learn more" (info) + 27 workout cards (workout + music \| duration; two distinct "Meditation with Christian — 10 minutes" workouts share a name — 26 unique title+sub pairs, 27 cards) |
+| Apple Podcasts section (dark, 487px) | h2 "Apple Podcasts" + h3 "Millions of programmes, from the biggest names to the best independents." + "Open the app" (external) + "Learn more" (info) + 26 show cards (show + network; four Chinese-language shows measured verbatim) |
+| Apple One section (light #f5f5f7, 538px) | brand mark + the 6-service marks row + h2 "All the storage you need. Now with Apple TV and Apple Arcade included.*" (40px, left — the reference's own <br>-split "and  Apple" normalized per the S14-3 rule) + "Learn more" → /sg/icloud/ |
+| Footnotes | 4 measured footnotes (* subscription/iCloud+ terms, ¹ lossless, ² new subscribers S$11.98, ³ Fitness+ requirements S$9.98) rendered as the legal footnotes list |
+| Marquee anatomy | each rail = the card list duplicated once (the reference's seamless loop: ul 2× cards) auto-scrolling horizontally; per-section play/pause button (34×34, aria "pause X video and gallery"); TV/Arcade/Fitness cards 419×284, Music/Podcasts 234×282 (desktop); card = art block (measured per-card base colour — the reference's own artwork-derived inline palette) + hover/focus CTA ("Stream now"/"Listen now"/"Play now"/"Watch now") + title + subtitle below. Mobile (390px): hero 405px/h1 44px, sections 690px, cards 241×172 |
+
+Clone adaptations (the established honesty rules): D1 — Apple's artwork is not copied; each
+card's art block carries the reference's own measured inline base colour plus the card title
+typography. The marquee is a CSS keyframe track (duplicated list, `animation-play-state` paused
+by the button AND on hover/focus-within — a superset affordance: the reference's cards carry
+`tabindex="-1"`, unreachable by keyboard) honoring `prefers-reduced-motion` (paused by default,
+the home gallery's established pattern). The service brand marks and the Apple One mark render
+as original typographic marks. The page keeps its route and the axe-tier a11y scan.
+
+## S16-* task list (TDD order)
+
+- S16-1 (H-1, RED first): the e2e regression pin — every rendered `#/info/` href on the
+  footer-bearing routes (home, support, a marketing page) navigates to a real info page, never
+  the 404 page. Then the fix: `Footer.tsx` "a retailer" → `routeHref.goto("shopping-help")`;
+  `SUPPORT_TOPICS` re-routed (Shopping Help → goto, Apple Trade In → goto, Financing → goto;
+  Genius Bar / Contact Apple / Order Status per S16-2's decision).
+- S16-2 (M-1): the D11 completion sweep — marketing closing directories (11 raw hrefs),
+  store-rails "Apple Trade In" quick link, accessories-page value props (Financing + Personal
+  Setup), accessories-category-pages value props (×8) all → `routeHref.goto(...)`; the flyout and
+  footer "Order Status" → `routeHref.support()` (the working lookup — I-1's superset call, the
+  reference's own destination /sg/shop/go/order/status is a live-order page the clone answers
+  with its lookup). The three slugs leave INFO_TITLES through the derivation (no manual surgery);
+  the affected seam specs' routing assertions updated in the same step.
+- S16-3 (M-2): `sitemap.test.ts` gains the goto enumeration case (five paths, priority 0.6,
+  changefreq monthly), mirroring the marketing case.
+- S16-4 (M-3 + L-1): the docs sweep — the four "five labels left" passages corrected to the
+  truth (two left in session-15; the sweep completed it in session-16), AGENTS/CLAUDE's axe-tier
+  figure fixed, AGENTS/CLAUDE added to trap T7's sweep list.
+- S16-5 (L-2): `MarketingCards` aria-labelledby conditional like StatementSection + the
+  marketing spec asserts no cards section carries `heading: null`.
+- S16-6 (L-3): the Personal Setup topic tabs upgraded to the LineupGallery tabs wiring (ids,
+  `aria-controls` while mounted, `aria-labelledby` panel, roving tabindex, Arrow keys); the FAQ
+  filter chips re-role from `tab` to `aria-pressed` toggle buttons (a filter, not tabs — what
+  the reference's own chips are).
+- S16-7 (L-4): the FAQ accordion keyed on `${category}/${question}`; panel ids derived from the
+  same composite (no length/indexOf derivations).
+- S16-8 (L-5): the dead `#fff` selector dropped; `.goto-pill-cta` reuses `.marketing-buy-pill`.
+- S16-9 (I-2 + I-3): the refurbish derivation in integer cents (`Math.round(basePrice * 85) / 100`)
+  + the unit expectation pinned to literal strings (not the implementation's expression).
+- S16-10 (I-5): the separator guard extended to case-insensitive-left (`[A-Za-z]&` in both
+  seams' guard tiers), RED-proven by injection.
+- S16-11 (D20, RED first): `src/lib/entertainment-page.ts` — the measured content model (hero,
+  banner, the five service sections with CTAs + cards + measured base colours, the Apple One
+  section, the 4 footnotes, `ENTERTAINMENT_INFO_LABELS` for the INFO_TITLES derivation) + its
+  spec (the measured models, the card counts 20/7/30/27/26, the href round-trips incl. every
+  info/external href, the INFO_LABELS set-equality in slug space, the text-fidelity guard tier,
+  the track-duplication invariant, the duplicate-named fitness pair).
+- S16-12 (D20): the renderer — `src/components/EntertainmentSections.tsx` (chapternav, hero,
+  banner, the marquee section family with the play/pause state machine, the Apple One section,
+  footnotes; `entertainment-*` CSS in `@layer components`) + `src/pages/EntertainmentPage.tsx`
+  (moved out of StaticPages.tsx; App.tsx's import updated); the route-title seam's entertainment
+  case → "Entertainment - Services".
+- S16-13 (D20): the e2e `entertainment.spec.ts` (the measured model pin, the chapternav, the five
+  rails' card counts + first-card anatomy, the play/pause aria + animation-play-state state
+  machine, the footnote superscripts, the 390px no-overflow is already covered by the standing
+  loop) + the axe tier keeps the route; the smoke battery's entertainment assertions extended
+  (the measured h1 + the five section h2s + a card count + the marquee pause).
+- S16-14. Full gate (lint → typecheck ×2 → unit → build → e2e → smoke); sitemap regeneration +
+  idempotency; live dev-server + built-artifact verification (the route renders the measured
+  model with zero console errors; the marquee animates and pauses; mobile 390×844 re-verified).
+- S16-15. Screenshots: the services family shots (desktop hero, one marquee close-up, the Apple
+  One section, mobile hero) appended to the capture script → `docs/screenshots/`; content
+  verified (not just PNG validity).
+- S16-16. Docs lockstep sweep: README/AGENTS/CLAUDE/PAD/SKILL/DEPLOYMENT counts (unit/e2e/smoke/
+  sitemap/build/CSS + the new "What is in it" paragraph + the architecture tree);
+  `docs/reference-investigation.md` (the D20 measurement row + the gate ledger); worklog Task
+  128; `.env.example` re-verified.
+- S16-17. Atomic Conventional Commits on `main` → SSH-wrapper push.
+
+## Plan validation notes (session 16, against the codebase)
+
+- The entertainment route and its sitemap entry already exist (`router.ts` single-segment shape,
+  `sitemap.ts` literal) — no grammar change; the only route-surface change is the measured
+  document title in `route-title.ts`.
+- The chapternav labels: six of seven already seed INFO_TITLES (the flyout's "Explore
+  Entertainment" section + the footer's Entertainment group carry Apple TV/Music/Arcade/
+  Fitness+/Podcasts/Books as info links — verified by reading `site-content.ts:233` and `:425`);
+  "iCloud+" slugifies to the new slug `icloud` (the footer's "iCloud.com" slugs differently).
+  The set-equality guard in the new seam spec pins the derivation.
+- The S16-2 sweep's slug exits: `apple-trade-in`, `financing`, `personal-setup` (marketing/accessories/store-rails/StaticPages seeds all leave; no other surface seeds them — the goto seam's own labels route via `routeHref.goto` factories, never info) and `order-status` (flyout + footer both re-routed; verified the label appears at exactly those two seams). `shopping-help`/`certified-refurbished` already left in session-15. Net sitemap delta: −4 info slugs +1 (icloud) +0 goto routes (already there) — measured at gate time.
+- The H-1 guard is behavioral (navigate every rendered info href, assert no 404 headline) so it
+  covers the whole class, not the two known instances — component-local hrefs outside the INFO_TITLES
+  derivation can never silently 404 again.
+- The marquee: CSS keyframes over a duplicated track (the reference's own DOM duplicates the
+  list — measured 2× on every rail); `animation-play-state` toggled by a React state button AND
+  paused on hover/focus-within; `prefers-reduced-motion` starts paused (the home gallery's
+  pattern via `usePrefersReducedMotion`). No JS-toggled Tailwind display utilities anywhere in
+  the family (the pinned v4 contract).
+- Blast radius: `src/lib/entertainment-page.ts` (new) + spec, `src/lib/marketing-pages.ts` (data
+  hrefs), `src/lib/store-rails.ts` (one href), `src/lib/accessories-page.ts` (two hrefs),
+  `src/lib/accessories-category-pages.ts` (eight hrefs), `src/lib/goto-pages.ts` (S16-9 math),
+  `src/lib/site-content.ts` (Order Status ×2), `src/lib/route-title.ts` (entertainment case),
+  `src/components/Footer.tsx`, `src/pages/StaticPages.tsx` (loses EntertainmentPage, gains the
+  topic re-routes), `src/pages/EntertainmentPage.tsx` (new), `src/components/EntertainmentSections.tsx`
+  (new), `src/components/GotoSections.tsx` (S16-6/S16-7), `src/components/MarketingSections.tsx`
+  (S16-5), `src/App.tsx` (import), `src/index.css` (entertainment-* + the goto CSS cleanup), the
+  specs (entertainment new; sitemap, route-title, site-content, marketing-pages, accessories-page,
+  accessories-category-pages, store-rails, goto-pages updated), `tests/e2e/entertainment.spec.ts`
+  (new), `tests/e2e/home.spec.ts` (the H-1 pin), `tests/e2e/smoke.mjs` (entertainment
+  assertions). Zero config changes; zero dependency changes.
+- Count lockstep will move: unit +~20 (the entertainment seam spec + the sitemap case + the guard
+  extension + the re-route assertions), e2e +~7 (the entertainment pins + the H-1 pin), smoke +~4,
+  sitemap 616 → −4 info +1 info −0 goto = 613 (measured at gate time), build grows with the seam
+  payload (measured at gate time). The S16-16 sweep covers all six docs in the same commits.

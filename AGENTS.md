@@ -13,11 +13,11 @@ in-memory bag, Singapore checkout). The evidence dossier (measured tokens, devia
 | Lint | `npm run lint` (ESLint 10 flat config — must exit 0) |
 | Typecheck (app) | `npm run typecheck` |
 | Typecheck (tests + configs) | `npm run typecheck:tests` |
-| Unit tests | `npm run test` (Vitest/jsdom — **17 files / 205 tests**; update this count in README + PAD when it changes) |
-| Production build | `npm run build` (single file → `dist/index.html`, ~548.88 kB) |
-| E2E | `npm run test:e2e` (Playwright — **78 tests**: 55 pins + 23 axe-core a11y scans; builds and serves `dist/` itself) |
-| File:// smoke battery | `npm run test:smoke` (47 assertions over `dist/index.html`) |
-| Regenerate sitemap | `npm run sitemap` (writes `public/sitemap.xml` + `public/robots.txt` from the tested `src/lib/sitemap.ts` seam — **616 routes**) |
+| Unit tests | `npm run test` (Vitest/jsdom — **18 files / 217 tests**; update this count in README + PAD when it changes) |
+| Production build | `npm run build` (single file → `dist/index.html`, ~578.72 kB) |
+| E2E | `npm run test:e2e` (Playwright — **85 tests**: 62 pins + 23 axe-core a11y scans; builds and serves `dist/` itself) |
+| File:// smoke battery | `npm run test:smoke` (52 assertions over `dist/index.html`) |
+| Regenerate sitemap | `npm run sitemap` (writes `public/sitemap.xml` + `public/robots.txt` from the tested `src/lib/sitemap.ts` seam — **612 routes**) |
 | Clean gate order | lint → typecheck → typecheck:tests → test → build → test:e2e → test:smoke |
 
 Use `npm`; the lockfile is `package-lock.json`. Commit to `main` only (no feature branches);
@@ -53,8 +53,8 @@ remediation.
 6. **Hash routing owns navigation semantics** (`src/lib/router.ts` parses `#/store/mac`-style routes;
    `routeTitle`/scroll/focus reset live in `App.tsx`'s effect). Never add a path-based router or a
    `history.pushState` without updating `parseHash` tests and the smoke battery first.
-7. **Count lockstep:** when test/route/screenshot counts change, sweep README.md, PAD §8.1 and the
-   SKILL project_state in the same commit (`rg "<old number>"`).
+7. **Count lockstep:** when test/route/screenshot counts change, sweep README.md, AGENTS.md, CLAUDE.md, PAD §8.1 and the
+   SKILL project_state + DEPLOYMENT.md in the same commit (`rg "<old number>"`).
 8. **Generated hrefs must round-trip `parseHash`.** A href that matches the shape regex can still
    404 (the session-9 rails shipped nine 61–70-char slugs against the router's 60-char cap; every
    gate was green). Every content seam's spec round-trips its hrefs through the router, and the
@@ -74,7 +74,7 @@ shell wins — the `.env.example` `cp` flow works as documented). See `.env.exam
 - E2E pins four contracts: reference tokens (computed styles), the mobile navigation state machine
   (390×844 touch viewport — bar layout, accordion menu, sub-link navigation), the store flow
   (search → configurator → bag → checkout → confirmation → order lookup, incl. hostile routes rendered
-  as text), and the axe-core WCAG 2 A+AA a11y scans (`a11y.spec.ts` — sixteen routes + mobile resting/menu-open
+  as text), and the axe-core WCAG 2 A+AA a11y scans (`a11y.spec.ts` — twenty-one routes + mobile resting/menu-open states
   states; two measured-reference exclusions documented in the spec header).
-- `tests/e2e/smoke.mjs` is the exhaustive file:// battery (47 assertions) kept as the parity net;
+- `tests/e2e/smoke.mjs` is the exhaustive file:// battery (52 assertions) kept as the parity net;
   it needs `npm run build` first and uses the same Playwright Chromium as the spec suite.

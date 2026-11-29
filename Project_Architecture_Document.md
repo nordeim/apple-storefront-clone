@@ -1,12 +1,72 @@
-# apple-storefront-clone — Master Project Architecture Document (PAD) v2.4
+# apple-storefront-clone — Master Project Architecture Document (PAD) v2.5
 
 **Classification:** Internal Engineering Reference
 **Status:** DEFINITIVE, PRODUCTION-LOCKED BLUEPRINT
 **Companion Document:** `README.md` (quick start), `AGENTS.md` (agent traps), `CLAUDE.md` (conventions), `docs/reference-investigation.md` (parity dossier)
-**Last Updated:** 2026-11-29
+**Last Updated:** 2026-11-29 (session 16)
 **Audience:** Senior Engineers, Tech Leads, DevOps, and Onboarding Engineers
 **Rule:** Every architectural decision in this document traces to a specific rationale.
 Nothing is here "because it's popular."
+
+#### Revision Block — v2.5 (the session-16 services Entertainment-family cycle)
+
+- `[SR]` The session-16 cycle (2026-11-29, `docs/REMEDIATION_PLAN.md` session-16 section)
+  re-verified the pulled tree (`c6a9ca4`) — baseline gates exactly as documented (17/205
+  unit · 78/78 e2e · 47/47 smoke · 616 routes · 548.88 kB byte-equal · PG 17 already
+  running and accepting connections) — plus a read-only audit (**0 CRITICAL / 1 HIGH (2
+  instances) / 3 MEDIUM / 5 LOW / 5 INFO**; H-1: the session-15 footer re-routing left two
+  component-local `#/info/shopping-help` hrefs pointing at a slug that had left
+  INFO_TITLES — the site-wide footer "a retailer" link and the Support page's Shopping
+  Help topic card both 404ed through a fully-green gate because no test followed rendered
+  info hrefs; M-1: the D11 re-routing had been applied to the footer/flyouts only — the
+  six marketing closing directories, the store quick link, the accessories value props
+  and the Support topics still routed Trade In/Financing/Personal Setup to placeholder
+  pages; M-2: no goto-route sitemap enumeration pin; M-3: four doc passages claimed
+  "five labels left the info set" when only two had) and a live-parity pass that
+  re-verified the mobile navigation at 390×844 (bar byte-equal, 11 rows, navigate +
+  close, zero console errors — no Tailwind v4 display-toggling defect) and measured the
+  `/sg/services/` Entertainment family in full (the global nav's Entertainment
+  destination; `/sg/entertainment/` redirects there — 110 measured rail cards).
+- `[FIX]` **The audit fixes landed TDD-first**: S16-1 — the H-1 regression pin (every
+  rendered `#/info/` href on the footer-bearing surfaces navigates to a real info
+  page, never the 404 — the class guard) + the two href fixes; S16-2 — the D11
+  completion sweep (16 hrefs across marketing-pages, store-rails, accessories-page,
+  accessories-category-pages, StaticPages + the flyout/footer "Order Status" → the
+  working `#/support` lookup); S16-3 — the goto sitemap enumeration pin
+  (mutation-proven); S16-9 — integer-cent refurbish math with literal pinned
+  expectations; S16-10 — the separator guard extended to uppercase-left joins
+  (RED-proven by injection); S16-5..8 — the aria/keys/CSS hygiene fixes (conditional
+  MarketingCards labelledby, the full WAI-ARIA tabs pattern on the Personal Setup topic
+  tabs with arrow-key navigation pinned, the FAQ chips re-roled to aria-pressed
+  toggles, composite FAQ keys, the dead goto CSS dropped).
+- `[FEAT]` **The /sg/services/ Entertainment family (D20)**: `#/entertainment`
+  rebuilt from the home-grown placeholder to the reference's measured page — the 96px
+  statement hero ("Meet the A-list of entertainment." + the measured intro), the dark
+  Apple One banner strip, the five service sections (Apple TV/Apple Music/Apple
+  Arcade/Apple Fitness+/Apple Podcasts — each the measured h2/h3 + a white-pill primary
+  CTA + the ghost-pill Learn more + the marquee rail: 20/7/30/27/26 measured cards, each
+  carrying the reference's own measured artwork base colour as its art per D1), the
+  light Apple One section and the four measured footnotes with real `<sup>` markers.
+  New seam `src/lib/entertainment-page.ts` (typed model + `ENTERTAINMENT_INFO_LABELS`),
+  new renderers `EntertainmentSections.tsx` + `EntertainmentPage.tsx`, the
+  `entertainment-*` CSS family in `@layer components`, the measured document title
+  "Entertainment - Services", the seven-chip chapternav (all info-routed per D11), the
+  marquee play/pause state machine (CSS-keyframe tracks duplicated exactly as the
+  reference's own DOM duplicates them, paused by the button AND on hover/focus-within,
+  `prefers-reduced-motion` starts paused — a keyboard superset over the reference's
+  `tabindex="-1"` cards), six e2e pins + the axe scan keeps the route clean (the
+  card-sub grey lightened to the clone's accessible secondary token — the reference's
+  own rgb(134,134,139) fails WCAG AA), five smoke assertions.
+- `[FIG]` Gates this cycle: lint 0 errors (3 accepted warnings) · typecheck ×2 clean ·
+  unit **18 files / 217 tests** (+12: the entertainment seam spec + the sitemap goto
+  enumeration + the guard extension + the re-route pins) · build **578.72 kB / 152.10 kB
+  gzip** (CSS 60,739 B / 859 rules — the entertainment-* family added ~6.9 kB / 82
+  rules) · e2e **85/85** (62 pins + 23 axe scans) · **52/52** smoke, zero console
+  errors · sitemap **616 → 612 routes / 573 → 569 info pages** (four re-routed labels
+  left the info set: apple-trade-in, financing, personal-setup, order-status; icloud
+  was already seeded by the flyout; idempotent). 46 screenshots (shots 42–46: the
+  services hero, the paused marquee close-up, the Apple One section ×2, the mobile
+  hero).
 
 #### Revision Block — v2.4 (the session-15 goto marketing-family cycle)
 
@@ -39,9 +99,12 @@ Nothing is here "because it's popular."
   unit **17 files / 205 tests** (+18: the goto seam spec + the router/title additions + the
   guard) · build **548.88 kB / 143.92 kB gzip** (CSS 53,824 B / 777 rules) · e2e **78/78**
   (55 pins + 23 axe scans — the five goto routes join the a11y tier) · 47/47 smoke, zero
-  console errors · sitemap **590 → 616 routes / 552 → 573 info pages** (five footer labels
-  left, the goto seam's 26 labels joined; idempotent). 41 screenshots (shots 35–41: the
-  five goto pages + the FAQ close-up + the mobile Trade In).
+  console errors · sitemap **590 → 616 routes / 552 → 573 info pages** (the goto seam's
+  26 labels joined; idempotent — CORRECTED in session 16: only two footer labels
+  actually left the info set in this cycle, shopping-help and certified-refurbished;
+  three more kept seeding through the un-migrated marketing/accessories/store seams
+  until the session-16 S16-2 sweep completed the migration). 41 screenshots
+  (shots 35–41: the five goto pages + the FAQ close-up + the mobile Trade In).
 
 #### Revision Block — v2.3 (the session-14 seam text-fidelity cycle)
 
@@ -659,7 +722,7 @@ No backend, no ORM, no auth, no payment provider, no external services at runtim
   `npm run build && vite preview --host 127.0.0.1` (40 tests: tokens,
   mobile-navigation state machine, store flow incl. hostile routes, axe-core
   WCAG 2 A+AA scans); the exhaustive
-  45-assertion `file://` smoke battery as the parity net.
+  52-assertion `file://` smoke battery as the parity net.
 - **Rationale:** The token assertions ARE the parity evidence; the mobile spec pins
   the v4 display-utility trap class; hostile-route assertions pin XSS-as-text.
 - **Consequences:** `npm run test:e2e` costs ~60 s (build included; the axe
@@ -782,16 +845,20 @@ apple-storefront-clone/
 │   │                             marketing page's chapternav/heroes/compare/consider/
 │   │                             music), accessories-page (the grid's chapternav/gallery/
 │   │                             curated tabs/value props/index nav), marketing-pages (the
-│   │                             six nav-main marketing pages' measured models), slug
+│   │                             six nav-main marketing pages' measured models),
+│   │                             entertainment-page (the /sg/services/ family: hero,
+│   │                             banner, the five service rails with 110 measured cards,
+│   │                             the Apple One section, footnotes), slug
 │   │                             (each with *.test.ts except the 9-line slug module)
 ├── tests/
 │   └── e2e/                    ← home.spec.ts, mobile-navigation.spec.ts, store-flow.spec.ts,
-│   │                             marketing.spec.ts, goto.spec.ts, a11y.spec.ts (the axe-core scan tier),
-│   │                             smoke.mjs (the 45-assertion file:// battery)
+│   │                             marketing.spec.ts, goto.spec.ts, entertainment.spec.ts (the services family),
+│   │                             a11y.spec.ts (the axe-core scan tier),
+│   │                             smoke.mjs (the 52-assertion file:// battery)
 ├── scripts/
 │   └── build-sitemap.mjs       ← regenerates public/sitemap.xml + public/robots.txt from the seam
 ├── public/
-│   ├── sitemap.xml             ← 616 routes, generated (npm run sitemap)
+│   ├── sitemap.xml             ← 612 routes, generated (npm run sitemap)
 │   └── robots.txt              ← generated alongside the sitemap (same VITE_SITE_URL)
 ├── docs/                       ← reference-investigation.md (parity dossier), DEPLOYMENT.md,
 │                                 REMEDIATION_PLAN.md (this cycle's audits), screenshots/,
@@ -999,8 +1066,9 @@ credentials.
 | E2E — store flow | 1 | 18 | `tests/e2e/store-flow.spec.ts` | Playwright (1440×900) |
 | E2E — marketing | 1 | 9 | `tests/e2e/marketing.spec.ts` | Playwright (1440×900) |
 | E2E — goto | 1 | 9 | `tests/e2e/goto.spec.ts` | Playwright (1440×900 + 390×844) |
+| E2E — entertainment | 1 | 6 | `tests/e2e/entertainment.spec.ts` | Playwright (1440×900; the services family pins + the marquee state machine) |
 | E2E — a11y scans | 1 | 23 | `tests/e2e/a11y.spec.ts` | Playwright + @axe-core/playwright (WCAG 2 A+AA) |
-| File:// smoke battery | 1 | 47 assertions | `tests/e2e/smoke.mjs` | Playwright library |
+| File:// smoke battery | 1 | 52 assertions | `tests/e2e/smoke.mjs` | Playwright library |
 
 ### 7.2 Test Patterns
 
@@ -1010,17 +1078,17 @@ credentials.
   (127.0.0.1:4173) — never the dev server (the dev server is not the build).
 - **Console-zero contract:** both the e2e projects and the smoke battery fail on
   any console error/warning or pageerror.
-- **Count lockstep:** counts above must be swept across README/PAD/SKILL in the
-  same commit they change (`rg "<old number>"`).
+- **Count lockstep:** counts above must be swept across README/AGENTS/CLAUDE/PAD/SKILL/DEPLOYMENT
+  in the same commit they change (`rg "<old number>"`).
 
 ### 7.3 Pre-PR / Pre-Push Checklist
 
 - [ ] `npm run lint` exit 0
 - [ ] `npm run typecheck` && `npm run typecheck:tests` clean
-- [ ] `npm run test` — 17 files / 205 tests
+- [ ] `npm run test` — 18 files / 217 tests
 - [ ] `npm run build` — single-file `dist/index.html`
-- [ ] `npm run test:e2e` — 78 passed (55 pins + 23 axe scans)
-- [ ] `npm run test:smoke` — 47 assertions, zero console errors
+- [ ] `npm run test:e2e` — 85 passed (62 pins + 23 axe scans)
+- [ ] `npm run test:smoke` — 52 assertions, zero console errors
 - [ ] Docs touched in the same commit; counts in lockstep
 
 ---
@@ -1030,8 +1098,8 @@ credentials.
 ### 8.1 Production Build
 
 `npm run build` → `vite build` with `react()`, `@tailwindcss/vite`, and
-`viteSingleFile()` → **one artifact: `dist/index.html`** (measured 548.88 kB /
-143.92 kB gzip this cycle; CSS 53,824 bytes / 777 rules). No server bundle, no image
+`viteSingleFile()` → **one artifact: `dist/index.html`** (measured 578.72 kB /
+152.10 kB gzip this cycle; CSS 60,739 bytes / 859 rules). No server bundle, no image
 pipeline, no external requests.
 
 ### 8.2 Environment Variables
