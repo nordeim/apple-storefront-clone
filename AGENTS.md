@@ -13,10 +13,10 @@ in-memory bag, Singapore checkout). The evidence dossier (measured tokens, devia
 | Lint | `npm run lint` (ESLint 10 flat config — must exit 0) |
 | Typecheck (app) | `npm run typecheck` |
 | Typecheck (tests + configs) | `npm run typecheck:tests` |
-| Unit tests | `npm run test` (Vitest/jsdom — **18 files / 217 tests**; update this count in README + PAD when it changes) |
-| Production build | `npm run build` (single file → `dist/index.html`, ~578.72 kB) |
-| E2E | `npm run test:e2e` (Playwright — **85 tests**: 62 pins + 23 axe-core a11y scans; builds and serves `dist/` itself) |
-| File:// smoke battery | `npm run test:smoke` (52 assertions over `dist/index.html`) |
+| Unit tests | `npm run test` (Vitest/jsdom — **19 files / 239 tests**; update this count in README + PAD when it changes) |
+| Production build | `npm run build` (single file → `dist/index.html`, ~609.91 kB) |
+| E2E | `npm run test:e2e` (Playwright — **93 tests**: 68 pins + 25 axe-core a11y scans; builds and serves `dist/` itself) |
+| File:// smoke battery | `npm run test:smoke` (65 assertions over `dist/index.html`) |
 | Regenerate sitemap | `npm run sitemap` (writes `public/sitemap.xml` + `public/robots.txt` from the tested `src/lib/sitemap.ts` seam — **612 routes**) |
 | Clean gate order | lint → typecheck → typecheck:tests → test → build → test:e2e → test:smoke |
 

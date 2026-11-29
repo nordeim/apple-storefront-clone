@@ -8,12 +8,12 @@ description: >
   to it. Covers the architecture, design tokens, the Tailwind v4 trap log, the
   three-tier test suite, the build/SEO posture, and the hard lessons of the 2026-11
   remediation cycle.
-version: 2.5.0
+version: 2.6.0
 last_updated: 2026-11-29
 tags: [react, vite, tailwindcss-v4, typescript, spa, e-commerce-clone, e2e-testing, accessibility]
 ---
 
-# apple-storefront-clone — Engineering Skill (v2.5.0)
+# apple-storefront-clone — Engineering Skill (v2.6.0)
 
 > **What this is:** the distilled, codebase-verified engineering reference for
 > the remediated `apple-storefront-clone`. Every number below was measured in
@@ -48,8 +48,8 @@ entertainment/support pages. Philosophy:
 | TypeScript | 5.9.3 | `strict`, `noUnusedLocals/Parameters`, bundler resolution, `@/*` → `src/*` |
 | Vite | 7.3.7 | `react()` + `@tailwindcss/vite` + `viteSingleFile()`; dep scan pinned to `index.html` |
 | Tailwind CSS | 4.1.17 | CSS-first: `@theme` tokens in `src/index.css`; NO JS config; NO PostCSS config |
-| Vitest | 4.1.12 (jsdom 29.1.1) | 18 files / 217 tests (17 seam — incl. the goto-pages spec with its session-15 text-fidelity guard, the entertainment-page spec with its session-16 guard tier, the store-rails, category-rails, airpods-page, accessories-page, accessories-category-pages and marketing-pages specs with their session-14 text-fidelity guards — + 1 render-level component spec, 4 cases) |
-| Playwright | 1.65.1 | 85 e2e over the production build (62 pins + 23 axe-core a11y scans); Chromium only (WebKit unavailable in the sandbox) |
+| Vitest | 4.1.12 (jsdom 29.1.1) | 19 files / 239 tests (18 seam — incl. the goto-pages spec with its session-15 text-fidelity guard, the entertainment-page spec with its session-16 guard tier, the service-pages spec with its session-17 measured models + href round-trips + no-new-slugs guard, the store-rails, category-rails, airpods-page, accessories-page, accessories-category-pages and marketing-pages specs with their session-14 text-fidelity guards — + 1 render-level component spec, 4 cases) |
+| Playwright | 1.65.1 | 93 e2e over the production build (68 pins + 25 axe-core a11y scans); Chromium only (WebKit unavailable in the sandbox) |
 | axe-core | @axe-core/playwright ^4.14.1 (devDep) | WCAG 2 A+AA scan tier (`tests/e2e/a11y.spec.ts`); nothing ships in the single-file artifact |
 | ESLint | 10.15.0 (typescript-eslint 8.74.0) | Flat config; `skills/**` and `docs/**` ignored |
 | (removed) | — | `clsx`/`tailwind-merge` and the dead `cn()` helper were dropped in session 3 (zero importers) |
@@ -236,9 +236,9 @@ real screen readers (documented Unknown).
 
 ```bash
 npm run lint && npm run typecheck && npm run typecheck:tests   # 0 / clean / clean
-npm run test                       # 18 files / 217 tests
-npm run build                      # dist/index.html ~578.72 kB (CSS 60.7 kB)
-npm run test:e2e                   # 85/85 (62 pins + 23 axe scans)
+npm run test                       # 19 files / 239 tests
+npm run build                      # dist/index.html ~609.91 kB (CSS 68.3 kB)
+npm run test:e2e                   # 93/93 (68 pins + 25 axe scans)
 npm run test:smoke                 # 52 assertions, 0 console errors
 npm run sitemap                    # if routes changed: regenerate + re-check the
                                    #   count (616) and idempotency
@@ -551,9 +551,9 @@ lockfiles, running app) → IMPLEMENT (small typed test-backed increments) →
 VERIFY (the full gate, browser-verified UI) → DELIVER (atomic conventional
 commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
 
-## Appendix B — project_state (measured 2026-11-29, session 16)
+## Appendix B — project_state (measured 2026-11-29, session 17)
 
-- Unit: **18 files / 217 tests** (17 seam files — cart (+ `bagLineSummary`),
+- Unit: **19 files / 239 tests** (18 seam files — cart (+ `bagLineSummary`),
   catalog, checkout, the per-category flyout content model, home tiles,
   money, router (+ `hasBuyParam` + the per-category accessories view + the six
   D17 marketing routes + the five D18 goto routes), route-title (+ the seven D16
@@ -580,24 +580,32 @@ commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
   round-trip + info-labels derivation), accessories-page (8 tests: the chapter
   nav, the gallery, the five-tab curated grid with the measured card counts,
   the D10/D11/D12 routing rule, the value props, the index nav, the info-labels
-  set-equality), sitemap + robots — plus the render-level component spec
+  set-equality), service-pages (18 tests: the two measured per-service models —
+  the TV promo/hero/statements/featured 7/rails 2×10/devices 16/FAQ 11/cross-
+  sell/closing + the Books hero/features/devices 6/FAQ 3/partners, the footnotes,
+  the href round-trips, the tracking-stripped external links, the no-new-slugs
+  guard, the service-factory round-trip, the session-17 text-fidelity tier),
+  sitemap + robots — plus the render-level component spec
   `ErrorBoundary.test.tsx` with 4 cases incl. the resetKey re-arm/re-latch pair)
-- E2e: **85 tests** (home 9 (incl. the S16-1 no-dead-info-links class guard),
+- E2e: **93 tests** (home 9 (incl. the S16-1 no-dead-info-links class guard),
   entertainment 6 (the measured model, the rails, the marquee state machine),
+  service-pages 6 (the per-service family: the TV promo/hero/statements, the
+  featured 7 + both rails 2×20 with each rail's own first card, the play/pause
+  state machine, the 16-device grid, the FAQ + cross-sell, the Books model),
   mobile-navigation 11, store-flow 18, marketing 9,
   goto 9 — the session-15 goto pins: the five pages' measured models, the FAQ
   accordion state machine (filter + expand/aria-expanded/mount), the topic
   tabs, the D10/D12 featured-grid derivation, the footer/mobile-menu
-  re-routing, the 390px no-overflow — a11y 23: twenty-one routes incl.
+  re-routing, the 390px no-overflow — a11y 25: twenty-three routes incl.
   `#/store/mac`, `#/store/airpods`,
   `#/store/accessories`, `#/store/mac/accessories`, `#/mac` + `#/vision` +
   the five goto routes + mobile resting/menu-open states)
   over `vite preview --host 127.0.0.1:4173`; the a11y tier =
   `tests/e2e/a11y.spec.ts` (axe-core WCAG 2 A+AA, two measured-reference
   exclusions documented in the spec header)
-- Smoke: **52 assertions**, `file://dist/index.html`, 0 console errors — the
+- Smoke: **65 assertions**, `file://dist/index.html`, 0 console errors — the
   battery is now JSDoc-typed and covered by `typecheck:tests`
-- Sitemap: **612 routes / 569 info pages** generated from the seam (session 9:
+- Sitemap: **612 routes / 567 info pages** generated from the seam (session 9:
   the store rails' 48 info-routed labels; session 10: the category shelves'
   133; session 11: the airpods marketing page's 7 + the accessories grid's
   45; session 13: the marketing pages' labels joined the `INFO_TITLES` derivation;
@@ -607,11 +615,15 @@ commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
   footer re-routing only moved two labels out; three more stayed seeded
   through the un-migrated seams); session 16: the S16-2 D11 completion sweep
   moved apple-trade-in, financing, personal-setup and order-status out and
-  the services seam joined — 569 info pages);
+  the services seam joined — 569 info pages; session 17: the per-service
+  routing sweep re-routed every apple-tv/apple-books seed (entertainment
+  chapternav + TV learn CTA, flyout ×2, footer, marketing Home directory,
+  goto shopChip) — 567 info pages, 612 unchanged: +2 service −2 info);
   robots.txt rendered by the same seam + generator (one `VITE_SITE_URL` stamps
   both; the value resolves from the shell or a `.env` file via Vite `loadEnv`)
-- Build: `dist/index.html` **578.72 kB / 152.10 kB gzip**; CSS **60,739 bytes /
-  859 rules** (the `entertainment-*` family added ~6.9 kB / 82 rules); build time ~1.4 s
+- Build: `dist/index.html` **609.91 kB / 158.46 kB gzip**; CSS **68,271 bytes /
+  959 rules** (the `service-*` family added ~7.5 kB / 100 rules, all inside
+  `@layer components` — the session-17 smoke guard byte-checks the layer span); build time ~2.0 s
 - Gate: `npm run gate` — lint 0 errors · typecheck clean · tests green · build · e2e · smoke
 - A11y posture (session 8): the home page ships the sr-only `<h1>` the
   reference itself ships (`Apple (Singapore)` vs the reference's `Apple`);

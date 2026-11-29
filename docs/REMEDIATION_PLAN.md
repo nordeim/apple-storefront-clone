@@ -1374,3 +1374,175 @@ as original typographic marks. The page keeps its route and the axe-tier a11y sc
   extension + the re-route assertions), e2e +~7 (the entertainment pins + the H-1 pin), smoke +~4,
   sitemap 616 → −4 info +1 info −0 goto = 613 (measured at gate time), build grows with the seam
   payload (measured at gate time). The S16-16 sweep covers all six docs in the same commits.
+
+---
+
+# Remediation Plan — session 17 (the per-service pages: Apple TV + Apple Books, S17-*)
+
+HEAD at start: `d3f860a` (the session-16 tree + the two operator log commits —
+session_20.md is the session-16 chat-log paste).
+
+## Audit findings (session 17, read-only subagent, web-application methodology, `skills/` excluded)
+
+**0 CRITICAL / 0 HIGH / 1 MEDIUM / 2 LOW / 6 INFO.** The audit re-ran the fast gates on the
+pulled tree (18/217 unit, 85-e2e static census = 62 pins + 23 axe, 52 smoke, 612 routes,
+578.723 kB dist) — all byte-matching the docs. The real findings:
+
+- **M-1 (MEDIUM):** the session-16 entertainment CSS block (`index.css:674-767`) was appended
+  AFTER `@layer components`'s closing brace (line 673) — the block ships unlayered, violating
+  AGENTS.md trap 5 ("an unlayered rule would silently win the cascade"). Latent only (no
+  current utility conflicts — every gate green), but exactly the documented trap class.
+  Fold-in while reorganizing: I-4 (`.entertainment-learn-light` split across two rules;
+  `.accessories-chip-dark` lives in the entertainment block though it is the entertainment
+  chapternav chip's class — rename `.entertainment-chip-dark`).
+- **L-1:** the H-1 regression pin (home.spec) walks three routes while its comment claims the
+  whole class; it sits outside the describe block. Extend the walked list to the
+  footer-bearing surfaces that carry component-local info links (the six marketing routes,
+  `#/entertainment`, `#/store/accessories`) + move it inside the describe.
+- **L-2:** the S16-6 `aria-pressed` FAQ-chip semantics are implemented but pinned nowhere.
+- **I-1:** the entertainment seam's comment claims "'iCloud+' is this seam's one new slug" —
+  the seam added ZERO new slugs (`icloud` was already seeded by MARKETING_INFO_LABELS).
+  Comment-only fix. **I-2:** capture-screenshots.sh's shot-42-46 comment doesn't match the
+  shipped shots (45 is the Apple One close-up; 46 is the mobile hero). **I-3:** the D11
+  re-route mixed `routeHref.goto(...)` factories with 12 raw `#/...` literals
+  (marketing-pages ×5, accessories-category-pages ×6, store-rails ×1) — unify on the factory.
+  **I-5:** under `prefers-reduced-motion: reduce` the marquee Play button is a silent no-op
+  (motion stays killed) — document in the component; behavior is correct (reduced motion must
+  win). **I-6:** count-dependent e2e pins accepted as this repo's measured-static-model
+  posture (deliberate, unchanged).
+
+## The cycle's parity feature (D21) — the per-service pages: Apple TV + Apple Books
+
+The reference's `/sg/services/` chapternav chips link to seven per-service marketing pages
+(`/sg/icloud/`, `/sg/apple-tv/`, `/sg/apple-music/`, `/sg/apple-arcade/`,
+`/sg/apple-fitness-plus/`, `/sg/apple-podcasts/`, `/sg/apple-books/`); the clone routes all
+seven to info placeholders. Measured weights: iCloud+ 15.3k px/10 sections, Fitness+ 11k/8,
+Music ~9k/7 (incl. a 4.5k gallery), Podcasts 9k/5, Arcade 8.2k/7 (74 artworks), TV 7.3k/8,
+Books 4.4k/5. **This cycle lands the two lightest, renderer-richest pair** — Apple TV
+(reuses the entertainment marquee family) + Apple Books (text-forward, reuses the marketing
+grammar) — and leaves the other five on info pages as documented next-cycle candidates
+(mid-migration state, like D18 before it). Full structured captures under `.scratch/s17/`
+(tv.json, books.json, tv-detail.json, books-detail.json).
+
+- **Apple TV** (`/sg/apple-tv/`, 8 sections): the iCloud+ promo strip ("Subscribe to iCloud+
+  and get Apple TV and Apple Arcade included.*" + Learn more → `#/icloud`... the clone's
+  goto-family equivalent) + the 34px typographic h1 mark + h2 "All Apple Originals.
+  Streaming only on Apple TV." + the white pills Stream now / Try it free → tv.apple.com;
+  the 5-statement band ("Hundreds of exclusive shows and movies, with new releases weekly."
+  …); **s2 is the reference's own empty spacer section** (measured 0px, whitespace-only
+  innerHTML) — the clone omits it; the black rails section — 7 featured cards (Way of the
+  Warrior Kid / Stick / Nocturne / 12 12 12 / Ted Lasso / Slow Horses / Silo with badges,
+  genre · tagline, Stream-now links) + 2 marquee rails × 10 cards (the reference's own
+  duplicated tracks; hrefs to tv.apple.com with the tracking suffix stripped per the
+  entertainment seam's convention); the white device grid — h2 "Watch Apple TV anywhere on
+  the Apple TV app." + 16 devices (Apple TV 4K … TCL) + the tv.apple.com / Google Play /
+  Microsoft Store / Set-up links; the 11-row FAQ accordion; the cross-sell pair (Apple TV 4K
+  Buy pill + Learn more → `#/info/apple-tv-4k`-class info routes, AirPlay Learn more); the
+  closing iCloud+ band (h2 "All the storage you need. Now with Apple TV and Apple Arcade
+  included.*" + Learn more pill). Title: "Apple TV - Apple (SG)".
+- **Apple Books** (`/sg/apple-books/`, 5 sections): hero h2 "Read and discover. All in one
+  app." + the measured intro copy + CTA "Open the app" (the reference uses an `ibooks://`
+  scheme link; the clone ships the visible label on an info route — scheme links are not
+  web-navigable in the SPA); "A novel reading experience." (2 h3 features: "Reach your
+  page-turning potential.", "Pick up where you left off."); "Read on your favourite
+  devices." — 6 devices (iPhone, iPad, Mac, Apple Watch, CarPlay, Apple Vision Pro); the
+  3-row FAQ; "Working with Apple Books." — Apple Books for Authors (authors.apple.com) +
+  Apple Performance Partners Pro (`#/info/working-with-apple-services`-class route).
+  Title: "Apple Books - Apple (SG)".
+- **D1 holds:** no Apple artwork — the TV cards ship the reference's own measured inline
+  artwork base colours (same convention as the entertainment seam's 110 cards); the Books
+  device grid ships original typographic/SVG marks.
+
+## S17-* task list (TDD order)
+
+- S17-1 (M-1, RED-able by geometry): move the entertainment CSS block inside `@layer
+  components` (before the closing brace), merge the split `.entertainment-learn-light`
+  rules, rename `.accessories-chip-dark` → `.entertainment-chip-dark` (component + CSS; no
+  test pins it). Verified by: the built CSS's entertainment rules sit inside
+  `@layer components{...}` (byte-check the compiled output), full gate unchanged.
+- S17-2 (L-1): extend the H-1 pin's walked hash list (+6 marketing, `#/entertainment`,
+  `#/store/accessories`) and move it inside the home describe block.
+- S17-3 (L-2): pin `aria-pressed` true/false on the goto FAQ chips (one expanded assertion
+  set in goto.spec).
+- S17-4..7 (I-1/I-2/I-3/I-5): the comment fixes (entertainment seam provenance, the capture
+  script's shot map, the reduced-motion no-op note) + the 12 raw goto literals unified on
+  `routeHref.goto()` (marketing-pages, accessories-category-pages, store-rails — the
+  literal→factory swap is value-identical; the seam specs' set-equality guards prove it).
+- S17-8 (D21, RED first): `src/lib/service-pages.ts` — `ServicePageId` ("apple-tv" |
+  "apple-books"), the two measured models (the anatomy above) + `SERVICE_INFO_LABELS`
+  (empty derivation change: NO new info labels) + the spec — the measured-model pin, the
+  card counts (7 featured; 2×10 marquee), the href round-trips (internal `#/` routes +
+  full https:// card links), the text-fidelity guard tier, the track-duplication invariant
+  (reuse the entertainment spec's patterns), the 16-device grid, the 11/3 FAQ counts.
+- S17-9 (D21): the router seam — `SERVICE_PAGE_IDS` + `SERVICE_ROUTE_SET`, the
+  single-segment "service" route shape (arg === undefined), `routeHref.service(id)`
+  factory; App.tsx case + the route-title seam's service case ("Apple TV"/"Apple Books"
+  per the clone's title convention).
+- S17-10 (D21): the renderer — `src/components/ServiceSections.tsx` (the promo strip, the
+  typographic hero mark + statement, the statement band, the featured-card family, the
+  marquee rails reusing the entertainment track/pause pattern, the device grid, the FAQ
+  accordion reusing the goto pattern, the cross-sell cards, the closing band) +
+  `src/pages/ServicePage.tsx`; the `service-*` CSS inside `@layer components` (S17-1's
+  lesson).
+- S17-11 (D21): the routing sweep — the seeds that keep `apple-tv`/`apple-books` in the info
+  set, ALL of which link to the per-service pages on the reference: the services chapternav's
+  Apple TV + Apple Books chips (`ENTERTAINMENT_INFO_LABELS` drops both), the flyout's
+  "Explore Entertainment" rows (site-content.ts:233), the footer Entertainment group
+  (:425), the Home marketing page's chapternav + directory rows (marketing-pages.ts:1245,
+  :1276), and the goto shopping-help page's "Apple TV" shopChip href + `GOTO_INFO_LABELS`
+  entry (goto-pages.ts:553, :605) → all to `routeHref.service(...)`; the two info slugs leave
+  INFO_TITLES through the derivation (no other surface seeds them — grep-verified, the
+  corrected sweep list). The entertainment e2e pins keep passing (7 chips, label order
+  unchanged); extend them to pin the two chips' new hrefs. The set-equality guards
+  (site-content, marketing-pages, goto-pages specs) flag their expectation updates.
+- S17-12 (D21): the sitemap — +2 service routes (0.6/weekly, the entertainment family's
+  own convention) −2 info routes (the de-listed slugs) = 612 stays 612; the sitemap spec
+  gains the service enumeration case (mutation-checkable).
+- S17-13 (D21): `tests/e2e/service-pages.spec.ts` — per page: the title, the h1/h2 hero
+  model, the chapternav... (the service pages carry no chapternav of their own — the
+  reference's service pages have no chapternav; verified) — the statement band, the rails'
+  card counts + first-card anatomy, the play/pause state machine on the TV marquee, the
+  device-grid counts, the FAQ accordion expansion, the cross-sell/closing-band CTAs, the
+  390px no-overflow standing loop coverage; the axe tier keeps both routes; the smoke
+  battery gains the two routes' h1 + key section headings.
+- S17-14. Full gate (lint → typecheck ×2 → unit → build → e2e → smoke); sitemap regeneration
+  + idempotency; live dev-server + built-artifact verification (both routes render the
+  measured models with zero console errors; mobile 390×844 no-overflow; the TV marquee
+  animates and pauses).
+- S17-15. Screenshots: the two new pages (desktop hero, one marquee close-up, mobile hero)
+  appended to the capture script → `docs/screenshots/`; content verified.
+- S17-16. Docs lockstep sweep: README (the services paragraph grows the two per-service
+  pages + all counts), AGENTS/CLAUDE (counts), DEPLOYMENT, PAD (v2.6 revision block, the
+  tree, §7.1/§8.1), SKILL (v2.6.0, project_state = session-17), reference-investigation
+  (the D21 deviation row + the gate ledger), worklog Task 129, `.env.example` re-verified.
+- S17-17. Atomic Conventional Commits on `main` → SSH-wrapper push.
+
+## Plan validation notes (session 17, against the codebase)
+
+- The route grammar accepts the new family without grammar change: single-segment routes
+  resolve via typed ID sets (router.ts:105-116 — the marketing/goto pattern); `apple-tv`
+  and `apple-books` are 2-word slugs (slugify-safe, ≤130 chars).
+- The entertainment chapternav's href re-route touches `ENTERTAINMENT_INFO_LABELS`' consumers
+  by derivation only — the e2e chip pins (count 7, first "iCloud+", last "Apple Books")
+  survive unchanged; the sitemap's info set shrinks by exactly the two de-listed slugs
+  (no other seeds — grep-verified: flyout `infoLink("Apple TV")`/`infoLink("Apple Books")`
+  at site-content.ts:231-240 + footer at :425-440 re-route in S17-11; the goto seam never
+  seeded them).
+- The marquee reuse: `EntertainmentSections.tsx`'s track/pause state machine is
+  component-local; extracting the rail renderer for shared use must NOT break the
+  entertainment e2e pins (the pause button, `animation-play-state`) — the shared component
+  keeps the same DOM contracts (`data-paused`, the toggle aria-labels).
+- The FAQ reuse: the goto FAQ accordion's composite keys + aria wiring are the pattern; the
+  service pages' FAQ rows key on `question` (unique per page — verified in the captures).
+- Blast radius: `src/lib/service-pages.ts` (new) + spec, `src/lib/router.ts` (+the ID set,
+  +the route shape), `src/lib/route-title.ts` (+case), `src/lib/site-content.ts` (the
+  flyout/footer re-routes), `src/lib/entertainment-page.ts` (the chapternav chip hrefs —
+  model-only change), `src/App.tsx` (+case), `src/components/ServiceSections.tsx` (new),
+  `src/pages/ServicePage.tsx` (new), `src/index.css` (the S17-1 move + the service-* block
+  INSIDE the layer), the specs (sitemap +route case, goto +aria-pressed, home +walked list,
+  entertainment +2 chip hrefs), `tests/e2e/service-pages.spec.ts` (new), `tests/e2e/smoke.mjs`
+  (+routes). Zero config changes; zero dependency changes.
+- Count lockstep will move: unit +~15-20 (the service seam spec + the sitemap case), e2e
+  +~10 (the service-pages pins), smoke +~6, sitemap 612 (unchanged — +2 service −2 info),
+  build grows with the seam payload (measured at gate time). The S17-16 sweep covers all
+  six docs in the same commits.

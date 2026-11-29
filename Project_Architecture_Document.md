@@ -1,12 +1,52 @@
-# apple-storefront-clone — Master Project Architecture Document (PAD) v2.5
+# apple-storefront-clone — Master Project Architecture Document (PAD) v2.6
 
 **Classification:** Internal Engineering Reference
 **Status:** DEFINITIVE, PRODUCTION-LOCKED BLUEPRINT
 **Companion Document:** `README.md` (quick start), `AGENTS.md` (agent traps), `CLAUDE.md` (conventions), `docs/reference-investigation.md` (parity dossier)
-**Last Updated:** 2026-11-29 (session 16)
+**Last Updated:** 2026-11-29 (session 17)
 **Audience:** Senior Engineers, Tech Leads, DevOps, and Onboarding Engineers
 **Rule:** Every architectural decision in this document traces to a specific rationale.
 Nothing is here "because it's popular."
+
+#### Revision Block — v2.6 (the session-17 per-service pages cycle)
+
+- `[FIX]` **The audit fixes landed TDD-first**: S17-1 — the session-16 entertainment CSS
+  block had been appended AFTER `@layer components`'s closing brace (unlayered — the
+  AGENTS.md trap-5 class, latent only); folded inside the layer, the split
+  `.entertainment-learn-light` rules merged, `.accessories-chip-dark` renamed
+  `.entertainment-chip-dark`, and a smoke guard now byte-checks the compiled CSS
+  (four selector probes must sit inside the layer span — RED-proven on the old build);
+  S17-2 — the H-1 dead-info-href pin's walk extended to the whole class it claims
+  (all six marketing routes + entertainment + the accessories store); S17-3 — the
+  S16-6 `aria-pressed` FAQ-chip semantics pinned (L-2); S17-4..7 — the I-1/I-2/I-5
+  comment corrections + 22 raw goto literals unified on `routeHref.goto()` (the
+  sweep found more than the plan's 12 — all value-identical, set-equality-proven).
+- `[FEAT]` **The per-service pages (D21)**: `#/apple-tv` and `#/apple-books` — the
+  reference's `/sg/apple-tv/` and `/sg/apple-books/` — the lightest, renderer-richest
+  pair of the services chapternav's seven chips (the five other services stay on
+  info pages as documented next-cycle candidates, the D18 mid-migration precedent).
+  New seam `src/lib/service-pages.ts` (typed section-sequence model +
+  `SERVICE_INFO_LABELS` — every label pre-seeded, zero new info slugs), new renderers
+  `ServiceSections.tsx` + `ServicePage.tsx`, the `service-*` CSS family inside
+  `@layer components` (the S17-1 lesson applied), the measured document titles, the
+  router seam (`SERVICE_PAGE_IDS` + `routeHref.service()`), the routing sweep (the
+  entertainment chapternav's two chips + its Apple TV Learn-more CTA, the flyout's
+  Explore-Entertainment and More-from-Home rows, the footer Entertainment group, the
+  Home marketing page's directory, the goto shopChip and `GOTO_INFO_LABELS` — all
+  re-routed to `routeHref.service(...)`; the two info slugs left the derivation), the
+  sitemap +2/−2 (612 stays 612, 569 → 567 info pages), six e2e pins + the two axe
+  scans + seven smoke assertions. Two measured deviations documented: the Books
+  hero CTA's reference href is an `ibooks://` scheme link (not web-navigable in the
+  SPA — the pill routes to the services hub) and the TV rails' art is an original
+  palette (the reference ships `<img>` key art with no inline hints, per D1).
+- `[FIG]` Gates this cycle: lint 0 errors (3 accepted warnings) · typecheck ×2 clean ·
+  unit **19 files / 239 tests** (+22: the service seam spec + the router factory pins
+  + the sitemap service-enumeration case) · build **609.91 kB / 158.46 kB gzip** (CSS
+  68,271 B / 959 rules — the service-* family added ~7.5 kB / 100 rules) · e2e **93/93**
+  (68 pins + 25 axe scans) · **65/65** smoke, zero console errors · sitemap **612 routes
+  (unchanged: +2 service −2 info, 567 info pages; idempotent)**. 50 screenshots (shots
+  47–50: the TV hero, the paused TV marquee close-up, the Books hero, the mobile TV
+  hero).
 
 #### Revision Block — v2.5 (the session-16 services Entertainment-family cycle)
 
@@ -830,10 +870,16 @@ apple-storefront-clone/
 │   │                             marketing-page family), AccessoriesSections (the
 │   │                             filtered-grid family, WAI-ARIA tabs), MarketingSections
 │   │                             (the nav-main marketing family: chapternav/line-up/
-│   │                             value-props/cards/accordion/directory/statement)
+│   │                             value-props/cards/accordion/directory/statement),
+│   │                             GotoSections (the goto family), EntertainmentSections
+│   │                             (the services family), ServiceSections (the per-service
+│   │                             family: promo/hero/statements/featured/rails/devices/
+│   │                             features/FAQ/cross-sell/partners/closing)
 │   ├── pages/                  ← HomePage, StorePage, ProductPage, BagPage, CheckoutPage,
 │   │                             ConfirmationPage, SearchPage, StaticPages (info/support/404),
-│   │                             MarketingPage (the six nav-main marketing routes)
+│   │                             MarketingPage (the six nav-main marketing routes),
+│   │                             GotoPage (the five goto routes), EntertainmentPage,
+│   │                             ServicePage (the two per-service routes)
 │   ├── context/BagContext.tsx  ← the ONE store (in-memory bag + last order)
 │   ├── hooks/                  ← useRoute (useSyncExternalStore over hashchange), browser.ts
 │   │                             (useMediaQuery, usePrefersReducedMotion, useInView)
@@ -848,13 +894,16 @@ apple-storefront-clone/
 │   │                             six nav-main marketing pages' measured models),
 │   │                             entertainment-page (the /sg/services/ family: hero,
 │   │                             banner, the five service rails with 110 measured cards,
-│   │                             the Apple One section, footnotes), slug
+│   │                             the Apple One section, footnotes), service-pages (the
+│   │                             per-service family: the measured Apple TV + Apple Books
+│   │                             section-sequence models + SERVICE_INFO_LABELS), slug
 │   │                             (each with *.test.ts except the 9-line slug module)
 ├── tests/
 │   └── e2e/                    ← home.spec.ts, mobile-navigation.spec.ts, store-flow.spec.ts,
 │   │                             marketing.spec.ts, goto.spec.ts, entertainment.spec.ts (the services family),
+│   │                             service-pages.spec.ts (the per-service family),
 │   │                             a11y.spec.ts (the axe-core scan tier),
-│   │                             smoke.mjs (the 52-assertion file:// battery)
+│   │                             smoke.mjs (the 65-assertion file:// battery)
 ├── scripts/
 │   └── build-sitemap.mjs       ← regenerates public/sitemap.xml + public/robots.txt from the seam
 ├── public/
@@ -1059,16 +1108,17 @@ credentials.
 
 | Category | Files | Tests | Location | Framework |
 |---|---|---|---|---|
-| Unit (seam) | 16 | 201 | `src/lib/*.test.ts` | Vitest 4 + jsdom |
+| Unit (seam) | 18 | 235 | `src/lib/*.test.ts` | Vitest 4 + jsdom |
 | Unit (component) | 1 | 4 | `src/components/ErrorBoundary.test.tsx` | Vitest 4 + jsdom (React `act`) |
-| E2E — desktop | 1 | 8 | `tests/e2e/home.spec.ts` | Playwright (1440×900) |
+| E2E — desktop | 1 | 9 | `tests/e2e/home.spec.ts` | Playwright (1440×900) |
 | E2E — mobile nav | 1 | 11 | `tests/e2e/mobile-navigation.spec.ts` | Playwright (iPhone 13 viewport, touch) |
 | E2E — store flow | 1 | 18 | `tests/e2e/store-flow.spec.ts` | Playwright (1440×900) |
 | E2E — marketing | 1 | 9 | `tests/e2e/marketing.spec.ts` | Playwright (1440×900) |
 | E2E — goto | 1 | 9 | `tests/e2e/goto.spec.ts` | Playwright (1440×900 + 390×844) |
 | E2E — entertainment | 1 | 6 | `tests/e2e/entertainment.spec.ts` | Playwright (1440×900; the services family pins + the marquee state machine) |
-| E2E — a11y scans | 1 | 23 | `tests/e2e/a11y.spec.ts` | Playwright + @axe-core/playwright (WCAG 2 A+AA) |
-| File:// smoke battery | 1 | 52 assertions | `tests/e2e/smoke.mjs` | Playwright library |
+| E2E — service pages | 1 | 6 | `tests/e2e/service-pages.spec.ts` | Playwright (1440×900; the per-service family pins + the rail state machine) |
+| E2E — a11y scans | 1 | 25 | `tests/e2e/a11y.spec.ts` | Playwright + @axe-core/playwright (WCAG 2 A+AA) |
+| File:// smoke battery | 1 | 65 assertions | `tests/e2e/smoke.mjs` | Playwright library |
 
 ### 7.2 Test Patterns
 
@@ -1085,10 +1135,10 @@ credentials.
 
 - [ ] `npm run lint` exit 0
 - [ ] `npm run typecheck` && `npm run typecheck:tests` clean
-- [ ] `npm run test` — 18 files / 217 tests
+- [ ] `npm run test` — 19 files / 239 tests
 - [ ] `npm run build` — single-file `dist/index.html`
-- [ ] `npm run test:e2e` — 85 passed (62 pins + 23 axe scans)
-- [ ] `npm run test:smoke` — 52 assertions, zero console errors
+- [ ] `npm run test:e2e` — 93 passed (68 pins + 25 axe scans)
+- [ ] `npm run test:smoke` — 65 assertions, zero console errors
 - [ ] Docs touched in the same commit; counts in lockstep
 
 ---
@@ -1098,8 +1148,8 @@ credentials.
 ### 8.1 Production Build
 
 `npm run build` → `vite build` with `react()`, `@tailwindcss/vite`, and
-`viteSingleFile()` → **one artifact: `dist/index.html`** (measured 578.72 kB /
-152.10 kB gzip this cycle; CSS 60,739 bytes / 859 rules). No server bundle, no image
+`viteSingleFile()` → **one artifact: `dist/index.html`** (measured 609.91 kB /
+158.46 kB gzip this cycle; CSS 68,271 bytes / 959 rules). No server bundle, no image
 pipeline, no external requests.
 
 ### 8.2 Environment Variables
