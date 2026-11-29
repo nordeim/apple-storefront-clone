@@ -441,3 +441,21 @@ sleep 1
 agent-browser screenshot "$OUT/76-desktop-mac-experience-service-cards.png" >/dev/null 2>&1
 echo "captured 76-desktop-mac-experience-service-cards"
 capture_mobile "77-mobile-store-service-cards" "#/store"
+
+# ---------- session-24: the F-4 seasonal rail re-measurement ----------
+# Shot 78 pins the re-measured rail family: the Personalisation. rail's
+# interleaved card order (the engraving card, then the accessory cards, then
+# the editorial pair interleaved — the reference's seasonal placement), with
+# the Only at Apple. rail close-up carrying the reference's current seven
+# cards (the pay-over-time and specialist-setup cards dropped this season).
+agent-browser open "$BASE/#/store" >/dev/null 2>&1
+agent-browser set viewport 1440 900 >/dev/null 2>&1
+sleep 2
+agent-browser eval "document.querySelectorAll('.store-rail')[1].scrollIntoView({ block: 'start' }); 'ok'" >/dev/null 2>&1
+sleep 1
+agent-browser screenshot "$OUT/78-desktop-store-personalisation-interleaved.png" >/dev/null 2>&1
+echo "captured 78-desktop-store-personalisation-interleaved"
+agent-browser eval "document.querySelectorAll('.store-rail')[5].scrollIntoView({ block: 'start' }); 'ok'" >/dev/null 2>&1
+sleep 1
+agent-browser screenshot "$OUT/79-desktop-store-only-at-apple-seven.png" >/dev/null 2>&1
+echo "captured 79-desktop-store-only-at-apple-seven"

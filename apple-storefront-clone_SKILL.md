@@ -8,8 +8,8 @@ description: >
   to it. Covers the architecture, design tokens, the Tailwind v4 trap log, the
   three-tier test suite, the build/SEO posture, and the hard lessons of the 2026-11
   remediation cycle.
-version: 2.12.0
-last_updated: 2026-11-29
+version: 2.13.0
+last_updated: 2026-11-30
 tags: [react, vite, tailwindcss-v4, typescript, spa, e-commerce-clone, e2e-testing, accessibility]
 ---
 
@@ -48,7 +48,7 @@ entertainment/support pages. Philosophy:
 | TypeScript | 5.9.3 | `strict`, `noUnusedLocals/Parameters`, bundler resolution, `@/*` → `src/*` |
 | Vite | 7.3.7 | `react()` + `@tailwindcss/vite` + `viteSingleFile()`; dep scan pinned to `index.html` |
 | Tailwind CSS | 4.1.17 | CSS-first: `@theme` tokens in `src/index.css`; NO JS config; NO PostCSS config |
-| Vitest | 4.1.12 (jsdom 29.1.1) | 20 files / 333 tests (18 seam — incl. the goto-pages spec with its session-15 text-fidelity guard, the entertainment-page spec with its session-16 guard tier, the service-pages spec with its session-17..21 measured models + href round-trips + no-new-slugs guard + the D22-fidelity restoration tier, the store-rails, category-rails, airpods-page, accessories-page, accessories-category-pages and marketing-pages specs with their session-14 text-fidelity guards — + 2 render-level component specs, 19 cases: the ErrorBoundary + the service sections render family incl. the localnav pills + the scroll interception) |
+| Vitest | 4.1.12 (jsdom 29.1.1) | 20 files / 335 tests (18 seam — incl. the goto-pages spec with its session-15 text-fidelity guard, the entertainment-page spec with its session-16 guard tier, the service-pages spec with its session-17..21 measured models + href round-trips + no-new-slugs guard + the D22-fidelity restoration tier, the store-rails, category-rails, airpods-page, accessories-page, accessories-category-pages and marketing-pages specs with their session-14 text-fidelity guards — + 2 render-level component specs, 19 cases: the ErrorBoundary + the service sections render family incl. the localnav pills + the scroll interception) |
 | Playwright | 1.65.1 | 110 e2e over the production build (81 pins + 29 axe-core a11y scans); Chromium only (WebKit unavailable in the sandbox) |
 | axe-core | @axe-core/playwright ^4.14.1 (devDep) | WCAG 2 A+AA scan tier (`tests/e2e/a11y.spec.ts`); nothing ships in the single-file artifact |
 | ESLint | 10.15.0 (typescript-eslint 8.74.0) | Flat config; `skills/**` and `docs/**` ignored |
@@ -246,10 +246,10 @@ real screen readers (documented Unknown).
 
 ```bash
 npm run lint && npm run typecheck && npm run typecheck:tests   # 0 / clean / clean
-npm run test                       # 20 files / 333 tests
-npm run build                      # dist/index.html ~729.86 kB (CSS 85.7 kB)
-npm run test:e2e                   # 117/117 (87 pins + 30 axe scans)
-npm run test:smoke                 # 139 assertions, 0 console errors
+npm run test                       # 20 files / 335 tests
+npm run build                      # dist/index.html ~729.44 kB (CSS 85.7 kB)
+npm run test:e2e                   # 118/118 (88 pins + 30 axe scans)
+npm run test:smoke                 # 140 assertions, 0 console errors
 npm run sitemap                    # if routes changed: regenerate + re-check the
                                    #   count (601) and idempotency
 ```
@@ -258,6 +258,25 @@ Plus: counts swept in README/PAD/SKILL; no `TODO`/placeholder text; docs and
 code in the same commit; `git status` clean before the SSH-wrapper push.
 
 ## §12 Lessons Learnt (the 2026-11 remediation cycle)
+
+The session-24 additions (encoded this cycle):
+
+- **Seasonal content drifts in ORDER as well as in SET — re-measure the
+  placement, not just the membership.** The session-24 F-4 re-measurement of
+  the store rails found the seven headers/subheads byte-stable but three
+  rails' card ORDER drifted (the editorial cards now interleave with the
+  accessory cards — a block-to-interleave migration) and one rail's SET
+  shrank 9 → 7. Order pins (the full label sequence per rail) catch what
+  count pins cannot: a count-pinned rail can silently re-order. Verify the
+  capture's DOM order against the cards' bounding boxes before trusting it
+  (a scroller's DOM order is the visual order — but verify, not assume).
+- **Cross-seam slug collisions invalidate planned sitemap arithmetic —
+  measure the delta after the change, not before.** The plan predicted
+  601 → 599 for the two dropped Only-at-Apple cards; the category pages'
+  own "Only at Apple." shelves still seed both sentence slugs, so the
+  sitemap held at 601. The collision check must search the LABEL text the
+  slugify derivation would produce, not just the slug form — grep the
+  natural sentence, not only its hyphenated descendant.
 
 The session-23 additions (encoded this cycle):
 
@@ -605,9 +624,9 @@ lockfiles, running app) → IMPLEMENT (small typed test-backed increments) →
 VERIFY (the full gate, browser-verified UI) → DELIVER (atomic conventional
 commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
 
-## Appendix B — project_state (measured 2026-11-29, session 23)
+## Appendix B — project_state (measured 2026-11-30, session 24)
 
-- Unit: **20 files / 333 tests** (18 seam files — cart (+ `bagLineSummary`),
+- Unit: **20 files / 335 tests** (18 seam files — cart (+ `bagLineSummary`),
   catalog, checkout, the per-category flyout content model, home tiles,
   money, router (+ `hasBuyParam` + the per-category accessories view + the six
   D17 marketing routes + the five D18 goto routes), route-title (+ the seven D16
@@ -623,8 +642,9 @@ commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
   sequences, the line-up tile counts, the D10 no-measured-price-on-productId
   guard, the D12 buyHref round-trip, the INFO_LABELS set-equality, the
   parseHash round-trip),
-  store-rails (11 tests: the seven measured rails' headers/subheads/cards,
-  `railCardHref`, `productPriceLabel`, the quick-links strip — plus the
+  store-rails (13 tests: the seven measured rails' headers/subheads/cards,
+  `railCardHref`, `productPriceLabel`, the quick-links strip, the s24 F-4
+  re-measured card order + the Only at Apple. 7-card set — plus the
   parseHash round-trip guard), category-rails (13 tests: the six device pages'
   measured shelf counts/subheads, the D12 catalog-derived product cards with
   Buy deep links, the trailing editorial cards, the content shelves' card
@@ -657,7 +677,7 @@ commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
   standalone-cta guard — the service-pages spec grows the D24 model block:
   the plan-table/blocks/plantable/canvas pins, the marked-link pills, the
   10-row FAQ, the 13 footnotes and the de-seed expectation updates)
-- E2e: **117 tests** (home 9 (incl. the S16-1 no-dead-info-links class guard),
+- E2e: **118 tests** (home 9 (incl. the S16-1 no-dead-info-links class guard),
   entertainment 6 (the measured model, the rails, the marquee state machine),
   service-pages 25 (the per-service family: the TV promo/hero/statements, the
   featured 7 + both rails 2×20 with each rail's own first card, the play/pause
@@ -675,7 +695,7 @@ commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
   the 70px dark heads; the session-21 D25 page — the iCloud+ light hero +
   plan chips + the promo panel + the mosaic bands + the scroll row + the
   FAQ + the closing art pair),
-  mobile-navigation 11, store-flow 18, marketing 9,
+  mobile-navigation 11, store-flow 19 (the s24 F-4 seasonal-placement pin joins), marketing 9,
   goto 9 — the session-15 goto pins: the five pages' measured models, the FAQ
   accordion state machine (filter + expand/aria-expanded/mount), the topic
   tabs, the D10/D12 featured-grid derivation, the footer/mobile-menu
@@ -686,7 +706,7 @@ commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
   over `vite preview --host 127.0.0.1:4173`; the a11y tier =
   `tests/e2e/a11y.spec.ts` (axe-core WCAG 2 A+AA, two measured-reference
   exclusions documented in the spec header)
-- Smoke: **139 assertions**, `file://dist/index.html`, 0 console errors — the
+- Smoke: **140 assertions**, `file://dist/index.html`, 0 console errors — the
   battery is now JSDoc-typed and covered by `typecheck:tests`; the green
   check counts the FAIL lines too (the session-21 lesson: the fix tree
   shipped two latent smoke FAILs a count-only check missed)
@@ -694,6 +714,9 @@ commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
   service-card sweep re-routed the 23 store/category/accessories service-editorial
   sites to their measured destinations (the deep-content trio + the service pages
   + the marketing pages) — the 11 sentence slugs de-listed, 564 → 551 info pages;
+  session 24: the F-4 Only-at-Apple card drops hold the count at 601 — the
+  two sentence slugs stay seeded by the category shelves' own card sets
+  (the cross-seam collision measured after the change);
   session 9:
   the store rails' 48 info-routed labels; session 10: the category shelves'
   133; session 11: the airpods marketing page's 7 + the accessories grid's
@@ -718,7 +741,7 @@ commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
   promo) — 564 info pages, 612 unchanged again: +1 service −1 info);
   robots.txt rendered by the same seam + generator (one `VITE_SITE_URL` stamps
   both; the value resolves from the shell or a `.env` file via Vite `loadEnv`)
-- Build: `dist/index.html` **729.86 kB / 186.15 kB gzip**; CSS **85,714 bytes /
+- Build: `dist/index.html` **729.44 kB / 185.95 kB gzip**; CSS **85,714 bytes /
   1,181 rules** (the session-17 `service-*` family added ~7.5 kB / 100 rules,
   the session-18 D22 block ~4 kB / 52 rules, the session-19 D23 families
   ~1.3 kB / 15 rules + the session-21 S21-1/D25 families ~6.3 kB / 84 rules,

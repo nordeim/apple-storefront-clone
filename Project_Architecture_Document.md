@@ -1,12 +1,49 @@
-# apple-storefront-clone — Master Project Architecture Document (PAD) v2.12
+# apple-storefront-clone — Master Project Architecture Document (PAD) v2.13
 
 **Classification:** Internal Engineering Reference
 **Status:** DEFINITIVE, PRODUCTION-LOCKED BLUEPRINT
 **Companion Document:** `README.md` (quick start), `AGENTS.md` (agent traps), `CLAUDE.md` (conventions), `docs/reference-investigation.md` (parity dossier)
-**Last Updated:** 2026-11-29 (session 23)
+**Last Updated:** 2026-11-30 (session 24)
 **Audience:** Senior Engineers, Tech Leads, DevOps, and Onboarding Engineers
 **Rule:** Every architectural decision in this document traces to a specific rationale.
 Nothing is here "because it's popular."
+
+#### Revision Block — v2.13 (the session-24 cycle — the s23 Lows + the F-4 seasonal rail re-measurement)
+
+- `[FIX]` **The session-24 audit: 0C/0H/0M/4L/4I** — the second clean
+  increment in a row. The four Lows fixed: the scrollTarget pairing guard
+  tightened to pin the renderer's hard-coded `id="service-hero"` VALUE,
+  not just the hero-kind presence (L-1); the accessories curated-grid
+  routing walk now covers promos — the s23 TV-promo re-route was the one
+  F-2 site with no model-level pin (L-2); the F-2 constants block
+  normalized (flush-left, double quotes, `routeHref.info("")` prefix
+  literal, L-3); and the deep-content offer URLs deduplicated to one
+  canonical exported source (`MUSIC_OFFER_HREF`/`TV_OFFER_HREF`/
+  `ARCADE_OFFER_HREF` exported from the store seam, imported by the
+  category seam — the RAIL_HEADER_COLOR precedent, L-4).
+- `[FEAT]` **F-4 landed: the seasonal rail placement re-measurement — the
+  store rails' card sets re-measured live** (fresh as_loc=SG capture, DOM
+  order verified monotonic against bounding boxes). The headers/subheads
+  and the RAIL_HEADER_COLOR byte-stable; the card ORDER drifted in three
+  rails — Personalisation. and Home essentials. (the editorial cards now
+  interleave with the accessory cards) and Holiday picks. (the ALL
+  ACCESSORIES editorial moved to the rail's end) — and the Only at Apple.
+  card SET shrank 9 → 7 (the reference dropped the pay-over-time and
+  specialist-setup cards this season; the surviving seven's themes
+  byte-stable). The F-2 service-card hrefs re-measured byte-stable.
+- `[SEO]` Sitemap stays **601 routes** — the two dropped Only-at-Apple
+  cards' sentence slugs stay seeded by the category pages' own "Only at
+  Apple." shelves (the cross-seam collision measured after the change, not
+  assumed: the planned 601→599 was corrected). The category-shelf drift
+  itself (the buy-pages' "Only at Apple." now 6 cards vs the clone's 7-8;
+  the savings/setup shelves differ) is **recorded as the next cycle's
+  candidate** — the D28 observation in the parity dossier.
+- Gates: lint 0 (+3 accepted) · typecheck ×2 · unit **20 files / 335** ·
+  build **729.44 kB / 185.95 kB gzip** (CSS 85,714 bytes / 1,192 rules) ·
+  e2e **118/118** · smoke **140/140** zero FAIL lines, zero console errors
+  (the battery gains the F-4 seasonal-placement probe). 79 screenshots
+  (shots 78-79: the Personalisation. interleaved rail + the Only at Apple.
+  seven-card rail).
 
 #### Revision Block — v2.12 (the session-23 cycle — the s22 Lows + the F-2 service-card routing sweep)
 
@@ -1406,10 +1443,10 @@ credentials.
 
 - [ ] `npm run lint` exit 0
 - [ ] `npm run typecheck` && `npm run typecheck:tests` clean
-- [ ] `npm run test` — 20 files / 333 tests
+- [ ] `npm run test` — 20 files / 335 tests
 - [ ] `npm run build` — single-file `dist/index.html`
-- [ ] `npm run test:e2e` — 117 passed (87 pins + 30 axe scans)
-- [ ] `npm run test:smoke` — 139 assertions, zero FAIL lines, zero console errors
+- [ ] `npm run test:e2e` — 118 passed (88 pins + 30 axe scans)
+- [ ] `npm run test:smoke` — 140 assertions, zero FAIL lines, zero console errors
 - [ ] Docs touched in the same commit; counts in lockstep
 
 ---
@@ -1419,8 +1456,8 @@ credentials.
 ### 8.1 Production Build
 
 `npm run build` → `vite build` with `react()`, `@tailwindcss/vite`, and
-`viteSingleFile()` → **one artifact: `dist/index.html`** (measured 729.86 kB /
-186.15 kB gzip this cycle; CSS 85,714 bytes / 1,192 rules). No server bundle, no image
+`viteSingleFile()` → **one artifact: `dist/index.html`** (measured 729.44 kB /
+185.95 kB gzip this cycle; CSS 85,714 bytes / 1,192 rules). No server bundle, no image
 pipeline, no external requests.
 
 ### 8.2 Environment Variables

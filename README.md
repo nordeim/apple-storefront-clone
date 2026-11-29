@@ -19,10 +19,10 @@ Apple's proprietary assets were deliberately not copied or hot-linked.
 | Lint | `npm run lint` (ESLint 10 flat config — must exit 0) |
 | Typecheck (app) | `npm run typecheck` |
 | Typecheck (tests + configs) | `npm run typecheck:tests` |
-| Unit tests | `npm run test` (Vitest, jsdom — 20 files / 333 tests) |
+| Unit tests | `npm run test` (Vitest, jsdom — 20 files / 335 tests) |
 | Production build (single file → `dist/index.html`) | `npm run build` |
-| E2E suite (builds + serves `dist/` via `vite preview`) | `npm run test:e2e` (Playwright — 117 tests: 87 pins + 30 axe-core a11y scans) |
-| File-protocol smoke battery | `npm run test:smoke` (139 assertions over `dist/index.html`) |
+| E2E suite (builds + serves `dist/` via `vite preview`) | `npm run test:e2e` (Playwright — 118 tests: 88 pins + 30 axe-core a11y scans) |
+| File-protocol smoke battery | `npm run test:smoke` (140 assertions over `dist/index.html`) |
 | Regenerate `public/sitemap.xml` (601 routes) | `npm run sitemap` |
 | Clean gate order | `npm run lint && npm run typecheck && npm run typecheck:tests && npm run test && npm run build && npm run test:e2e && npm run test:smoke` |
 
@@ -43,9 +43,9 @@ npm run dev          # → http://localhost:5173
 
 ```bash
 npm run typecheck    # clean, no output
-npm run test         # 20 files / 333 tests passed
-npm run build        # dist/index.html (~729.86 kB single file)
-npm run test:e2e     # 117 passed (87 pins + 30 axe a11y scans)
+npm run test         # 20 files / 335 tests passed
+npm run build        # dist/index.html (~729.44 kB single file)
+npm run test:e2e     # 118 passed (88 pins + 30 axe a11y scans)
 ```
 
 Node.js ≥ 20 (verified on Node 24); npm is the package manager and `package-lock.json` is the lockfile.
@@ -70,7 +70,10 @@ Intelligence · Apple Trade In), the measured chip row (full-form labels, iPhone
 chip) and the reference's seven measured editorial rails — "The latest." / "Personalisation." /
 "Holiday picks." / "Colourful finds." / "Home essentials." / "Only at Apple." / "Savings and
 offers." — as a horizontal-scroller card family (measured headers, subheads, eyebrows, labels,
-prices and card themes; catalog-matched cards route to the clone's product pages, the service-editorial
+prices and card themes; the seasonal card placement re-measured live per the session-24 F-4 sweep —
+the editorial cards interleave with the accessory cards in Personalisation./Home essentials., the
+ALL ACCESSORIES card closes Holiday picks., and Only at Apple. carries the reference's current seven
+cards; catalog-matched cards route to the clone's product pages, the service-editorial
 cards carry the reference's measured destinations per the session-23 F-2 sweep — the MUSIC/TV/ARCADE
 trio routes to the reference's own seasonal deep-content links (the playlist/movie/game captured live),
 the ICLOUD+/Fitness+ cards route to this clone's service pages, and the Creator-Studio/Apple-One cards
