@@ -6,7 +6,7 @@ re-verified against this codebase** — the prior guide on this branch was
 written for the previous Next.js application and none of its facts (Drizzle,
 7 tables, 13 API routes, standalone server) applied. Verified truths this guide
 is built on: `npm run build` emits exactly one artifact — `dist/index.html`
-(675.97 kB, 172.59 kB gzip; CSS 75,069 bytes / 1,045 rules) — the application makes no
+(694.93 kB, 177.21 kB gzip; CSS 78,753 bytes / 1,097 rules) — the application makes no
 network requests and reads no environment variables at runtime, and the
 optional local PostgreSQL 17 is installed rootless by `docs/setup_pg_z.sh`
 (Verified accepting connections at `postgresql://postgres:postgres@127.0.0.1:5432/app_db`).
@@ -18,7 +18,7 @@ optional local PostgreSQL 17 is installed rootless by `docs/setup_pg_z.sh`
   marketing pages (#/mac … #/home), the 5 goto marketing pages (#/trade-in,
   #/financing, #/personal-setup, #/shopping-help, #/refurbished), the 5
   per-service pages (#/apple-tv, #/apple-books, #/apple-arcade, #/apple-podcasts,
-  #/apple-fitness — sessions 17-19), 12 products,
+  #/apple-fitness, #/apple-music — sessions 17-20), 12 products,
   bag, entertainment, support, 564 info pages, 404), TypeScript strict, Tailwind CSS
   v4 CSS-first, built by Vite 7 into **one self-contained HTML file**.
 - No backend, no API, no database connection, no auth, no payment provider:
@@ -136,9 +136,9 @@ this automatically).
 
 ```bash
 npm run lint && npm run typecheck && npm run typecheck:tests
-npm run test                 # 20 files / 287 tests
-npm run build                # single file, ~675.97 kB
-npm run test:e2e             # 107 Playwright tests against the artifact (79 pins + 28 axe a11y scans)
+npm run test                 # 20 files / 296 tests
+npm run build                # single file, ~694.93 kB
+npm run test:e2e             # 110 Playwright tests against the artifact (81 pins + 29 axe a11y scans)
 npm run test:smoke           # 98 assertions, zero console errors
 ```
 

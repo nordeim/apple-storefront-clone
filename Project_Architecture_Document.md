@@ -1,4 +1,4 @@
-# apple-storefront-clone — Master Project Architecture Document (PAD) v2.8
+# apple-storefront-clone — Master Project Architecture Document (PAD) v2.9
 
 **Classification:** Internal Engineering Reference
 **Status:** DEFINITIVE, PRODUCTION-LOCKED BLUEPRINT
@@ -7,6 +7,39 @@
 **Audience:** Senior Engineers, Tech Leads, DevOps, and Onboarding Engineers
 **Rule:** Every architectural decision in this document traces to a specific rationale.
 Nothing is here "because it's popular."
+
+#### Revision Block — v2.9 (the session-20 cycle — the S20-1 fidelity debt + the D24 Music page)
+
+- `[FIX]` **The session-20 audit (0C/0H/4M/8L/4I) — every Medium re-verified LIVE before fixing
+  (the fresh as_loc=SG captures; the s19 captures carried the region overlay, which is why the
+  top-of-page anatomy went unmeasured)**: M-1 the Fitness+ ribbon's measured LIGHT strip
+  (rgb(245,245,247), 14px dark copy + the 34px rings figure — original SVG art) replacing the
+  color-inverted black default; M-2 the missing ac-localnav brand row — the 52px band (48px
+  mobile) between the globalnav and the ribbon: the 21px/600 wordmark at the container's left
+  edge + the 12px black-on-green Try-it-free* pill, sticky below the clone's globalnav with
+  the measured rgb(251,251,253) scrim; M-3 the closing footnote marker moved INSIDE the pill
+  (the measured innerHTML; a per-model footnoteOn field — TV/Arcade keep the heading position);
+  M-4 + F-1 the closing scale family corrected (Fitness+ 32px/600 compact, TV/Arcade
+  40px/700 where 48px shipped; the pill pads measured per page 8px 16px / 11px 21px at
+  weight 500); L-8 the closing Learn-more link as the measured OUTLINED capsule. The Lows
+  and Infos: the rail React keys index-suffixed, the standalone cta hoisted above the heading
+  conditional, the featured band's aria field (TV pins "Apple Originals"), the capture
+  script's four broken hover selectors, the FAQ join's triple spaces.
+- `[FEAT]` **The D24 page — Apple Music, the family's sixth and first DARK page**: the new
+  `canvas: "dark"` page field (the reference's theme-dark rgb(0,0,0) body), the neutral
+  localnav pill, the 88px/600 statement hero (`statementScale: "xl"`), the `pricing` kind's
+  own band head + the footnote-marked pills (the new ServiceMarkedLink), the new `blocks`
+  kind (the six eyebrow + statement + copy text blocks — the reference's video panels and
+  59-tile album parallax are D1 imagery), the new `plantable` kind (the "Choose the plan"
+  three-column family: Individual S$11.98 / Family S$20.98 / Student S$6.48 with measured
+  feature bullets), the 10-row FAQ and the working-with partners band — 13 footnotes (the
+  family's longest). The de-seed sweep at 16 sites (the plan-validation pass caught the three
+  infoLink flyout sites the initial grep missed); sitemap +1 service −1 info = 612
+  idempotent (info 563). New next-cycle candidates measured: F-2 the store/category rails'
+  service-editorial cards (the reference routes them to the service pages, the clone to
+  sentence-slug info pages) and the per-service localnav sweep (the TV/Arcade/Books/Podcasts
+  references carry localnavs too — TV's measured dark-scrim two-pill anatomy is in
+  .scratch/s20/).
 
 #### Revision Block — v2.8 (the session-19 cycle — the D22 fidelity debt + the D23 Fitness+ page)
 
