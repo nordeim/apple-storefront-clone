@@ -459,3 +459,24 @@ agent-browser eval "document.querySelectorAll('.store-rail')[5].scrollIntoView({
 sleep 1
 agent-browser screenshot "$OUT/79-desktop-store-only-at-apple-seven.png" >/dev/null 2>&1
 echo "captured 79-desktop-store-only-at-apple-seven"
+
+# ---------- session-25: the F-5 category-shelf re-measurement ----------
+# Shot 80 pins the re-measured Mac "Only at Apple." shelf (the reference's
+# current six cards — the pay-over-time and specialist-setup cards dropped
+# this season, the Customise-their-Mac. card second), with shot 81 pinning
+# the vision line-up shelf's new ZEISS Optical Inserts card (FREE ENGRAVING,
+# From S$149 — the reference's newly-added accessory card).
+agent-browser open "$BASE/#/store/mac" >/dev/null 2>&1
+agent-browser set viewport 1440 900 >/dev/null 2>&1
+sleep 2
+agent-browser eval "document.querySelectorAll('.store-rail')[3].scrollIntoView({ block: 'start' }); 'ok'" >/dev/null 2>&1
+sleep 1
+agent-browser screenshot "$OUT/80-desktop-category-mac-only-at-apple.png" >/dev/null 2>&1
+echo "captured 80-desktop-category-mac-only-at-apple"
+agent-browser open "$BASE/#/store/vision" >/dev/null 2>&1
+agent-browser set viewport 1440 900 >/dev/null 2>&1
+sleep 2
+agent-browser eval "document.querySelector('.store-rail').scrollIntoView({ block: 'start' }); 'ok'" >/dev/null 2>&1
+sleep 1
+agent-browser screenshot "$OUT/81-desktop-vision-zeiss-inserts.png" >/dev/null 2>&1
+echo "captured 81-desktop-vision-zeiss-inserts"

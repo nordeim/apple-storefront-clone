@@ -1,12 +1,52 @@
-# apple-storefront-clone — Master Project Architecture Document (PAD) v2.13
+# apple-storefront-clone — Master Project Architecture Document (PAD) v2.14
 
 **Classification:** Internal Engineering Reference
 **Status:** DEFINITIVE, PRODUCTION-LOCKED BLUEPRINT
 **Companion Document:** `README.md` (quick start), `AGENTS.md` (agent traps), `CLAUDE.md` (conventions), `docs/reference-investigation.md` (parity dossier)
-**Last Updated:** 2026-11-30 (session 24)
+**Last Updated:** 2026-11-30 (session 25)
 **Audience:** Senior Engineers, Tech Leads, DevOps, and Onboarding Engineers
 **Rule:** Every architectural decision in this document traces to a specific rationale.
 Nothing is here "because it's popular."
+
+#### Revision Block — v2.14 (the session-25 cycle — the s24 Lows + the F-5 category-shelf re-measurement)
+
+- `[FIX]` **The session-25 audit: 0C/0H/0M/1L/2I** — the third clean
+  increment in a row; the one Low and both Infos were documentation-count
+  drift only, all Verified in code and swept: the PAD §7.1 test-tier table
+  (the store-flow row the s24 increment itself had made stale, plus the
+  service-pages/smoke/tree rows and the seam/component test split), the
+  AGENTS.md smoke figure in the testing-posture note, and the SKILL.md
+  dependency-table e2e row. No code findings — the s24 increment landed as
+  claimed.
+- `[FEAT]` **F-5 landed: the category-shelf re-measurement — the six
+  buy-pages' content shelves re-measured live** (fresh as_loc=SG captures,
+  DOM order verified monotonic against bounding boxes; the D28 candidate
+  from the s24 ledger). The four "Only at Apple." card sets shrank to the
+  reference's current 5-6 cards (the pay-in-full/set-up-specialist pair
+  dropped everywhere; ipad additionally dropped its Trade-in card); the Mac
+  and iPad experience shelves dropped their APPLE AT WORK cards; the watch
+  picks dropped the Hermès Rocabar strap; the vision line-up shelf GAINED
+  the ZEISS Optical Inserts card (FREE ENGRAVING, From S$149). The
+  first-shelf product line-ups stay catalog-derived by design (D12); every
+  content shelf now byte-matches the current measurement.
+- `[SEO]` Sitemap **601 → 596 routes** — the five dropped sentence slugs
+  de-list (the two the s24 sweep anticipated, now unseeded by the category
+  shelves too, plus the AT-WORK pair and the Hermès strap); the ZEISS
+  card's slug was already seeded by the accessories-category seam (no new
+  route, no duplicate). The delta was measured after the change (601→596,
+  byte-idempotent regeneration) and collision-checked by natural-sentence
+  grep first.
+- Gates: lint 0 (+3 accepted) · typecheck ×2 · unit **20 files / 336** ·
+  build **728.64 kB / 185.81 kB gzip** (CSS 85,714 bytes / 1,192 rules —
+  byte-identical CSS, the dropped cards are data) · e2e **119/119** (the
+  F-5 category-shelf render-path pin) · smoke **142/142** zero FAIL lines,
+  zero console errors (the F-5 shelf probes) · sitemap **596 routes**
+  idempotent. 81 screenshots (shots 80-81: the re-measured Mac Only at
+  Apple. shelf + the vision ZEISS card). Live verification at 1440×900 and
+  390×844: the six category pages render the re-measured shelf sets, zero
+  horizontal overflow, zero console errors; the mobile navigation standing
+  focus ALL PASS (no Tailwind v4 display-toggling defect — the React-state
+  mounting contract holds).
 
 #### Revision Block — v2.13 (the session-24 cycle — the s23 Lows + the F-4 seasonal rail re-measurement)
 
@@ -1215,7 +1255,7 @@ apple-storefront-clone/
 ├── scripts/
 │   └── build-sitemap.mjs       ← regenerates public/sitemap.xml + public/robots.txt from the seam
 ├── public/
-│   ├── sitemap.xml             ← 601 routes, generated (npm run sitemap)
+│   ├── sitemap.xml             ← 596 routes, generated (npm run sitemap)
 │   └── robots.txt              ← generated alongside the sitemap (same VITE_SITE_URL)
 ├── docs/                       ← reference-investigation.md (parity dossier), DEPLOYMENT.md,
 │                                 REMEDIATION_PLAN.md (this cycle's audits), screenshots/,
@@ -1310,7 +1350,8 @@ There is no database. The domain model is typed constants + in-memory state:
   bg/fg theme) routed by the flyout `familyLink` rule; `RAIL_INFO_LABELS` feeds the
   `INFO_TITLES` derivation so the sitemap's routes stay derived from one source.
 - **Category rails** (`src/lib/category-rails.ts`): the six device category pages'
-  measured shelf models (session-10) — the first shelf derives from this clone's
+  measured shelf models (session-10, the content sets re-measured session-25/F-5)
+  — the first shelf derives from this clone's
   catalog (D12) with `PRODUCT_EYEBROWS` measured tags keyed by catalog id, the
   content shelves carry measured text; `CATEGORY_RAIL_INFO_LABELS` joins the
   derivation. The airpods/accessories lists stay empty (their pages are different
@@ -1426,7 +1467,7 @@ credentials.
 | E2E — entertainment | 1 | 6 | `tests/e2e/entertainment.spec.ts` | Playwright (1440×900; the services family pins + the marquee state machine) |
 | E2E — service pages | 1 | 25 | `tests/e2e/service-pages.spec.ts` | Playwright (1440×900; the per-service family pins + the rail state machine, sessions 17–21 blocks) |
 | E2E — a11y scans | 1 | 30 | `tests/e2e/a11y.spec.ts` | Playwright + @axe-core/playwright (WCAG 2 A+AA) |
-| File:// smoke battery | 1 | 140 assertions | `tests/e2e/smoke.mjs` | Playwright library |
+| File:// smoke battery | 1 | 142 assertions | `tests/e2e/smoke.mjs` | Playwright library |
 
 ### 7.2 Test Patterns
 
@@ -1443,10 +1484,10 @@ credentials.
 
 - [ ] `npm run lint` exit 0
 - [ ] `npm run typecheck` && `npm run typecheck:tests` clean
-- [ ] `npm run test` — 20 files / 335 tests
+- [ ] `npm run test` — 20 files / 336 tests
 - [ ] `npm run build` — single-file `dist/index.html`
-- [ ] `npm run test:e2e` — 118 passed (88 pins + 30 axe scans)
-- [ ] `npm run test:smoke` — 140 assertions, zero FAIL lines, zero console errors
+- [ ] `npm run test:e2e` — 119 passed (89 pins + 30 axe scans)
+- [ ] `npm run test:smoke` — 142 assertions, zero FAIL lines, zero console errors
 - [ ] Docs touched in the same commit; counts in lockstep
 
 ---
@@ -1456,8 +1497,8 @@ credentials.
 ### 8.1 Production Build
 
 `npm run build` → `vite build` with `react()`, `@tailwindcss/vite`, and
-`viteSingleFile()` → **one artifact: `dist/index.html`** (measured 729.44 kB /
-185.95 kB gzip this cycle; CSS 85,714 bytes / 1,192 rules). No server bundle, no image
+`viteSingleFile()` → **one artifact: `dist/index.html`** (measured 728.64 kB /
+185.81 kB gzip this cycle; CSS 85,714 bytes / 1,192 rules). No server bundle, no image
 pipeline, no external requests.
 
 ### 8.2 Environment Variables
@@ -1546,7 +1587,7 @@ The full remediation history of this cycle: `docs/REMEDIATION_PLAN.md`.
 | `src/components/ErrorBoundary.tsx` | 67 | Page-level render guard: graceful fallback, nav/bag state survive; `resetKey` re-arm |
 | `src/components/BagSummary.tsx` | 25 | The shared Subtotal/Delivery/GST/Total ledger (bag page + checkout) |
 | `src/lib/store-rails.ts` | 271 | The store index's seven measured editorial rails + quick-links strip (the rail content model, `railCardHref`, `productPriceLabel`, the exported `PRODUCT_ALIASES` + `findProductId`) |
-| `src/lib/category-rails.ts` | 371 | The six device category pages' measured shelf models (the D12 product cards, the content shelves, `CATEGORY_RAIL_INFO_LABELS`; airpods/accessories empty — their own seams below) |
+| `src/lib/category-rails.ts` | 392 | The six device category pages' measured shelf models (the D12 product cards, the F-5 re-measured content shelves, `CATEGORY_RAIL_INFO_LABELS`; airpods/accessories empty — their own seams below) |
 | `src/lib/airpods-page.ts` | 210 | The AirPods marketing page's measured model (chapternav, 3 heroes with the D10-derived Pro 3 price, compare, consider, music; `AIRPODS_INFO_LABELS` set-equality-pinned) |
 | `src/lib/accessories-page.ts` | 366 | The Accessories grid page's measured model (chapternav, 8-card gallery, 5-tab/53-item curated grid, value props, index nav; `ACCESSORIES_INFO_LABELS`) |
 | `src/lib/accessories-category-pages.ts` | 1,080 | The seven per-category accessories grids' measured models (D16 — 226 curated cards incl. 26 promos, chips, galleries, value props, index navs; `ACCESSORIES_CATEGORY_INFO_LABELS`; generated from the live captures by the session-12 converter) |
