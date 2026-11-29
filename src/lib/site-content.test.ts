@@ -311,8 +311,16 @@ describe("flyoutSections", () => {
     expectProductRoute("iphone", "iPhone Duo", "iphone-duo");
     expectProductRoute("watch", "Apple Watch Series 12", "apple-watch-series-12");
     expectProductRoute("airpods", "AirPods Pro 3", "airpods-pro-3");
+    // F-6 (session 26): the five new mac catalog products re-route their
+    // flyout family labels from generated info pages to the product routes
+    // (the familyLink exact-name rule).
+    expectProductRoute("mac", "MacBook Neo", "macbook-neo");
+    expectProductRoute("mac", "MacBook Air", "macbook-air");
+    expectProductRoute("mac", "iMac", "imac");
+    expectProductRoute("mac", "Mac mini", "mac-mini");
+    expectProductRoute("mac", "Mac Studio", "mac-studio");
     // family labels without a clone catalog counterpart route to info pages
-    expect(flyoutSections(nav("mac"))[0].links.find((l) => l.label === "MacBook Neo")?.href).toBe("#/info/macbook-neo");
+    expect(flyoutSections(nav("mac"))[0].links.find((l) => l.label === "Displays")?.href).toBe("#/info/displays");
     expect(flyoutSections(nav("home"))[0].links.find((l) => l.label === "HomePod")?.href).toBe("#/info/homepod");
   });
 

@@ -194,9 +194,10 @@ test.describe("store flow (desktop)", () => {
     await expect(headers.nth(3)).toHaveText(/Only at Apple\. The total package\./);
     await expect(headers.nth(6)).toHaveText(/Savings and offers\. Exclusive deals, special stores and more\./);
     // "All models." carries the clone's catalog Macs (D12) + the measured
-    // COMPARE editorial card.
+    // COMPARE editorial card — F-6: the full nine-model line-up + the
+    // compare card = ten cards, the reference's measured buy-mac shelf.
     const firstShelf = page.locator(".rail-scroller").first();
-    await expect(firstShelf.locator("li")).toHaveCount(3);
+    await expect(firstShelf.locator("li")).toHaveCount(10);
     // The F-2 s23 sweep: the "The Mac experience." shelf's service cards route
     // to the measured destinations (the deep-content trio + the clone's iCloud
     // service page + the creator-studio marketing page).
@@ -263,6 +264,47 @@ test.describe("store flow (desktop)", () => {
     await expect(zeiss).toHaveCount(1);
     await expect(zeiss.getByText("FREE ENGRAVING")).toBeVisible();
     await expect(zeiss.getByText("From S$149")).toBeVisible();
+  });
+
+  test("the buy-mac first shelf renders the full measured line-up with working configurators (F-6)", async ({ page }) => {
+    // Session-26 F-6 parity surface: the reference's buy-mac "All models."
+    // shelf carries nine models + the compare card. The clone's mac catalog
+    // now carries all nine — every card is a working configurator (the
+    // production-superset direction: the reference's Buy is a marketing
+    // link, this one opens the configurator).
+    await page.goto("/#/store/mac");
+    const firstShelf = page.locator(".rail-scroller").first();
+    await expect(firstShelf.locator("li")).toHaveCount(10);
+    // the measured card order (fresh .scratch/s26 capture)
+    await expect(firstShelf.locator("li").nth(0).getByText("MacBook Neo")).toBeVisible();
+    await expect(firstShelf.locator("li").nth(1).getByText("MacBook Air")).toBeVisible();
+    await expect(firstShelf.locator("li").nth(2).getByText("NEW 14” WITH M6")).toBeVisible();
+    await expect(firstShelf.locator("li").nth(4).getByText("NEW")).toBeVisible();
+    await expect(firstShelf.locator("li").nth(4).getByText("iMac")).toBeVisible();
+    await expect(firstShelf.locator("li").nth(5).getByText("Mac mini")).toBeVisible();
+    await expect(firstShelf.locator("li").nth(6).getByText("Mac Studio")).toBeVisible();
+    await expect(firstShelf.locator("li").nth(7).getByText("Studio Display")).toBeVisible();
+    await expect(firstShelf.locator("li").nth(8).getByText("Studio Display XDR")).toBeVisible();
+    await expect(firstShelf.locator("li").nth(9).getByText("Which Mac is right for you?")).toBeVisible();
+    // a new-model Buy pill deep-links the working configurator, and the
+    // configurator walk completes into the bag (the superset flow)
+    const miniCard = firstShelf.locator("li").filter({ hasText: "Mac mini" }).first();
+    await expect(miniCard.getByRole("link", { name: "Buy Mac mini" })).toHaveAttribute("href", "#/product/mac-mini?buy");
+    await miniCard.getByRole("link", { name: "Buy Mac mini" }).click();
+    await expect(page).toHaveURL(/#\/product\/mac-mini\?buy$/);
+    await expect(page.locator("#configure-heading")).toBeFocused();
+    await expect(page.getByRole("heading", { level: 1, name: "Mac mini" })).toBeVisible();
+    // the flyout family links re-route to the new product pages (the
+    // exact-name rule — the info placeholders de-list)
+    await page.goto("/#/mac");
+    await page.locator("a.globalnav-link", { hasText: "Mac" }).hover();
+    const flyout = page.locator("#flyout-mac");
+    await expect(flyout.getByRole("link", { name: "MacBook Neo" })).toHaveAttribute("href", "#/product/macbook-neo");
+    await expect(flyout.getByRole("link", { name: "iMac" })).toHaveAttribute("href", "#/product/imac");
+    // the marketing mac page's line-up tiles convert to product destinations
+    const neoTile = page.locator(".marketing-tile").filter({ hasText: "MacBook Neo" }).first();
+    await expect(neoTile.locator(".link-cta")).toHaveAttribute("href", "#/product/macbook-neo");
+    await expect(neoTile.locator(".marketing-buy-pill")).toHaveAttribute("href", "#/product/macbook-neo?buy");
   });
 
   test("over-long rail labels navigate to their info page, not the 404", async ({ page }) => {

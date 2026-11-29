@@ -117,7 +117,8 @@ describe("STORE_RAILS (the reference's measured store editorial rails)", () => {
       "NEW",
       "NEW",
     ]);
-    // the seven catalog-matched cards route to THIS clone's product pages
+    // the catalog-matched cards route to THIS clone's product pages (F-6:
+    // iMac joins the catalog — its latest-rail card converts too)
     const productCards = latest.cards.filter((c) => c.href.startsWith("#/product/"));
     expect(productCards.map((c) => c.label)).toEqual([
       "iPhone 18 Pro",
@@ -127,14 +128,19 @@ describe("STORE_RAILS (the reference's measured store editorial rails)", () => {
       "iPhone Duo",
       "MacBook Pro PROLED XDR Display",
       "Apple TV 4K",
+      "iMac",
     ]);
     expect(productCards.every((c) => c.productId !== undefined)).toBe(true);
     // the non-catalog cards carry the reference's measured price text
     const ipadMini = latest.cards.find((c) => c.label === "iPad mini");
     expect(ipadMini?.desc).toBe("From S$999");
     expect(ipadMini?.href).toMatch(/^#\/info\//);
+    // F-6: the iMac card is a catalog product now — the measured price text
+    // drops in favour of the catalog-derived render price (the D12 rule)
     const imac = latest.cards.find((c) => c.label === "iMac");
-    expect(imac?.desc).toBe("From S$2,099");
+    expect(imac?.productId).toBe("imac");
+    expect(imac?.desc).toBeUndefined();
+    expect(imac?.href).toBe("#/product/imac");
   });
 
   it("models the six editorial rails' card sets on the measured capture", () => {
@@ -149,6 +155,11 @@ describe("STORE_RAILS (the reference's measured store editorial rails)", () => {
     const personalisation = byHeader("Personalisation.");
     expect(personalisation?.cards[0].eyebrow).toBe("FREE ENGRAVING");
     expect(personalisation?.cards[0].label).toBe("It’s your thought that counts.");
+    // F-6: the MacBook Neo card names a catalog product now — it converts to
+    // a productId card (the price derives from the catalog at render)
+    const neoCard = personalisation?.cards.find((c) => c.label === "MacBook Neo");
+    expect(neoCard?.productId).toBe("macbook-neo");
+    expect(neoCard?.desc).toBeUndefined();
     const savings = byHeader("Savings and offers.");
     expect(savings?.cards.map((c) => c.eyebrow ?? "")).toEqual(["EDUCATION", "CERTIFIED REFURBISHED", "SMALL BUSINESS"]);
   });

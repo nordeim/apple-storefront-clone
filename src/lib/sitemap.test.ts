@@ -93,6 +93,25 @@ describe("siteRoutes", () => {
     // the ZEISS Optical Inserts card added by F-5 routes to the slug the
     // accessories-category seam already seeds — no new route, no duplicate.
     expect(paths.filter((p) => p === "/info/zeiss-optical-inserts")).toHaveLength(1);
+    // s26 F-6: the seven new mac catalog products join the product routes —
+    // every one carries the working configurator the Buy pills deep-link.
+    for (const id of ["macbook-neo", "macbook-air", "imac", "mac-mini", "mac-studio", "studio-display", "studio-display-xdr"]) {
+      expect(paths, id).toContain(`/product/${id}`);
+    }
+    // …and the eight mac info routes their conversions abandon de-list (the
+    // marketing chapternav/tiles/directory now route to the products; the
+    // flyout family links re-route via the exact-name rule). Collision-checked
+    // by natural-label grep: no other seam seeds these slugs.
+    expect(paths).not.toContain("/info/macbook-neo");
+    expect(paths).not.toContain("/info/macbook-air");
+    expect(paths).not.toContain("/info/macbook-air-13-a-n-d-1-5");
+    expect(paths).not.toContain("/info/imac");
+    expect(paths).not.toContain("/info/mac-mini");
+    expect(paths).not.toContain("/info/mac-studio");
+    expect(paths).not.toContain("/info/studio-display");
+    expect(paths).not.toContain("/info/studio-display-xdr");
+    // the Displays family label carries no exact catalog name — it stays seeded
+    expect(paths).toContain("/info/displays");
   });
 
   it("enumerates the seven per-category accessories grids (session-12 D16)", () => {
@@ -131,7 +150,15 @@ describe("siteRoutes", () => {
     // dropped); the two s24-anticipated slugs de-list NOW, plus the three
     // this sweep measured (collision-checked by natural-sentence grep;
     // the ZEISS Optical Inserts card's slug was already seeded).
-    expect(siteRoutes()).toHaveLength(596);
+    // s26 F-6: 596 → 595 — the mac catalog line-up expansion: the seven new
+    // product routes join (+7) and the eight abandoned mac info routes
+    // de-list (−8: the marketing chapternav/tiles/directory converted to
+    // the product routes; the flyout family links re-route automatically).
+    // The info split is machine-pinned too (the s26 audit's I-1: the 546
+    // figure was doc prose only — the sentinel now guards both numbers).
+    expect(siteRoutes()).toHaveLength(595);
+    const info = siteRoutes().filter((r) => r.path.startsWith("/info/"));
+    expect(info).toHaveLength(538);
   });
 
   it("routes carry a priority in (0, 1] and a changefreq", () => {

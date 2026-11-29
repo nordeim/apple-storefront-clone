@@ -122,6 +122,34 @@ describe("CATEGORY_RAILS (the reference's measured category-page shelves)", () =
     expect(visionHero?.variant).toBe("product-wide");
   });
 
+  // F-6 (session 26): the mac first shelf carries the reference's full
+  // measured buy-mac line-up — the nine catalog models in the reference's
+  // card order, closed by the measured COMPARE editorial card (ten cards;
+  // fresh .scratch/s26 capture).
+  it("renders the reference's full ten-card mac line-up on the first shelf (F-6)", () => {
+    const first = CATEGORY_RAILS.mac[0];
+    if (!first) throw new Error("mac first shelf missing");
+    expect(first.cards.map((c) => c.label)).toEqual([
+      "MacBook Neo",
+      "MacBook Air",
+      "MacBook Pro",
+      "MacBook Pro with PROLED XDR Display",
+      "iMac",
+      "Mac mini",
+      "Mac Studio",
+      "Studio Display",
+      "Studio Display XDR",
+      "Which Mac is right for you?",
+    ]);
+    // the measured NEW tags land on the three new-model cards
+    expect(CATEGORY_RAILS.mac[0]?.cards.find((c) => c.productId === "imac")?.eyebrow).toBe("NEW");
+    expect(CATEGORY_RAILS.mac[0]?.cards.find((c) => c.productId === "mac-mini")?.eyebrow).toBe("NEW");
+    expect(CATEGORY_RAILS.mac[0]?.cards.find((c) => c.productId === "mac-studio")?.eyebrow).toBe("NEW");
+    // the untagged new models carry no eyebrow (the reference's cards carry none)
+    expect(CATEGORY_RAILS.mac[0]?.cards.find((c) => c.productId === "macbook-neo")?.eyebrow).toBeUndefined();
+    expect(CATEGORY_RAILS.mac[0]?.cards.find((c) => c.productId === "studio-display-xdr")?.eyebrow).toBeUndefined();
+  });
+
   it("carries the measured trailing editorial cards on the first shelves", () => {
     const macCompare = CATEGORY_RAILS.mac[0]?.cards.find((c) => c.eyebrow === "COMPARE ALL MODELS");
     expect(macCompare).toMatchObject({ label: "Which Mac is right for you?", variant: "editorial-wide" });

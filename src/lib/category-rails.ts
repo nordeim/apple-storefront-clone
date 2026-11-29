@@ -74,6 +74,11 @@ export interface CategoryRail {
 export const PRODUCT_EYEBROWS: Readonly<Record<string, string>> = {
   "macbook-pro-m6": "NEW 14\u201d WITH M6",
   "macbook-pro-proled": "NEW",
+  // F-6 (session 26): the three NEW-tagged new models (the reference's
+  // measured buy-mac shelf cards).
+  imac: "NEW",
+  "mac-mini": "NEW",
+  "mac-studio": "NEW",
   "iphone-duo": "NEW",
   "iphone-18-pro": "NEW",
   "apple-watch-series-12": "NEW",

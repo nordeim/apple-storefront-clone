@@ -15,6 +15,13 @@ export type ArtId =
   | "watch"
   | "macbook-proled"
   | "macbook-m6"
+  | "macbook-neo"
+  | "macbook-air"
+  | "imac"
+  | "mac-mini"
+  | "mac-studio"
+  | "studio-display"
+  | "studio-display-xdr"
   | "airpods"
   | "vision"
   | "tv"
@@ -126,29 +133,73 @@ export const PRODUCTS: readonly Product[] = [
     highlights: ["Pro camera system", "Always-On display", "Fast-charging battery"],
   },
   {
-    id: "macbook-pro-proled",
-    name: "MacBook Pro with PROLED XDR Display",
+    // F-6 (session 26): the reference's full buy-mac line-up joins the
+    // catalog — the seven new models in the reference's measured shelf
+    // card order (fresh .scratch/s26 capture), each with a working
+    // configurator. Prices are the clone's own illustrative demo data (D6:
+    // one step below the reference's measured From prices, like the two
+    // existing Macs); taglines are the reference's measured marketing-tile
+    // texts.
+    id: "macbook-neo",
+    name: "MacBook Neo",
     category: "mac",
-    tagline: "PROLED XDR Display",
-    summary: "The 14- and 16-inch MacBook Pro in space black, with an extreme dynamic range display for pro workflows.",
-    art: "macbook-proled",
-    basePrice: 3299,
+    tagline: "The magic of Mac at a surprising price.",
+    summary: "The lightest, most affordable MacBook for study and play — the full macOS experience in a colourful everyday design.",
+    art: "macbook-neo",
+    basePrice: 899,
+    options: [
+      {
+        id: "color",
+        label: "Finish",
+        choices: [
+          { id: "blue", label: "Blue", deltaSgd: 0, hex: "#7d8ba6" },
+          { id: "mint", label: "Mint", deltaSgd: 0, hex: "#a8c5b6" },
+          { id: "blush", label: "Blush", deltaSgd: 0, hex: "#e0b9b0" },
+          { id: "silver", label: "Silver", deltaSgd: 0, hex: "#d9d9dc" },
+        ],
+      },
+      storage([
+        ["128", "128GB", 0],
+        ["256", "256GB", 200],
+        ["512", "512GB", 400],
+      ]),
+    ],
+    highlights: ["Light, colourful everyday design", "All-day battery life", "macOS and every Apple app built in"],
+  },
+  {
+    id: "macbook-air",
+    name: "MacBook Air",
+    category: "mac",
+    tagline: "Thin. Fast. Powerful and portable.",
+    summary: "The impossibly thin everyday laptop with all-day battery life — big on performance, light in the bag.",
+    art: "macbook-air",
+    basePrice: 1799,
     options: [
       {
         id: "size",
         label: "Display size",
         choices: [
-          { id: "14", label: "14-inch", deltaSgd: 0 },
-          { id: "16", label: "16-inch", deltaSgd: 500 },
+          { id: "13", label: "13-inch", deltaSgd: 0 },
+          { id: "15", label: "15-inch", deltaSgd: 300 },
+        ],
+      },
+      {
+        id: "color",
+        label: "Finish",
+        choices: [
+          { id: "midnight", label: "Midnight", deltaSgd: 0, hex: "#2b2d33" },
+          { id: "starlight", label: "Starlight", deltaSgd: 0, hex: "#f2f1ee" },
+          { id: "sky-blue", label: "Sky Blue", deltaSgd: 0, hex: "#a7c1d9" },
+          { id: "silver", label: "Silver", deltaSgd: 0, hex: "#d9d9dc" },
         ],
       },
       storage([
-        ["512", "512GB", 0],
-        ["1tb", "1TB", 300],
-        ["2tb", "2TB", 800],
+        ["256", "256GB", 0],
+        ["512", "512GB", 300],
+        ["1tb", "1TB", 600],
       ]),
     ],
-    highlights: ["PROLED XDR Display", "Space Black finish", "Up to 22 hours battery life"],
+    highlights: ["Impossibly thin design", "All-day battery life", "Liquid Retina display"],
   },
   {
     id: "macbook-pro-m6",
@@ -175,6 +226,166 @@ export const PRODUCTS: readonly Product[] = [
       ]),
     ],
     highlights: ["M6 chip", "Liquid Retina XDR display", "Three Thunderbolt ports"],
+  },
+  {
+    id: "macbook-pro-proled",
+    name: "MacBook Pro with PROLED XDR Display",
+    category: "mac",
+    tagline: "PROLED XDR Display",
+    summary: "The 14- and 16-inch MacBook Pro in space black, with an extreme dynamic range display for pro workflows.",
+    art: "macbook-proled",
+    basePrice: 3299,
+    options: [
+      {
+        id: "size",
+        label: "Display size",
+        choices: [
+          { id: "14", label: "14-inch", deltaSgd: 0 },
+          { id: "16", label: "16-inch", deltaSgd: 500 },
+        ],
+      },
+      storage([
+        ["512", "512GB", 0],
+        ["1tb", "1TB", 300],
+        ["2tb", "2TB", 800],
+      ]),
+    ],
+    highlights: ["PROLED XDR Display", "Space Black finish", "Up to 22 hours battery life"],
+  },
+  {
+    id: "imac",
+    name: "iMac",
+    category: "mac",
+    tagline: "An all-in-one desktop for creativity and productivity.",
+    summary: "The all-in-one desktop with a glorious 4.5K display and a colourful anodised design, powered by Apple silicon.",
+    art: "imac",
+    basePrice: 1999,
+    options: [
+      {
+        id: "color",
+        label: "Finish",
+        choices: [
+          { id: "blue", label: "Blue", deltaSgd: 0, hex: "#5b7fbe" },
+          { id: "green", label: "Green", deltaSgd: 0, hex: "#8fbc94" },
+          { id: "pink", label: "Pink", deltaSgd: 0, hex: "#e8b4bf" },
+          { id: "silver", label: "Silver", deltaSgd: 0, hex: "#d9d9dc" },
+        ],
+      },
+      storage([
+        ["256", "256GB", 0],
+        ["512", "512GB", 300],
+        ["1tb", "1TB", 600],
+      ]),
+    ],
+    highlights: ["24-inch 4.5K display", "Colourful anodised finishes", "Apple silicon performance"],
+  },
+  {
+    id: "mac-mini",
+    name: "Mac mini",
+    category: "mac",
+    tagline: "The mini-est, most affordable Mac desktop.",
+    summary: "A tiny desktop with outsized performance — the most affordable Mac, in a ten-centimetre square of aluminium.",
+    art: "mac-mini",
+    basePrice: 1199,
+    options: [
+      {
+        id: "memory",
+        label: "Memory",
+        choices: [
+          { id: "16", label: "16GB", deltaSgd: 0 },
+          { id: "24", label: "24GB", deltaSgd: 300 },
+          { id: "32", label: "32GB", deltaSgd: 600 },
+        ],
+      },
+      storage([
+        ["256", "256GB", 0],
+        ["512", "512GB", 300],
+        ["1tb", "1TB", 700],
+      ]),
+    ],
+    highlights: ["Ten-centimetre square design", "Front USB-C ports", "The most affordable Mac"],
+  },
+  {
+    id: "mac-studio",
+    name: "Mac Studio",
+    category: "mac",
+    tagline: "Powerful performance and connectivity for pros.",
+    summary: "A desktop powerhouse with outrageous performance and extensive connectivity, in a compact seven-inch square.",
+    art: "mac-studio",
+    basePrice: 3299,
+    options: [
+      {
+        id: "memory",
+        label: "Memory",
+        choices: [
+          { id: "32", label: "32GB", deltaSgd: 0 },
+          { id: "64", label: "64GB", deltaSgd: 800 },
+          { id: "96", label: "96GB", deltaSgd: 1600 },
+        ],
+      },
+      storage([
+        ["512", "512GB", 0],
+        ["1tb", "1TB", 400],
+        ["2tb", "2TB", 1000],
+      ]),
+    ],
+    highlights: ["Pro-class performance", "Extensive connectivity", "Compact 7.7-inch square"],
+  },
+  {
+    id: "studio-display",
+    name: "Studio Display",
+    category: "mac",
+    tagline: "A 5K Retina display that’s perfect for Mac.",
+    summary: "A stunning 5K Retina display with a 12MP Center Stage camera, studio-quality speakers and three USB-C ports.",
+    art: "studio-display",
+    basePrice: 2099,
+    options: [
+      {
+        id: "stand",
+        label: "Stand",
+        choices: [
+          { id: "tilt", label: "Tilt-adjustable stand", deltaSgd: 0 },
+          { id: "height", label: "Tilt- and height-adjustable stand", deltaSgd: 350 },
+        ],
+      },
+      {
+        id: "glass",
+        label: "Glass",
+        choices: [
+          { id: "standard", label: "Standard glass", deltaSgd: 0 },
+          { id: "nano", label: "Nano-texture glass", deltaSgd: 400 },
+        ],
+      },
+    ],
+    highlights: ["5K Retina display", "12MP Center Stage camera", "Studio-quality speakers"],
+  },
+  {
+    id: "studio-display-xdr",
+    name: "Studio Display XDR",
+    category: "mac",
+    tagline: "The ultimate 5K Retina XDR display for creative and pro workflows.",
+    summary: "The flagship XDR display with extreme dynamic range and reference-quality colour for colour-critical creative work.",
+    art: "studio-display-xdr",
+    basePrice: 4299,
+    options: [
+      {
+        id: "stand",
+        label: "Stand",
+        choices: [
+          { id: "standard", label: "Standard stand", deltaSgd: 0 },
+          { id: "height", label: "Tilt- and height-adjustable stand", deltaSgd: 400 },
+        ],
+      },
+      {
+        id: "glass",
+        label: "Glass",
+        choices: [
+          { id: "standard", label: "Standard glass", deltaSgd: 0 },
+          { id: "nano", label: "Nano-texture glass", deltaSgd: 500 },
+        ],
+      },
+    ],
+    highlights: ["Extreme dynamic range", "P3 wide colour", "Reference-quality colour accuracy"],
   },
   {
     id: "ipad",

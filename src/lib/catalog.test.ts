@@ -34,6 +34,37 @@ describe("lookups", () => {
     expect(macs.length).toBeGreaterThan(0);
     expect(macs.every((p) => p.category === "mac")).toBe(true);
   });
+
+  // F-6 (session 26): the mac catalog carries the reference's full measured
+  // buy-mac line-up — 9 models, in the reference's shelf card order (fresh
+  // .scratch/s26 capture; the two MacBook Pro entries were in swapped
+  // catalog order before this landed).
+  it("carries the reference's full nine-model mac line-up in its measured card order (F-6)", () => {
+    expect(productsByCategory("mac").map((p) => p.id)).toEqual([
+      "macbook-neo",
+      "macbook-air",
+      "macbook-pro-m6",
+      "macbook-pro-proled",
+      "imac",
+      "mac-mini",
+      "mac-studio",
+      "studio-display",
+      "studio-display-xdr",
+    ]);
+  });
+
+  // The measured marketing-tile taglines carry onto the catalog entries
+  // (the D6 catalog-text convention the existing Macs follow).
+  it("carries the reference's measured marketing-tile taglines on the new macs (F-6)", () => {
+    const taglines = new Map(productsByCategory("mac").map((p) => [p.id, p.tagline]));
+    expect(taglines.get("macbook-neo")).toBe("The magic of Mac at a surprising price.");
+    expect(taglines.get("macbook-air")).toBe("Thin. Fast. Powerful and portable.");
+    expect(taglines.get("imac")).toBe("An all-in-one desktop for creativity and productivity.");
+    expect(taglines.get("mac-mini")).toBe("The mini-est, most affordable Mac desktop.");
+    expect(taglines.get("mac-studio")).toBe("Powerful performance and connectivity for pros.");
+    expect(taglines.get("studio-display")).toBe("A 5K Retina display that’s perfect for Mac.");
+    expect(taglines.get("studio-display-xdr")).toBe("The ultimate 5K Retina XDR display for creative and pro workflows.");
+  });
 });
 
 describe("searchCatalog", () => {

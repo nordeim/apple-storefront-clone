@@ -43,6 +43,7 @@ const ROUTES: Array<{ hash: string; label: string }> = [
   { hash: "#/shopping-help", label: "goto shopping-help (the session-15 help hub)" },
   { hash: "#/refurbished", label: "goto refurbished (the session-15 featured-grid family)" },
   { hash: "#/product/iphone-18-pro", label: "product" },
+  { hash: "#/product/mac-mini", label: "product mac-mini (the session-26 F-6 new-model configurator)" },
   { hash: "#/bag", label: "bag" },
   { hash: "#/checkout", label: "checkout" },
   { hash: "#/entertainment", label: "entertainment" },

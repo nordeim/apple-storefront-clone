@@ -95,6 +95,13 @@ ok('mac shelf service cards (F-2)', (await p.locator('.rail-scroller').nth(5).lo
 ok('mac seasonal shelf card set (F-5)', (await p.locator('.rail-scroller').nth(3).locator('li').count())===6 && (await p.locator('.rail-scroller').nth(3).locator('li').filter({hasText:'Customise their Mac.'}).count())===1 && !(await p.locator('.rail-scroller').nth(3).locator('li').filter({hasText:'Pay in full or pay over time'}).count()) && (await p.locator('.rail-scroller').nth(5).locator('li').count())===10 && !(await p.locator('.rail-scroller').nth(5).locator('li').filter({hasText:'Power your workplace'}).count()));
 await p.goto(url+'#/store/vision'); await p.reload(); await p.waitForTimeout(400);
 ok('vision seasonal shelf card set (F-5)', (await p.locator('.rail-scroller').first().locator('li').count())===3 && (await p.locator('.rail-scroller').first().locator('li').filter({hasText:'ZEISS Optical Inserts'}).count())===1);
+// session-26 F-6: the mac catalog line-up expansion — the buy-mac first
+// shelf carries the reference's full ten-card line-up, a new-model Buy pill
+// deep-links the working configurator, and the flyout family links re-route
+await p.goto(url+'#/store/mac'); await p.reload(); await p.waitForTimeout(400);
+ok('mac first shelf full line-up (F-6)', (await p.locator('.rail-scroller').first().locator('li').count())===10 && (await p.locator('.rail-scroller').first().locator('li').filter({hasText:'MacBook Neo'}).count())===1 && (await p.locator('.rail-scroller').first().locator('li').filter({hasText:'Studio Display XDR'}).count())===1);
+await p.goto(url+'#/product/mac-mini'); await p.reload(); await p.waitForTimeout(400);
+ok('new mac-mini product route renders (F-6)', await p.getByRole('heading', {name:'Mac mini', exact:true}).isVisible());
 await p.goto(url+'#/store/watch'); await p.reload(); await p.waitForTimeout(400);
 ok('watch shelf service cards (F-2)', (await p.locator('a', {hasText:'Get three months of Apple Fitness+ free'}).first().getAttribute('href'))==='#/apple-fitness' && (await p.locator('a', {hasText:'Get 3 months of Apple Music free with your Apple Watch.'}).first().getAttribute('href'))==='#/apple-music');
 // 404 / hostile routes

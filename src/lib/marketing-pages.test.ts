@@ -117,6 +117,16 @@ describe("MARKETING_PAGES (the reference's measured /sg/{x}/ marketing pages)", 
     // the family labels that name clone catalog products route to them (D6)
     expect(MARKETING_PAGES.mac.chapternav.find((c) => c.label === "MacBook Pro")?.href).toBe("#/product/macbook-pro-m6");
     expect(MARKETING_PAGES.iphone.chapternav.find((c) => c.label === "iPhone Duo")?.href).toBe("#/product/iphone-duo");
+    // F-6 (session 26): the seven new mac catalog products convert their
+    // chapternav chips from generated info pages to the clone's own product
+    // routes (the familyLink rule).
+    expect(MARKETING_PAGES.mac.chapternav.find((c) => c.label === "MacBook Neo")?.href).toBe("#/product/macbook-neo");
+    expect(MARKETING_PAGES.mac.chapternav.find((c) => c.label === "MacBook Air")?.href).toBe("#/product/macbook-air");
+    expect(MARKETING_PAGES.mac.chapternav.find((c) => c.label === "iMac")?.href).toBe("#/product/imac");
+    expect(MARKETING_PAGES.mac.chapternav.find((c) => c.label === "Mac mini")?.href).toBe("#/product/mac-mini");
+    expect(MARKETING_PAGES.mac.chapternav.find((c) => c.label === "Mac Studio")?.href).toBe("#/product/mac-studio");
+    // the Displays family carries no exact catalog name — it stays an info route
+    expect(MARKETING_PAGES.mac.chapternav.find((c) => c.label === "Displays")?.href).toBe("#/info/displays");
   });
 
   it("carries the measured line-up galleries (mac 4 tabs 9/4/3/2; the others single-tab)", () => {
@@ -160,9 +170,21 @@ describe("MARKETING_PAGES (the reference's measured /sg/{x}/ marketing pages)", 
 
   it("derives the catalog matches the reference's line-up actually names (the D17 conversion map)", () => {
     // the "All products" tab (index 0) is the canonical line-up; the Laptops
-    // tab repeats the two MacBook Pros.
+    // tab repeats the two MacBook Pros. F-6 (session 26): the seven new mac
+    // catalog products convert their tiles — the full nine-model line-up now
+    // routes to the clone's own product pages.
     const macAll = sectionsOf(MARKETING_PAGES.mac, "lineup")[0].tabs[0].tiles.filter((t) => t.productId).map((t) => t.productId);
-    expect(macAll).toEqual(["macbook-pro-m6", "macbook-pro-proled"]);
+    expect(macAll).toEqual([
+      "macbook-neo",
+      "macbook-air",
+      "macbook-pro-m6",
+      "macbook-pro-proled",
+      "imac",
+      "mac-mini",
+      "mac-studio",
+      "studio-display",
+      "studio-display-xdr",
+    ]);
     const iphone = lineupTiles(MARKETING_PAGES.iphone).filter((t) => t.productId).map((t) => t.productId);
     expect(iphone).toEqual(["iphone-duo", "iphone-18-pro"]);
     const home = lineupTiles(MARKETING_PAGES.home).filter((t) => t.productId).map((t) => t.productId);

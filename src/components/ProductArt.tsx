@@ -330,6 +330,235 @@ function MacbookM6Art({ label }: { label?: string }) {
   );
 }
 
+/** F-6 (session 26): the seven new mac line-up models — each hand-drawn in
+ * the established idiom (the D1 typographic-substitute convention: the
+ * reference's product photography is not reproduced; the clone's own SVG
+ * art carries the card). */
+function MacbookNeoArt({ label }: { label?: string }) {
+  const uid = useId().replace(/:/g, "");
+  return (
+    <Frame label={label}>
+      <defs>
+        <linearGradient id={`${uid}-screen`} x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0" stopColor="#a8e6e2" />
+          <stop offset="0.5" stopColor="#ffd9e0" />
+          <stop offset="1" stopColor="#d9d2f5" />
+        </linearGradient>
+        <linearGradient id={`${uid}-lid`} x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stopColor="#f0f0f3" />
+          <stop offset="1" stopColor="#cfd0d6" />
+        </linearGradient>
+      </defs>
+      <Laptop
+        uid={uid}
+        lid={`url(#${uid}-lid)`}
+        base={["#e2e2e6", "#b0b1b7"]}
+        screen={
+          <>
+            <rect x={249} y={276} width={502} height={317} fill={`url(#${uid}-screen)`} />
+            <text x={500} y={480} textAnchor="middle" fontSize={170} fontWeight={800} fill="#3b3b45" fontFamily="'SF Pro Display', Helvetica, Arial, sans-serif" letterSpacing={-4}>
+              Neo
+            </text>
+            <circle cx={330} cy={560} r={16} fill="#fff" opacity={0.75} />
+            <circle cx={500} cy={568} r={22} fill="#fff" opacity={0.75} />
+            <circle cx={670} cy={556} r={14} fill="#fff" opacity={0.75} />
+          </>
+        }
+      />
+    </Frame>
+  );
+}
+
+function MacbookAirArt({ label }: { label?: string }) {
+  const uid = useId().replace(/:/g, "");
+  return (
+    <Frame label={label}>
+      <defs>
+        <linearGradient id={`${uid}-wall`} x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0" stopColor="#7fb3d5" />
+          <stop offset="0.5" stopColor="#b3d9ea" />
+          <stop offset="1" stopColor="#eef4f8" />
+        </linearGradient>
+        <linearGradient id={`${uid}-lid`} x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stopColor="#f7f7fa" />
+          <stop offset="1" stopColor="#d5d5db" />
+        </linearGradient>
+      </defs>
+      <Laptop
+        uid={uid}
+        lid={`url(#${uid}-lid)`}
+        base={["#e8e8ec", "#b8b9bf"]}
+        screen={
+          <>
+            <rect x={249} y={276} width={502} height={317} fill={`url(#${uid}-wall)`} />
+            {/* the Air's thin profile: a feather-light wing motif */}
+            <path d="M300 560c60-120 150-190 260-210 90-16 150 10 190 60-70-6-140 24-200 80-40 38-84 68-122 84z" fill="#fff" opacity={0.85} />
+            <path d="M420 570c40-70 90-110 140-124-30 44-60 84-92 116-16 16-32 26-48 8z" fill="#5b7d99" opacity={0.55} />
+            <rect x={249} y={276} width={502} height={20} fill="#fff" opacity={0.35} />
+          </>
+        }
+      />
+    </Frame>
+  );
+}
+
+function ImacArt({ label }: { label?: string }) {
+  const uid = useId().replace(/:/g, "");
+  return (
+    <Frame label={label}>
+      <defs>
+        <linearGradient id={`${uid}-desk`} x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0" stopColor="#7ec8a9" />
+          <stop offset="0.5" stopColor="#a7d8c2" />
+          <stop offset="1" stopColor="#e3f2ea" />
+        </linearGradient>
+      </defs>
+      <rect x={230} y={240} width={540} height={330} rx={18} fill="#e8e8ee" stroke="#c9c9cf" strokeWidth={3} />
+      <rect x={244} y={254} width={512} height={286} rx={6} fill="#101014" />
+      <clipPath id={`${uid}-screen`}>
+        <rect x={248} y={258} width={504} height={278} rx={4} />
+      </clipPath>
+      <g clipPath={`url(#${uid}-screen)`}>
+        <rect x={248} y={258} width={504} height={278} fill={`url(#${uid}-desk)`} />
+        <circle cx={620} cy={330} r={54} fill="#fff" opacity={0.7} />
+        <path d="M248 470c110-60 180 30 290-20s130-40 214-8v94H248z" fill="#5a9e7e" opacity={0.5} />
+      </g>
+      {/* the chin + the stand */}
+      <rect x={230} y={540} width={540} height={30} fill="#dcdce2" />
+      <circle cx={500} cy={555} r={5} fill="#9a9aa2" />
+      <path d="M470 570h60l10 62h-80z" fill="#cfcfd6" stroke="#bcbcc4" strokeWidth={2} />
+      <rect x={400} y={630} width={200} height={14} rx={7} fill="#b5b5bd" />
+    </Frame>
+  );
+}
+
+function MacMiniArt({ label }: { label?: string }) {
+  const uid = useId().replace(/:/g, "");
+  return (
+    <Frame label={label}>
+      <defs>
+        <linearGradient id={`${uid}-box`} x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stopColor="#ededf1" />
+          <stop offset="1" stopColor="#c4c5cc" />
+        </linearGradient>
+        <linearGradient id={`${uid}-front`} x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stopColor="#b9bac1" />
+          <stop offset="1" stopColor="#8f9098" />
+        </linearGradient>
+      </defs>
+      <ellipse cx={500} cy={560} rx={190} ry={26} fill="#d8d8de" opacity={0.7} />
+      <rect x={330} y={330} width={340} height={200} rx={22} fill={`url(#${uid}-box)`} stroke="#b9bac1" strokeWidth={2} />
+      <rect x={334} y={336} width={332} height={40} rx={14} fill={`url(#${uid}-front)`} opacity={0.8} />
+      {/* the front ports: two USB-C + a headphone jack */}
+      <rect x={430} y={346} width={34} height={9} rx={4.5} fill="#3a3a40" />
+      <rect x={478} y={346} width={34} height={9} rx={4.5} fill="#3a3a40" />
+      <circle cx={560} cy={350} r={6} fill="#3a3a40" />
+      {/* the subtle top reflection */}
+      <path d="M350 338c60-8 240-8 300 0" stroke="#fff" strokeWidth={3} fill="none" opacity={0.6} />
+      <rect x={330} y={520} width={340} height={10} rx={5} fill="#a0a1a8" />
+    </Frame>
+  );
+}
+
+function MacStudioArt({ label }: { label?: string }) {
+  const uid = useId().replace(/:/g, "");
+  return (
+    <Frame label={label}>
+      <defs>
+        <linearGradient id={`${uid}-body`} x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stopColor="#ececed" />
+          <stop offset="1" stopColor="#c6c7cd" />
+        </linearGradient>
+      </defs>
+      <ellipse cx={500} cy={586} rx={150} ry={20} fill="#d8d8de" opacity={0.7} />
+      {/* the Studio's taller silhouette: a 7.7-inch square with the dark
+          perforated front face */}
+      <rect x={360} y={250} width={280} height={330} rx={26} fill={`url(#${uid}-body)`} stroke="#b9bac1" strokeWidth={2} />
+      <rect x={366} y={256} width={268} height={318} rx={20} fill="#2a2a30" />
+      {/* the perforation lattice */}
+      {Array.from({ length: 14 }).map((_, row) =>
+        Array.from({ length: 10 }).map((_, col) => (
+          <circle key={`${row}-${col}`} cx={396 + col * 23} cy={286 + row * 20} r={2.4} fill="#4a4a52" />
+        )),
+      )}
+      {/* the front ports row above the lattice */}
+      <rect x={436} y={266} width={128} height={8} rx={4} fill="#101014" />
+      <circle cx={560} cy={560} r={4} fill="#34c759" opacity={0.85} />
+      <path d="M375 262c50-6 200-6 250 0" stroke="#fff" strokeWidth={3} fill="none" opacity={0.5} />
+    </Frame>
+  );
+}
+
+function StudioDisplayArt({ label }: { label?: string }) {
+  const uid = useId().replace(/:/g, "");
+  return (
+    <Frame label={label}>
+      <defs>
+        <linearGradient id={`${uid}-sky`} x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0" stopColor="#8ec7f0" />
+          <stop offset="0.55" stopColor="#bcd9ef" />
+          <stop offset="1" stopColor="#f0f6fa" />
+        </linearGradient>
+      </defs>
+      <rect x={210} y={230} width={580} height={350} rx={16} fill="#e6e6ec" stroke="#c9c9cf" strokeWidth={3} />
+      <rect x={224} y={244} width={552} height={300} rx={6} fill="#0e0e12" />
+      <clipPath id={`${uid}-panel`}>
+        <rect x={228} y={248} width={544} height={292} rx={4} />
+      </clipPath>
+      <g clipPath={`url(#${uid}-panel)`}>
+        <rect x={228} y={248} width={544} height={292} fill={`url(#${uid}-sky)`} />
+        <circle cx={640} cy={320} r={44} fill="#fff" opacity={0.8} />
+        <path d="M228 460c130-64 200 26 330-24s150-30 214-2v106H228z" fill="#7fa8c9" opacity={0.45} />
+        <rect x={228} y={248} width={544} height={26} fill="#fff" opacity={0.3} />
+      </g>
+      {/* the slim chin + the tilt-adjustable stand */}
+      <rect x={210} y={544} width={580} height={36} fill="#dcdce2" />
+      <circle cx={500} cy={562} r={5} fill="#9a9aa2" />
+      <path d="M486 580h28l6 40h-40z" fill="#cfcfd6" stroke="#bcbcc4" strokeWidth={2} />
+      <rect x={430} y={618} width={140} height={12} rx={6} fill="#b5b5bd" />
+    </Frame>
+  );
+}
+
+function StudioDisplayXdrArt({ label }: { label?: string }) {
+  const uid = useId().replace(/:/g, "");
+  return (
+    <Frame label={label}>
+      <defs>
+        {/* the XDR bloom: an HDR-style vivid gradient the pro panel evokes */}
+        <linearGradient id={`${uid}-xdr`} x1="0" x2="1" y1="1" y2="0">
+          <stop offset="0" stopColor="#ff5f6d" />
+          <stop offset="0.35" stopColor="#ffc37a" />
+          <stop offset="0.65" stopColor="#7cf1c2" />
+          <stop offset="1" stopColor="#4aa3ff" />
+        </linearGradient>
+        <radialGradient id={`${uid}-bloom`} cx="50%" cy="50%" r="70%">
+          <stop offset="0" stopColor="#fff" stopOpacity={0.85} />
+          <stop offset="1" stopColor="#fff" stopOpacity={0} />
+        </radialGradient>
+      </defs>
+      {/* the narrow-bezel pro panel on the taller pro stand */}
+      <rect x={215} y={215} width={570} height={340} rx={14} fill="#dbdbe1" stroke="#bcbcc4" strokeWidth={3} />
+      <rect x={231} y={231} width={538} height={308} rx={5} fill="#050507" />
+      <clipPath id={`${uid}-hdr`}>
+        <rect x={235} y={235} width={530} height={300} rx={3} />
+      </clipPath>
+      <g clipPath={`url(#${uid}-hdr)`}>
+        <rect x={235} y={235} width={530} height={300} fill={`url(#${uid}-xdr)`} />
+        <rect x={235} y={235} width={530} height={300} fill={`url(#${uid}-bloom)`} />
+        <text x={500} y={395} textAnchor="middle" fontSize={86} fontWeight={800} fill="#fff" opacity={0.92} fontFamily="'SF Pro Display', Helvetica, Arial, sans-serif" letterSpacing={-3}>
+          XDR
+        </text>
+      </g>
+      <rect x={215} y={539} width={570} height={16} fill="#cfcfd6" />
+      {/* the pro stand: the lattice column + the wide foot */}
+      <rect x={482} y={555} width={36} height={62} fill="#9f9fa7" />
+      <rect x={404} y={614} width={192} height={14} rx={7} fill="#a8a8b0" />
+      <path d="M490 566h20v44h-20z" fill="#7d7d85" opacity={0.5} />
+    </Frame>
+  );
+}
+
 function AirpodsArt({ label }: { label?: string }) {
   const uid = useId().replace(/:/g, "");
   return (
@@ -435,6 +664,20 @@ export function ProductArt({ id, label, holiday = "pink" }: ProductArtProps) {
       return <MacbookProledArt label={label} />;
     case "macbook-m6":
       return <MacbookM6Art label={label} />;
+    case "macbook-neo":
+      return <MacbookNeoArt label={label} />;
+    case "macbook-air":
+      return <MacbookAirArt label={label} />;
+    case "imac":
+      return <ImacArt label={label} />;
+    case "mac-mini":
+      return <MacMiniArt label={label} />;
+    case "mac-studio":
+      return <MacStudioArt label={label} />;
+    case "studio-display":
+      return <StudioDisplayArt label={label} />;
+    case "studio-display-xdr":
+      return <StudioDisplayXdrArt label={label} />;
     case "airpods":
       return <AirpodsArt label={label} />;
     case "vision":
