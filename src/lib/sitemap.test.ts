@@ -43,6 +43,22 @@ describe("siteRoutes", () => {
     }
   });
 
+  it("enumerates the two per-service pages and de-lists their old info routes (session-17 D21)", () => {
+    const routes = siteRoutes();
+    const paths = routes.map((r) => r.path);
+    // the two new service routes — the entertainment family's 0.6/weekly
+    for (const p of ["apple-tv", "apple-books"]) {
+      expect(paths).toContain(`/${p}`);
+      const route = routes.find((r) => r.path === `/${p}`);
+      expect(route?.priority, p).toBe(0.6);
+      expect(route?.changefreq, p).toBe("weekly");
+    }
+    // the de-listed info slugs — the seeds all re-routed, so the derivation
+    // no longer carries them (the sitemap's info set shrank by exactly two)
+    expect(paths).not.toContain("/info/apple-tv");
+    expect(paths).not.toContain("/info/apple-books");
+  });
+
   it("enumerates the seven per-category accessories grids (session-12 D16)", () => {
     const paths = siteRoutes().map((r) => r.path);
     for (const c of CATEGORIES) {

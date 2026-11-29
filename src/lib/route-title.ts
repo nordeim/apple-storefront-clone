@@ -1,5 +1,5 @@
 import { getProduct, type CategoryId } from "./catalog";
-import type { GotoPageId, MarketingCategoryId, Route } from "./router";
+import type { GotoPageId, MarketingCategoryId, Route, ServicePageId } from "./router";
 import { INFO_TITLES } from "./site-content";
 
 const SITE = "Apple (Singapore)";
@@ -64,6 +64,14 @@ const GOTO_PAGE_TITLES: Readonly<Record<GotoPageId, string>> = {
   refurbished: "Certified Refurbished Products",
 };
 
+/** The per-service pages' reference document titles ("Apple TV - Apple (SG)",
+ * "Apple Books - Apple (SG)" — /sg/apple-tv/, /sg/apple-books/) in the clone's
+ * site-suffix form. */
+const SERVICE_PAGE_TITLES: Readonly<Record<ServicePageId, string>> = {
+  "apple-tv": "Apple TV",
+  "apple-books": "Apple Books",
+};
+
 export function routeTitle(route: Route): string {
   switch (route.name) {
     case "home":
@@ -77,6 +85,8 @@ export function routeTitle(route: Route): string {
       return `${MARKETING_PAGE_TITLES[route.category]} - ${SITE}`;
     case "goto":
       return `${GOTO_PAGE_TITLES[route.page]} - ${SITE}`;
+    case "service":
+      return `${SERVICE_PAGE_TITLES[route.page]} - ${SITE}`;
     case "product":
       return `${getProduct(route.id)?.name ?? "Product"} - ${SITE}`;
     case "bag":

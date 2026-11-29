@@ -6,6 +6,16 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
+    <loc>http://localhost:5173/#/apple-books</loc>
+    <priority>0.6</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>http://localhost:5173/#/apple-tv</loc>
+    <priority>0.6</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
     <loc>http://localhost:5173/#/bag</loc>
     <priority>0.5</priority>
     <changefreq>weekly</changefreq>
@@ -381,11 +391,6 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
-    <loc>http://localhost:5173/#/info/apple-books</loc>
-    <priority>0.3</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
     <loc>http://localhost:5173/#/info/apple-camp</loc>
     <priority>0.3</priority>
     <changefreq>monthly</changefreq>
@@ -477,11 +482,6 @@
   </url>
   <url>
     <loc>http://localhost:5173/#/info/apple-store-app</loc>
-    <priority>0.3</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
-    <loc>http://localhost:5173/#/info/apple-tv</loc>
     <priority>0.3</priority>
     <changefreq>monthly</changefreq>
   </url>

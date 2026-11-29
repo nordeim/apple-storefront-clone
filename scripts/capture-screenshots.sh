@@ -255,3 +255,19 @@ agent-browser screenshot "$OUT/45-desktop-entertainment-one-closeup.png" >/dev/n
 echo "captured 45-desktop-entertainment-one-closeup"
 capture_mobile "46-mobile-entertainment-hero" "/#/entertainment"
 
+# ---------- session-17: the per-service pages (D21) ----------
+# Shots 47-50 pin the two new service pages: the TV dark hero with its white
+# pills (47), the TV marquee close-up (48, paused so the cards are stable),
+# the Books light hero (49) and the mobile TV hero (50).
+capture_desktop "47-desktop-apple-tv-hero" "/#/apple-tv"
+# 48 — the TV marquee close-up (paused + scrolled to the first rail)
+agent-browser open "$BASE/#/apple-tv" >/dev/null 2>&1
+agent-browser set viewport 1440 900 >/dev/null 2>&1
+sleep 2
+agent-browser eval "document.querySelectorAll('.service-rail .entertainment-marquee-toggle')[0].click(); 'paused'" >/dev/null 2>&1
+agent-browser eval "document.querySelector('.service-rail').scrollIntoView({ block: 'center' }); 'ok'" >/dev/null 2>&1
+sleep 1
+agent-browser screenshot "$OUT/48-desktop-apple-tv-marquee.png" >/dev/null 2>&1
+echo "captured 48-desktop-apple-tv-marquee"
+capture_desktop "49-desktop-apple-books-hero" "/#/apple-books"
+capture_mobile "50-mobile-apple-tv-hero" "/#/apple-tv"

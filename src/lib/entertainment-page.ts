@@ -38,6 +38,17 @@ const info = (label: string): { label: string; href: string } => ({
   href: routeHref.info(slugify(label)),
 });
 
+/** The chapternav chip router (session-17 D21): Apple TV and Apple Books are
+ * per-service pages now; the five services still awaiting their measured
+ * models stay on the info pages. */
+const SERVICE_CHIPS: Readonly<Record<string, "apple-tv" | "apple-books">> = {
+  "Apple TV": "apple-tv",
+  "Apple Books": "apple-books",
+};
+const chip = (label: string): { label: string; href: string } =>
+  label in SERVICE_CHIPS
+    ? { label, href: routeHref.service(SERVICE_CHIPS[label] ?? "apple-tv") }
+    : info(label);
 
 /** The hero: the reference's 96px statement h1 + intro paragraph. */
 export interface EntertainmentHero {
@@ -107,7 +118,7 @@ export const ENTERTAINMENT_PAGE: EntertainmentPageData = {
     "Apple Fitness+",
     "Apple Podcasts",
     "Apple Books",
-  ].map(info),
+  ].map(chip),
   banner: {
     copy: "Get Apple TV and Apple Arcade with an iCloud+ subscription.",
     footnote: "*",
@@ -121,7 +132,9 @@ export const ENTERTAINMENT_PAGE: EntertainmentPageData = {
     name: "Apple TV",
     subhead: "Stream award-winning Apple Originals on every screen.",
     primaryCta: { label: "Get started", href: "https://tv.apple.com/sg" },
-    learnCta: { label: "Learn more", href: info("Apple TV").href },
+    // session-17 D21: the reference's Apple TV Learn-more destination is the
+    // per-service page /sg/apple-tv/ — the clone's service route
+    learnCta: { label: "Learn more", href: routeHref.service("apple-tv") },
     cardCta: "Stream now",
     cards: [
       { title: "Where’s Wanda?", subtitle: "Drama", art: "rgb(91,84,68)", href: "https://tv.apple.com/sg/show/wheres-wanda/umc.cmc.k92ure4ft8lmbfhynpk3xpb4" },
@@ -305,9 +318,13 @@ export const ENTERTAINMENT_PAGE: EntertainmentPageData = {
 
 /** Every info-routed label this seam renders — feeds the INFO_TITLES
  * derivation so the sitemap’s info routes and this page cannot drift apart.
- * The chapternav carries the real labels: the services’ Learn-more CTAs, the
- * banner and the Apple One section route to the same seven destinations
- * under the context-label model (their rendered labels are the generic
- * “Learn more”). */
+ * The Apple TV and Apple Books chips left the info family in session-17
+ * D21 (per-service pages now), so they are filtered out of this derivation
+ * list while keeping their chapternav order in the page model. The
+ * services’ Learn-more CTAs, the banner and the Apple One section route to
+ * the same five info destinations under the context-label model (their
+ * rendered labels are the generic “Learn more”). */
 export const ENTERTAINMENT_INFO_LABELS: readonly { label: string; href: string }[] =
-  ENTERTAINMENT_PAGE.chapternav.map((c) => ({ label: c.label, href: c.href }));
+  ENTERTAINMENT_PAGE.chapternav
+    .filter((c) => c.href.startsWith(routeHref.info("")))
+    .map((c) => ({ label: c.label, href: c.href }));

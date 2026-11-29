@@ -17,6 +17,11 @@ test.describe("entertainment (the /sg/services/ family)", () => {
     await expect(chips).toHaveCount(7);
     await expect(chips.first()).toHaveText("iCloud+");
     await expect(chips.nth(6)).toHaveText("Apple Books");
+    // session-17 D21: the Apple TV + Apple Books chips route to the
+    // per-service pages now; the five other services stay on info pages
+    await expect(chips.nth(1)).toHaveAttribute("href", "#/apple-tv");
+    await expect(chips.nth(6)).toHaveAttribute("href", "#/apple-books");
+    await expect(chips.first()).toHaveAttribute("href", "#/info/icloud");
     // the dark banner strip with its footnote marker and the Learn-more CTA
     const banner = page.locator(".entertainment-banner-copy");
     await expect(banner).toContainText("Get Apple TV and Apple Arcade with an iCloud+ subscription.");
@@ -36,9 +41,11 @@ test.describe("entertainment (the /sg/services/ family)", () => {
       "href",
       "https://tv.apple.com/sg",
     );
+    // session-17 D21: the reference's Apple TV Learn-more destination is the
+    // per-service page — re-routed off the (now de-listed) info slug
     await expect(first.locator(".entertainment-service-ctas a", { hasText: "Learn more" })).toHaveAttribute(
       "href",
-      "#/info/apple-tv",
+      "#/apple-tv",
     );
     // the music h3 carries its superscript footnote marker as a separate sup
     const musicHead = sections.nth(1).getByRole("heading", { level: 3 });

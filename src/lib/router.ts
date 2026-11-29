@@ -5,6 +5,7 @@ export type Route =
   | { name: "store"; category?: CategoryId; view?: "accessories" }
   | { name: "marketing"; category: MarketingCategoryId }
   | { name: "goto"; page: GotoPageId }
+  | { name: "service"; page: ServicePageId }
   | { name: "product"; id: string }
   | { name: "bag" }
   | { name: "checkout" }
@@ -26,6 +27,13 @@ export type MarketingCategoryId = (typeof MARKETING_ROUTE_CATEGORIES)[number];
  * personal-setup, help (shopping-help) and refurbished. */
 export const GOTO_PAGE_IDS = ["trade-in", "financing", "personal-setup", "shopping-help", "refurbished"] as const;
 export type GotoPageId = (typeof GOTO_PAGE_IDS)[number];
+
+/** The per-service marketing pages (session-17 D21) — the reference's
+ * /sg/apple-tv/ and /sg/apple-books/ destinations behind the /sg/services/
+ * chapternav's chips. The other five services stay on their info pages as
+ * documented next-cycle candidates. */
+export const SERVICE_PAGE_IDS = ["apple-tv", "apple-books"] as const;
+export type ServicePageId = (typeof SERVICE_PAGE_IDS)[number];
 
 /** The categories whose reference destination is a per-category accessories
  * grid (/sg/shop/{cat}/accessories) — every category except accessories
@@ -114,6 +122,11 @@ export function parseHash(hash: string): Route {
       // the five goto marketing pages (S15-1, D18) — the same single-segment
       // shape as the marketing family; the set check is defense-in-depth.
       return arg === undefined && GOTO_ROUTE_SET.has(head) ? { name: "goto", page: head } : NOT_FOUND;
+    case "apple-tv":
+    case "apple-books":
+      // the two per-service pages (S17-9, D21) — the same single-segment
+      // shape; the set check is defense-in-depth.
+      return arg === undefined && SERVICE_ROUTE_SET.has(head) ? { name: "service", page: head } : NOT_FOUND;
     case "product":
       return arg !== undefined && getProduct(arg) ? { name: "product", id: arg } : NOT_FOUND;
     case "bag":
@@ -137,6 +150,7 @@ export function parseHash(hash: string): Route {
 
 const MARKETING_ROUTE_SET: ReadonlySet<string> = new Set(MARKETING_ROUTE_CATEGORIES);
 const GOTO_ROUTE_SET: ReadonlySet<string> = new Set(GOTO_PAGE_IDS);
+const SERVICE_ROUTE_SET: ReadonlySet<string> = new Set(SERVICE_PAGE_IDS);
 
 export const routeHref = {
   home: "#/",
@@ -154,6 +168,9 @@ export const routeHref = {
    * `#/shopping-help`, `#/refurbished`) — the reference's /sg/shop/{...}
    * destinations (session-15 D18). */
   goto: (page: GotoPageId) => `#/${page}`,
+  /** The per-service marketing pages (`#/apple-tv`, `#/apple-books`) — the
+   * reference's /sg/apple-tv/ and /sg/apple-books/ destinations (session-17 D21). */
+  service: (page: ServicePageId) => `#/${page}`,
   product: (id: string) => `#/product/${id}`,
   /** Product deep link that scrolls straight to the configurator (App/ProductPage consume the `?buy` hint). */
   productBuy: (id: string) => `#/product/${id}?buy`,

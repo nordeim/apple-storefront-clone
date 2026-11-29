@@ -1,6 +1,7 @@
 import { CATEGORIES, PRODUCTS, type CategoryId } from "./catalog";
 import { routeHref, MARKETING_ROUTE_CATEGORIES, type MarketingCategoryId } from "./router";
 import { ENTERTAINMENT_INFO_LABELS } from "./entertainment-page";
+import { SERVICE_INFO_LABELS } from "./service-pages";
 import { ACCESSORIES_INFO_LABELS } from "./accessories-page";
 import { ACCESSORIES_CATEGORY_INFO_LABELS } from "./accessories-category-pages";
 import { AIRPODS_INFO_LABELS } from "./airpods-page";
@@ -214,15 +215,12 @@ export function flyoutSections(link: NavLinkSpec): FlyoutSection[] {
         {
           heading: "More from Home",
           links: [
-            "Home Support",
-            "AppleCare for Apple TV",
-            "AppleCare for HomePod",
-            "Apple TV app",
-            "Apple TV",
-            "Home app",
-            "Apple Music",
-            "AirPlay",
-          ].map(infoLink),
+            ...["Home Support", "AppleCare for Apple TV", "AppleCare for HomePod", "Apple TV app"].map(infoLink),
+            // session-17 D21: Apple TV is a per-service page now (the
+            // reference's own /sg/apple-tv/ destination)
+            { label: "Apple TV", href: routeHref.service("apple-tv") },
+            ...["Home app", "Apple Music", "AirPlay"].map(infoLink),
+          ],
         },
       ];
     case "entertainment":
@@ -231,7 +229,11 @@ export function flyoutSections(link: NavLinkSpec): FlyoutSection[] {
           heading: "Explore Entertainment",
           links: [
             { label: "Explore Entertainment", href: routeHref.entertainment },
-            ...["Apple TV", "Apple Music", "Apple Arcade", "Apple Fitness+", "Apple Podcasts", "Apple Books", "App Store"].map(infoLink),
+            // session-17 D21: Apple TV + Apple Books are per-service pages now
+            { label: "Apple TV", href: routeHref.service("apple-tv") },
+            ...["Apple Music", "Apple Arcade", "Apple Fitness+", "Apple Podcasts"].map(infoLink),
+            { label: "Apple Books", href: routeHref.service("apple-books") },
+            infoLink("App Store"),
           ],
         },
         {
@@ -423,7 +425,13 @@ export const FOOTER_GROUPS: readonly (readonly FooterSection[])[] = [
     { title: "Account", links: [info("Manage Your Apple Account"), info("Apple Store Account"), info("iCloud.com")] },
     {
       title: "Entertainment",
-      links: ["Apple TV", "Apple Music", "Apple Arcade", "Apple Fitness+", "Apple Podcasts", "Apple Books", "App Store"].map(info),
+      // session-17 D21: Apple TV + Apple Books are per-service pages now
+      links: [
+        { label: "Apple TV", href: routeHref.service("apple-tv") },
+        ...["Apple Music", "Apple Arcade", "Apple Fitness+", "Apple Podcasts"].map(info),
+        { label: "Apple Books", href: routeHref.service("apple-books") },
+        info("App Store"),
+      ],
     },
   ],
   [
@@ -487,6 +495,7 @@ export const INFO_TITLES: ReadonlyMap<string, string> = new Map([
     ...MARKETING_INFO_LABELS,
     ...GOTO_INFO_LABELS.map((label) => ({ label, href: routeHref.info(slugify(label)) })),
     ...ENTERTAINMENT_INFO_LABELS,
+    ...SERVICE_INFO_LABELS,
   ]
     .filter(isInfoRouted)
     .map((l) => [slugify(l.label), l.label] as const),

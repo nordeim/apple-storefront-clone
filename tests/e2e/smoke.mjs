@@ -122,6 +122,17 @@ ok('entertainment chapternav', (await p.locator('.entertainment-chapternav a').c
 ok('entertainment five rails', (await p.locator('.entertainment-service').count())===5 && (await p.locator('.entertainment-service').first().locator('.entertainment-card').count())===40 && (await p.locator('.entertainment-service').nth(3).locator('.entertainment-card').count())===54);
 await p.locator('.entertainment-marquee-toggle').first().click();
 ok('entertainment marquee pauses', (await p.locator('.entertainment-service').first().locator('.entertainment-marquee').getAttribute('data-paused'))==='true');
+// session-17: the two per-service pages (D21)
+await p.goto(url+'#/apple-tv'); await p.reload(); await p.waitForTimeout(400);
+ok('apple-tv title', (await p.title())==='Apple TV - Apple (Singapore)', await p.title());
+ok('apple-tv hero', (await p.locator('h1').textContent())==='Apple TV' && (await p.locator('.service-hero-statement').textContent())==='All Apple Originals. Streaming only on Apple TV.');
+ok('apple-tv sections', (await p.locator('.service-featured-card').count())===7 && (await p.locator('.service-rail').count())===2 && (await p.locator('.service-device').count())===16 && (await p.locator('.service-faq-row').count())===11);
+await p.locator('.service-rail .entertainment-marquee-toggle').first().click();
+ok('apple-tv marquee pauses', (await p.locator('.service-rail').first().getAttribute('data-paused'))==='true');
+ok('apple-tv closing', (await p.locator('.service-closing-pill').getAttribute('href'))==='#/info/icloud');
+await p.goto(url+'#/apple-books'); await p.reload(); await p.waitForTimeout(400);
+ok('apple-books title', (await p.title())==='Apple Books - Apple (Singapore)', await p.title());
+ok('apple-books sections', (await p.locator('h1').textContent())==='Apple Books' && (await p.locator('.service-feature').count())===2 && (await p.locator('.service-device').count())===6 && (await p.locator('.service-faq-row').count())===3 && (await p.locator('.service-partner').count())===2);
 // ---------- mobile
 p = await page({width:390,height:844}, {hasTouch:true});
 await p.goto(url); await p.waitForTimeout(500);
@@ -139,7 +150,7 @@ await p.locator('.footer').scrollIntoViewIfNeeded();
 const acc = p.locator('.footer button[aria-expanded]').first();
 await acc.click();
 ok('footer accordion expands', (await acc.getAttribute('aria-expanded'))==='true');
-for (const r of ['#/store','#/bag','#/checkout','#/entertainment','#/support','#/product/macbook-pro-m6']) {
+for (const r of ['#/store','#/bag','#/checkout','#/entertainment','#/support','#/product/macbook-pro-m6','#/apple-tv','#/apple-books']) {
   await p.goto(url+r); await p.reload(); await p.waitForTimeout(150);
   ok('mobile no overflow '+r, await p.evaluate(()=>document.documentElement.scrollWidth <= window.innerWidth));
 }
@@ -153,7 +164,7 @@ for (let i = lstart; i < html.length; i++) {
   if (html[i] === '{') ldepth++;
   else if (html[i] === '}') { ldepth--; if (ldepth === 0) { lend = i; break; } }
 }
-for (const sel of ['.entertainment-hero{', '.entertainment-chapternav{']) {
+for (const sel of ['.entertainment-hero{', '.entertainment-chapternav{', '.service-hero{', '.service-promo{']) {
   const at = html.indexOf(sel);
   ok('component css layered '+sel.slice(1, -1), lstart >= 0 && at > lstart && at < lend, 'at '+at+', layer '+lstart+'..'+lend);
 }

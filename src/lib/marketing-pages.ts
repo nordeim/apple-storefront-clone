@@ -1244,7 +1244,7 @@ const HOME_PAGE: MarketingPage = {
         { label: "AppleCare for Apple TV", href: "#/info/applecare-for-apple-tv" },
         { label: "AppleCare for HomePod", href: "#/info/applecare-for-homepod" },
         { label: "Apple TV app", href: "#/info/apple-tv-app" },
-        { label: "Apple TV", href: "#/info/apple-tv" },
+        { label: "Apple TV", href: routeHref.service("apple-tv") },
         { label: "Home app", href: "#/info/home-app" },
         { label: "Apple Music", href: "#/info/apple-music" },
         { label: "AirPlay", href: "#/info/airplay" },
@@ -1275,8 +1275,10 @@ export const MARKETING_INFO_LABELS: readonly { label: string; href: string }[] =
   { label: "Apple Intelligence and Siri", href: "#/info/apple-intelligence-and-siri" },
   { label: "Apple Music", href: "#/info/apple-music" },
   { label: "Apple Pencil", href: "#/info/apple-pencil" },
-  { label: "Apple TV", href: "#/info/apple-tv" },
   { label: "Apple TV app", href: "#/info/apple-tv-app" },
+  // "Apple TV" itself left this directory in session-17 D21: it is a
+  // per-service page now (the Home page's directory row renders
+  // routeHref.service("apple-tv") directly).
   { label: "Apple Watch For Your Kids", href: "#/info/apple-watch-for-your-kids" },
   { label: "Apple Watch Hermès", href: "#/info/apple-watch-herm-s" },
   { label: "Apple Watch Nike", href: "#/info/apple-watch-nike" },

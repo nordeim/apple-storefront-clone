@@ -124,6 +124,19 @@ describe("parseHash", () => {
     expect(parseHash("#/trade-in?x=1")).toEqual({ name: "goto", page: "trade-in" });
   });
 
+  it("resolves the two per-service routes (S17-9, D21)", () => {
+    expect(parseHash("#/apple-tv")).toEqual({ name: "service", page: "apple-tv" });
+    expect(parseHash("#/apple-books")).toEqual({ name: "service", page: "apple-books" });
+    // the service routes tolerate a query part like every head.
+    expect(parseHash("#/apple-tv?x=1")).toEqual({ name: "service", page: "apple-tv" });
+  });
+
+  it("rejects trailing segments and unknown service pages (S17-9)", () => {
+    expect(parseHash("#/apple-tv/4k")).toEqual({ name: "not-found" });
+    expect(parseHash("#/apple-music")).toEqual({ name: "not-found" });
+    expect(parseHash("#/apple-fitness-plus")).toEqual({ name: "not-found" });
+  });
+
   it("rejects trailing segments on the goto heads and unknown goto pages (S15-1)", () => {
     expect(parseHash("#/trade-in/x")).toEqual({ name: "not-found" });
     expect(parseHash("#/refurbished/mac")).toEqual({ name: "not-found" });
@@ -161,6 +174,13 @@ describe("routeHref factories", () => {
     expect(routeHref.goto("refurbished")).toBe("#/refurbished");
     for (const p of ["trade-in", "financing", "personal-setup", "shopping-help", "refurbished"] as const) {
       expect(parseHash(routeHref.goto(p))).toEqual({ name: "goto", page: p });
+    }
+  });
+
+  it("round-trips the service factory through parseHash (S17-9)", () => {
+    expect(routeHref.service("apple-tv")).toBe("#/apple-tv");
+    for (const p of ["apple-tv", "apple-books"] as const) {
+      expect(parseHash(routeHref.service(p))).toEqual({ name: "service", page: p });
     }
   });
 

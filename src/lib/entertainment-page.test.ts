@@ -59,7 +59,9 @@ describe("ENTERTAINMENT_PAGE (the reference's measured /sg/services/ family)", (
     expect(tv.subhead).toBe("Stream award-winning Apple Originals on every screen.");
     expect(tv.primaryCta.label).toBe("Get started");
     expect(tv.primaryCta.href).toBe("https://tv.apple.com/sg");
-    expect(tv.learnCta.href).toBe("#/info/apple-tv");
+    // session-17 D21: the reference's Apple TV Learn-more destination is the
+    // per-service page — re-routed off the (now de-listed) info slug
+    expect(tv.learnCta.href).toBe("#/apple-tv");
     expect(tv.cardCta).toBe("Stream now");
     const music = services[1];
     if (music?.id !== "apple-music") throw new Error("unreachable");

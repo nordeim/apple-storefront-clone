@@ -18,6 +18,7 @@ import { EntertainmentPage } from "@/pages/EntertainmentPage";
 import { InfoPage, NotFoundPage, SupportPage } from "@/pages/StaticPages";
 import { GotoPage } from "@/pages/GotoPage";
 import { MarketingPage } from "@/pages/MarketingPage";
+import { ServicePage } from "@/pages/ServicePage";
 import { StorePage } from "@/pages/StorePage";
 
 function RouteView({ route }: { route: Route }) {
@@ -30,6 +31,8 @@ function RouteView({ route }: { route: Route }) {
       return <MarketingPage key={route.category} category={route.category} />;
     case "goto":
       return <GotoPage key={route.page} page={route.page} />;
+    case "service":
+      return <ServicePage key={route.page} page={route.page} />;
     case "product": {
       const product = getProduct(route.id);
       return product ? <ProductPage product={product} /> : <NotFoundPage />;

@@ -550,7 +550,7 @@ const REFURBISHED: RefurbishedPage = {
     { label: "iPad", href: routeHref.store("ipad") },
     { label: "Watch", href: routeHref.store("watch") },
     { label: "HomePod", href: routeHref.info(slugify("HomePod")) },
-    { label: "Apple TV", href: routeHref.info(slugify("Apple TV")) },
+    { label: "Apple TV", href: routeHref.service("apple-tv") },
     { label: "Accessories", href: routeHref.store("accessories") },
   ],
   featuredHeading: "Featured Products",
@@ -602,5 +602,4 @@ export const GOTO_INFO_LABELS: readonly string[] = [
   "Schedule a session",
   ...SHOPPING_HELP.categories.map((c) => c.label),
   "HomePod",
-  "Apple TV",
 ];
