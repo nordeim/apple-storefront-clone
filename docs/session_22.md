@@ -1,3 +1,48 @@
+拉取成功：新增了两个 commit，带来了 `docs/session_20.md`（即 session-16 的聊天记录粘贴）。HEAD 指向 `d3f860a`，工作区干净。正在读取新的会话日志：
+`session_20.md` 是我上一个会话的聊天日志粘贴 —— 没有新的操作员指令，只有常规的循环。这是 **session-17 周期**。我的日志为 `docs/session_21.md`，工作日志任务 129。让我重新审阅核心文档 —— 首先确认除了 `session_20.md` 之外，自上次推送以来没有其他更改，然后重新阅读核心文档：
+CLAUDE.md 已重新阅读。现在开始基准检查 + PG 检查。该代码树与我进行全量检查并推送的版本在字节上完全一致（仅添加了 session_20.md，且已从各个关卡中排除），因此这应当能够完全复现文档中记录的数据：
+Fast gates byte-match. Now e2e + smoke + PG state:
+e2e 85/85，smoke 52 已通过（这“2”个匹配是“console errors/warnings: none”这一行——正在验证）。沙盒回收后，PG 已停止运行。正在检查 smoke 匹配和 PG 布局：
+冒烟测试确认 52/52（这两个匹配项是一个名为 "validation errors shown" 的通过测试，以及 "console errors/warnings: none"）。设置脚本是幂等的——正在运行它以重启 PG：
+PG 已就绪。基准线完全匹配文档。现在开始审计阶段 —— 检查技能目录并确认 `homenest` 参考：
+现在让我重新阅读 `web-application` 审计技能以启动只读审计子代理：
+方法论已更新。正在对会话 16 的增量（审查修复 + 娱乐系列）启动只读审计子代理，然后我将自行并行运行实时奇偶校验：
+审计发现了**一个 Medium 级别的 repo-contract 违规（M-1）**：我在上一个周期追加的娱乐性 CSS 块位于 `@layer components`（该层在第 673 行关闭；规则为 674-767 行）**之外**——这是一个潜在级联陷阱（AGENTS.md trap #5），以及 L-1/L-2 测试覆盖缺口和四个 Info 级别的整理任务。现在进行实机对等测试。启动开发服务器并检查工具：
+5173 端口被一个僵死进程（Zombie）占用（连接返回 000），所以 Vite 绑定到了 5174。正在查找并清除这个僵尸进程：
+这是上次会话中残留的 Vite 进程，仅绑定到了 IPv6。正在将其终止，并使用干净的实例在 5173 端口重新启动：
+The dev server bound to `localhost` → `::1` only (the AGENTS.md trap #2 host behavior). Restarting with `--host 127.0.0.1`:
+开发服务器已启动。现在开始标准移动端导航验证，分辨率为 390×844：
+服务器再次宕机了——正在检查日志：
+The server process died between calls. Testing persistence behavior explicitly:
+The sandbox now reaps background processes at call boundaries (vite dies; the agent-browser daemon's page state survives). I'll batch each measurement: server + browser work in one call via a helper script:
+Helper works, viewport persisted at 390×844. Running the standing mobile navigation verification:
+Bar byte-equal to the pins (logo 0/48, Search 246, Bag 294, Menu 342, 48px bar; the w=0 entries are the cascade-hidden desktop links — static classes, not JS-toggled). Now the menu state machine:
+我的选择器遗漏了面板——正在读取实际的菜单组件以获取真实的选择器：
+菜单确实已打开（aria-expanded 已设为 true）——我的测量选择器写错了。正在使用实际的 DOM 结构（`#mobile-menu`）进行重新测量：
+The button only carries `aria-controls` while open — using the stable `aria-label` instead:
+Menu geometry byte-equal to the pins (top=48, h=796, rgba(22,22,23,.98), 11 rows + 11 expanders). Now accordion + sub-link navigation + console errors:
+Mobile navigation standing verification **CONFIRMED WORKING** — bar byte-equal, accordion state machine intact, sub-link navigates with title update and menu unmount. No Tailwind v4 defect. Now scoping the session-17 feature on the live reference — what the services chapternav chips link to:
+这七个 chip 是独立的按服务划分的营销页面（`/sg/icloud/`、`/sg/apple-tv/`、`/sg/apple-music/`、`/sg/apple-arcade/`、`/sg/apple-fitness-plus/`、`/sg/apple-podcasts/`、`/sg/apple-books/`）。正在测量其中一个以确定范围——从 Apple Music 开始：
+Apple Music 包含 7 个部分，其中一个是 4.5k px 的图库 —— 属于重量级内容。在确定范围之前，正在测量所有七项以评估工作量：
+所有七个页面都在 4.4k–15k px 之间 —— 在一个周期内完成全部七个内容会稀释测得的模型标准。在确定系列范围之前，我正在检查克隆项目中现有的营销页面模式以确认渲染器的复用情况：
+这些页面映射到了克隆项目现有的 MarketingSection 语法（statement/cards/accordion/valueprops）。接下来将完整测量两个最轻量级的候选页面（Apple Books 和 Apple TV）——首先从 Books 开始：
+Books 是一个干净的 5 部分结构，完美映射到了语法结构（hero → experience → device grid → FAQ → footer band）。现在进行电视（TV）开发：
+TV 复用了来自娱乐家族的 fresh marquee 渲染器；Books 重用了营销语法。**D21 范围已确定：各服务 seam + Apple TV + Apple Books**（最轻的两个，最多渲染器复用；其余五个已记录为下个周期）。现在正在详细捕获 TV 的结构 —— hero、惰性区域（lazy section）和轨道（rails）：
+TV 的顶部是一个 iCloud+ 促销栏 + 声明页首（hero） + 白色胶囊按钮（pills）。现在开始为两个页面编写结构化捕获脚本：
+TV 映射完美：promo strip + hero，5-statement band，7 个精选卡片 + 2 个 marquee rails（复用娱乐渲染器），设备网格，FAQ 手风琴，交叉销售，结束 band。现在来详细提取 rail/featured 卡片：
+Rail sets captured. Saving the full TV extraction + remaining pieces (featured 7, device grid, FAQ, statement bullets) to the scratch dir:
+所有部分均已测量。快速查看 TV 的隐藏 s2 区块和 Books 的章节细节，然后我来编写计划：
+Books 已完全捕获；TV 的 s2 是参考页面自身 DOM 中的一个空白占位符（已记录）。现在正在验证计划所需的三个实现约定 —— `goto-pages` 衔接模式、`route-title` 以及 sitemap 优先级：
+约定已确认。正在检查娱乐 e2e 航章导航（chapternav）的 pin 码、flyout/页脚行种子，以及 chip 类上的任何 pin 码：
+已验证 — 7-chip pin 仅计算标签（重新路由是 pin-safe 的），且 `.accessories-chip-dark` 可安全重命名。现在开始编写 session-17 修复计划：
+计划已制定。正在针对代码库进行执行前验证：
+验证发现计划中未包含的其他 "Apple TV" 信息种子 —— goto-pages.ts:553 和 marketing-pages.ts:1245/1276。正在检查这些上下文：
+计划需要修订——de-seed 扫查必须包含 `marketing-pages` (Home 章节导航 + 目录) 和 `goto-pages` (`shopChip` + `GOTO_INFO_LABELS`)。所有这些在引用上都链接到了每个服务对应的页面，因此重新路由 = 保持一致性。正在检查 `route-title` 约定，然后修订计划：
+已确认标题约定（`SERVICE_PAGE_TITLES` → "Apple TV - Apple (Singapore)"）。正在修改方案并修正扫描列表：
+计划已通过验证并修正。现在开始 TDD 执行 —— 首先处理 S17-1：针对分层规则的冒烟测试防护（smoke guard）（RED 状态优先）。正在检查冒烟测试序列的结构：
+正在编写 S17-1 守卫 —— 首先检查已编译 CSS 中的分层形式，以便针对实际情况进行测试：
+已确认：`.entertainment-hero` 位于 50967，位于组件层之外（在 36185 处闭合）。正在将 RED 防护添加到冒烟测试集中：
+
 工作区完好 —— HEAD `d3f860a`，修改了 `docs/REMEDIATION_PLAN.md` (+172，即 session-17 计划)。让我重新阅读一下该计划，并检查中断处的暂存/草稿状态。
 计划文件共有 1,549 行；session-17 部分是新增的 +172 行。让我阅读一下该部分，以确切重构我之前的进度。
 计划完整无损 —— S17-1 到 S17-17 全部具体明确，且仅有计划文件（plan file）被修改（还没有 RED guard 代码）。让我验证一下 scratch 捕获和 smoke test 状态，然后制定循环的 TODO 列表。
