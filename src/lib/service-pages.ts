@@ -2,13 +2,12 @@ import { routeHref } from "./router";
 import { slugify } from "./slug";
 
 /**
- * The per-service marketing pages (session-17 D21 + session-18 D22) — the
- * reference's /sg/apple-tv/, /sg/apple-books/, /sg/apple-arcade/ and
- * /sg/apple-podcasts/ destinations behind the /sg/services/ chapternav's
- * chips; the clone's `#/apple-tv`-family routes render these models. The
- * other three services (iCloud+, Music, Fitness+) stay on their info pages
- * as documented next-cycle candidates (the mid-migration state D18 set the
- * precedent for).
+ * The per-service marketing pages (session-17 D21 through session-20 D24) —
+ * the reference's /sg/apple-tv/, /sg/apple-books/, /sg/apple-arcade/,
+ * /sg/apple-podcasts/, /sg/apple-fitness-plus/ and /sg/apple-music/
+ * destinations behind the /sg/services/ chapternav's chips; the clone's
+ * `#/apple-tv`-family routes render these models. iCloud+ stays on its info
+ * page as the documented next-cycle candidate (D25) — the last chip.
  *
  * Measured content model, hand-maintained (the session-14 provenance rule):
  * every string below was re-read from the live reference DOM at capture time
@@ -202,11 +201,14 @@ export interface ServiceBandSection {
   items: readonly ServiceBandItem[];
 }
 
-/** One device-grid cell; note renders under the name, divider above it. */
+/** One device-grid cell; note renders under the name, divider above it. The
+ * store links under CarPlay/Android/PC on Music ride as `link` sub-links
+ * (the S21-1 M-4 anatomy: 17px blue links under the 24px/600 names). */
 export interface ServiceDevice {
   name: string;
   note: string | null;
   divider: null | { copy: string; footnote: string };
+  link?: ServiceLink | null;
 }
 
 export interface ServiceDevicesSection {
@@ -281,9 +283,12 @@ export interface ServicePartnersSection {
 }
 
 /** One trial-offer tile (Fitness+ s0/s5): the 21px/600 dark head, the
- * 17px grey copy, and the small green mini-pill (14px, 8px 16px, radius 28). */
+ * 17px grey copy, and the small green mini-pill (14px, 8px 16px, radius 28).
+ * Music's dark tiles add the bright 28px/600 `lead` line above the copy
+ * (the S21-1 M-7 anatomy: "One month free" + the grey copy line). */
 export interface ServicePricingTile {
   head: string;
+  lead?: string | null;
   copyParts: readonly ServiceTextPart[];
   cta: ServiceMarkedLink;
 }
@@ -297,6 +302,9 @@ export interface ServicePricingSection {
    * default family is Fitness+'s white band). */
   theme?: "dark";
   heading?: string;
+  /** The 21px/600 link beside the band head (Music's measured "Compare
+   * plans" — the S21-1 M-7 anatomy; scrolls to the plan table on the page). */
+  compare?: ServiceLink | null;
   statements: readonly (readonly ServiceTextPart[])[] | null;
   tiles: readonly ServicePricingTile[];
 }
@@ -310,6 +318,9 @@ export interface ServiceBlockItem {
   statement: string;
   copy: readonly ServiceTextPart[];
   links: readonly ServiceMarkedLink[];
+  /** "light" — the measured alternating panels (Music Discovery, Apple Music
+   * Sing, Shared Listening carry dark text on light panels; S21-1 M-6). */
+  theme?: "light";
 }
 
 export interface ServiceBlocksSection {
@@ -388,8 +399,13 @@ export interface ServiceLocalNav {
   wordmark: string;
   cta: ServiceLink;
   /** The pill family: "green" — the Fitness+ brand green rgb(170,255,0);
-   * "neutral" — Music's measured near-white pill rgb(245,245,247). */
-  pill?: "green" | "neutral";
+   * "neutral" — Music's measured near-white pill rgb(245,245,247);
+   * "blue" — iCloud+'s measured #0071e3 pill (D25). */
+  pill?: "green" | "neutral" | "blue";
+  /** "dark" — Music's measured ac-localnav-dark band (the transparent band
+   * over the black canvas + the white wordmark; S21-1 M-8). The default is
+   * the light band (Fitness+'s near-white scrim + dark wordmark). */
+  theme?: "dark";
 }
 
 export interface ServicePageData {
@@ -402,6 +418,9 @@ export interface ServicePageData {
   localnav?: ServiceLocalNav;
   sections: readonly ServiceSection[];
   footnotes: readonly ServiceFootnote[];
+  /** The unmarked small-print credits under the footnotes (Music's two
+   * measured song-credit lines; S21-1 M-2). */
+  credits?: readonly string[];
 }
 
 /**
@@ -414,7 +433,8 @@ import type { ServicePageId } from "./router";
 
 export type { ServicePageId };
 
-/** The five measured pages, keyed on the ids the router factory mints. */
+/** The six measured pages (the family D21–D24 has built so far), keyed on
+ * the ids the router factory mints. */
 export type ServicePages = Record<ServicePageId, ServicePageData>;
 
 const APPLE_TV_PAGE: ServicePageData = {
@@ -1219,17 +1239,19 @@ const APPLE_FITNESS_PAGE: ServicePageData = {
   ],
 };
 
-/** The measured pages, keyed on the ids the router factory mints. */
 /**
  * Apple Music (session-20 D24) — the reference's measured /sg/apple-music/
  * destination: the DARK page (the rgb(0,0,0) body) with the near-white brand
- * pills. Measured live (the as_loc=SG captures under .scratch/s20/): the
- * neutral localnav pill + the dark ribbon with its Learn-more cta, the 88px/600
+ * pills. Measured live (the as_loc=SG captures under .scratch/s20/ + the
+ * session-21 S21-1 re-verification captures under .scratch/s21/): the dark
+ * ac-localnav + the dark ribbon with its Learn-more cta, the 88px/600
  * statement hero (the xl scale) with the light pill, the four trial-offer
- * tiles, the six text blocks (the reference's video panels + the 59-tile
- * album parallax are D1 imagery — the text blocks carry the band), the
- * devices band with its places-to-listen links head, the NEW plan-table
- * family (the lead + the three measured columns), the 10-row FAQ and the
+ * tiles (the 17px/600 heads + the 28px/600 lead/copy ladder + the
+ * near-white capsule pills + the Compare-plans link), the six alternating
+ * text blocks (the reference's video panels + the 59-tile album parallax
+ * are D1 imagery — the text blocks carry the band), the 10-name devices
+ * band with its store links, the plan-table family (the lead + the three
+ * measured columns), the 10-row FAQ with its answer links and the
  * working-with partners band. The plan/tile pills carry their footnote
  * markers INSIDE the anchors (the measured "Try it free<sup>2</sup>" anatomy).
  */
@@ -1241,6 +1263,7 @@ const APPLE_MUSIC_PAGE: ServicePageData = {
     wordmark: "Apple Music",
     cta: { label: "Try it free*", href: "https://music.apple.com/sg/home" },
     pill: "neutral",
+    theme: "dark",
   },
   sections: [
     {
@@ -1267,12 +1290,13 @@ const APPLE_MUSIC_PAGE: ServicePageData = {
       kind: "pricing",
       theme: "dark",
       heading: "Start listening for free.",
+      compare: { label: "Compare plans", href: "#/apple-music" },
       statements: null,
       tiles: [
-        { head: "New Subscriber", copyParts: ["One month free. Sign up today and start listening for free."], cta: { label: "Try it free*", href: "https://music.apple.com/sg/home" } },
-        { head: "Family Plan", copyParts: ["One month free. Share Apple Music with up to five people with a Family Plan."], cta: { label: "Try it free", footnote: "2", href: "https://music.apple.com/sg/subscribe" } },
-        { head: "New Devices", copyParts: ["Three months free. Get started if you\u2019ve purchased an eligible device."], cta: { label: "Try it free", footnote: "3", href: "https://offers.applemusic.apple/en-sg/new-device-offer" } },
-        { head: "Student Plan", copyParts: ["Apple Music and Apple TV. Students get one month of Apple Music free, plus access to Apple TV."], cta: { label: "Try it free", footnote: "4", href: "https://music.apple.com/sg/student" } },
+        { head: "New Subscriber", lead: "One month free", copyParts: ["Sign up today and start listening for free."], cta: { label: "Try it free*", href: "https://music.apple.com/sg/home" } },
+        { head: "Family Plan", lead: "One month free", copyParts: ["Share Apple Music with up to five people with a Family Plan."], cta: { label: "Try it free", footnote: "2", href: "https://music.apple.com/sg/subscribe" } },
+        { head: "New Devices", lead: "Three months free", copyParts: ["Get started if you\u2019ve purchased an eligible device."], cta: { label: "Try it free", footnote: "3", href: "https://offers.applemusic.apple/en-sg/new-device-offer" } },
+        { head: "Student Plan", lead: "Apple Music and Apple TV", copyParts: ["Students get one month of Apple Music free, plus access to Apple TV."], cta: { label: "Try it free", footnote: "4", href: "https://music.apple.com/sg/student" } },
       ],
     },
     {
@@ -1299,6 +1323,7 @@ const APPLE_MUSIC_PAGE: ServicePageData = {
           statement: "Where your new favourites find you.",
           copy: ["Explore a world of genres and get personalised artist and album suggestions based on your listening history. And you\u2019ll never miss a beat with automatic notifications about your favourite artists."],
           links: [],
+          theme: "light",
         },
         {
           eyebrow: "Exclusive Content",
@@ -1319,6 +1344,7 @@ const APPLE_MUSIC_PAGE: ServicePageData = {
             " \u2014 pair it with Apple TV 4K to bring the party to the big screen.",
           ],
           links: [],
+          theme: "light",
         },
         {
           eyebrow: "Shared Listening",
@@ -1329,12 +1355,13 @@ const APPLE_MUSIC_PAGE: ServicePageData = {
             " And CarPlay with SharePlay makes sharing DJ duties on the road easier than ever.",
           ],
           links: [],
+          theme: "light",
         },
         {
           eyebrow: "Shazam Music Discovery",
           statement: "Never miss a beat.",
           copy: ["The Shazam app works seamlessly with Apple Music, making it easy to identify and add songs in seconds. Use the app to identify music playing around you or on your favourite apps and websites. You can even use Shazam to search for artists and find out who\u2019s on tour."],
-          links: [{ label: "Get the app", href: "https://apps.apple.com/sg/app/shazam-find-music-concerts/id255" }],
+          links: [{ label: "Get the app", href: "https://apps.apple.com/sg/app/shazam-find-music-concerts/id284993459" }],
         },
       ],
     },
@@ -1350,11 +1377,12 @@ const APPLE_MUSIC_PAGE: ServicePageData = {
         { name: "Mac", note: null, divider: null },
         { name: "Apple Vision Pro", note: null, divider: null },
         { name: "HomePod", note: null, divider: null },
+        { name: "Apple TV 4K", note: null, divider: null },
+        { name: "CarPlay", note: null, divider: null, link: { label: "Find compatible vehicles", href: "https://www.apple.com/sg/ios/carplay/available-models/" } },
+        { name: "Android", note: null, divider: null, link: { label: "Download on Google Play", href: "https://play.google.com/store/apps/details?id=com.apple.android.music" } },
+        { name: "PC", note: null, divider: null, link: { label: "Download on Microsoft Store", href: "https://apps.microsoft.com/detail/9pfhdd62mxs1" } },
       ],
       links: [
-        { label: "Find compatible vehicles", href: "https://www.apple.com/sg/ios/carplay/available-models/" },
-        { label: "Download on Google Play", href: "https://play.google.com/store/apps/details?id=com.apple.android.music" },
-        { label: "Download on Microsoft Store", href: "https://apps.microsoft.com/detail/9pfhdd62mxs1" },
         { label: "Set up your device", href: "https://support.apple.com/en-sg/HT211087" },
       ],
       linksHead: "Even more places to get Apple Music.",
@@ -1402,13 +1430,13 @@ const APPLE_MUSIC_PAGE: ServicePageData = {
       theme: "dark",
       heading: "Questions? Answers.",
       rows: [
-        { q: "What is Apple Music? Is it the same as iTunes?", a: "Apple Music is a streaming service that allows you to listen to over 100 million songs. Its features include the ability to download your favourite tracks and play them offline, lyrics in real time, listening across all your favourite devices, new music personalised just for you, curated playlists from our editors and much more. All this in addition to exclusive and original content.", footnote: null, ctas: [] },
-        { q: "How can I listen to Apple Music?", a: "Apple Music is already on your iPhone, iPad, Apple Watch, Apple TV 4K, Mac and HomePod speakers \u2014 and you can listen with CarPlay or online at music.apple.com/sg. Apple Music is also available on Windows and Android devices, Sonos speakers, Google Nest, smart TVs and more.", footnote: null, ctas: [] },
+        { q: "What is Apple Music? Is it the same as iTunes?", a: "Apple Music is a streaming service that allows you to listen to over 100 million songs. Its features include the ability to download your favourite tracks and play them offline, lyrics in real time, listening across all your favourite devices, new music personalised just for you, curated playlists from our editors and much more. All this in addition to exclusive and original content. Your iTunes library is still yours. You can access your entire collection from Apple Music or from iTunes for macOS or Windows.", footnote: null, ctas: [] },
+        { q: "How can I listen to Apple Music?", a: "Apple Music is already on your iPhone, iPad, Apple Watch, Apple TV 4K, Mac and HomePod speakers \u2014 and you can listen with CarPlay or online at music.apple.com/sg. Apple Music is also available on Windows and Android devices, Sonos speakers, Google Nest, smart TVs and more.", footnote: null, ctas: [{ label: "music.apple.com/sg", href: "https://music.apple.com/sg/" }] },
         { q: "What does Apple Music cost?", a: "That all depends on which offer you choose. (1) Students can choose the Apple Music Student Plan at S$6.48 per month. (2) An individual monthly subscription is just S$11.98 per month after your free trial. (3) The Apple Music Family Plan, which allows you to share your account with up to five people and gives each member a personal account, is just S$20.98 per month.", footnote: null, ctas: [] },
         { q: "Is there an Apple Music student subscription?", a: "Students get the same Apple Music features and benefits as individual members. Once your student status with your university is verified, you get student membership pricing for up to four years, as long as you remain a student. After four years, your membership will continue at the individual member price.", footnote: null, ctas: [] },
-        { q: "Does Siri work with all plans?", a: "Yes. With a Siri-enabled device and any Apple Music plan, you can enjoy all the features of Apple Music and Siri. All plans also support Type to Siri.", footnote: null, ctas: [] },
-        { q: "What is Dolby Atmos music and how can I listen to it?", a: "Dolby Atmos is an audio technology that creates an immersive listening experience in which sound comes from all around you.", footnote: null, ctas: [] },
-        { q: "What is lossless audio and how can I listen to it?", a: "Lossless audio compression reduces the original file size of a song while preserving all of the data perfectly. Apple Music is making its entire catalogue of more than 100 million songs available in lossless audio at different resolutions. In Apple Music, \u201cLossless\u201d refers to lossless audio up to 48kHz, and \u201cHi-Res Lossless\u201d refers to lossless audio from 48kHz to 192kHz. Lossless and Hi-Res Lossless files are very large and use much more bandwidth and storage space than standard AAC files.", footnote: null, ctas: [] },
+        { q: "Does Siri work with all plans?", a: "Yes. With a Siri-enabled device and any Apple Music plan, you can enjoy all the features of Apple Music and Siri. All plans also support Type to Siri.", footnote: null, ctas: [{ label: "Type to Siri", href: "https://www.apple.com/sg/accessibility/hearing/" }] },
+        { q: "What is Dolby Atmos music and how can I listen to it?", a: "Dolby Atmos is an audio technology that creates an immersive listening experience in which sound comes from all around you. Apple Music subscribers using the latest version of Apple Music on iPhone, iPad, Mac or Apple TV 4K can listen to thousands of Dolby Atmos music tracks using any headphones. When you listen with compatible Apple or Beats headphones or most Bluetooth headphones, Dolby Atmos music plays back automatically when available for a song. For other headphones, go to Settings > Music > Audio and set Dolby Atmos to Always On. You can also hear Dolby Atmos music using the built\u2011in speakers on a compatible iPhone, iPad, MacBook Pro, MacBook Air or iMac, or by connecting your Apple TV 4K to one of the following: HomePod speakers set up as the default speakers, a Dolby Atmos\u2013compatible sound bar, a Dolby Atmos\u2011enabled AV receiver or a television that supports Dolby Atmos audio. For the full list of compatible devices, please see support.apple.com/en-sg/HT212182.", footnote: null, ctas: [{ label: "support.apple.com/en-sg/HT212182", href: "https://support.apple.com/en-sg/HT212182" }] },
+        { q: "What is lossless audio and how can I listen to it?", a: "Lossless audio compression reduces the original file size of a song while preserving all of the data perfectly. Apple Music is making its entire catalogue of more than 100 million songs available in lossless audio at different resolutions. In Apple Music, \u201cLossless\u201d refers to lossless audio up to 48kHz, and \u201cHi-Res Lossless\u201d refers to lossless audio from 48kHz to 192kHz. Lossless and Hi-Res Lossless files are very large and use much more bandwidth and storage space than standard AAC files. You can listen to lossless audio using the latest Apple Music app on an iPhone, iPad, Mac or Apple TV 4K. Turn on lossless audio in Settings > Music > Audio Quality. You can choose between Lossless and Hi-Res Lossless for mobile data or Wi\u2011Fi connections. Note that Hi-Res Lossless requires external equipment such as a USB digital to analogue converter. For the full list of compatible devices, please see support.apple.com/en-sg/HT212183.", footnote: null, ctas: [{ label: "support.apple.com/en-sg/HT212183", href: "https://support.apple.com/en-sg/HT212183" }] },
         { q: "Can I share with my family?", a: "Yes. With an Apple Music Family Plan, up to six people in the family can enjoy all the features and the full catalogue of Apple Music. To get started, just set up Family Sharing on your iOS or iPadOS device, Android phone or Mac and invite family members to join.", footnote: null, ctas: [] },
         { q: "Are there advertisements?", a: "Apple Music has zero ads.", footnote: null, ctas: [] },
         { q: "Am I eligible for a three-month free Apple Music offer? How do I redeem it?", a: "New subscribers can get three months of Apple Music free with an eligible device. To redeem the offer for iPhone, iPad, Mac or Apple TV, set up your new device. To redeem the offer for AirPods, HomePod, or Beats headphones or speakers, connect or pair your eligible device to an iPhone or iPad running the latest version of iOS or iPadOS. To redeem the offer for Apple Watch, connect or pair your eligible device to an iPhone running the latest version of iOS. You\u2019ll have three months to redeem the offer after the first activation of the eligible device.", footnote: "3", ctas: [] },
@@ -1418,7 +1446,7 @@ const APPLE_MUSIC_PAGE: ServicePageData = {
       kind: "partners",
       theme: "dark",
       heading: "Working with Apple Music.",
-      intro: "Apple Music supports artists with tools to create, release, promote and measure their music across the globe.",
+      intro: "Apple Music supports artists with tools to create, release, promote and measure music across a global stage. Celebrate big moments with your fans with unique Shareable Milestones for plays, Shazam count and playlist adds. Discover all the ways to showcase content on Apple Music \u2014 including MusicKit, RSS feeds, widgets, brand guidelines, badge art and more.",
       partners: [
         { label: "Apple Music for Artists", href: "https://artists.apple.com/" },
         { label: "Apple Performance Partners Programme", href: "https://www.apple.com/sg/music/workingwithus/" },
@@ -1428,20 +1456,25 @@ const APPLE_MUSIC_PAGE: ServicePageData = {
   footnotes: [
     { marker: "*", text: "New subscribers only. S$11.98/month per month after free trial. Plan automatically renews until cancelled. Terms apply." },
     { marker: "1", text: "Compatible hardware and software required. Not all content available in Spatial Audio with Dolby Atmos." },
-    { marker: "2", text: "New subscribers only. S$20.98/month after free trial. Plan automatically renews until cancelled. Terms apply. Requires Family Sharing with up to five other family members." },
-    { marker: "3", text: "New subscribers only. S$11.98/month per month after trial. Offer is available for new Apple Music subscribers with a new eligible device. Plan automatically renews until cancelled. Terms apply." },
-    { marker: "4", text: "New subscribers only. Plan automatically renews at S$6.48/month per month until cancelled. College students only. Verification required." },
-    { marker: "5", text: "AutoMix requires a compatible Apple device running iOS 26, iPadOS 26, visionOS 26 or macOS 26 or later, or CarPlay running the latest version." },
+    { marker: "2", text: "New subscribers only. S$20.98/month after free trial. Plan automatically renews until cancelled. Terms apply. Requires Family Sharing. See apple.com/sg/family-sharing for more information." },
+    { marker: "3", text: "New subscribers only. S$11.98/month per month after trial. Offer is available for new Apple Music subscribers with a new eligible device for a limited time only. Offer redemption for eligible audio devices requires connecting or pairing to an Apple device running the latest iOS or iPadOS. Offer redemption for Apple Watch requires connecting or pairing to an iPhone running the latest iOS. Offer valid for three months after eligible device activation. Only one offer per Apple Account, regardless of the number of eligible devices you purchase. Plan automatically renews until cancelled. Restrictions and other terms apply." },
+    { marker: "4", text: "New subscribers only. Plan automatically renews at S$6.48/month per month until cancelled. College students only. Verification required. Terms apply. Limited-time offer; offer may end at any time. Free Apple TV access for students ends when you no longer qualify or do not renew your Apple Music Student subscription. Offer valid for verified college students only and does not extend to a Family Sharing group." },
+    { marker: "5", text: "AutoMix requires a compatible Apple device running iOS 26, iPadOS 26, visionOS 26 or macOS 26 or later, or CarPlay running the latest software." },
     { marker: "6", text: "Lossless audio available up to 24-bit/192kHz. Hi-Res Lossless requires external equipment such as a USB digital to analog converter." },
     { marker: "7", text: "Music Haptics is supported on iPhone 12 and later, excluding iPhone SE (3rd generation), using iOS 18 or later." },
     { marker: "8", text: "Apple Music 1, Apple Music Hits, Apple Music Country, Apple M\u00fasica Uno, Apple Music Club and Apple Music Chill are available without an Apple Music subscription." },
-    { marker: "9", text: "Apple Music Sing is supported on iPhone 11 and later and iPhone SE (2nd generation and later) using iOS 16.2 or later; iPad models using iPadOS 16.2 or later; Apple TV 4K and Apple Vision Pro." },
-    { marker: "10", text: "Lyrics Translation is available for selected songs in the following languages: English to Chinese (Simplified), English to Japanese and Japanese to English." },
-    { marker: "11", text: "Microphone, reactions and visual effects features are supported on iPhone SE (2nd generation and later) and iPhone 11 and later." },
-    { marker: "12", text: "Users under the age of 13 cannot collaborate on playlists because they are not allowed to have identities within Music. Users aged 13 to 17 cannot send or receive invitations to collaborate on playlists because Apple IDs for those ages cannot have an email address." },
+    { marker: "9", text: "Apple Music Sing is supported on iPhone 11 and later and iPhone SE (2nd generation and later) using iOS 16.2 or later; iPad models using iPadOS 16.2 or later; and Apple TV 4K (3rd generation)." },
+    { marker: "10", text: "Lyrics Translation is available for selected songs in the following languages: English to Chinese (Simplified), English to Japanese, Korean to Chinese (Simplified), Korean to English, Korean to Japanese and Spanish to English. Lyrics Pronunciation is available for selected songs in the following scripts: Cantonese to Jyutping, Chinese (Simplified) to Pinyin, Chinese (Traditional) to Pinyin, Hindi to Romanised Hindi, Japanese to Romanised Japanese, Korean to Katakana, Korean to Romanised Korean and Punjabi to Romanised Punjabi. Requires a compatible Apple device running iOS 26, iPadOS 26, tvOS 26 or visionOS 26 or later, or the latest version of Apple Music for Android or the web." },
+    { marker: "11", text: "Microphone, reactions and visual effects features are supported on iPhone SE (2nd generation and later) and iPhone 11 and later when using Apple Music Sing on Apple TV 4K (3rd generation), running the latest operating system software. Additional participants can join without a subscription." },
+    { marker: "12", text: "Users under the age of 13 cannot collaborate on playlists because they are not allowed to have identities within Music. Users in Cameroon, China mainland, Malawi, Mali, Russia, T\u00fcrkiye, United Arab Emirates and Uruguay cannot collaborate." },
+  ],
+  credits: [
+    "\u201cAll Of Me\u201d written by Abby Keen, Dyo, Neo Jessica Joshua, PRGRSHN.",
+    "\u201cILY\u201d written by Daniel Rondon, Davide Grigolo, Juan David Loaiza \u201cKapo\u201d, Juan Diego Medina V\u00e9lez, Julian Turizo, Julio \u201cBati\u201d Emmanuel Batista Ramos, Juli\u00e1n Turizo Zapata, Michele Zocca, Miguel Angel Diaz \u201cMiguelangel\u201d, Miguel Angel Diaz Velez, Myke Towers, Orlando J. Cepeda Matos, TORRES MICHAEL.",
   ],
 };
 
+/** The measured pages, keyed on the ids the router factory mints. */
 export const SERVICE_PAGES: ServicePages = {
   "apple-tv": APPLE_TV_PAGE,
   "apple-books": APPLE_BOOKS_PAGE,

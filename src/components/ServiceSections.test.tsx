@@ -243,7 +243,7 @@ describe("ServiceSections session-20 fixes (the S20-1 renderers)", () => {
         footnoteOn: "cta",
         scale: "compact",
         cta: { label: "Try Apple Music free", href: "https://music.apple.com/sg/subscribe" },
-        link: { label: "Learn more", href: "#/info/apple-music" },
+        link: { label: "Learn more", href: "#/apple-music" },
       },
     ]);
     const container = render(<ServiceSections page={model} />);

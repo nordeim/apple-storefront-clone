@@ -44,7 +44,7 @@ describe("siteRoutes", () => {
     }
   });
 
-  it("enumerates the two per-service pages and de-lists their old info routes (session-17 D21)", () => {
+  it("enumerates the per-service pages and de-lists their old info routes (session-17 D21 + D22 + D23 + D24)", () => {
     const routes = siteRoutes();
     const paths = routes.map((r) => r.path);
     // the service routes — looped from the router's own ID set (the I-6 fix:
@@ -58,9 +58,13 @@ describe("siteRoutes", () => {
       expect(route?.changefreq, p).toBe("weekly");
     }
     // the de-listed info slugs — the seeds all re-routed, so the derivation
-    // no longer carries them (the sitemap's info set shrank by exactly two)
+    // no longer carries them (the sweeps de-listed one slug per landing)
     expect(paths).not.toContain("/info/apple-tv");
     expect(paths).not.toContain("/info/apple-books");
+    expect(paths).not.toContain("/info/apple-arcade");
+    expect(paths).not.toContain("/info/apple-podcasts");
+    expect(paths).not.toContain("/info/apple-fitness-plus");
+    expect(paths).not.toContain("/info/apple-music");
   });
 
   it("enumerates the seven per-category accessories grids (session-12 D16)", () => {

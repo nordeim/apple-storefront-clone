@@ -1,12 +1,14 @@
 import { expect, test } from "@playwright/test";
 
-// The per-service pages (session-17 D21): the reference's /sg/apple-tv/ and
-// /sg/apple-books/ destinations behind the services chapternav's chips —
-// the measured model pin: the promo strip + typographic hero, the statement
-// band, the featured family + both marquee rails (the reference's own
-// duplicated tracks), the play/pause state machine, the 16/6-device grids,
-// the 11/3-row FAQ accordions, the cross-sell pair + closing band and the
-// footnote markers. The 390px no-overflow is pinned by the standing loop in
+// The per-service pages (session-17 D21 through session-20 D24): the
+// reference's /sg/apple-tv/, /sg/apple-books/, /sg/apple-arcade/,
+// /sg/apple-podcasts/, /sg/apple-fitness-plus/ and /sg/apple-music/
+// destinations behind the services chapternav's chips — the measured model
+// pin: the promo strip + typographic hero, the statement band, the featured
+// family + both marquee rails (the reference's own duplicated tracks), the
+// play/pause state machine, the 16/10-device grids, the 11/13/10-row FAQ
+// accordions, the cross-sell pair + closing band and the footnote markers.
+// The 390px no-overflow is pinned by the standing loop in
 // mobile-navigation.spec.ts; the axe-core scan by a11y.spec.ts.
 
 test.describe("service pages (the per-service family, session-17 D21)", () => {
@@ -329,7 +331,7 @@ test.describe("service pages (the session-18 D22 pair — Apple Arcade + Apple P
 });
 
 test.describe("service pages (the session-19 D23 page — Apple Fitness+)", () => {
-    test("Apple Fitness+ renders the ink hero, the green pill and the pricing band (D23)", async ({ page }) => {
+  test("Apple Fitness+ renders the ink hero, the green pill and the pricing band (D23)", async ({ page }) => {
     await page.goto("/#/apple-fitness");
     await expect(page).toHaveTitle("Apple Fitness+ - Apple (Singapore)");
     await expect(page.getByRole("heading", { level: 1, name: "Apple Fitness+" })).toBeVisible();
@@ -343,6 +345,9 @@ test.describe("service pages (the session-19 D23 page — Apple Fitness+)", () =
     await expect(page.locator(".service-promo")).toHaveCSS("background-color", "rgb(245, 245, 247)");
     await expect(page.locator(".service-promo p")).toHaveCSS("color", "rgb(29, 29, 31)");
     await expect(page.locator(".service-promo-rings")).toBeVisible();
+    // the measured 34×34 figure (the S21-1 M-10 fix: 20px shipped for 2 cycles)
+    await expect(page.locator(".service-promo-rings")).toHaveAttribute("width", "34");
+    await expect(page.locator(".service-promo-rings")).toHaveAttribute("height", "34");
     // the measured #1d1d1f ink canvas + the brand-green pill (the campaign-stripped destination)
     await expect(page.locator(".service-hero")).toHaveCSS("background-color", "rgb(29, 29, 31)");
     await expect(page.locator(".service-pill-green")).toHaveAttribute(
@@ -506,21 +511,34 @@ test.describe("service pages (the session-20 D24 page — Apple Music)", () => {
       "https://music.apple.com/sg/home",
     );
     await expect(page.locator(".service-pill-light")).toHaveCSS("background-color", "rgb(245, 245, 247)");
-    // the neutral localnav: the wordmark self-route + the 12px near-white pill
+    // the dark localnav (S21-1 M-8): the wordmark self-route + the 12px/600 near-white pill
     const nav = page.locator("nav.service-localnav");
+    await expect(nav).toHaveClass(/service-localnav-dark/);
     await expect(nav.locator(".service-localnav-title")).toHaveText("Apple Music");
     await expect(nav.locator(".service-localnav-title")).toHaveAttribute("href", "#/apple-music");
+    await expect(nav.locator(".service-localnav-title")).toHaveCSS("color", "rgb(245, 245, 247)");
     await expect(nav.locator(".service-ln-pill-neutral")).toHaveCSS("background-color", "rgb(245, 245, 247)");
+    await expect(nav.locator(".service-ln-pill-neutral")).toHaveCSS("font-weight", "600");
     // the dark ribbon with its Learn-more cta
     const promo = page.locator(".service-promo");
     await expect(promo).toContainText("Find live shows in your area with Concerts Near You.");
     await expect(promo.locator("a")).toHaveAttribute("href", "https://music.apple.com/sg/home");
-    // the four trial-offer tiles with their footnote-marked pills
+    // the four trial-offer tiles: the 17px/600 heads + the 28px/600 lead/copy
+    // ladder + the near-white capsule pills + the Compare-plans link (S21-1 M-7)
     const bandHead = page.locator(".service-pricing-band-head");
     await expect(bandHead).toHaveText("Start listening for free.");
+    const compare = page.locator(".service-pricing-compare");
+    await expect(compare).toHaveText("Compare plans");
+    await expect(compare).toHaveAttribute("href", "#/apple-music");
+    await expect(compare).toHaveCSS("color", "rgb(41, 151, 255)");
     const tiles = page.locator(".service-pricing-tile");
     await expect(tiles).toHaveCount(4);
     await expect(tiles.first().locator(".service-pricing-head")).toHaveText("New Subscriber");
+    await expect(tiles.first().locator(".service-pricing-head")).toHaveCSS("font-size", "17px");
+    await expect(tiles.first().locator(".service-pricing-lead")).toHaveText("One month free");
+    await expect(tiles.first().locator(".service-pricing-lead")).toHaveCSS("font-size", "28px");
+    await expect(tiles.first().locator(".service-pricing-copy")).toHaveCSS("color", "rgb(134, 134, 139)");
+    await expect(tiles.first().locator(".service-pricing-pill")).toHaveCSS("background-color", "rgb(245, 245, 247)");
     await expect(tiles.nth(1).locator(".service-pricing-pill sup")).toHaveText("2");
     await expect(tiles.nth(3).locator(".service-pricing-pill sup")).toHaveText("4");
   });
@@ -536,8 +554,17 @@ test.describe("service pages (the session-20 D24 page — Apple Music)", () => {
     await expect(blocks.nth(2).locator(".service-block-link sup")).toHaveText("8");
     await expect(blocks.nth(5).locator(".service-block-link")).toHaveAttribute(
       "href",
-      "https://apps.apple.com/sg/app/shazam-find-music-concerts/id255",
+      "https://apps.apple.com/sg/app/shazam-find-music-concerts/id284993459",
     );
+    // the measured per-block alternation (S21-1 M-6): the light panels carry
+    // dark eyebrow/statement text + the #5d5d61 copy (the measured #6e6e73 is
+    // 3.73:1 on the D1 tile — the documented WCAG deviation)
+    await expect(blocks.nth(1)).toHaveClass(/service-block-light/);
+    await expect(blocks.nth(1).locator(".service-block-eyebrow")).toHaveCSS("color", "rgb(29, 29, 31)");
+    await expect(blocks.nth(1).locator(".service-block-copy")).toHaveCSS("color", "rgb(93, 93, 97)");
+    await expect(blocks.nth(1)).toHaveCSS("background-color", "rgb(221, 221, 221)");
+    await expect(blocks.nth(0).locator(".service-block-eyebrow")).toHaveCSS("color", "rgb(245, 245, 247)");
+    await expect(blocks.nth(0).locator(".service-block-copy")).toHaveCSS("font-weight", "600");
     // the plan table: the lead + the three measured columns
     await expect(page.locator(".service-plantable-head")).toHaveText("Choose the plan that’s right for you.");
     await expect(page.locator(".service-plantable-lead")).toHaveText("No commitment. Cancel at any time.");
@@ -547,14 +574,51 @@ test.describe("service pages (the session-20 D24 page — Apple Music)", () => {
     await expect(cols.first().locator(".service-plan-price")).toContainText("S$11.98/month");
     await expect(cols.nth(1).locator(".service-plan-pill sup")).toHaveText("2");
     await expect(cols.nth(2).locator(".service-plan-bullets li")).toHaveCount(3);
-    // the devices band with its places-to-listen links head
+    await expect(cols.first().locator(".service-plan-price")).toHaveCSS("font-weight", "600");
+    await expect(cols.first().locator(".service-plan-price")).toHaveCSS("color", "rgb(134, 134, 139)");
+    // the devices band: the 10 measured names + the store links under them
+    // (S21-1 M-4) + the 70px/600 head + the single Set-up link
     await expect(page.getByRole("heading", { level: 2, name: "Listen to Apple Music on all your devices." })).toBeVisible();
-    await expect(page.locator(".service-device")).toHaveCount(6);
+    await expect(page.locator(".service-devices-head")).toHaveCSS("font-size", "70px");
+    const devices = page.locator(".service-device");
+    await expect(devices).toHaveCount(10);
+    await expect(devices.nth(6).locator(".service-device-name")).toHaveText("Apple TV 4K");
+    await expect(devices.nth(7).locator(".service-device-store-link a")).toHaveText("Find compatible vehicles");
+    await expect(devices.nth(8).locator(".service-device-store-link a")).toHaveAttribute(
+      "href",
+      "https://play.google.com/store/apps/details?id=com.apple.android.music",
+    );
+    await expect(devices.nth(9).locator(".service-device-store-link a")).toHaveText("Download on Microsoft Store");
     await expect(page.locator(".service-device-links-head")).toHaveText("Even more places to get Apple Music.");
-    // the 10-row FAQ + the working-with partners band
+    await expect(page.locator(".service-device-links-head")).toHaveCSS("font-size", "32px");
+    await expect(page.locator("li.service-device-link a")).toHaveAttribute(
+      "href",
+      "https://support.apple.com/en-sg/HT211087",
+    );
+    // the 10-row FAQ: the answer links + the 70px/600 head + the near-white
+    // answers (S21-1 M-5/M-9) — the accordion keeps one row open at a time
+    // (the reference's own state machine), so open each answer-link row in
+    // turn and assert its measured link
+    await expect(page.locator(".service-faq-head")).toHaveCSS("font-size", "70px");
     await expect(page.locator(".service-faq-row")).toHaveCount(10);
+    const rowBtn = (name: string) => page.locator("button.service-faq-row", { hasText: name });
+    await rowBtn("How can I listen to Apple Music?").click();
+    await expect(page.locator(".service-faq-link")).toHaveText("music.apple.com/sg");
+    await expect(page.locator(".service-faq-link")).toHaveAttribute("href", "https://music.apple.com/sg/");
+    await rowBtn("Does Siri work with all plans?").click();
+    await expect(page.locator(".service-faq-link")).toHaveText("Type to Siri");
+    await rowBtn("What is Dolby Atmos music and how can I listen to it?").click();
+    await expect(page.locator(".service-faq-link")).toHaveAttribute("href", "https://support.apple.com/en-sg/HT212182");
+    await rowBtn("What is lossless audio and how can I listen to it?").click();
+    await expect(page.locator(".service-faq-link")).toHaveAttribute("href", "https://support.apple.com/en-sg/HT212183");
+    await expect(page.locator(".service-faq-panel")).toHaveCSS("color", "rgb(245, 245, 247)");
+    // the working-with partners band + the measured intro (S21-1 M-3)
     await expect(page.locator(".service-partners-head")).toHaveText("Working with Apple Music.");
+    await expect(page.locator(".service-partners-intro")).toContainText("Celebrate big moments with your fans");
+    await expect(page.locator(".service-partners-intro")).toHaveCSS("color", "rgb(245, 245, 247)");
     await expect(page.locator(".service-partner")).toHaveCount(2);
-    await expect(page.locator(".service-footnote")).toHaveCount(13);
+    // the 13 footnotes + the two song credits (S21-1 M-2)
+    await expect(page.locator(".service-footnote")).toHaveCount(15);
+    await expect(page.locator(".service-footnote-credit")).toHaveCount(2);
   });
 });

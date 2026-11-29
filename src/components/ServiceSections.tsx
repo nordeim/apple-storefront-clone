@@ -5,11 +5,14 @@ import type { ServiceLink, ServiceLocalNav, ServicePageData, ServiceSection, Ser
 import { routeHref } from "@/lib/router";
 
 /**
- * The per-service page family's renderers (session-17 D21) — the measured
- * anatomy of the reference's /sg/apple-tv/ and /sg/apple-books/ pages: the
- * promo strip, the typographic hero, the statement band, the featured-card
- * family, the marquee rails, the device grid, the FAQ accordion, the
- * cross-sell pair, the partners band and the closing band.
+ * The per-service page family's renderers (session-17 D21 through
+ * session-20 D24) — the measured anatomy of the reference's /sg/apple-tv/,
+ * /sg/apple-books/, /sg/apple-arcade/, /sg/apple-podcasts/,
+ * /sg/apple-fitness-plus/ and /sg/apple-music/ pages: the promo strip, the
+ * typographic hero, the statement band, the featured-card family, the
+ * marquee rails, the trial-offer pricing band, the six-block text band, the
+ * plan table, the device grid, the FAQ accordion, the cross-sell pair, the
+ * partners band and the closing band, under the optional page-local nav.
  *
  * Conventions reused from the established families: the marquee rails keep
  * the entertainment seam's DOM contracts (`.entertainment-marquee` +
@@ -46,8 +49,9 @@ const TextParts = memo(function TextParts({ parts }: { parts: readonly ServiceTe
  * and cta render only when the model carries them (the Fitness+ ribbon is
  * plain text). */
 const ServiceRingsIcon = memo(function ServiceRingsIcon() {
+  // the measured 34×34 figure (the S21-1 M-10 fix: the reference's ribbon icon)
   return (
-    <svg className="service-promo-rings" viewBox="0 0 20 20" width={20} height={20} aria-hidden="true" focusable="false" fill="none">
+    <svg className="service-promo-rings" viewBox="0 0 20 20" width={34} height={34} aria-hidden="true" focusable="false" fill="none">
       <circle cx="10" cy="10" r="8.4" stroke="#fa2496" strokeWidth="2.6" strokeDasharray="42 11" strokeLinecap="round" transform="rotate(-90 10 10)" />
       <circle cx="10" cy="10" r="5.6" stroke="#a9fa00" strokeWidth="2.6" strokeDasharray="29 7" strokeLinecap="round" transform="rotate(-90 10 10)" />
       <circle cx="10" cy="10" r="2.9" stroke="#00c8be" strokeWidth="2.6" strokeDasharray="14 5" strokeLinecap="round" transform="rotate(-90 10 10)" />
@@ -336,10 +340,26 @@ const ServiceStandaloneRails = memo(function ServiceStandaloneRails({ rails }: {
  * heads + tails) above the two-column trial tiles (21px/600 dark head,
  * 17px grey copy, the small green mini-pill). */
 const ServicePricing = memo(function ServicePricing({ section }: { section: Extract<ServiceSection, { kind: "pricing" }> }) {
+  const dark = section.theme === "dark";
+  const scrollToPlans = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    // the reference's "Compare plans" anchors to #plans on its own page; the
+    // hash router owns the hash, so the pill scrolls to the plan table instead
+    e.preventDefault();
+    document.getElementById("service-plan-table")?.scrollIntoView({ behavior: "smooth" });
+  };
   return (
-    <section className={`service-pricing${section.theme === "dark" ? " service-pricing-dark" : ""}`}>
+    <section className={`service-pricing${dark ? " service-pricing-dark" : ""}`}>
       <PageShell narrow>
-        {section.heading ? <h2 className="service-pricing-band-head">{section.heading}</h2> : null}
+        {section.heading ? (
+          <div className={section.compare ? "service-pricing-band-head-row" : ""}>
+            <h2 className="service-pricing-band-head">{section.heading}</h2>
+            {section.compare ? (
+              <a href={section.compare.href} className="service-pricing-compare" onClick={scrollToPlans}>
+                {section.compare.label}
+              </a>
+            ) : null}
+          </div>
+        ) : null}
         {section.statements ? (
           <div className="service-pricing-statements">
             {section.statements.map((statement: readonly ServiceTextPart[], i: number) => (
@@ -353,6 +373,7 @@ const ServicePricing = memo(function ServicePricing({ section }: { section: Extr
           {section.tiles.map((tile) => (
             <div key={tile.head} className="service-pricing-tile">
               <h3 className="service-pricing-head">{tile.head}</h3>
+              {tile.lead ? <p className="service-pricing-lead">{tile.lead}</p> : null}
               <p className="service-pricing-copy">
                 <TextParts parts={tile.copyParts} />
               </p>
@@ -380,7 +401,7 @@ const ServiceBlocks = memo(function ServiceBlocks({ section }: { section: Extrac
     <section className={`service-blocks${dark ? " service-blocks-dark" : ""}`}>
       <PageShell>
         {section.items.map((item) => (
-          <div key={item.eyebrow} className="service-block">
+          <div key={item.eyebrow} className={`service-block${item.theme === "light" ? " service-block-light" : ""}`}>
             <h3 className="service-block-eyebrow">{item.eyebrow}</h3>
             <h4 className="service-block-statement">{item.statement}</h4>
             <p className="service-block-copy">
@@ -408,7 +429,7 @@ const ServiceBlocks = memo(function ServiceBlocks({ section }: { section: Extrac
  * bullets, the footnote-marked trial pill). */
 const ServicePlanTable = memo(function ServicePlanTable({ section }: { section: Extract<ServiceSection, { kind: "plantable" }> }) {
   return (
-    <section className="service-plantable">
+    <section id="service-plan-table" className="service-plantable">
       <PageShell>
         <h2 className="service-plantable-head">{section.heading}</h2>
         <p className="service-plantable-lead">{section.lead}</p>
@@ -455,6 +476,11 @@ const ServiceDevices = memo(function ServiceDevices({ section }: { section: Extr
               <span aria-hidden="true" className="service-device-mark" />
               <h3 className="service-device-name">{device.name}</h3>
               {device.note ? <p className="service-device-note">{device.note}</p> : null}
+              {device.link ? (
+                <p className="service-device-store-link">
+                  <a href={device.link.href}>{device.link.label}</a>
+                </p>
+              ) : null}
             </li>
           ))}
         </ul>
@@ -645,8 +671,9 @@ const ServiceClosing = memo(function ServiceClosing({ section }: { section: Extr
   );
 });
 
-/** The footnotes block (the family's own markers list). */
-const ServiceFootnotes = memo(function ServiceFootnotes({ footnotes }: { footnotes: ServicePageData["footnotes"] }) {
+/** The footnotes block (the family's own markers list + the unmarked
+ * song-credit lines under them, S21-1 M-2). */
+const ServiceFootnotes = memo(function ServiceFootnotes({ footnotes, credits }: { footnotes: ServicePageData["footnotes"]; credits?: ServicePageData["credits"] }) {
   return (
     <section className="service-footnotes">
       <PageShell>
@@ -657,6 +684,15 @@ const ServiceFootnotes = memo(function ServiceFootnotes({ footnotes }: { footnot
             </li>
           ))}
         </ul>
+        {credits && credits.length > 0 ? (
+          <ul role="list" className="m-0 list-none p-0">
+            {credits.map((credit) => (
+              <li key={credit} className="service-footnote service-footnote-credit">
+                {credit}
+              </li>
+            ))}
+          </ul>
+        ) : null}
       </PageShell>
     </section>
   );
@@ -669,12 +705,12 @@ const ServiceFootnotes = memo(function ServiceFootnotes({ footnotes }: { footnot
  * scrim the reference paints in its sticking state. */
 const ServiceLocalNav = memo(function ServiceLocalNav({ page, localnav }: { page: ServicePageData; localnav: ServiceLocalNav }) {
   return (
-    <nav className="service-localnav" aria-label="Local">
+    <nav className={`service-localnav${localnav.theme === "dark" ? " service-localnav-dark" : ""}`} aria-label="Local">
       <div className="service-localnav-shell">
         <a className="service-localnav-title" href={routeHref.service(page.id)}>
           {localnav.wordmark}
         </a>
-        <a className={`service-localnav-cta${localnav.pill === "green" ? " service-ln-pill-green" : ""}${localnav.pill === "neutral" ? " service-ln-pill-neutral" : ""}`} href={localnav.cta.href}>
+        <a className={`service-localnav-cta${localnav.pill === "green" ? " service-ln-pill-green" : ""}${localnav.pill === "neutral" ? " service-ln-pill-neutral" : ""}${localnav.pill === "blue" ? " service-ln-pill-blue" : ""}`} href={localnav.cta.href}>
           {localnav.cta.label}
         </a>
       </div>
@@ -796,7 +832,7 @@ export const ServiceSections = memo(function ServiceSections({ page }: { page: S
           }
         }
       })}
-      <ServiceFootnotes footnotes={page.footnotes} />
+      <ServiceFootnotes footnotes={page.footnotes} credits={page.credits} />
     </>
   );
 });

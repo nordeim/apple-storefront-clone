@@ -132,8 +132,8 @@ export function parseHash(hash: string): Route {
     case "apple-podcasts":
     case "apple-fitness":
     case "apple-music":
-      // the per-service pages (S17-9 D21 + S18-3 D22 + S19-3 D23) — the same
-      // single-segment shape; the set check is defense-in-depth.
+      // the per-service pages (S17-9 D21 + S18-3 D22 + S19-3 D23 + S20-5 D24) —
+      // the same single-segment shape; the set check is defense-in-depth.
       return arg === undefined && SERVICE_ROUTE_SET.has(head) ? { name: "service", page: head } : NOT_FOUND;
     case "product":
       return arg !== undefined && getProduct(arg) ? { name: "product", id: arg } : NOT_FOUND;

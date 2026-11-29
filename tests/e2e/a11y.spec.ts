@@ -87,9 +87,9 @@ test.describe("a11y (axe-core WCAG 2 A+AA, desktop 1440×900)", () => {
         await page.waitForTimeout(2600);
         await page.getByRole("button", { name: "Pause Apple TV+ gallery" }).click();
       }
-      // The services page (session-16 D20) carries five auto-scrolling
-      // marquees: pause every track so no card moves mid-scan. The Apple TV
-      // service page (session-17 D21) carries two of its own.
+      // The services page (session-16 D20) and the six per-service pages
+      // (D21–D24) carry auto-scrolling marquees: pause every track so no
+      // card moves mid-scan.
       if (route.label === "entertainment" || route.label.startsWith("service ")) {
         for (const toggle of await page.locator(".entertainment-marquee-toggle").all()) {
           await toggle.click();

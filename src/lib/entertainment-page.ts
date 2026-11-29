@@ -38,12 +38,11 @@ const info = (label: string): { label: string; href: string } => ({
   href: routeHref.info(slugify(label)),
 });
 
-/** The chapternav chip router (session-17 D21 + session-18 D22): the four
- * measured per-service pages route to their service routes; the three
- * services still awaiting their measured models (iCloud+, Music, Fitness+)
- * stay on the info pages. Keyed on the router's own ServicePageId — the
- * single source (the session-18 I-3 fix: this was the third hand-kept copy
- * of the id set). */
+/** The chapternav chip router (session-17 D21 through session-20 D24): the
+ * six measured per-service pages route to their service routes; iCloud+
+ * stays on its info page as the documented D25 candidate — the last chip.
+ * Keyed on the router's own ServicePageId — the single source (the
+ * session-18 I-3 fix: this was the third hand-kept copy of the id set). */
 const SERVICE_CHIPS: Readonly<Record<string, ServicePageId>> = {
   "Apple TV": "apple-tv",
   "Apple Music": "apple-music",

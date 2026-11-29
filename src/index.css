@@ -796,10 +796,15 @@ body {
    with the near-white scrim the reference paints when stuck (measured
    rgb(251,251,253)) */
 .service-localnav { position: sticky; top: var(--nav-h); z-index: 40; height: 52px; background: rgba(251,251,253,0.92); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); }
+.service-localnav-dark { background: rgba(17,17,17,0.94); }
+.service-localnav-dark .service-localnav-title { color: #f5f5f7; }
+.service-localnav-dark .service-localnav-title:hover { color: #2997ff; }
 .service-localnav-shell { display: flex; align-items: center; justify-content: space-between; max-width: 1024px; margin: 0 auto; padding: 0 22px; }
 .service-localnav-title { font: 600 21px/1.2 var(--font-display); letter-spacing: -0.01em; color: #1d1d1f; text-decoration: none; white-space: nowrap; }
 .service-localnav-title:hover { color: #06c; }
 .service-localnav-cta { display: inline-block; padding: 3px 10px; border-radius: 980px; font: 400 12px/1.2 var(--font-text); text-decoration: none; }
+.service-localnav-dark .service-localnav-cta { font-weight: 600; }
+.service-ln-pill-blue { background: #0071e3; color: #fff; }
 .service-ln-pill-green { background: rgb(170,255,0); color: #000; }
 .service-ln-pill-green:hover { background: #c3ff2e; }
 
@@ -920,8 +925,15 @@ body {
    and the NEW plan-table family (the "Choose the plan" three-column table). */
 .service-pricing-dark { background: rgb(17, 17, 17); }
 .service-pricing-band-head { margin: 0 0 40px; font: 600 clamp(28px, 3.33vw, 48px)/1.08 var(--font-display); letter-spacing: -0.013em; color: #f5f5f7; text-align: center; }
-.service-pricing-dark .service-pricing-head { color: #f5f5f7; }
-.service-pricing-dark .service-pricing-copy { color: #a1a1a6; }
+.service-pricing-band-head-row { display: flex; align-items: baseline; justify-content: center; column-gap: 24px; margin: 0 0 40px; }
+.service-pricing-band-head-row .service-pricing-band-head { margin: 0; }
+.service-pricing-compare { font: 600 21px/1.3 var(--font-text); color: #2997ff; text-decoration: none; }
+.service-pricing-compare:hover { text-decoration: underline; }
+.service-pricing-dark .service-pricing-head { color: #f5f5f7; font-size: 17px; }
+.service-pricing-lead { margin: 12px 0 0; font: 600 28px/1.25 var(--font-display); letter-spacing: -0.01em; color: #f5f5f7; }
+.service-pricing-dark .service-pricing-copy { font-weight: 600; font-size: 28px; color: #86868b; }
+.service-pricing-dark .service-pricing-pill { padding: 11px 21px; border-radius: 980px; background: #f5f5f7; color: #000; font: 400 17px/1.2 var(--font-text); }
+.service-pricing-dark .service-pricing-pill:hover { background: #fff; }
 .service-pill-light { display: inline-block; padding: 17px 30px; border-radius: 980px; background: #f5f5f7; color: #000; font: 600 17px/1.2 var(--font-text); text-decoration: none; }
 .service-pill-light:hover { background: #fff; }
 .service-hero-xl .service-hero-statement { font: 600 clamp(40px, 6.12vw, 88px)/1.02 var(--font-display); letter-spacing: -0.016em; }
@@ -934,46 +946,67 @@ body {
 .service-page-dark .service-footnote { color: #a1a1a6; }
 .service-blocks { padding: 88px 0; }
 .service-block + .service-block { margin-top: 88px; }
-.service-block-eyebrow { margin: 0 0 10px; font: 600 32px/1.1 var(--font-display); letter-spacing: -0.012em; color: #6e6e73; }
+.service-block-eyebrow { margin: 0 0 10px; font: 600 32px/1.1 var(--font-display); letter-spacing: -0.012em; color: #f5f5f7; }
 .service-block-statement { margin: 0 0 22px; font: 600 clamp(36px, 4.86vw, 70px)/1.04 var(--font-display); letter-spacing: -0.015em; color: #f5f5f7; }
-.service-block-copy { max-width: 780px; margin: 0; font: 400 21px/1.45 var(--font-text); color: #a1a1a6; }
+.service-block-copy { max-width: 780px; margin: 0; font: 600 21px/1.45 var(--font-text); color: #86868b; }
+/* the measured light panels (M-6): on the reference the dark text sits on light
+   video media (D1 imagery) — the clone renders the family's own placeholder
+   tile tone (the Fitness page's measured rgb(221,221,221)) so the measured
+   text tokens pass AA (the s18 WCAG-deviation convention) */
+.service-block-light { padding: 44px 48px; background: rgb(221, 221, 221); border-radius: 30px; }
+.service-block-light .service-block-eyebrow { color: #1d1d1f; }
+.service-block-light .service-block-statement { color: #1d1d1f; }
+.service-block-light .service-block-copy { color: #5d5d61; } /* the measured #6e6e73 is 3.73:1 on the D1 tile — darkened to the 4.5:1 pass, the documented WCAG deviation (the s18 pill convention) */
+.service-block-light .service-block-link { color: #0066cc; }
 .service-block-link { margin-right: 28px; font: 600 21px/1.4 var(--font-text); color: #2997ff; text-decoration: none; }
 .service-block-link:hover { text-decoration: underline; }
 .service-plantable { background: rgb(17, 17, 17); padding: 88px 0 96px; }
 .service-plantable-head { margin: 0 0 12px; font: 600 clamp(28px, 3.9vw, 56px)/1.05 var(--font-display); letter-spacing: -0.014em; color: #f5f5f7; text-align: center; }
-.service-plantable-lead { margin: 0 0 48px; font: 600 28px/1.2 var(--font-display); letter-spacing: -0.01em; color: #a1a1a6; text-align: center; }
+.service-plantable-lead { margin: 0 0 48px; font: 600 28px/1.2 var(--font-display); letter-spacing: -0.01em; color: #6e6e73; text-align: center; }
 .service-plan-column { padding: 40px 28px; border-radius: 30px; background: rgba(245, 245, 247, 0.04); }
 .service-plan-name { margin: 0 0 10px; font: 600 28px/1.1 var(--font-display); letter-spacing: -0.01em; color: #f5f5f7; }
-.service-plan-price { margin: 0 0 20px; font: 400 28px/1.15 var(--font-text); color: #a1a1a6; }
+.service-plan-price { margin: 0 0 20px; font: 600 28px/1.15 var(--font-text); color: #86868b; }
 .service-plan-bullets { margin: 0 0 28px; padding: 0; list-style: none; }
 .service-plan-bullets li { margin: 10px 0; padding-left: 20px; font: 400 17px/1.45 var(--font-text); color: #f5f5f7; background: none; }
 .service-plan-bullets li::before { content: "\2713"; float: left; margin-left: -20px; color: #f5f5f7; }
 .service-plan-pill { display: inline-block; padding: 11px 21px; border-radius: 980px; background: #f5f5f7; color: #000; font: 400 17px/1.2 var(--font-text); text-decoration: none; }
 .service-plan-pill:hover { background: #fff; }
 .service-devices-dark { background: rgb(17, 17, 17); }
-.service-devices-dark .service-devices-head { color: #f5f5f7; }
+.service-devices-dark .service-devices-head { color: #f5f5f7; font-size: clamp(40px, 4.87vw, 70px); }
+.service-device-store-link { margin: 6px 0 0; font-size: 17px; }
+.service-device-store-link a { color: #0066cc; }
 .service-devices-dark .service-device-name { color: #f5f5f7; }
-.service-devices-dark .service-device-links-head { color: #f5f5f7; }
-.service-devices-dark .service-device-link a { color: #2997ff; }
+.service-devices-dark .service-device-links-head { color: #f5f5f7; font-size: 32px; }
+.service-devices-dark .service-device-store-link a { color: #2997ff; }
+.service-devices-dark li.service-device-link a { color: #2997ff; }
 .service-faq-dark { background: rgb(17, 17, 17); }
-.service-faq-dark .service-faq-head { color: #f5f5f7; }
+.service-faq-dark .service-faq-head { color: #f5f5f7; font-size: clamp(32px, 4.87vw, 70px); }
 .service-faq-dark .service-faq-row { color: #f5f5f7; }
-.service-faq-dark .service-faq-panel { color: #a1a1a6; }
+.service-faq-dark .service-faq-panel { color: #f5f5f7; }
 .service-faq-dark .service-faq-link { color: #2997ff; }
 .service-partners-dark { background: #000; }
 .service-partners-dark .service-partners-head { color: #f5f5f7; }
-.service-partners-dark .service-partners-intro { color: #a1a1a6; }
+.service-partners-dark .service-partners-intro { color: #f5f5f7; }
 .service-partners-dark .service-partner a { color: #2997ff; }
+.service-footnote-credit { margin-top: 6px; }
 @media (max-width: 734px) {
   .service-blocks { padding: 64px 0; }
   .service-block + .service-block { margin-top: 64px; }
+  .service-block-eyebrow { font-size: 24px; }
   .service-block-copy { font-size: 17px; }
+  .service-block-light { padding: 32px 24px; }
   .service-block-link { font-size: 17px; margin-right: 20px; }
   .service-plantable { padding: 64px 0 72px; }
   .service-plantable-lead { font-size: 21px; }
   .service-plan-column { padding: 32px 22px; }
   .service-plan-price { font-size: 21px; }
   .service-plan-bullets li { font-size: 15px; }
+  .service-pricing-dark .service-pricing-head { font-size: 14px; }
+  .service-pricing-lead { font-size: 24px; }
+  .service-pricing-dark .service-pricing-copy { font-size: 24px; }
+  .service-pricing-dark .service-pricing-pill { font-size: 12px; padding: 3px 10px; }
+  .service-pricing-compare { font-size: 19px; margin-left: 14px; }
+  .service-devices-dark .service-devices-head { font-size: 40px; }
 }
 
 @media (max-width: 734px) {

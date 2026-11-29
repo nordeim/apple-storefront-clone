@@ -966,13 +966,14 @@ describe("SERVICE_PAGES (the session-20 D24 page — Apple Music)", () => {
     expect(SERVICE_PAGES["apple-music"]?.title).toBe("Apple Music");
   });
 
-  it("models the Music localnav: the wordmark + the neutral nav pill (D24)", () => {
+  it("models the Music localnav: the wordmark + the neutral nav pill on the dark band (D24 + S21-1 M-8)", () => {
     const mus = SERVICE_PAGES["apple-music"];
     if (!mus) throw new Error("unreachable");
     expect(mus.localnav).toEqual({
       wordmark: "Apple Music",
       cta: { label: "Try it free*", href: "https://music.apple.com/sg/home" },
       pill: "neutral",
+      theme: "dark",
     });
   });
 
@@ -1030,11 +1031,11 @@ describe("SERVICE_PAGES (the session-20 D24 page — Apple Music)", () => {
       { label: "Listen to Apple Music Radio for free", footnote: "8", href: "https://music.apple.com/sg/radio" },
     ]);
     expect(blocks.items[5]?.links).toEqual([
-      { label: "Get the app", href: "https://apps.apple.com/sg/app/shazam-find-music-concerts/id255" },
+      { label: "Get the app", href: "https://apps.apple.com/sg/app/shazam-find-music-concerts/id284993459" },
     ]);
   });
 
-  it("models the devices band with its places-to-listen links head (D24)", () => {
+  it("models the devices band: the 10 measured names with the store links under them (D24 + S21-1 M-4)", () => {
     const mus = SERVICE_PAGES["apple-music"];
     if (!mus) throw new Error("unreachable");
     const devices = sections(mus, "devices")[0];
@@ -1042,10 +1043,12 @@ describe("SERVICE_PAGES (the session-20 D24 page — Apple Music)", () => {
     expect(devices.heading).toBe("Listen to Apple Music on all your devices.");
     expect(devices.devices.map((d) => d.name)).toEqual([
       "iPhone", "iPad", "Apple Watch", "Mac", "Apple Vision Pro", "HomePod",
+      "Apple TV 4K", "CarPlay", "Android", "PC",
     ]);
     expect(devices.linksHead).toBe("Even more places to get Apple Music.");
-    expect(devices.links).toHaveLength(4);
-    expect(devices.links[0]).toEqual({ label: "Find compatible vehicles", href: "https://www.apple.com/sg/ios/carplay/available-models/" });
+    expect(devices.links).toEqual([
+      { label: "Set up your device", href: "https://support.apple.com/en-sg/HT211087" },
+    ]);
   });
 
   it("models the plan table: the lead + the three measured columns (D24)", () => {
@@ -1068,7 +1071,7 @@ describe("SERVICE_PAGES (the session-20 D24 page — Apple Music)", () => {
     expect(table.columns[2]?.cta).toEqual({ label: "Try it free", footnote: "4", href: "https://music.apple.com/sg/student" });
   });
 
-  it("models the 10-row FAQ with its answer links (D24)", () => {
+  it("models the 10-row FAQ with its answer links (D24 + S21-1 M-5)", () => {
     const mus = SERVICE_PAGES["apple-music"];
     if (!mus) throw new Error("unreachable");
     const faq = sections(mus, "faq")[0];
@@ -1077,6 +1080,8 @@ describe("SERVICE_PAGES (the session-20 D24 page — Apple Music)", () => {
     expect(faq.rows[0]?.q).toBe("What is Apple Music? Is it the same as iTunes?");
     expect(faq.rows[8]?.q).toBe("Are there advertisements?");
     expect(faq.rows[8]?.a).toBe("Apple Music has zero ads.");
+    expect(faq.rows[1]?.ctas).toEqual([{ label: "music.apple.com/sg", href: "https://music.apple.com/sg/" }]);
+    expect(faq.rows[6]?.ctas).toEqual([{ label: "support.apple.com/en-sg/HT212183", href: "https://support.apple.com/en-sg/HT212183" }]);
   });
 
   it("models the working-with closing + the 13 footnotes (D24)", () => {
@@ -1093,5 +1098,106 @@ describe("SERVICE_PAGES (the session-20 D24 page — Apple Music)", () => {
     expect(mus.footnotes).toHaveLength(13);
     expect(mus.footnotes.map((f) => f.marker)).toEqual(["*", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"]);
     expect(mus.footnotes.find((f) => f.marker === "5")?.text).toContain("AutoMix requires a compatible Apple device");
+  });
+});
+
+describe("SERVICE_PAGES (the session-21 S21-1 fixes — the D24 fidelity debt)", () => {
+  it("restores the measured Shazam App Store id (M-1)", () => {
+    const mus = SERVICE_PAGES["apple-music"];
+    if (!mus) throw new Error("unreachable");
+    const blocks = sections(mus, "blocks")[0];
+    if (blocks?.kind !== "blocks") throw new Error("missing blocks");
+    expect(blocks.items[5]?.links).toEqual([
+      { label: "Get the app", href: "https://apps.apple.com/sg/app/shazam-find-music-concerts/id284993459" },
+    ]);
+  });
+
+  it("restores the eight measured Music footnotes + the two song credits (M-2)", () => {
+    const mus = SERVICE_PAGES["apple-music"];
+    if (!mus) throw new Error("unreachable");
+    const byMarker = new Map(mus.footnotes.map((f) => [f.marker, f.text]));
+    expect(byMarker.get("2")).toBe("New subscribers only. S$20.98/month after free trial. Plan automatically renews until cancelled. Terms apply. Requires Family Sharing. See apple.com/sg/family-sharing for more information.");
+    expect(byMarker.get("3")).toContain("Offer is available for new Apple Music subscribers with a new eligible device for a limited time only.");
+    expect(byMarker.get("4")).toContain("Free Apple TV access for students ends when you no longer qualify or do not renew your Apple Music Student subscription.");
+    expect(byMarker.get("5")).toBe("AutoMix requires a compatible Apple device running iOS 26, iPadOS 26, visionOS 26 or macOS 26 or later, or CarPlay running the latest software.");
+    expect(byMarker.get("9")).toBe("Apple Music Sing is supported on iPhone 11 and later and iPhone SE (2nd generation and later) using iOS 16.2 or later; iPad models using iPadOS 16.2 or later; and Apple TV 4K (3rd generation).");
+    expect(byMarker.get("10")).toContain("Lyrics Pronunciation is available for selected songs in the following scripts: Cantonese to Jyutping");
+    expect(byMarker.get("11")).toBe("Microphone, reactions and visual effects features are supported on iPhone SE (2nd generation and later) and iPhone 11 and later when using Apple Music Sing on Apple TV 4K (3rd generation), running the latest operating system software. Additional participants can join without a subscription.");
+    expect(byMarker.get("12")).toContain("Users in Cameroon, China mainland, Malawi, Mali, Russia, Türkiye, United Arab Emirates and Uruguay cannot collaborate.");
+    expect(mus.credits).toEqual([
+      "\u201cAll Of Me\u201d written by Abby Keen, Dyo, Neo Jessica Joshua, PRGRSHN.",
+      "\u201cILY\u201d written by Daniel Rondon, Davide Grigolo, Juan David Loaiza \u201cKapo\u201d, Juan Diego Medina V\u00e9lez, Julian Turizo, Julio \u201cBati\u201d Emmanuel Batista Ramos, Juli\u00e1n Turizo Zapata, Michele Zocca, Miguel Angel Diaz \u201cMiguelangel\u201d, Miguel Angel Diaz Velez, Myke Towers, Orlando J. Cepeda Matos, TORRES MICHAEL.",
+    ]);
+  });
+
+  it("restores the measured working-with intro (M-3)", () => {
+    const mus = SERVICE_PAGES["apple-music"];
+    if (!mus) throw new Error("unreachable");
+    const working = sections(mus, "partners")[0];
+    if (working?.kind !== "partners") throw new Error("missing partners");
+    expect(working.intro).toBe("Apple Music supports artists with tools to create, release, promote and measure music across a global stage. Celebrate big moments with your fans with unique Shareable Milestones for plays, Shazam count and playlist adds. Discover all the ways to showcase content on Apple Music \u2014 including MusicKit, RSS feeds, widgets, brand guidelines, badge art and more.");
+  });
+
+  it("models the 10-name devices band with its per-tile store links (M-4)", () => {
+    const mus = SERVICE_PAGES["apple-music"];
+    if (!mus) throw new Error("unreachable");
+    const devices = sections(mus, "devices")[0];
+    if (devices?.kind !== "devices") throw new Error("missing devices");
+    expect(devices.devices.map((d) => d.name)).toEqual([
+      "iPhone", "iPad", "Apple Watch", "Mac", "Apple Vision Pro", "HomePod",
+      "Apple TV 4K", "CarPlay", "Android", "PC",
+    ]);
+    expect(devices.devices[7]?.link).toEqual({ label: "Find compatible vehicles", href: "https://www.apple.com/sg/ios/carplay/available-models/" });
+    expect(devices.devices[8]?.link).toEqual({ label: "Download on Google Play", href: "https://play.google.com/store/apps/details?id=com.apple.android.music" });
+    expect(devices.devices[9]?.link).toEqual({ label: "Download on Microsoft Store", href: "https://apps.microsoft.com/detail/9pfhdd62mxs1" });
+    expect(devices.links).toEqual([{ label: "Set up your device", href: "https://support.apple.com/en-sg/HT211087" }]);
+  });
+
+  it("restores the FAQ second paragraphs + the four answer links (M-5)", () => {
+    const mus = SERVICE_PAGES["apple-music"];
+    if (!mus) throw new Error("unreachable");
+    const faq = sections(mus, "faq")[0];
+    if (faq?.kind !== "faq") throw new Error("missing faq");
+    expect(faq.rows[0]?.a).toContain("Your iTunes library is still yours. You can access your entire collection from Apple Music or from iTunes for macOS or Windows.");
+    expect(faq.rows[1]?.ctas).toEqual([{ label: "music.apple.com/sg", href: "https://music.apple.com/sg/" }]);
+    expect(faq.rows[4]?.ctas).toEqual([{ label: "Type to Siri", href: "https://www.apple.com/sg/accessibility/hearing/" }]);
+    expect(faq.rows[5]?.a).toContain("Apple Music subscribers using the latest version of Apple Music on iPhone, iPad, Mac or Apple TV 4K can listen to thousands of Dolby Atmos music tracks");
+    expect(faq.rows[5]?.ctas).toEqual([{ label: "support.apple.com/en-sg/HT212182", href: "https://support.apple.com/en-sg/HT212182" }]);
+    expect(faq.rows[6]?.a).toContain("Turn on lossless audio in Settings > Music > Audio Quality.");
+    expect(faq.rows[6]?.ctas).toEqual([{ label: "support.apple.com/en-sg/HT212183", href: "https://support.apple.com/en-sg/HT212183" }]);
+  });
+
+  it("models the per-block light/dark alternation (M-6)", () => {
+    const mus = SERVICE_PAGES["apple-music"];
+    if (!mus) throw new Error("unreachable");
+    const blocks = sections(mus, "blocks")[0];
+    if (blocks?.kind !== "blocks") throw new Error("missing blocks");
+    expect(blocks.items.map((i) => i.theme ?? "dark")).toEqual([
+      "dark", "light", "dark", "light", "light", "dark",
+    ]);
+  });
+
+  it("models the trial tiles' lead lines + the Compare-plans link (M-7)", () => {
+    const mus = SERVICE_PAGES["apple-music"];
+    if (!mus) throw new Error("unreachable");
+    const pricing = sections(mus, "pricing")[0];
+    if (pricing?.kind !== "pricing") throw new Error("missing pricing");
+    expect(pricing.compare).toEqual({ label: "Compare plans", href: "#/apple-music" });
+    expect(pricing.tiles.map((t) => t.lead)).toEqual([
+      "One month free", "One month free", "Three months free", "Apple Music and Apple TV",
+    ]);
+    expect(pricing.tiles[0]?.copyParts).toEqual(["Sign up today and start listening for free."]);
+    expect(pricing.tiles[3]?.copyParts).toEqual(["Students get one month of Apple Music free, plus access to Apple TV."]);
+  });
+
+  it("models the dark localnav theme (M-8)", () => {
+    const mus = SERVICE_PAGES["apple-music"];
+    if (!mus) throw new Error("unreachable");
+    expect(mus.localnav).toEqual({
+      wordmark: "Apple Music",
+      cta: { label: "Try it free*", href: "https://music.apple.com/sg/home" },
+      pill: "neutral",
+      theme: "dark",
+    });
   });
 });
