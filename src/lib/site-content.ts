@@ -234,7 +234,7 @@ export function flyoutSections(link: NavLinkSpec): FlyoutSection[] {
             { label: "Apple TV", href: routeHref.service("apple-tv") },
             { label: "Apple Music", href: infoLink("Apple Music").href },
             { label: "Apple Arcade", href: routeHref.service("apple-arcade") },
-            { label: "Apple Fitness+", href: infoLink("Apple Fitness+").href },
+            { label: "Apple Fitness+", href: routeHref.service("apple-fitness") },
             { label: "Apple Podcasts", href: routeHref.service("apple-podcasts") },
             { label: "Apple Books", href: routeHref.service("apple-books") },
             infoLink("App Store"),
@@ -376,10 +376,10 @@ export function flyoutSections(link: NavLinkSpec): FlyoutSection[] {
                 "Apps by Apple",
                 "Apple Fitness+",
                 "Education",
-              ].map(infoLink)
+              ].map((l) => (l === "Apple Fitness+" ? { label: l, href: routeHref.service("apple-fitness") } : infoLink(l)))
             : c === "vision"
               ? ["Apple Vision Pro Support", "AppleCare", "visionOS 27", "Apple Vision Pro for Enterprise"].map(infoLink)
-              : ["AirPods Support", "AppleCare", "Hearing Health", "Apple Music", "Apple Fitness+"].map(infoLink);
+              : ["AirPods Support", "AppleCare", "Hearing Health", "Apple Music", "Apple Fitness+"].map((l) => (l === "Apple Fitness+" ? { label: l, href: routeHref.service("apple-fitness") } : infoLink(l)));
   return [
     { heading: `Explore ${link.label}`, links: explore },
     { heading: `Shop ${link.label}`, links: shop },
@@ -435,7 +435,7 @@ export const FOOTER_GROUPS: readonly (readonly FooterSection[])[] = [
         { label: "Apple TV", href: routeHref.service("apple-tv") },
         { label: "Apple Music", href: info("Apple Music").href },
         { label: "Apple Arcade", href: routeHref.service("apple-arcade") },
-        { label: "Apple Fitness+", href: info("Apple Fitness+").href },
+        { label: "Apple Fitness+", href: routeHref.service("apple-fitness") },
         { label: "Apple Podcasts", href: routeHref.service("apple-podcasts") },
         { label: "Apple Books", href: routeHref.service("apple-books") },
         info("App Store"),

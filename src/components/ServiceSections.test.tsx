@@ -156,6 +156,29 @@ describe("ServiceSections rails grouping (the M-4 hostile shapes, session-19 S19
     expect(container.querySelectorAll(".service-rail-card").length).toBe(8);
   });
 
+  it("opens a new band at every headed rail (three consecutive rail bands — the Fitness+ shape)", () => {
+    const model = page("apple-tv", [
+      hero(1),
+      rail("a1", "Metrics head."),
+      rail("a2"),
+      rail("a3"),
+      rail("a4", "Activities head."),
+      rail("a5"),
+      rail("a6", "Instagram head."),
+      faq(),
+    ]);
+    const container = render(<ServiceSections page={model} />);
+    // three separate bands, each under its own heading
+    const heads = [...container.querySelectorAll(".service-rails-head")].map((h) => h.textContent);
+    expect(heads).toEqual(["Metrics head.", "Activities head.", "Instagram head."]);
+    const bands = [...container.querySelectorAll("section.service-rails")];
+    expect(bands).toHaveLength(3);
+    // 3 + 2 + 1 rails per band (each rail's 2 cards x2 for the cloned track)
+    expect(bands[0]?.querySelectorAll(".service-rail-card").length).toBe(12);
+    expect(bands[1]?.querySelectorAll(".service-rail-card").length).toBe(8);
+    expect(bands[2]?.querySelectorAll(".service-rail-card").length).toBe(4);
+  });
+
   it("keeps the shipped TV/Arcade/Podcasts shapes rendering as before (the regression tier)", () => {
     const model = page("apple-tv", [
       rail("s1", "Standalone head."),

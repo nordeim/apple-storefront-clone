@@ -28,14 +28,15 @@ export type MarketingCategoryId = (typeof MARKETING_ROUTE_CATEGORIES)[number];
 export const GOTO_PAGE_IDS = ["trade-in", "financing", "personal-setup", "shopping-help", "refurbished"] as const;
 export type GotoPageId = (typeof GOTO_PAGE_IDS)[number];
 
-/** The per-service marketing pages (session-17 D21 + session-18 D22) — the
- * reference's per-service destinations behind the /sg/services/ chapternav's
- * chips: the /sg/apple-tv/ and /sg/apple-books/ pair landed in D21, the
- * /sg/apple-arcade/ and /sg/apple-podcasts/ pair in D22 (the lightest de-seed
- * sweeps + the established renderer grammar). The remaining three services
- * (iCloud+, Music, Fitness+) stay on their info pages as documented
- * next-cycle candidates. */
-export const SERVICE_PAGE_IDS = ["apple-tv", "apple-books", "apple-arcade", "apple-podcasts"] as const;
+/** The per-service marketing pages (session-17 D21 + session-18 D22 +
+ * session-19 D23) — the reference's per-service destinations behind the
+ * /sg/services/ chapternav's chips: the /sg/apple-tv/ and /sg/apple-books/
+ * pair landed in D21, the /sg/apple-arcade/ and /sg/apple-podcasts/ pair in
+ * D22, and /sg/apple-fitness-plus/ in D23 (the lightest de-seed sweep at 11
+ * sites, on the established renderer grammar). The remaining two services
+ * (iCloud+, Music) stay on their info pages as documented next-cycle
+ * candidates. */
+export const SERVICE_PAGE_IDS = ["apple-tv", "apple-books", "apple-arcade", "apple-podcasts", "apple-fitness"] as const;
 export type ServicePageId = (typeof SERVICE_PAGE_IDS)[number];
 
 /** The categories whose reference destination is a per-category accessories
@@ -129,8 +130,9 @@ export function parseHash(hash: string): Route {
     case "apple-books":
     case "apple-arcade":
     case "apple-podcasts":
-      // the per-service pages (S17-9 D21 + S18-3 D22) — the same single-segment
-      // shape; the set check is defense-in-depth.
+    case "apple-fitness":
+      // the per-service pages (S17-9 D21 + S18-3 D22 + S19-3 D23) — the same
+      // single-segment shape; the set check is defense-in-depth.
       return arg === undefined && SERVICE_ROUTE_SET.has(head) ? { name: "service", page: head } : NOT_FOUND;
     case "product":
       return arg !== undefined && getProduct(arg) ? { name: "product", id: arg } : NOT_FOUND;
@@ -173,7 +175,7 @@ export const routeHref = {
    * `#/shopping-help`, `#/refurbished`) — the reference's /sg/shop/{...}
    * destinations (session-15 D18). */
   goto: (page: GotoPageId) => `#/${page}`,
-  /** The per-service marketing pages (`#/apple-tv` … `#/apple-podcasts`) —
+  /** The per-service marketing pages (`#/apple-tv` … `#/apple-fitness`) —
    * the reference's /sg/{service}/ destinations (session-17 D21, grown every
    * cycle since; see SERVICE_PAGE_IDS for the live set). */
   service: (page: ServicePageId) => `#/${page}`,

@@ -298,3 +298,29 @@ echo "captured 53-desktop-apple-arcade-games-band"
 # 54 — the Podcasts purple-pill hero with the standalone rails band below
 capture_desktop "54-desktop-apple-podcasts-hero" "/#/apple-podcasts"
 capture_mobile "55-mobile-apple-arcade-hero" "/#/apple-arcade"
+
+# ---------- session-19: the D23 service page (Apple Fitness+) ----------
+# Shots 56-59 pin the new page: the ink-canvas hero with the green pill and
+# the pricing band below (56), the trainer-rails close-up (57, paused +
+# scrolled to the metrics band), the activity band (58, the 12 non-linked
+# tiles) and the mobile Fitness hero (59).
+capture_desktop "56-desktop-apple-fitness-hero" "/#/apple-fitness"
+# 57 — the trainer rails close-up (paused + scrolled to the metrics band)
+agent-browser open "$BASE/#/apple-fitness" >/dev/null 2>&1
+agent-browser set viewport 1440 900 >/dev/null 2>&1
+sleep 2
+agent-browser eval "document.querySelectorAll('.service-rail .entertainment-marquee-toggle')[0].click(); 'paused'" >/dev/null 2>&1
+agent-browser eval "document.querySelector('.service-rail').scrollIntoView({ block: 'center' }); 'ok'" >/dev/null 2>&1
+sleep 1
+agent-browser screenshot "$OUT/57-desktop-apple-fitness-trainer-rails.png" >/dev/null 2>&1
+echo "captured 57-desktop-apple-fitness-trainer-rails"
+# 58 — the activity band (the 12 non-linked tiles + its head)
+agent-browser open "$BASE/#/apple-fitness" >/dev/null 2>&1
+agent-browser set viewport 1440 900 >/dev/null 2>&1
+sleep 2
+agent-browser eval "document.querySelectorAll('.service-rails-head')[1].scrollIntoView({ block: 'center' }); 'ok'" >/dev/null 2>&1
+sleep 1
+agent-browser screenshot "$OUT/58-desktop-apple-fitness-activities.png" >/dev/null 2>&1
+echo "captured 58-desktop-apple-fitness-activities"
+# 59 — the mobile Fitness hero (the ink canvas + green pill at 390px)
+capture_mobile "59-mobile-apple-fitness-hero" "/#/apple-fitness"

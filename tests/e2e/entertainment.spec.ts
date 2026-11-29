@@ -22,6 +22,7 @@ test.describe("entertainment (the /sg/services/ family)", () => {
     // other services stay on info pages
     await expect(chips.nth(1)).toHaveAttribute("href", "#/apple-tv");
     await expect(chips.nth(3)).toHaveAttribute("href", "#/apple-arcade");
+    await expect(chips.nth(4)).toHaveAttribute("href", "#/apple-fitness");
     await expect(chips.nth(5)).toHaveAttribute("href", "#/apple-podcasts");
     await expect(chips.nth(6)).toHaveAttribute("href", "#/apple-books");
     await expect(chips.first()).toHaveAttribute("href", "#/info/icloud");
@@ -59,10 +60,15 @@ test.describe("entertainment (the /sg/services/ family)", () => {
     const fitnessCta = sections.nth(3).locator(".entertainment-service-ctas a", { hasText: "Try it free" });
     await expect(fitnessCta.locator("sup")).toHaveText("3");
     // session-18 D22: the Arcade + Podcasts sections' Learn-more CTAs now
-    // route to the per-service pages (their info slugs are de-listed)
+    // route to the per-service pages (their info slugs are de-listed);
+    // session-19 D23: Fitness+ joins them
     await expect(sections.nth(2).locator(".entertainment-service-ctas a", { hasText: "Learn more" })).toHaveAttribute(
       "href",
       "#/apple-arcade",
+    );
+    await expect(sections.nth(3).locator(".entertainment-service-ctas a", { hasText: "Learn more" })).toHaveAttribute(
+      "href",
+      "#/apple-fitness",
     );
     await expect(sections.nth(4).locator(".entertainment-service-ctas a", { hasText: "Learn more" })).toHaveAttribute(
       "href",

@@ -43,6 +43,7 @@ const ROUTES: Array<{ hash: string; label: string }> = [
   { hash: "#/apple-books", label: "service apple-books (the session-17 per-service page)" },
   { hash: "#/apple-arcade", label: "service apple-arcade (the session-18 per-service page)" },
   { hash: "#/apple-podcasts", label: "service apple-podcasts (the session-18 per-service page)" },
+  { hash: "#/apple-fitness", label: "service apple-fitness (the session-19 per-service page)" },
   { hash: "#/support", label: "support" },
   { hash: "#/search?q=mac", label: "search" },
   { hash: "#/info/privacy", label: "info" },

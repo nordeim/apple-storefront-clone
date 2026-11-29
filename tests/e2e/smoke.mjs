@@ -144,6 +144,14 @@ ok('apple-podcasts title', (await p.title())==='Apple Podcasts - Apple (Singapor
 ok('apple-podcasts hero', (await p.locator('h1').textContent())==='Apple Podcasts' && (await p.locator('.service-hero-statement').textContent())==='Listen, watch or read. Now we\u2019re talking.' && (await p.locator('.service-pill-purple').getAttribute('href'))==='#/entertainment');
 ok('apple-podcasts sections', (await p.locator('.service-rail').count())===2 && (await p.locator('.service-band-head').count())===7 && (await p.locator('.service-device').count())===8 && (await p.locator('.service-faq-row').count())===11 && (await p.locator('.service-footnote').count())===7 && (await p.locator('.service-device-links-head').textContent())==='More places to listen.');
 ok('apple-podcasts rail cards', (await p.locator('.service-rail').first().locator('.entertainment-card').count())===24 && (await p.locator('.service-rail').first().locator('.service-rail-title').first().textContent())==='Global News Podcast' && (await p.locator('.service-rail').first().locator('.service-rail-sub').first().textContent())==='BBC World Service');
+// ---------- the session-19 D23 page (Apple Fitness+)
+await p.goto(url+'#/apple-fitness'); await p.reload(); await p.waitForTimeout(400);
+ok('apple-fitness title', (await p.title())==='Apple Fitness+ - Apple (Singapore)', await p.title());
+ok('apple-fitness hero', (await p.locator('h1').textContent())==='Apple Fitness+' && (await p.locator('.service-hero-statement').textContent())==='Gets you moving. Keeps you going.' && (await p.locator('.service-pill-green').getAttribute('href'))==='https://fitness.apple.com/sg/subscribe');
+ok('apple-fitness ribbon + pricing', (await p.locator('.service-promo').textContent())==='Find it in the Fitness app.' && (await p.locator('.service-pricing-statement').count())===3 && (await p.locator('.service-pricing-tile').count())===4 && (await p.locator('.service-pricing-pill').first().getAttribute('href'))==='#/store');
+ok('apple-fitness sections', (await p.locator('.service-feature').count())===2 && (await p.locator('.service-rail').count())===6 && (await p.locator('.service-rails-head').count())===3 && (await p.locator('.service-device').count())===4 && (await p.locator('.service-faq-row').count())===13 && (await p.locator('.service-footnote').count())===5);
+ok('apple-fitness rails cards', (await p.locator('.service-rail').nth(0).locator('.entertainment-card').count())===56 && (await p.locator('.service-rail').nth(0).locator('.service-rail-title').first().textContent())==='LaShawn Jones' && (await p.locator('.service-rail').nth(3).locator('.entertainment-card').count())===12 && (await p.locator('.service-rail').nth(5).locator('.entertainment-card').count())===28);
+ok('apple-fitness closing', (await p.locator('.service-closing-mark').textContent())==='Apple Music' && (await p.locator('.service-closing-pill').getAttribute('href'))==='https://music.apple.com/sg/subscribe' && (await p.locator('.service-closing-link').getAttribute('href'))==='#/info/apple-music');
 // ---------- mobile
 p = await page({width:390,height:844}, {hasTouch:true});
 await p.goto(url); await p.waitForTimeout(500);
@@ -175,7 +183,7 @@ for (let i = lstart; i < html.length; i++) {
   if (html[i] === '{') ldepth++;
   else if (html[i] === '}') { ldepth--; if (ldepth === 0) { lend = i; break; } }
 }
-for (const sel of ['.entertainment-hero{', '.entertainment-chapternav{', '.service-hero{', '.service-promo{', '.service-statements{', '.service-faq{', '.service-rails{', '.entertainment-card{', '.entertainment-marquee{', '.service-pill-red{', '.service-pill-purple{', '.service-valueprops{', '.service-band{', '.service-rails-light{', '.service-features-dark{', '.service-device-links-head{']) {
+for (const sel of ['.entertainment-hero{', '.entertainment-chapternav{', '.service-hero{', '.service-promo{', '.service-statements{', '.service-faq{', '.service-rails{', '.entertainment-card{', '.entertainment-marquee{', '.service-pill-red{', '.service-pill-purple{', '.service-valueprops{', '.service-band{', '.service-rails-light{', '.service-features-dark{', '.service-device-links-head{', '.service-hero-ink{', '.service-pill-green{', '.service-pricing{', '.service-closing-mark{']) {
   const at = html.indexOf(sel);
   ok('component css layered '+sel.slice(1, -1), lstart >= 0 && at > lstart && at < lend, 'at '+at+', layer '+lstart+'..'+lend);
 }

@@ -62,12 +62,14 @@ const ServicePromo = memo(function ServicePromo({ section }: { section: Extract<
 });
 
 /** The hero: the 34px typographic mark + the statement h2 + the brand pill.
- * The dark theme (TV/Arcade/Podcasts) is the black band; the light theme
- * (Books) the white one. The pill is per-service (the model's `pill` field):
- * TV white, Books blue gradient, Arcade the Games red, Podcasts the
- * white pill with the Podcasts purple text. */
+ * The dark theme (TV/Arcade) is the black band; the light theme (Books/
+ * Podcasts) the white one; the ink theme (Fitness+) the measured #1d1d1f
+ * canvas. The pill is per-service (the model's `pill` field): TV white, Books
+ * blue gradient, Arcade the Games red, Podcasts the white pill with the
+ * Podcasts purple text, Fitness+ the brand green on dark ink. */
 const ServiceHero = memo(function ServiceHero({ section }: { section: Extract<ServiceSection, { kind: "hero" }> }) {
   const light = section.theme === "light";
+  const ink = section.theme === "ink";
   const pillClass =
     section.pill === "blue"
       ? "service-pill-blue"
@@ -75,9 +77,11 @@ const ServiceHero = memo(function ServiceHero({ section }: { section: Extract<Se
         ? "service-pill-red"
         : section.pill === "purple"
           ? "service-pill-purple"
-          : "service-pill";
+          : section.pill === "green"
+            ? "service-pill-green"
+            : "service-pill";
   return (
-    <section className={`service-hero${light ? " service-hero-blue" : ""}`}>
+    <section className={`service-hero${light ? " service-hero-blue" : ""}${ink ? " service-hero-ink" : ""}`}>
       <PageShell>
         <h1 className="service-hero-mark">{section.h1}</h1>
         <h2 className="service-hero-statement">{section.statement}</h2>
@@ -192,16 +196,26 @@ const FeaturedCard = memo(function FeaturedCard({ card, wide }: { card: Extract<
 
 /** One marquee-rail card (the entertainment DOM contract: art tile + title;
  * Arcade's cards carry the category badge + the "Get started" CTA text,
- * Podcasts' the artist subtitle + "Listen now"). */
+ * Podcasts' the artist subtitle + "Listen now"). Two Fitness+ classes:
+ * activity tiles are not links (a plain tile renders — `href: null`), and
+ * Instagram tiles are art-only (`title: null` — the link needs `aria`). */
 const ServiceRailCard = memo(function ServiceRailCard({ card }: { card: Extract<ServiceSection, { kind: "rail" }>["cards"][number] }) {
+  const content = (
+    <>
+      <div className="entertainment-card-art service-rail-art" style={{ background: card.art }} />
+      {card.badge ? <p className="service-rail-badge">{card.badge}</p> : null}
+      {card.title ? <p className="entertainment-card-title service-rail-title">{card.title}</p> : null}
+      {card.subtitle ? <p className="entertainment-card-sub service-rail-sub">{card.subtitle}</p> : null}
+      {card.cta ? <p className="service-rail-cta-text">{card.cta}</p> : null}
+    </>
+  );
+  if (card.href === null) {
+    return <li className="entertainment-card service-rail-card">{content}</li>;
+  }
   return (
     <li className="entertainment-card service-rail-card">
-      <a href={card.href}>
-        <div className="entertainment-card-art service-rail-art" style={{ background: card.art }} />
-        {card.badge ? <p className="service-rail-badge">{card.badge}</p> : null}
-        <p className="entertainment-card-title service-rail-title">{card.title}</p>
-        {card.subtitle ? <p className="entertainment-card-sub service-rail-sub">{card.subtitle}</p> : null}
-        {card.cta ? <p className="service-rail-cta-text">{card.cta}</p> : null}
+      <a href={card.href} aria-label={card.title ? undefined : card.aria}>
+        {content}
       </a>
     </li>
   );
@@ -218,7 +232,7 @@ const ServicePageRail = memo(function ServicePageRail({ cards, id, artSize }: { 
       className={`entertainment-marquee service-rail${artSize === "portrait" ? " service-rail-portrait" : ""}`}
       ariaPlay={`Play gallery ${id}`}
       ariaPause={`Pause gallery ${id}`}
-      renderCard={(card, i) => <ServiceRailCard key={`${card.href}-${i}`} card={card} />}
+      renderCard={(card, i) => <ServiceRailCard key={`${card.href ?? card.title ?? "tile"}-${i}`} card={card} />}
     />
   );
 });
@@ -294,6 +308,42 @@ const ServiceStandaloneRails = memo(function ServiceStandaloneRails({ rails }: {
       {rails.map((rail, i) => (
         <ServicePageRail key={rail.cards[0]?.href ?? `rail-${i}`} cards={rail.cards} id={i + 1} artSize={rail.artSize ?? "landscape"} />
       ))}
+    </section>
+  );
+});
+
+/** The Fitness+ hero-pricing band: the 28px/600 grey statements (strong
+ * heads + tails) above the two-column trial tiles (21px/600 dark head,
+ * 17px grey copy, the small green mini-pill). */
+const ServicePricing = memo(function ServicePricing({ section }: { section: Extract<ServiceSection, { kind: "pricing" }> }) {
+  return (
+    <section className="service-pricing">
+      <PageShell narrow>
+        {section.statements ? (
+          <div className="service-pricing-statements">
+            {section.statements.map((statement: readonly ServiceTextPart[], i: number) => (
+              <p key={i} className="service-pricing-statement">
+                <TextParts parts={statement} />
+              </p>
+            ))}
+          </div>
+        ) : null}
+        <div className="grid gap-8 tablet:grid-cols-2">
+          {section.tiles.map((tile) => (
+            <div key={tile.head} className="service-pricing-tile">
+              <h3 className="service-pricing-head">{tile.head}</h3>
+              <p className="service-pricing-copy">
+                <TextParts parts={tile.copyParts} />
+              </p>
+              <p className="m-0">
+                <a href={tile.cta.href} className="service-pricing-pill">
+                  {tile.cta.label}
+                </a>
+              </p>
+            </div>
+          ))}
+        </div>
+      </PageShell>
     </section>
   );
 });
@@ -475,11 +525,14 @@ const ServicePartners = memo(function ServicePartners({ section }: { section: Ex
   );
 });
 
-/** The closing band: the reference's iCloud+ strip with the dark pill. */
+/** The closing band: the reference's cross-sell strip with the dark pill.
+ * The Fitness+ closing carries the Apple Music wordmark line above its
+ * heading and a secondary text link beside the pill. */
 const ServiceClosing = memo(function ServiceClosing({ section }: { section: Extract<ServiceSection, { kind: "closing" }> }) {
   return (
     <section className="service-closing">
       <PageShell>
+        {section.mark ? <p className="service-closing-mark">{section.mark}</p> : null}
         <h2 className="service-closing-head">
           {section.heading}
           <Footnote marker={section.footnote} />
@@ -488,6 +541,11 @@ const ServiceClosing = memo(function ServiceClosing({ section }: { section: Extr
           <a href={section.cta.href} className="service-closing-pill">
             {section.cta.label}
           </a>
+          {section.link ? (
+            <a href={section.link.href} className="service-closing-link">
+              {section.link.label}
+            </a>
+          ) : null}
         </p>
       </PageShell>
     </section>
@@ -538,6 +596,14 @@ export const ServiceSections = memo(function ServiceSections({ page }: { page: S
       flushStandalone();
       pendingFeatured = i;
     } else if (section.kind === "rail") {
+      // a rail that carries its own heading opens a NEW band: the headed rail
+      // starts a fresh standalone group (Fitness+ models three consecutive
+      // rail bands — metrics, activities, instagram — with nothing between
+      // them; the heading is the only band boundary).
+      if (section.heading !== null) {
+        flushStandalone();
+        pendingFeatured = -1;
+      }
       if (pendingFeatured >= 0) {
         const list = railsForFeatured.get(pendingFeatured) ?? [];
         list.push(i);
@@ -588,6 +654,8 @@ export const ServiceSections = memo(function ServiceSections({ page }: { page: S
                 )}
               />
             ) : null;
+          case "pricing":
+            return <ServicePricing key={`pricing-${i}`} section={section} />;
           case "devices":
             return <ServiceDevices key={`devices-${i}`} section={section} />;
           case "features":

@@ -16,6 +16,11 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
+    <loc>http://localhost:5173/#/apple-fitness</loc>
+    <priority>0.6</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
     <loc>http://localhost:5173/#/apple-podcasts</loc>
     <priority>0.6</priority>
     <changefreq>weekly</changefreq>
@@ -402,11 +407,6 @@
   </url>
   <url>
     <loc>http://localhost:5173/#/info/apple-creator-studio</loc>
-    <priority>0.3</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
-    <loc>http://localhost:5173/#/info/apple-fitness</loc>
     <priority>0.3</priority>
     <changefreq>monthly</changefreq>
   </url>

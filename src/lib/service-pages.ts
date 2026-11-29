@@ -72,12 +72,14 @@ export interface ServicePromoSection {
 /** The typographic hero: the service mark + its statement + the pills. */
 export interface ServiceHeroSection {
   kind: "hero";
-  /** "dark" — the TV/Arcade/Podcasts family (black); "light" — the Books
-   * family (white). */
-  theme: "dark" | "light";
+  /** "dark" — the TV/Arcade family (black); "light" — the Books/Podcasts
+   * family (white canvas, the 17px/72px anatomy); "ink" — the Fitness+
+   * family (the measured #1d1d1f canvas). */
+  theme: "dark" | "light" | "ink";
   /** The pill family (each service's own brand pill): TV white, Books blue
-   * gradient, Arcade the Games red, Podcasts white-on-purple-text. */
-  pill: "white" | "blue" | "red" | "purple";
+   * gradient, Arcade the Games red, Podcasts white-on-purple-text, Fitness+
+   * the brand green on dark ink. */
+  pill: "white" | "blue" | "red" | "purple" | "green";
   h1: string;
   statement: string;
   /** Null on TV/Arcade (the promo strip above carries the intro); Books and
@@ -125,14 +127,19 @@ export interface ServiceFeaturedSection {
 
 /** One marquee-rail card (the shared track/pause pattern). Arcade's cards
  * carry the category badge ("Sports"/"Family"/…) + the "Get started" CTA
- * label; Podcasts' carry the artist subtitle + "Listen now". */
+ * label; Podcasts' the artist subtitle + "Listen now". The Fitness+
+ * anatomy adds two card classes: the activity tiles are NOT links
+ * (`href: null` renders a plain tile), and the Instagram tiles are
+ * art-only (`title: null` + `aria` — the link needs an accessible name
+ * when no visible text rides the card). */
 export interface ServiceRailCard {
-  title: string;
+  title: string | null;
   subtitle: string | null;
   badge: string | null;
   cta: string | null;
   art: string;
-  href: string;
+  href: string | null;
+  aria?: string;
 }
 
 /** A marquee rail — standalone (Podcasts' "Hand-picked." band renders its own
@@ -248,12 +255,33 @@ export interface ServicePartnersSection {
   partners: readonly ServiceLink[];
 }
 
-/** The closing full-bleed band (the reference's iCloud+ strip). */
+/** One trial-offer tile (Fitness+ s0/s5): the 21px/600 dark head, the
+ * 17px grey copy, and the small green mini-pill (14px, 8px 16px, radius 28). */
+export interface ServicePricingTile {
+  head: string;
+  copyParts: readonly ServiceTextPart[];
+  cta: ServiceLink;
+}
+
+/** The Fitness+ hero-pricing band: the optional 28px/600 grey statements
+ * (strong heads + tails) above the two-column trial tiles. */
+export interface ServicePricingSection {
+  kind: "pricing";
+  statements: readonly (readonly ServiceTextPart[])[] | null;
+  tiles: readonly ServicePricingTile[];
+}
+
+/** The closing full-bleed band (the reference's cross-sell strip). The
+ * Fitness+ closing carries the Apple Music wordmark line above its heading
+ * (`mark`, D1: the reference's mark is a logo image) and a secondary text
+ * link beside the pill (`link`). */
 export interface ServiceClosingSection {
   kind: "closing";
+  mark?: string;
   heading: string;
   footnote: string;
   cta: ServiceLink;
+  link?: ServiceLink | null;
 }
 
 export type ServiceSection =
@@ -263,6 +291,7 @@ export type ServiceSection =
   | ServiceValuePropsSection
   | ServiceFeaturedSection
   | ServiceRailSection
+  | ServicePricingSection
   | ServiceDevicesSection
   | ServiceFeaturesSection
   | ServiceBandSection
@@ -810,12 +839,291 @@ const APPLE_PODCASTS_PAGE: ServicePageData = {
   ],
 };
 
+/**
+ * The Apple Fitness+ page (session-19 D23) — the measured /sg/apple-fitness-plus/ model.
+ * Provenance: .scratch/s19/ captures (fitness-model.json, fitness-rails.json,
+ * fitness-rails2.json, fitness-gap2.json, fitness-detail.json — playwright structured
+ * probes, computed styles + the parts extractor that keeps footnote markers as separate
+ * {footnote} nodes). D1: the hero's Fitness-rings wordmark, the trainer photos, the activity
+ * icons, the Instagram tiles and the phone/progress mockups are images on the reference —
+ * the hero renders the typographic mark + statement (the Arcade precedent); the rail cards
+ * render an ORIGINAL curated Fitness-family palette (the reference ships photo key art over
+ * a uniform rgb(221,221,221) placeholder — no per-card inline hints exist on this page, unlike
+ * TV/Arcade/Podcasts); the mockup bands render text-only (the Books experience precedent).
+ * D23 routing decisions (documented): the hero + pricing pills keep the measured
+ * fitness.apple.com/sg/subscribe destinations with campaign strings stripped; the pricing
+ * tiles' "Shop now" routes to the clone's store route (the /sg/shop/goto/store destination);
+ * the Instagram follow cta + tiles keep the measured instagram.com destination with the igsh
+ * tracking string stripped; the FAQ's apple.com/sg/family-sharing link routes to the info
+ * page (not a clone route — the Arcade iCloud+ closing precedent); the closing band's
+ * "Learn more" routes to the Apple Music info page (the same class — it flips to the
+ * service route when the Music page lands).
+ */
+const APPLE_FITNESS_PAGE: ServicePageData = {
+  id: "apple-fitness",
+  title: "Apple Fitness+",
+  sections: [
+    {
+      kind: "promo",
+      copy: "Find it in the Fitness app.",
+      footnote: null,
+      cta: null,
+    },
+    {
+      kind: "hero",
+      theme: "ink",
+      pill: "green",
+      h1: "Apple Fitness+",
+      statement: "Gets you moving. Keeps you going.",
+      intro: null,
+      ctas: [{ label: "Try it free*", href: "https://fitness.apple.com/sg/subscribe" }],
+    },
+    {
+      kind: "pricing",
+      statements: [
+        ["12 workout types, from Strength to HIIT to Yoga. And Meditation too. New sessions added every week, from 5 to 45 minutes."],
+        ["Personalised recommendations and ready‑made Custom Plans based on your favourite activities."],
+        ["Real-time metrics from Apple Watch, AirPods Pro 3 or any Bluetooth heart rate monitor.", { footnote: "1" }],
+      ],
+      tiles: [
+        {
+          head: "Three months free",
+          copyParts: ["New subscribers get three months of Apple Fitness+ free with the purchase of an eligible device.", { footnote: "2" }],
+          cta: { label: "Shop now", href: routeHref.store() },
+        },
+        {
+          head: "One month free",
+          copyParts: ["New subscribers get one month of Apple Fitness+ free, then pay S$9.98 per month or S$79 annually.", "*"],
+          cta: { label: "Try it free", href: "https://fitness.apple.com/sg/subscribe" },
+        },
+      ],
+    },
+    {
+      kind: "features",
+      theme: "light",
+      heading: "Find a routine that works for you. And with you.",
+      intro: null,
+      cta: null,
+      items: [
+        {
+          h3: "Custom Plans that just get you.",
+          parts: ["Jump straight in with a workout and meditation schedule designed around you. Fitness+ automatically creates pre-built Custom Plans based on your favourite activities. Use Get Started to help you build a routine, then keep it up with the Stay Consistent or Push Further plan — or build your own. Find it all in the Plans page.", { footnote: "3" }],
+        },
+        {
+          h3: "Get personalised recommendations in For You.",
+          parts: ["From day one, Fitness+ gets to know you and what you like to do. And as you continue using it, you’ll see personalised recommendations based on your favourite activities, trainers, durations and music."],
+        },
+      ],
+    },
+    {
+      kind: "rail",
+      heading: "Metrics that keep you on track.",
+      intro: ["Supercharge your experience with Apple Watch. Get real‑time metrics and live progress on your Activity rings to stay motivated while you work out.", " ", "Real-time metrics from your AirPods Pro 3. Connect AirPods Pro 3, Powerbeats Pro 2 or any Bluetooth heart rate monitor to see personal stats, like calories burned, while you’re working out. Heart rate tracking on these devices also enables the Burn Bar, which compares your effort to others who have done the same workout.", { footnote: "1" }, " ", "Track your fitness journey, learn tips from trainers and get personalised recommendations based on your activity — all in the Summary tab on iPhone."],
+      theme: "light",
+      cards: [
+        { title: "LaShawn Jones", subtitle: null, badge: null, cta: null, art: "rgb(28, 38, 44)", href: "https://fitness.apple.com/sg/trainer/lashawn-jones/1521916046" },
+        { title: "Nez Dally", subtitle: null, badge: null, cta: null, art: "rgb(76, 82, 70)", href: "https://fitness.apple.com/sg/trainer/Nez-Dally/1645591328" },
+        { title: "Jamie-Ray Hartshorne", subtitle: null, badge: null, cta: null, art: "rgb(134, 134, 139)", href: "https://fitness.apple.com/sg/trainer/jamie-ray-hartshorne/1521916916" },
+        { title: "Kyle Ardill", subtitle: null, badge: null, cta: null, art: "rgb(158, 166, 152)", href: "https://fitness.apple.com/sg/trainer/kyle-ardill/1521916218" },
+        { title: "Jonelle Lewis", subtitle: null, badge: null, cta: null, art: "rgb(42, 46, 52)", href: "https://fitness.apple.com/sg/trainer/jonelle-lewis/1521916981" },
+        { title: "Darryl Whiting", subtitle: null, badge: null, cta: null, art: "rgb(51, 51, 54)", href: "https://fitness.apple.com/sg/trainer/darryl-whiting/1573996108" },
+        { title: "Brian Cochrane", subtitle: null, badge: null, cta: null, art: "rgb(110, 110, 115)", href: "https://fitness.apple.com/sg/trainer/Brian-Cochrane/1645591574" },
+        { title: "Jessica Skye", subtitle: null, badge: null, cta: null, art: "rgb(110, 110, 115)", href: "https://fitness.apple.com/sg/trainer/jessica-skye/1521917666" },
+        { title: "Sam Sanchez", subtitle: null, badge: null, cta: null, art: "rgb(76, 82, 70)", href: "https://fitness.apple.com/sg/trainer/sam-sanchez/1521917648" },
+        { title: "Molly Fox", subtitle: null, badge: null, cta: null, art: "rgb(26, 60, 37)", href: "https://fitness.apple.com/sg/trainer/molly-fox/1526201371" },
+        { title: "Tyrell Désean", subtitle: null, badge: null, cta: null, art: "rgb(42, 46, 52)", href: "https://fitness.apple.com/sg/trainer/tyrell-d%C3%A9sean/1521917375" },
+        { title: "Christian Howard", subtitle: null, badge: null, cta: null, art: "rgb(42, 46, 52)", href: "https://fitness.apple.com/sg/trainer/christian-howard/1570309463" },
+        { title: "Anja Garcia", subtitle: null, badge: null, cta: null, art: "rgb(90, 96, 100)", href: "https://fitness.apple.com/sg/trainer/anja-garcia/1521917349" },
+        { title: "Ben Allen", subtitle: null, badge: null, cta: null, art: "rgb(51, 51, 54)", href: "https://fitness.apple.com/sg/trainer/ben-allen/1521915828" },
+        { title: "Gregg Cook", subtitle: null, badge: null, cta: null, art: "rgb(110, 110, 115)", href: "https://fitness.apple.com/sg/trainer/gregg-cook/1521915512" },
+        { title: "Scott Carvin", subtitle: null, badge: null, cta: null, art: "rgb(158, 166, 152)", href: "https://fitness.apple.com/sg/trainer/scott-carvin/1521916224" },
+        { title: "Jhon Gonzalez", subtitle: null, badge: null, cta: null, art: "rgb(26, 60, 37)", href: "https://fitness.apple.com/sg/trainer/jhon-gonzalez/1526201165" },
+        { title: "Dice Iida-Klein", subtitle: null, badge: null, cta: null, art: "rgb(42, 46, 52)", href: "https://fitness.apple.com/sg/trainer/Dice-Iida-Klein/1629745042" },
+        { title: "Emily Fayette", subtitle: null, badge: null, cta: null, art: "rgb(90, 96, 100)", href: "https://fitness.apple.com/sg/trainer/emily-fayette/1521916228" },
+        { title: "Marimba Gold-Watts", subtitle: null, badge: null, cta: null, art: "rgb(90, 96, 100)", href: "https://fitness.apple.com/sg/trainer/marimba-gold-watts/1573996495" },
+        { title: "Sherica Holmon", subtitle: null, badge: null, cta: null, art: "rgb(110, 110, 115)", href: "https://fitness.apple.com/sg/trainer/sherica-holmon/1521916964" },
+        { title: "JoAnna Hardy", subtitle: null, badge: null, cta: null, art: "rgb(110, 110, 115)", href: "https://fitness.apple.com/sg/trainer/joanna-hardy/1570309453" },
+        { title: "Jenn Lau", subtitle: null, badge: null, cta: null, art: "rgb(158, 166, 152)", href: "https://fitness.apple.com/sg/trainer/Jenn-Lau/1645591306" },
+        { title: "Josh Crosby", subtitle: null, badge: null, cta: null, art: "rgb(42, 46, 52)", href: "https://fitness.apple.com/sg/trainer/josh-crosby/1521915835" },
+        { title: "Kim Ngo", subtitle: null, badge: null, cta: null, art: "rgb(76, 82, 70)", href: "https://fitness.apple.com/sg/trainer/kim-ngo/1521917365" },
+        { title: "Bakari Williams", subtitle: null, badge: null, cta: null, art: "rgb(158, 166, 152)", href: "https://fitness.apple.com/sg/trainer/bakari-williams/1521917669" },
+        { title: "Kym Perfetto", subtitle: null, badge: null, cta: null, art: "rgb(90, 96, 100)", href: "https://fitness.apple.com/sg/trainer/kym-perfetto/1521917371" },
+        { title: "Cory Wharton-Malcolm", subtitle: null, badge: null, cta: null, art: "rgb(221, 221, 226)", href: "https://fitness.apple.com/sg/trainer/cory-wharton-malcolm/1571234503" },
+      ],
+      cta: null,
+    },
+    {
+      kind: "rail",
+      heading: null,
+      intro: null,
+      theme: "light",
+      cards: [
+        { title: "Sam Sanchez", subtitle: null, badge: null, cta: null, art: "rgb(76, 82, 70)", href: "https://fitness.apple.com/sg/trainer/sam-sanchez/1521917648" },
+        { title: "Jenn Lau", subtitle: null, badge: null, cta: null, art: "rgb(158, 166, 152)", href: "https://fitness.apple.com/sg/trainer/Jenn-Lau/1645591306" },
+        { title: "Molly Fox", subtitle: null, badge: null, cta: null, art: "rgb(26, 60, 37)", href: "https://fitness.apple.com/sg/trainer/molly-fox/1526201371" },
+        { title: "Dice Iida-Klein", subtitle: null, badge: null, cta: null, art: "rgb(42, 46, 52)", href: "https://fitness.apple.com/sg/trainer/Dice-Iida-Klein/1629745042" },
+        { title: "Brian Cochrane", subtitle: null, badge: null, cta: null, art: "rgb(110, 110, 115)", href: "https://fitness.apple.com/sg/trainer/Brian-Cochrane/1645591574" },
+        { title: "Christian Howard", subtitle: null, badge: null, cta: null, art: "rgb(42, 46, 52)", href: "https://fitness.apple.com/sg/trainer/christian-howard/1570309463" },
+        { title: "Ben Allen", subtitle: null, badge: null, cta: null, art: "rgb(51, 51, 54)", href: "https://fitness.apple.com/sg/trainer/ben-allen/1521915828" },
+        { title: "Jonelle Lewis", subtitle: null, badge: null, cta: null, art: "rgb(42, 46, 52)", href: "https://fitness.apple.com/sg/trainer/jonelle-lewis/1521916981" },
+        { title: "Bakari Williams", subtitle: null, badge: null, cta: null, art: "rgb(158, 166, 152)", href: "https://fitness.apple.com/sg/trainer/bakari-williams/1521917669" },
+        { title: "Sherica Holmon", subtitle: null, badge: null, cta: null, art: "rgb(110, 110, 115)", href: "https://fitness.apple.com/sg/trainer/sherica-holmon/1521916964" },
+        { title: "Jessica Skye", subtitle: null, badge: null, cta: null, art: "rgb(110, 110, 115)", href: "https://fitness.apple.com/sg/trainer/jessica-skye/1521917666" },
+        { title: "Jamie-Ray Hartshorne", subtitle: null, badge: null, cta: null, art: "rgb(134, 134, 139)", href: "https://fitness.apple.com/sg/trainer/jamie-ray-hartshorne/1521916916" },
+        { title: "Nez Dally", subtitle: null, badge: null, cta: null, art: "rgb(76, 82, 70)", href: "https://fitness.apple.com/sg/trainer/Nez-Dally/1645591328" },
+        { title: "Kyle Ardill", subtitle: null, badge: null, cta: null, art: "rgb(158, 166, 152)", href: "https://fitness.apple.com/sg/trainer/kyle-ardill/1521916218" },
+      ],
+      cta: null,
+    },
+    {
+      kind: "rail",
+      heading: null,
+      intro: null,
+      theme: "light",
+      cards: [
+        { title: "Gregg Cook", subtitle: null, badge: null, cta: null, art: "rgb(110, 110, 115)", href: "https://fitness.apple.com/sg/trainer/gregg-cook/1521915512" },
+        { title: "Emily Fayette", subtitle: null, badge: null, cta: null, art: "rgb(90, 96, 100)", href: "https://fitness.apple.com/sg/trainer/emily-fayette/1521916228" },
+        { title: "Anja Garcia", subtitle: null, badge: null, cta: null, art: "rgb(90, 96, 100)", href: "https://fitness.apple.com/sg/trainer/anja-garcia/1521917349" },
+        { title: "Darryl Whiting", subtitle: null, badge: null, cta: null, art: "rgb(51, 51, 54)", href: "https://fitness.apple.com/sg/trainer/darryl-whiting/1573996108" },
+        { title: "Jhon Gonzalez", subtitle: null, badge: null, cta: null, art: "rgb(26, 60, 37)", href: "https://fitness.apple.com/sg/trainer/jhon-gonzalez/1526201165" },
+        { title: "Kim Ngo", subtitle: null, badge: null, cta: null, art: "rgb(76, 82, 70)", href: "https://fitness.apple.com/sg/trainer/kim-ngo/1521917365" },
+        { title: "JoAnna Hardy", subtitle: null, badge: null, cta: null, art: "rgb(110, 110, 115)", href: "https://fitness.apple.com/sg/trainer/joanna-hardy/1570309453" },
+        { title: "Cory Wharton-Malcolm", subtitle: null, badge: null, cta: null, art: "rgb(221, 221, 226)", href: "https://fitness.apple.com/sg/trainer/cory-wharton-malcolm/1571234503" },
+        { title: "Marimba Gold-Watts", subtitle: null, badge: null, cta: null, art: "rgb(90, 96, 100)", href: "https://fitness.apple.com/sg/trainer/marimba-gold-watts/1573996495" },
+        { title: "Josh Crosby", subtitle: null, badge: null, cta: null, art: "rgb(42, 46, 52)", href: "https://fitness.apple.com/sg/trainer/josh-crosby/1521915835" },
+        { title: "Scott Carvin", subtitle: null, badge: null, cta: null, art: "rgb(158, 166, 152)", href: "https://fitness.apple.com/sg/trainer/scott-carvin/1521916224" },
+        { title: "Kym Perfetto", subtitle: null, badge: null, cta: null, art: "rgb(90, 96, 100)", href: "https://fitness.apple.com/sg/trainer/kym-perfetto/1521917371" },
+        { title: "Tyrell Désean", subtitle: null, badge: null, cta: null, art: "rgb(42, 46, 52)", href: "https://fitness.apple.com/sg/trainer/tyrell-d%C3%A9sean/1521917375" },
+        { title: "LaShawn Jones", subtitle: null, badge: null, cta: null, art: "rgb(28, 38, 44)", href: "https://fitness.apple.com/sg/trainer/lashawn-jones/1521916046" },
+      ],
+      cta: null,
+    },
+    {
+      kind: "rail",
+      heading: "More ways to make your move.",
+      intro: ["Choose your activity. 12 different workout types, and Meditation too. With new sessions added every week. Explore the world’s largest library of 4K Ultra HD fitness and wellness content.", " ", "Pick your preferences. 5 to 45 minutes, with or without equipment. And you can even filter by trainer, music or meditation theme."],
+      theme: "light",
+      cards: [
+        { title: "Cycling", subtitle: null, badge: null, cta: null, art: "rgb(90, 96, 100)", href: null },
+        { title: "HIIT", subtitle: null, badge: null, cta: null, art: "rgb(134, 134, 139)", href: null },
+        { title: "Kickboxing", subtitle: null, badge: null, cta: null, art: "rgb(90, 96, 100)", href: null },
+        { title: "Yoga", subtitle: null, badge: null, cta: null, art: "rgb(26, 60, 37)", href: null },
+        { title: "Rowing", subtitle: null, badge: null, cta: null, art: "rgb(26, 60, 37)", href: null },
+        { title: "Pilates", subtitle: null, badge: null, cta: null, art: "rgb(26, 60, 37)", href: null },
+      ],
+      cta: null,
+    },
+    {
+      kind: "rail",
+      heading: null,
+      intro: null,
+      theme: "light",
+      cards: [
+        { title: "Meditation", subtitle: null, badge: null, cta: null, art: "rgb(26, 60, 37)", href: null },
+        { title: "Strength", subtitle: null, badge: null, cta: null, art: "rgb(51, 51, 54)", href: null },
+        { title: "Treadmill Run", subtitle: null, badge: null, cta: null, art: "rgb(51, 51, 54)", href: null },
+        { title: "Dance", subtitle: null, badge: null, cta: null, art: "rgb(76, 82, 70)", href: null },
+        { title: "Core", subtitle: null, badge: null, cta: null, art: "rgb(221, 221, 226)", href: null },
+        { title: "Mindful Cooldown", subtitle: null, badge: null, cta: null, art: "rgb(110, 110, 115)", href: null },
+      ],
+      cta: null,
+    },
+    {
+      kind: "rail",
+      heading: "Join Fitness+ on Instagram for even more inspiration.",
+      intro: ["Stay up to date with the latest workouts, meditations, celebrations and news from the Fitness+ studio."],
+      theme: "light",
+      cards: [
+        { title: null, subtitle: null, badge: null, cta: null, art: "rgb(134, 134, 139)", href: "https://www.instagram.com/applefitnessplus/", aria: "Apple Fitness+ on Instagram" },
+        { title: null, subtitle: null, badge: null, cta: null, art: "rgb(221, 221, 226)", href: "https://www.instagram.com/applefitnessplus/", aria: "Apple Fitness+ on Instagram" },
+        { title: null, subtitle: null, badge: null, cta: null, art: "rgb(42, 46, 52)", href: "https://www.instagram.com/applefitnessplus/", aria: "Apple Fitness+ on Instagram" },
+        { title: null, subtitle: null, badge: null, cta: null, art: "rgb(76, 82, 70)", href: "https://www.instagram.com/applefitnessplus/", aria: "Apple Fitness+ on Instagram" },
+        { title: null, subtitle: null, badge: null, cta: null, art: "rgb(110, 110, 115)", href: "https://www.instagram.com/applefitnessplus/", aria: "Apple Fitness+ on Instagram" },
+        { title: null, subtitle: null, badge: null, cta: null, art: "rgb(158, 166, 152)", href: "https://www.instagram.com/applefitnessplus/", aria: "Apple Fitness+ on Instagram" },
+        { title: null, subtitle: null, badge: null, cta: null, art: "rgb(28, 38, 44)", href: "https://www.instagram.com/applefitnessplus/", aria: "Apple Fitness+ on Instagram" },
+        { title: null, subtitle: null, badge: null, cta: null, art: "rgb(90, 96, 100)", href: "https://www.instagram.com/applefitnessplus/", aria: "Apple Fitness+ on Instagram" },
+        { title: null, subtitle: null, badge: null, cta: null, art: "rgb(26, 60, 37)", href: "https://www.instagram.com/applefitnessplus/", aria: "Apple Fitness+ on Instagram" },
+        { title: null, subtitle: null, badge: null, cta: null, art: "rgb(26, 60, 37)", href: "https://www.instagram.com/applefitnessplus/", aria: "Apple Fitness+ on Instagram" },
+        { title: null, subtitle: null, badge: null, cta: null, art: "rgb(51, 51, 54)", href: "https://www.instagram.com/applefitnessplus/", aria: "Apple Fitness+ on Instagram" },
+        { title: null, subtitle: null, badge: null, cta: null, art: "rgb(134, 134, 139)", href: "https://www.instagram.com/applefitnessplus/", aria: "Apple Fitness+ on Instagram" },
+        { title: null, subtitle: null, badge: null, cta: null, art: "rgb(221, 221, 226)", href: "https://www.instagram.com/applefitnessplus/", aria: "Apple Fitness+ on Instagram" },
+        { title: null, subtitle: null, badge: null, cta: null, art: "rgb(42, 46, 52)", href: "https://www.instagram.com/applefitnessplus/", aria: "Apple Fitness+ on Instagram" },
+      ],
+      cta: { label: "Follow @applefitnessplus", href: "https://www.instagram.com/applefitnessplus/" },
+    },
+    {
+      kind: "pricing",
+      statements: null,
+      tiles: [
+        {
+          head: "Three months free",
+          copyParts: ["New subscribers get three months of Apple Fitness+ free with the purchase of an eligible device.", { footnote: "2" }],
+          cta: { label: "Shop now", href: routeHref.store() },
+        },
+        {
+          head: "One month free",
+          copyParts: ["New subscribers get one month of Apple Fitness+ free, then pay S$9.98 per month or S$79 annually.", "*"],
+          cta: { label: "Try it free", href: "https://fitness.apple.com/sg/subscribe" },
+        },
+      ],
+    },
+    {
+      kind: "devices",
+      heading: "Find Apple Fitness+ on your favourite devices.",
+      intro: null,
+      devices: [
+        { name: "iPhone", note: null, divider: null },
+        { name: "iPad", note: null, divider: null },
+        { name: "Apple TV 4K", note: null, divider: null },
+        { name: "Apple Watch", note: null, divider: null },
+      ],
+      links: [],
+      linksHead: null,
+    },
+    {
+      kind: "faq",
+      heading: "Questions? Answers.",
+      rows: [
+        { q: "Where can I find Apple Fitness+?", a: "You can find it in the Fitness app on iPhone in the second tab. On iPad, the Fitness app is available for users to download from the App Store. The Fitness app is also available on Apple TV. On Apple Watch, Fitness+ subscribers can find Fitness+ Audio Workouts in the Workout app and Fitness+ Audio Meditations in the Mindfulness app.", footnote: null, ctas: [] },
+        { q: "Do I need an Apple Watch to use Fitness+?", a: "No. All you need is an iPhone to use Fitness+. When you use Fitness+ with Apple Watch, you’ll get real‑time personal metrics on screen, like your heart rate, the calories you burn and the progress of all three Activity rings, during every workout.", footnote: null, ctas: [] },
+        { q: "How do AirPods Pro 3 work with Fitness+?", a: "When you use AirPods Pro 3 or Powerbeats Pro 2 with Fitness+, you’ll see your real-time personal metrics on screen, including your heart rate and calories burned during the workout. You can also see these metrics when you wear a third-party heart rate monitor connected to your device.", footnote: "1", ctas: [] },
+        { q: "Do I need any equipment for Apple Fitness+ workouts?", a: "It depends on the workout you choose. While most don’t require any equipment, for some you may need things like dumbbells, a resistance band, an indoor cycling bike, a treadmill or a rowing machine. Other helpful equipment might include iPhone stands, a yoga mat, yoga blocks or a meditation cushion. You can use any brand of equipment at home or in the gym.", footnote: null, ctas: [] },
+        { q: "Can I use Fitness+ on my TV?", a: "Yes, you can use Fitness+ on Apple TV. Just connect your iPhone or Apple Watch to your Apple TV in the Fitness app. You can also stream Fitness+ workouts and meditations to AirPlay‑enabled TVs and devices. See here for compatibility details.", footnote: null, ctas: [{ label: "here", href: "https://support.apple.com/en-sg/ht211924" }] },
+        { q: "Can I share with my family?", a: "Yes. You can share Apple Fitness+ with up to five family members. To get started, just set up Family Sharing on your iPhone or iPad and invite family members to join. Each family member gets their own personalised Fitness+ experience. See apple.com/sg/family-sharing for more information.", footnote: null, ctas: [{ label: "apple.com/sg/family-sharing", href: info("Family Sharing").href }] },
+        { q: "How do I get a personalised Fitness+ experience?", a: "When you first subscribe to Fitness+, simply tap the activities you like to do. For You shows recommendations based on your selections. As you use Fitness+, For You updates based on your activities, and it even reflects your favourite trainers, durations, music and equipment preferences.", footnote: null, ctas: [] },
+        { q: "Can Fitness+ give me a schedule?", a: "Yes. Fitness+ gives you pre-made Custom Plans based on the activities, durations and trainers you already enjoy in Fitness+. In the Plans page, you’ll see options for Stay Consistent, a schedule of workouts or meditations that matches your current routine, and Push Further, a plan that adds a longer workout or an extra workout to every week. If you’re new to Fitness+, your Get Started plan provides a starting point based on your selected interests or popular activities.   You can also build your own Custom Plan by selecting days, activities, durations and trainers — even your favourite music.", footnote: null, ctas: [] },
+        { q: "How do I find a workout or meditation?", a: "For You offers recommendations based on what you like to do in Fitness+. You can also choose an activity type and filter by trainer, duration, music, meditation theme and more. When you know exactly what you want, go to Search and enter it to get matching results.", footnote: null, ctas: [] },
+        { q: "Can I adjust the volume of the trainer’s voice or the music in my workouts?", a: "Yes. With Audio Focus, you can prioritise the volume of the trainer or the music so you can hear more of whatever is most important to you. Within a session, tap 􀍡 the more button and then Audio Focus to prioritise the trainer or the music.", footnote: null, ctas: [] },
+        { q: "Can I do multiple workouts and meditations in a row?", a: "Yes. Stacks allow you to select multiple workouts and meditations to do back to back, so you can move seamlessly from one activity to the next. When you complete an activity, you’ll see your next workout or meditation in the Summary tab, so it’s easy to keep the momentum going. To add a workout or meditation to a Stack, tap 􀍡 the more button on the episode detail page and choose Add to Stack.", footnote: null, ctas: [] },
+        { q: "Where is Apple Fitness+ available?", a: "Apple Fitness+ is currently available in Argentina, Australia, Austria, Belgium, Bolivia, Brazil, Canada, Chile, Colombia, Costa Rica, Dominican Republic, Ecuador, El Salvador, Finland, France, Germany, Guatemala, Honduras, Hong Kong, Iceland, India, Indonesia, Ireland, Italy, Malaysia, Mexico, Netherlands, New Zealand, Nicaragua, Norway, Panama, Paraguay, Peru, Philippines, Poland, Portugal, Russia, Saudi Arabia, Singapore, Spain, Sweden, Switzerland, Taiwan, the United Arab Emirates, the United Kingdom, the United States, Venezuela and Vietnam.", footnote: null, ctas: [] },
+        { q: "I bought a new iPhone, Apple Watch, iPad, Apple TV 4K, AirPods Pro 3 or Powerbeats Pro 2. How do I redeem the offer of three months free?", a: "If you purchased a new iPhone 8 or later, Apple Watch Series 3 or later, iPad, Apple TV 4K, AirPods Pro 3 or Powerbeats Pro 2, you can try Apple Fitness+ free for three months. The offer can be redeemed on your iPhone or iPad. You’ll need to update your iPhone and Apple Watch to the latest OS, and you’ll have three months to redeem the offer after the first activation of the eligible device.", footnote: "2", ctas: [] },
+      ],
+    },
+    {
+      kind: "closing",
+      mark: "Apple Music",
+      heading: "Access over 100 million songs. Save and download Fitness+ playlists.",
+      footnote: "4",
+      cta: { label: "Try Apple Music free", href: "https://music.apple.com/sg/subscribe" },
+      link: { label: "Learn more", href: info("Apple Music").href },
+    },
+  ],
+  footnotes: [
+    { marker: "*", text: "* Apple Fitness+ requires iPhone 8 or later with iOS 16.1 or later, or Apple Watch Series 3 or later with watchOS 7.2 or later paired with iPhone 6s or later with iOS 14.3 or later. To use AirPods Pro for Fitness+ metrics, you need AirPods Pro 3 and iPhone with iOS 26. To use Powerbeats Pro for Fitness+ metrics, you need Powerbeats Pro 2 and iPhone with iOS 26." },
+    { marker: "1", text: "Heart rate sensing with AirPods Pro 3 and Powerbeats Pro 2 during workouts is available in the Fitness app on iPhone with iOS 26, iPad with iPadOS 26 and Apple TV with tvOS 26 when also paired with iPhone or Apple Watch. Heart rate sensing is also available for those using Bluetooth-enabled third-party heart rate monitors connected to their iPhone or iPad." },
+    { marker: "2", text: "Offer available to new subscribers who purchase an eligible device. S$9.98/month after trial. Only one offer per Apple Account and only one offer per family if you’re part of a Family Sharing group, regardless of the number of devices you or your family purchase. This offer is not available if you or your family have previously subscribed to Apple Fitness+. Offer valid for three months after eligible device activation. Plan automatically renews until cancelled. Restrictions and other terms apply." },
+    { marker: "3", text: "The pre-built Custom Plans feature works with iPhone, iPad or Apple TV with iOS 26, iPadOS 26 or tvOS 26. To pair Apple Watch to an Apple TV and see your Custom Plans there, watchOS 26 or later is required." },
+    { marker: "4", text: "New subscribers only. Plan renews at your region’s price per month after trial until cancelled. Terms apply." },
+  ],
+};
+
 /** The measured pages, keyed on the ids the router factory mints. */
 export const SERVICE_PAGES: ServicePages = {
   "apple-tv": APPLE_TV_PAGE,
   "apple-books": APPLE_BOOKS_PAGE,
   "apple-arcade": APPLE_ARCADE_PAGE,
   "apple-podcasts": APPLE_PODCASTS_PAGE,
+  "apple-fitness": APPLE_FITNESS_PAGE,
 };
 
 /** Every info-routed label this seam renders — feeds the INFO_TITLES

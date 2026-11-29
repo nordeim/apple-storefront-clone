@@ -844,6 +844,24 @@ body {
 .service-closing p { margin: 30px 0 0; }
 .service-closing-pill { display: inline-block; padding: 18px 31px; border-radius: 980px; background: #1d1d1f; color: #fff; font: 600 17px/1.2 var(--font-text); text-decoration: none; }
 .service-closing-pill:hover { background: #000; }
+  /* D23 Fitness+: the Apple Music wordmark line above the closing heading (D1:
+     the reference's mark is a logo image — the typographic substitute) + the
+     secondary text link beside the pill (measured 17px, dark ink) */
+  .service-closing-mark { margin: 0 0 14px; font: 600 25px/1.15 var(--font-display); letter-spacing: -0.01em; color: #6e6e73; }
+  .service-closing-link { margin-left: 22px; font: 400 17px/1.4 var(--font-text); color: #1d1d1f; text-decoration: underline; }
+  .service-closing-link:hover { text-decoration: underline; }
+  /* D23 Fitness+: the hero-pricing band — the 28px/600 grey statements (strong
+     heads + tails) above the two-column trial tiles (21px/600 dark head, 17px
+     grey copy, the measured small green mini-pill 14px pad 8px 16px radius 28) */
+  .service-pricing { background: #fff; padding: 88px 0 96px; }
+  .service-pricing-statements { margin: 0 auto 40px; max-width: 980px; text-align: center; }
+  .service-pricing-statement { margin: 0; font: 600 28px/1.35 var(--font-display); letter-spacing: -0.012em; color: #86868b; }
+  .service-pricing-statement + .service-pricing-statement { margin-top: 14px; }
+  .service-pricing-tile { padding: 0 24px; text-align: center; }
+  .service-pricing-head { margin: 0; font: 600 21px/1.2 var(--font-display); letter-spacing: -0.01em; color: #1d1d1f; }
+  .service-pricing-copy { margin: 12px 0 0; font: 400 17px/1.5 var(--font-text); color: #6e6e73; }
+  .service-pricing-pill { display: inline-block; margin-top: 16px; padding: 8px 16px; border-radius: 28px; background: rgb(170,255,0); color: #000; font: 600 14px/1.2 var(--font-text); text-decoration: none; }
+  .service-pricing-pill:hover { background: #c3ff2e; }
 .service-features { background: #f5f5f7; padding: 88px 0; }
 .service-features-head { margin: 0 0 40px; font: 600 40px/1.08 var(--font-display); letter-spacing: -0.014em; color: #1d1d1f; }
 .service-feature-head { margin: 0 0 10px; font: 600 21px/1.2 var(--font-display); letter-spacing: -0.01em; color: #1d1d1f; }
@@ -902,6 +920,12 @@ body {
   .service-pill-red:hover { background: #e63f38; }
   .service-pill-purple { display: inline-block; padding: 18px 31px; border-radius: 980px; background: #fbfbfd; color: #a945e3; font: 700 19px/1.2 var(--font-text); text-decoration: none; }
   .service-pill-purple:hover { background: #f5f5f7; }
+  /* D23 Fitness+: the measured #1d1d1f hero canvas (not the TV family's black)
+     + the brand-green pill (measured rgb(170,255,0) bg, dark ink, 17px/600,
+     pad 17px 30px — the reference's "Try it free*" CTA) */
+  .service-hero-ink { background: #1d1d1f; }
+  .service-pill-green { display: inline-block; padding: 17px 30px; border-radius: 980px; background: rgb(170,255,0); color: #1d1d1f; font: 600 17px/1.2 var(--font-text); text-decoration: none; }
+  .service-pill-green:hover { background: #c3ff2e; }
   .service-valueprops { background: #f5f5f7; padding: 64px 0 72px; }
   .service-valueprop { margin: 0; font: 400 clamp(32px, 3.6vw, 51px)/1.18 var(--font-display); letter-spacing: -0.014em; color: #1d1d1f; }
   .service-valueprop + .service-valueprop { margin-top: 42px; }

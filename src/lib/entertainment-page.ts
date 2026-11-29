@@ -49,6 +49,7 @@ const SERVICE_CHIPS: Readonly<Record<string, ServicePageId>> = {
   "Apple Books": "apple-books",
   "Apple Arcade": "apple-arcade",
   "Apple Podcasts": "apple-podcasts",
+  "Apple Fitness+": "apple-fitness",
 };
 const chip = (label: string): { label: string; href: string } =>
   label in SERVICE_CHIPS
@@ -228,7 +229,7 @@ export const ENTERTAINMENT_PAGE: EntertainmentPageData = {
     name: "Apple Fitness+",
     subhead: "From Strength to Meditation, there’s something for everyone.",
     primaryCta: { label: "Try it free", footnote: "3", href: "https://fitness.apple.com/sg/subscribe" },
-    learnCta: { label: "Learn more", href: info("Apple Fitness+").href },
+    learnCta: { label: "Learn more", href: routeHref.service("apple-fitness") },
     cardCta: "Watch now",
     cards: [
       { title: "Strength with Gregg", subtitle: "Upbeat Anthems | 11 minutes", art: "#0a0303", href: "https://fitness.apple.com/us/workout/strength-with-gregg/1785344154" },

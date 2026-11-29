@@ -23,7 +23,7 @@ const sections = (page: ServicePageData, kind: ServiceSection["kind"]) =>
 
 describe("SERVICE_PAGES (the reference's measured per-service pages, session-17 D21)", () => {
   it("models the page ids the services chapternav routes to", () => {
-    expect(Object.keys(SERVICE_PAGES)).toEqual(["apple-tv", "apple-books", "apple-arcade", "apple-podcasts"]);
+    expect(Object.keys(SERVICE_PAGES)).toEqual(["apple-tv", "apple-books", "apple-arcade", "apple-podcasts", "apple-fitness"]);
     expect(SERVICE_PAGES["apple-tv"]?.title).toBe("Apple TV");
     expect(SERVICE_PAGES["apple-books"]?.title).toBe("Apple Books");
   });
@@ -318,7 +318,7 @@ describe("SERVICE_PAGES (the reference's measured per-service pages, session-17 
   });
 
   it("keys the pages on the ids the router factory mints (looped)", () => {
-    expect(Object.keys(SERVICE_PAGES)).toEqual(["apple-tv", "apple-books", "apple-arcade", "apple-podcasts"]);
+    expect(Object.keys(SERVICE_PAGES)).toEqual(["apple-tv", "apple-books", "apple-arcade", "apple-podcasts", "apple-fitness"]);
     // looped from the router's own set — the I-3/I-6 class of guard: a new
     // id without both the model and the router wiring fails here
     for (const id of SERVICE_PAGE_IDS) {
@@ -355,7 +355,7 @@ describe("SERVICE_PAGES text fidelity (the S16 guard tier)", () => {
       for (const section of page.sections) {
         if (section.kind === "rail" || section.kind === "featured") {
           for (const card of section.cards) {
-            if (/(Explicit|New Release|New Episode)$/.test(card.title)) offenders.push(card.title);
+            if (card.title && /(Explicit|New Release|New Episode)$/.test(card.title)) offenders.push(card.title);
           }
         }
       }
@@ -376,7 +376,7 @@ describe("SERVICE_PAGES text fidelity (the S16 guard tier)", () => {
 
 describe("SERVICE_PAGES (the session-18 D22 pair — Apple Arcade + Apple Podcasts)", () => {
   it("models the four page ids the services chapternav routes to", () => {
-    expect(Object.keys(SERVICE_PAGES)).toEqual(["apple-tv", "apple-books", "apple-arcade", "apple-podcasts"]);
+    expect(Object.keys(SERVICE_PAGES)).toEqual(["apple-tv", "apple-books", "apple-arcade", "apple-podcasts", "apple-fitness"]);
     expect(SERVICE_PAGES["apple-arcade"]?.title).toBe("Apple Arcade");
     expect(SERVICE_PAGES["apple-podcasts"]?.title).toBe("Apple Podcasts");
   });
@@ -460,9 +460,9 @@ describe("SERVICE_PAGES (the session-18 D22 pair — Apple Arcade + Apple Podcas
     for (const r of rails) {
       if (r.kind !== "rail") continue;
       for (const c of r.cards) {
-        expect(c.badge, c.title).toBeTruthy();
+        expect(c.badge, c.title ?? "").toBeTruthy();
         expect(c.cta).toBe("Get started");
-        expect(c.href).toMatch(/^https:\/\/apps\.apple\.com\/sg\/app\/[a-z0-9-]+\/id\d+$/);
+        expect(c.href ?? "").toMatch(/^https:\/\/apps\.apple\.com\/sg\/app\/[a-z0-9-]+\/id\d+$/);
       }
     }
   });
@@ -555,11 +555,11 @@ describe("SERVICE_PAGES (the session-18 D22 pair — Apple Arcade + Apple Podcas
       expect(rail.cta).toBeNull();
       for (const c of rail.cards) {
         // two measured cards carry the Explicit badge (the M-2 restoration)
-        expect(c.badge === null || c.badge === "Explicit", c.title).toBe(true);
-        expect(c.subtitle, c.title).toBeTruthy();
+        expect(c.badge === null || c.badge === "Explicit", c.title ?? "").toBe(true);
+        expect(c.subtitle, c.title ?? "").toBeTruthy();
         expect(c.cta).toBe("Listen now");
         // the measured catalogue includes URL-encoded Chinese slugs (SG-local shows)
-        expect(c.href).toMatch(/^https:\/\/podcasts\.apple\.com\/sg\/podcast\/[a-zA-Z0-9%-]+\/id\d+$/);
+        expect(c.href ?? "").toMatch(/^https:\/\/podcasts\.apple\.com\/sg\/podcast\/[a-zA-Z0-9%-]+\/id\d+$/);
       }
     }
     expect(first.cards[0]).toMatchObject({
@@ -672,14 +672,14 @@ describe("SERVICE_PAGES D22 fidelity restoration (session-19 S19-1 — the audit
     const pod = SERVICE_PAGES["apple-podcasts"];
     if (!pod) throw new Error("unreachable");
     const cards = sections(pod, "rail").flatMap((r) => (r.kind === "rail" ? r.cards : []));
-    const rog = cards.find((c) => c.title.includes("Rogan") || c.subtitle === "Joe Rogan");
+    const rog = cards.find((c) => c.title?.includes("Rogan") || c.subtitle === "Joe Rogan");
     if (!rog) throw new Error("missing card");
     expect(rog).toMatchObject({ title: "The Joe Rogan Experience", badge: "Explicit", subtitle: "Joe Rogan" });
-    const tu = cards.find((c) => c.title.includes("\u51F9\u51F8") || c.subtitle === "\u51F9\u51F8\u7535\u6CE2");
+    const tu = cards.find((c) => c.title?.includes("\u51F9\u51F8") || c.subtitle === "\u51F9\u51F8\u7535\u6CE2");
     if (!tu) throw new Error("missing card");
     expect(tu).toMatchObject({ title: "\u51F9\u51F8\u7535\u6CE2", badge: "Explicit", subtitle: "\u51F9\u51F8\u7535\u6CE2" });
     // the M-2 class itself: no title ends with a badge join
-    for (const c of cards) expect(c.title.endsWith("Explicit"), c.title).toBe(false);
+    for (const c of cards) expect(c.title?.endsWith("Explicit") ?? false, c.title ?? "").toBe(false);
   });
 
   it("ships the Podcasts hero on the measured light anatomy (M-3)", () => {
@@ -704,5 +704,181 @@ describe("SERVICE_PAGES D22 fidelity restoration (session-19 S19-1 — the audit
       "Discover new games in your personalised feed. Search for games and add them to your library in just a few taps. And browse all the games you\u2019ve ever downloaded to jump into your favourites \u2014 or rediscover older titles, like Fruit Ninja.",
       { footnote: "1" },
     ]);
+  });
+});
+
+describe("SERVICE_PAGES (the session-19 D23 page — Apple Fitness+)", () => {
+  it("models the five page ids the services chapternav routes to", () => {
+    expect(Object.keys(SERVICE_PAGES)).toEqual([
+      "apple-tv", "apple-books", "apple-arcade", "apple-podcasts", "apple-fitness",
+    ]);
+    expect(SERVICE_PAGES["apple-fitness"]?.title).toBe("Apple Fitness+");
+  });
+
+  it("models the Fitness ribbon: plain text, no cta, no footnote", () => {
+    const fit = SERVICE_PAGES["apple-fitness"];
+    if (!fit) throw new Error("unreachable");
+    const promo = sections(fit, "promo")[0];
+    if (promo?.kind !== "promo") throw new Error("missing promo");
+    expect(promo.copy).toBe("Find it in the Fitness app.");
+    expect(promo.footnote).toBeNull();
+    expect(promo.cta).toBeNull();
+  });
+
+  it("models the Fitness hero: the ink canvas + the green pill + the trial CTA", () => {
+    const fit = SERVICE_PAGES["apple-fitness"];
+    if (!fit) throw new Error("unreachable");
+    const hero = sections(fit, "hero")[0];
+    if (hero?.kind !== "hero") throw new Error("missing hero");
+    expect(hero.theme).toBe("ink");
+    expect(hero.pill).toBe("green");
+    expect(hero.h1).toBe("Apple Fitness+");
+    expect(hero.statement).toBe("Gets you moving. Keeps you going.");
+    expect(hero.intro).toBeNull();
+    expect(hero.ctas).toEqual([
+      { label: "Try it free*", href: "https://fitness.apple.com/sg/subscribe" },
+    ]);
+  });
+
+  it("models the hero-pricing band: three statements + the two trial tiles", () => {
+    const fit = SERVICE_PAGES["apple-fitness"];
+    if (!fit) throw new Error("unreachable");
+    const pricings = sections(fit, "pricing");
+    expect(pricings).toHaveLength(2);
+    const first = pricings[0];
+    if (first?.kind !== "pricing") throw new Error("unreachable");
+    expect(first.statements).toEqual([
+      ["12 workout types, from Strength to HIIT to Yoga. And Meditation too. New sessions added every week, from 5 to 45 minutes."],
+      ["Personalised recommendations and ready\u2011made Custom Plans based on your favourite activities."],
+      ["Real-time metrics from Apple Watch, AirPods Pro 3 or any Bluetooth heart rate monitor.", { footnote: "1" }],
+    ]);
+    expect(first.tiles).toHaveLength(2);
+    expect(first.tiles[0]).toMatchObject({ head: "Three months free" });
+    expect(first.tiles[0]?.cta).toEqual({ label: "Shop now", href: "#/store" });
+    expect(first.tiles[1]?.head).toBe("One month free");
+    expect(first.tiles[1]?.cta).toEqual({ label: "Try it free", href: "https://fitness.apple.com/sg/subscribe" });
+    // the s5 pair repeats the tiles without the statements
+    const second = pricings[1];
+    if (second?.kind !== "pricing") throw new Error("unreachable");
+    expect(second.statements).toBeNull();
+    expect(second.tiles.map((t) => t.head)).toEqual(["Three months free", "One month free"]);
+  });
+
+  it("models the routine band: the two Get-Started feature tiles", () => {
+    const fit = SERVICE_PAGES["apple-fitness"];
+    if (!fit) throw new Error("unreachable");
+    const feat = sections(fit, "features")[0];
+    if (feat?.kind !== "features") throw new Error("missing features");
+    expect(feat.theme).toBe("light");
+    expect(feat.heading).toBe("Find a routine that works for you. And with you.");
+    expect(feat.cta).toBeNull();
+    expect(feat.items.map((i) => i.h3)).toEqual(["Custom Plans that just get you.", "Get personalised recommendations in For You."]);
+    expect(feat.items[0]?.parts).toContain(
+      "Jump straight in with a workout and meditation schedule designed around you. Fitness+ automatically creates pre-built Custom Plans based on your favourite activities. Use Get Started to help you build a routine, then keep it up with the Stay Consistent or Push Further plan \u2014 or build your own. Find it all in the Plans page.",
+    );
+    // toContain is reference-equal for objects — the deep-equal variant
+    expect(feat.items[0]?.parts).toContainEqual({ footnote: "3" });
+  });
+
+  it("models the metrics band: three rails (28 + 14 + 14) of named trainers", () => {
+    const fit = SERVICE_PAGES["apple-fitness"];
+    if (!fit) throw new Error("unreachable");
+    const rails = sections(fit, "rail");
+    // trainer rails (3) + activity rails (2) + instagram rail (1)
+    const first = rails[0];
+    if (first?.kind !== "rail") throw new Error("unreachable");
+    expect(first.heading).toBe("Metrics that keep you on track.");
+    expect((first.intro ?? []).join("")).toContain("Supercharge your experience with Apple Watch.");
+    expect((first.intro ?? []).join("")).toContain("Real-time metrics from your AirPods Pro 3.");
+    const trainerRails = rails.slice(0, 3);
+    expect(trainerRails.map((r) => (r.kind === "rail" ? r.cards.length : 0))).toEqual([28, 14, 14]);
+    const names = trainerRails.flatMap((r) => (r.kind === "rail" ? r.cards.map((c) => c.title) : []));
+    expect(names).toContain("LaShawn Jones");
+    expect(names).toContain("Cory Wharton-Malcolm");
+    // the track-duplication invariant: no trainer href repeats within a rail
+    for (const rail of trainerRails) {
+      if (rail.kind !== "rail") throw new Error("unreachable");
+      const hrefs = rail.cards.map((c) => c.href);
+      expect(new Set(hrefs).size).toBe(hrefs.length);
+    }
+  });
+
+  it("models the activities band: two rails of six non-linked tiles (12 types)", () => {
+    const fit = SERVICE_PAGES["apple-fitness"];
+    if (!fit) throw new Error("unreachable");
+    const rails = sections(fit, "rail");
+    const activities = rails[3];
+    const activities2 = rails[4];
+    if (activities?.kind !== "rail" || activities2?.kind !== "rail") throw new Error("missing activity rails");
+    expect(activities.heading).toBe("More ways to make your move.");
+    expect((activities.intro ?? []).join("")).toContain("12 different workout types, and Meditation too.");
+    expect(activities.cards.map((c) => c.title)).toEqual(["Cycling", "HIIT", "Kickboxing", "Yoga", "Rowing", "Pilates"]);
+    expect(activities2.cards.map((c) => c.title)).toEqual(["Meditation", "Strength", "Treadmill Run", "Dance", "Core", "Mindful Cooldown"]);
+    for (const card of [...activities.cards, ...activities2.cards]) {
+      expect(card.href, card.title ?? "").toBeNull();
+      expect(card.title).toBeTruthy();
+    }
+  });
+
+  it("models the Instagram band: the follow cta + one art-only rail of 14", () => {
+    const fit = SERVICE_PAGES["apple-fitness"];
+    if (!fit) throw new Error("unreachable");
+    const rails = sections(fit, "rail");
+    const ig = rails[5];
+    if (ig?.kind !== "rail") throw new Error("missing ig rail");
+    expect(ig.heading).toBe("Join Fitness+ on Instagram for even more inspiration.");
+    expect((ig.intro ?? []).join("")).toContain("Stay up to date with the latest workouts, meditations, celebrations and news from the Fitness+ studio.");
+    expect(ig.cta).toEqual({ label: "Follow @applefitnessplus", href: "https://www.instagram.com/applefitnessplus/" });
+    expect(ig.cards).toHaveLength(14);
+    for (const card of ig.cards) {
+      expect(card.title).toBeNull();
+      expect(card.aria).toBeTruthy();
+      expect(card.href).toBe("https://www.instagram.com/applefitnessplus/");
+    }
+  });
+
+  it("models the devices band (4 devices), the 13-row FAQ and the closing cross-sell", () => {
+    const fit = SERVICE_PAGES["apple-fitness"];
+    if (!fit) throw new Error("unreachable");
+    const devices = sections(fit, "devices")[0];
+    if (devices?.kind !== "devices") throw new Error("missing devices");
+    expect(devices.heading).toBe("Find Apple Fitness+ on your favourite devices.");
+    expect(devices.devices.map((d) => d.name)).toEqual(["iPhone", "iPad", "Apple TV 4K", "Apple Watch"]);
+    expect(devices.links).toEqual([]);
+    const faq = sections(fit, "faq")[0];
+    if (faq?.kind !== "faq") throw new Error("missing faq");
+    expect(faq.rows).toHaveLength(13);
+    expect(faq.rows[0]?.q).toBe("Where can I find Apple Fitness+?");
+    const family = faq.rows.find((r) => r.q === "Can I share with my family?");
+    expect(family?.ctas).toEqual([{ label: "apple.com/sg/family-sharing", href: "#/info/family-sharing" }]);
+    const closing = sections(fit, "closing")[0];
+    if (closing?.kind !== "closing") throw new Error("missing closing");
+    expect(closing.mark).toBe("Apple Music");
+    expect(closing.heading).toBe("Access over 100 million songs. Save and download Fitness+ playlists.");
+    expect(closing.footnote).toBe("4");
+    expect(closing.cta).toEqual({ label: "Try Apple Music free", href: "https://music.apple.com/sg/subscribe" });
+    expect(closing.link).toEqual({ label: "Learn more", href: "#/info/apple-music" });
+  });
+
+  it("models the five Fitness footnotes (the *, 1-4 marker set)", () => {
+    const fit = SERVICE_PAGES["apple-fitness"];
+    if (!fit) throw new Error("unreachable");
+    expect(fit.footnotes.map((f) => f.marker)).toEqual(["*", "1", "2", "3", "4"]);
+    expect(fit.footnotes[0]?.text).toContain("Apple Fitness+ requires iPhone 8 or later");
+    expect(fit.footnotes[2]?.text).toContain("S$9.98/month after trial");
+  });
+
+  it("exposes only already-seeded info labels + the art-only aria guard (the D23 additions)", () => {
+    const fit = SERVICE_PAGES["apple-fitness"];
+    if (!fit) throw new Error("unreachable");
+    for (const section of fit.sections) {
+      if (section.kind === "rail") {
+        for (const card of section.cards) {
+          if (card.href !== null && card.title === null && card.aria === undefined) {
+            throw new Error(`art-only card without an accessible name: ${card.art}`);
+          }
+        }
+      }
+    }
   });
 });
