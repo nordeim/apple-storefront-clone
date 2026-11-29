@@ -88,6 +88,13 @@ ok('store rail service cards (F-2)', (await p.locator('.rail-scroller').nth(4).l
 ok('store rail seasonal placement (F-4)', (await p.locator('.rail-scroller').nth(1).locator('li').count())===10 && ((await p.locator('.rail-scroller').nth(1).locator('li').nth(1).textContent()) ?? '').includes('AirPods Pro 3') && (await p.locator('.rail-scroller').nth(5).locator('li').count())===7 && !(await p.locator('.rail-scroller').nth(5).locator('li').filter({hasText:'Pay in full or pay over time'}).count()));
 await p.goto(url+'#/store/mac'); await p.reload(); await p.waitForTimeout(400);
 ok('mac shelf service cards (F-2)', (await p.locator('.rail-scroller').nth(5).locator('a', {hasText:'All the storage you need.'}).getAttribute('href'))==='#/icloud' && (await p.locator('.rail-scroller').nth(5).locator('a', {hasText:'Get 3 months free when you buy a Mac.'}).getAttribute('href'))==='https://www.apple.com/sg/apple-creator-studio/');
+// session-25 F-5: the category shelves' seasonal card sets re-measured — the
+// mac Only at Apple. carries the reference's current six cards, the Mac
+// experience dropped APPLE AT WORK, and the vision line-up gained the ZEISS
+// Optical Inserts card
+ok('mac seasonal shelf card set (F-5)', (await p.locator('.rail-scroller').nth(3).locator('li').count())===6 && (await p.locator('.rail-scroller').nth(3).locator('li').filter({hasText:'Customise their Mac.'}).count())===1 && !(await p.locator('.rail-scroller').nth(3).locator('li').filter({hasText:'Pay in full or pay over time'}).count()) && (await p.locator('.rail-scroller').nth(5).locator('li').count())===10 && !(await p.locator('.rail-scroller').nth(5).locator('li').filter({hasText:'Power your workplace'}).count()));
+await p.goto(url+'#/store/vision'); await p.reload(); await p.waitForTimeout(400);
+ok('vision seasonal shelf card set (F-5)', (await p.locator('.rail-scroller').first().locator('li').count())===3 && (await p.locator('.rail-scroller').first().locator('li').filter({hasText:'ZEISS Optical Inserts'}).count())===1);
 await p.goto(url+'#/store/watch'); await p.reload(); await p.waitForTimeout(400);
 ok('watch shelf service cards (F-2)', (await p.locator('a', {hasText:'Get three months of Apple Fitness+ free'}).first().getAttribute('href'))==='#/apple-fitness' && (await p.locator('a', {hasText:'Get 3 months of Apple Music free with your Apple Watch.'}).first().getAttribute('href'))==='#/apple-music');
 // 404 / hostile routes

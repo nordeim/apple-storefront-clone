@@ -233,6 +233,38 @@ test.describe("store flow (desktop)", () => {
     await expect(page.locator(".service-localnav-title")).toHaveText(/iCloud\+|iCloud/);
   });
 
+  test("category pages render the re-measured seasonal shelf card sets (F-5)", async ({ page }) => {
+    // Session-25 F-5 parity surface: the reference's buy-pages re-measured
+    // live — the four Only-at-Apple card sets shrank to the reference's
+    // current 5-6 cards, the Mac/iPad experience shelves dropped APPLE AT
+    // WORK, the watch picks dropped the Hermès Rocabar strap, and the vision
+    // line-up shelf gained the ZEISS Optical Inserts card.
+    await page.goto("/#/store/mac");
+    const macOnly = page.locator(".store-rail").filter({ hasText: "Only at Apple." });
+    await expect(macOnly.locator("li")).toHaveCount(6);
+    await expect(macOnly.getByText("Customise their Mac.")).toBeVisible();
+    await expect(macOnly.getByText("Pay in full or pay over time. Your choice.")).toHaveCount(0);
+    await expect(macOnly.getByText("Set up your new device with help from a Specialist.")).toHaveCount(0);
+    const macExperience = page.locator(".store-rail").filter({ hasText: "The Mac experience." });
+    await expect(macExperience.locator("li")).toHaveCount(10);
+    await expect(macExperience.getByText("Power your workplace with Apple hardware, software and services.")).toHaveCount(0);
+
+    await page.goto("/#/store/watch");
+    const watchPicks = page.locator(".store-rail").filter({ hasText: "Apple Watch picks." });
+    await expect(watchPicks.locator("li")).toHaveCount(10);
+    await expect(watchPicks.getByText("Apple Watch Hermès - 42mm Bleu Nuit/Orange Rocabar Club")).toHaveCount(0);
+    const watchOnly = page.locator(".store-rail").filter({ hasText: "Only at Apple." });
+    await expect(watchOnly.locator("li")).toHaveCount(5);
+
+    await page.goto("/#/store/vision");
+    const visionFirst = page.locator(".store-rail").first();
+    await expect(visionFirst.locator("li")).toHaveCount(3);
+    const zeiss = visionFirst.locator("li").filter({ hasText: "ZEISS Optical Inserts" });
+    await expect(zeiss).toHaveCount(1);
+    await expect(zeiss.getByText("FREE ENGRAVING")).toBeVisible();
+    await expect(zeiss.getByText("From S$149")).toBeVisible();
+  });
+
   test("over-long rail labels navigate to their info page, not the 404", async ({ page }) => {
     // S10-1 regression pin: nine session-9 rail labels slugify past the
     // router's old 60-char cap and landed on the 404 page; the cap now

@@ -541,11 +541,6 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
-    <loc>http://localhost:5173/#/info/apple-watch-herm-s-42mm-bleu-nuit-orange-rocabar-club</loc>
-    <priority>0.3</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
     <loc>http://localhost:5173/#/info/apple-watch-herm-s-46mm-satin-grand-h-large</loc>
     <priority>0.3</priority>
     <changefreq>monthly</changefreq>
@@ -762,11 +757,6 @@
   </url>
   <url>
     <loc>http://localhost:5173/#/info/book-a-demo</loc>
-    <priority>0.3</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
-    <loc>http://localhost:5173/#/info/breeze-through-your-workflow</loc>
     <priority>0.3</priority>
     <changefreq>monthly</changefreq>
   </url>
@@ -2066,11 +2056,6 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
-    <loc>http://localhost:5173/#/info/pay-in-full-or-pay-over-time-your-choice</loc>
-    <priority>0.3</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
     <loc>http://localhost:5173/#/info/payment-security</loc>
     <priority>0.3</priority>
     <changefreq>monthly</changefreq>
@@ -2087,11 +2072,6 @@
   </url>
   <url>
     <loc>http://localhost:5173/#/info/power-couple</loc>
-    <priority>0.3</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
-    <loc>http://localhost:5173/#/info/power-your-workplace-with-apple-hardware-software-and-services</loc>
     <priority>0.3</priority>
     <changefreq>monthly</changefreq>
   </url>
@@ -2267,11 +2247,6 @@
   </url>
   <url>
     <loc>http://localhost:5173/#/info/set-up-your-apple-watch-with-help-from-a-specialist</loc>
-    <priority>0.3</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
-    <loc>http://localhost:5173/#/info/set-up-your-new-device-with-help-from-a-specialist</loc>
     <priority>0.3</priority>
     <changefreq>monthly</changefreq>
   </url>

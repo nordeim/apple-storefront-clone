@@ -144,7 +144,7 @@ describe("CATEGORY_RAILS (the reference's measured category-page shelves)", () =
 
     const watchPicks = CATEGORY_RAILS.watch[1];
     if (!watchPicks) throw new Error("watch picks missing");
-    expect(watchPicks.cards).toHaveLength(11);
+    expect(watchPicks.cards).toHaveLength(10);
 
     const ways = CATEGORY_RAILS.mac[2];
     if (!ways) throw new Error("mac ways missing");
@@ -153,20 +153,84 @@ describe("CATEGORY_RAILS (the reference's measured category-page shelves)", () =
 
     const onlyAtApple = CATEGORY_RAILS.mac[3];
     if (!onlyAtApple) throw new Error("mac only missing");
-    expect(onlyAtApple.cards).toHaveLength(8);
+    expect(onlyAtApple.cards).toHaveLength(6);
     // the measured short cards carry the reference's themed pairs
     const shortCard = onlyAtApple.cards.find((c) => c.variant === "editorial-short");
     expect(shortCard?.theme).toEqual({ bg: "#420052", fg: "#c4b8eb" });
 
     const experience = CATEGORY_RAILS.mac[5];
     if (!experience) throw new Error("mac experience missing");
-    expect(experience.cards).toHaveLength(11);
+    expect(experience.cards).toHaveLength(10);
     const music = experience.cards.find((c) => c.eyebrow === "APPLE MUSIC");
     expect(music).toMatchObject({ label: "Get 3 months of Apple Music free.", desc: "Included with the purchase of selected Apple devices.", theme: { bg: "#1d1d1f", fg: "#f5f5f7" } });
 
     const savings = CATEGORY_RAILS.mac[6];
     if (!savings) throw new Error("mac savings missing");
     expect(savings.cards.map((c) => c.eyebrow)).toEqual(["EDUCATION", "SMALL BUSINESS"]);
+  });
+
+  it("re-measures the seasonal category-shelf card sets (F-5, session 25)", () => {
+    // Fresh as_loc=SG captures over the reference's buy-page family
+    // (.scratch/s25/, 2026-11-30, DOM order verified monotonic): the four
+    // Only-at-Apple shelves dropped this season's pay/set-up cards (the
+    // same two sentence families the s24 store-rail sweep measured), the
+    // Mac/iPad experience shelves dropped the APPLE AT WORK cards, the
+    // watch picks dropped the Hermès Rocabar strap, and the vision line-up
+    // shelf gained the ZEISS Optical Inserts card.
+    const shelfBy = (cat: "mac" | "ipad" | "iphone" | "watch" | "vision", header: string): CategoryRail | undefined =>
+      CATEGORY_RAILS[cat].find((s) => s.header === header);
+    const labels = (shelf: CategoryRail | undefined): string[] => (shelf?.cards ?? []).map((c) => c.label);
+
+    expect(labels(shelfBy("mac", "Only at Apple."))).toEqual([
+      "Get gifts in time for the holidays with free delivery or easy pickup.",
+      "Trade in your device, get credit towards a new one.",
+      "Customise their Mac.",
+      "Find gifts with an Apple Specialist in a store or online.",
+      "Put your bow on it.",
+      "Free extended returns between now and 8/1/2027.",
+    ]);
+    expect(labels(shelfBy("ipad", "Only at Apple."))).toEqual([
+      "Get gifts in time for the holidays with free delivery or easy pickup.",
+      "Make it theirs. Engrave a mix of emoji, names and numbers for free.",
+      "Find gifts with an Apple Specialist in a store or online.",
+      "Put your bow on it.",
+      "Free extended returns between now and 8/1/2027.",
+    ]);
+    expect(labels(shelfBy("iphone", "Only at Apple."))).toEqual([
+      "Get gifts in time for the holidays with free delivery or easy pickup.",
+      "Trade in your device, get credit towards a new one.",
+      "Find gifts with an Apple Specialist in a store or online.",
+      "Put your bow on it.",
+      "Free extended returns between now and 8/1/2027.",
+    ]);
+    expect(labels(shelfBy("watch", "Only at Apple."))).toEqual([
+      "Get gifts in time for the holidays with free delivery or easy pickup.",
+      "Trade in your device, get credit towards a new one.",
+      "Find gifts with an Apple Specialist in a store or online.",
+      "Put your bow on it.",
+      "Free extended returns between now and 8/1/2027.",
+    ]);
+    expect(labels(shelfBy("mac", "The Mac experience."))).not.toContain(
+      "Power your workplace with Apple hardware, software and services.",
+    );
+    expect(labels(shelfBy("ipad", "The iPad experience."))).not.toContain("Breeze through your workflow.");
+    expect(labels(shelfBy("watch", "Apple Watch picks."))).not.toContain(
+      "Apple Watch Hermès - 42mm Bleu Nuit/Orange Rocabar Club",
+    );
+    const visionFirst = CATEGORY_RAILS.vision[0];
+    if (!visionFirst) throw new Error("vision first shelf missing");
+    expect(visionFirst.cards.map((c) => c.label)).toEqual([
+      "Apple Vision Pro",
+      "ZEISS Optical Inserts",
+      "Explore all Apple Vision Pro accessories.",
+    ]);
+    const zeiss = visionFirst.cards.find((c) => c.label === "ZEISS Optical Inserts");
+    expect(zeiss).toMatchObject({
+      eyebrow: "FREE ENGRAVING",
+      desc: "From S$149",
+      variant: "accessory",
+      href: "#/info/zeiss-optical-inserts",
+    });
   });
 
   it("routes every content card through the established rule and round-trips the router", () => {

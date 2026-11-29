@@ -79,10 +79,20 @@ describe("siteRoutes", () => {
     expect(paths).not.toContain("/info/upgrade-to-icloud-today");
     expect(paths).not.toContain("/info/get-3-months-free-when-you-buy-a-mac");
     expect(paths).not.toContain("/info/get-3-months-free-when-you-buy-an-ipad");
-    // NOTE (F-4, s24): the Only-at-Apple store-rail drops do NOT de-list their
-    // sentence slugs — the category pages' "Only at Apple." shelves still
-    // seed both (the category-shelf re-measurement is the next cycle's
-    // candidate). The sentinel below stays 601 until that sweep lands.
+    // NOTE (F-4, s24 → landed in F-5, s25): the Only-at-Apple store-rail
+    // drops did NOT de-list their sentence slugs at s24 because the category
+    // pages' "Only at Apple." shelves still seeded both — the s25 F-5
+    // category-shelf re-measurement dropped them there too, so the slugs
+    // de-list NOW, alongside the three this sweep measured (the AT-WORK pair
+    // and the Hermès strap).
+    expect(paths).not.toContain("/info/pay-in-full-or-pay-over-time-your-choice");
+    expect(paths).not.toContain("/info/set-up-your-new-device-with-help-from-a-specialist");
+    expect(paths).not.toContain("/info/power-your-workplace-with-apple-hardware-software-and-services");
+    expect(paths).not.toContain("/info/breeze-through-your-workflow");
+    expect(paths).not.toContain("/info/apple-watch-herm-s-42mm-bleu-nuit-orange-rocabar-club");
+    // the ZEISS Optical Inserts card added by F-5 routes to the slug the
+    // accessories-category seam already seeds — no new route, no duplicate.
+    expect(paths.filter((p) => p === "/info/zeiss-optical-inserts")).toHaveLength(1);
   });
 
   it("enumerates the seven per-category accessories grids (session-12 D16)", () => {
@@ -116,7 +126,12 @@ describe("siteRoutes", () => {
     // slugs stay seeded by the category shelves' own "Only at Apple."
     // card sets (collision measured after the change; the category-shelf
     // re-measurement is the next cycle's candidate).
-    expect(siteRoutes()).toHaveLength(601);
+    // s25 F-5: 601 → 596 — the category-shelf re-measurement landed (the
+    // four Only-at-Apple card sets re-measured, the AT-WORK/Hermès cards
+    // dropped); the two s24-anticipated slugs de-list NOW, plus the three
+    // this sweep measured (collision-checked by natural-sentence grep;
+    // the ZEISS Optical Inserts card's slug was already seeded).
+    expect(siteRoutes()).toHaveLength(596);
   });
 
   it("routes carry a priority in (0, 1] and a changefreq", () => {
