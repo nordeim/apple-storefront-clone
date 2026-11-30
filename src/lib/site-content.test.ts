@@ -184,6 +184,14 @@ describe("flyoutSections", () => {
       "Why Apple Watch",
     ]);
     expect(explore.find((l) => l.label === "Apple Watch Series 12")).toEqual({ label: "Apple Watch Series 12", href: "#/product/apple-watch-series-12" });
+    // F-9 (session 29): the two new watch catalog products re-route their
+    // flyout family links from generated info pages to the product pages
+    // (the familyLink exact-name rule); the family rows stay info (the
+    // reference's own family labels — no exact catalog names)
+    expect(explore.find((l) => l.label === "Apple Watch Ultra 4")).toEqual({ label: "Apple Watch Ultra 4", href: "#/product/apple-watch-ultra-4" });
+    expect(explore.find((l) => l.label === "Apple Watch SE 3")).toEqual({ label: "Apple Watch SE 3", href: "#/product/apple-watch-se-3" });
+    expect(explore.find((l) => l.label === "Apple Watch Nike")).toEqual({ label: "Apple Watch Nike", href: "#/info/apple-watch-nike" });
+    expect(explore.find((l) => l.label === "Apple Watch Hermès")).toEqual({ label: "Apple Watch Hermès", href: "#/info/apple-watch-herm-s" });
   });
 
   it("carries the captured More-from labels for Mac", () => {

@@ -205,6 +205,34 @@ describe("CATEGORY_RAILS (the reference's measured category-page shelves)", () =
     expect(first.cards.filter((c) => c.productId !== undefined)).toHaveLength(6);
   });
 
+  // F-9 (session 29): the watch first shelf carries the reference's full
+  // measured buy-watch line-up — the five catalog models in the reference's
+  // card order, closed by the measured COMPARE + accessories editorial
+  // cards (seven cards; fresh .scratch/s29 capture).
+  it("renders the reference's full seven-card watch line-up on the first shelf (F-9)", () => {
+    const first = CATEGORY_RAILS.watch[0];
+    if (!first) throw new Error("watch first shelf missing");
+    expect(first.cards.map((c) => c.label)).toEqual([
+      "Apple Watch Series 12",
+      "Apple Watch Ultra 4",
+      "Apple Watch SE 3",
+      "Apple Watch Hermès Series 12",
+      "Apple Watch Hermès Ultra 4",
+      "Which Apple Watch is right for you?",
+      "Explore all Apple Watch accessories.",
+    ]);
+    // the measured NEW tags land on Series 12 / Ultra 4 / the two Hermès
+    // models (the reference's shelf cards carry them); SE 3 carries none
+    expect(first.cards.find((c) => c.productId === "apple-watch-series-12")?.eyebrow).toBe("NEW");
+    expect(first.cards.find((c) => c.productId === "apple-watch-ultra-4")?.eyebrow).toBe("NEW");
+    expect(first.cards.find((c) => c.productId === "apple-watch-se-3")?.eyebrow).toBeUndefined();
+    expect(first.cards.find((c) => c.productId === "apple-watch-hermes-series-12")?.eyebrow).toBe("NEW");
+    expect(first.cards.find((c) => c.productId === "apple-watch-hermes-ultra-4")?.eyebrow).toBe("NEW");
+    // every product card is a working configurator card (the derivation test
+    // covers the href shape; this pins the count)
+    expect(first.cards.filter((c) => c.productId !== undefined)).toHaveLength(5);
+  });
+
   it("carries the measured trailing editorial cards on the first shelves", () => {
     const macCompare = CATEGORY_RAILS.mac[0]?.cards.find((c) => c.eyebrow === "COMPARE ALL MODELS");
     expect(macCompare).toMatchObject({ label: "Which Mac is right for you?", variant: "editorial-wide" });

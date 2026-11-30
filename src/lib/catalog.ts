@@ -20,6 +20,10 @@ export type ArtId =
   | "ipad-air"
   | "ipad-mini"
   | "watch"
+  | "watch-ultra-4"
+  | "watch-se-3"
+  | "watch-hermes-series-12"
+  | "watch-hermes-ultra-4"
   | "macbook-proled"
   | "macbook-m6"
   | "macbook-neo"
@@ -658,6 +662,158 @@ export const PRODUCTS: readonly Product[] = [
       },
     ],
     highlights: ["Most accurate heart rate sensing*", "Always-On Retina display", "Fast charging"],
+  },
+  // F-9 (session 29): the watch catalog grows to the reference's full
+  // measured buy-watch line-up — four models in the reference's "All
+  // models." shelf card order (Ultra 4 → SE 3 → Hermès Series 12 → Hermès
+  // Ultra 4), each with the reference's measured configurator option
+  // shapes (fresh .scratch/s29 captures) and clone-honest pricing (D6:
+  // one step below the reference's measured From prices).
+  {
+    id: "apple-watch-ultra-4",
+    name: "Apple Watch Ultra 4",
+    category: "watch",
+    tagline: "The ultimate sports and adventure watch.",
+    summary: "The rugged 49mm titanium Apple Watch with the longest battery life of any Apple Watch and adventure-ready bands.",
+    art: "watch-ultra-4",
+    basePrice: 1099,
+    options: [
+      {
+        id: "color",
+        label: "Case colour",
+        choices: [
+          { id: "black-titanium", label: "Black Titanium", deltaSgd: 0, hex: "#2b2b2e" },
+          { id: "natural-titanium", label: "Natural Titanium", deltaSgd: 0, hex: "#c9c4bd" },
+        ],
+      },
+      // the reference ships Ultra 4 in 49mm only — the single-choice option
+      // keeps the configurator honest to it (the iPhone 16 precedent)
+      {
+        id: "case",
+        label: "Case size",
+        choices: [
+          { id: "49", label: "49mm", deltaSgd: 0 },
+        ],
+      },
+      {
+        id: "band",
+        label: "Band style",
+        choices: [
+          { id: "alpine-loop", label: "Alpine Loop", deltaSgd: 0 },
+          { id: "trail-loop", label: "Trail Loop", deltaSgd: 0 },
+          { id: "ocean-band", label: "Ocean Band", deltaSgd: 0 },
+          { id: "titanium-milanese-loop", label: "Titanium Milanese Loop", deltaSgd: 0 },
+        ],
+      },
+    ],
+    highlights: ["49mm aerospace-grade titanium case", "Longest battery life of any Apple Watch", "Precision dual-frequency GPS"],
+  },
+  {
+    id: "apple-watch-se-3",
+    name: "Apple Watch SE 3",
+    category: "watch",
+    tagline: "Essential health features at a great value.",
+    summary: "The essential Apple Watch with core fitness and health features, a bright Retina display and all-day battery life.",
+    art: "watch-se-3",
+    basePrice: 249,
+    options: [
+      {
+        id: "color",
+        label: "Finish",
+        choices: [
+          { id: "midnight", label: "Midnight", deltaSgd: 0, hex: "#2b2d33" },
+          { id: "starlight", label: "Starlight", deltaSgd: 0, hex: "#f2f1ee" },
+        ],
+      },
+      {
+        id: "case",
+        label: "Case size",
+        choices: [
+          { id: "40", label: "40mm", deltaSgd: 0 },
+          { id: "44", label: "44mm", deltaSgd: 40 },
+        ],
+      },
+      {
+        id: "strap",
+        label: "Strap",
+        choices: [
+          { id: "rubber", label: "Rubber", deltaSgd: 0 },
+          { id: "textile", label: "Textile", deltaSgd: 0 },
+          { id: "stainless-steel", label: "Stainless Steel", deltaSgd: 0 },
+        ],
+      },
+    ],
+    highlights: ["Essential fitness and health features", "Crash and fall detection", "Fast charging"],
+  },
+  {
+    id: "apple-watch-hermes-series-12",
+    name: "Apple Watch Hermès Series 12",
+    category: "watch",
+    tagline: "Forged from a golden era.",
+    summary: "The Apple Watch Series 12 in exclusive Hermès finishes, paired with the signature Hermès straps and watch faces.",
+    art: "watch-hermes-series-12",
+    basePrice: 1899,
+    options: [
+      {
+        id: "color",
+        label: "Finish",
+        choices: [
+          { id: "silver", label: "Silver", deltaSgd: 0, hex: "#d4d4d8" },
+          { id: "radiant-gold", label: "Radiant Gold", deltaSgd: 0, hex: "#d9c7a4" },
+        ],
+      },
+      {
+        id: "case",
+        label: "Case size",
+        choices: [
+          { id: "42", label: "42mm", deltaSgd: 0 },
+          { id: "46", label: "46mm", deltaSgd: 80 },
+        ],
+      },
+      {
+        id: "band",
+        label: "Band style",
+        choices: [
+          { id: "satin-clou-de-selle", label: "Satin Clou de Selle", deltaSgd: 0 },
+          { id: "rocabar-club", label: "Rocabar Club", deltaSgd: 0 },
+          { id: "kilim-single-tour", label: "Kilim Single Tour", deltaSgd: 0 },
+          { id: "toile-h-single-tour", label: "Toile H Single Tour", deltaSgd: 0 },
+          { id: "grand-h", label: "Grand H", deltaSgd: 0 },
+          { id: "grand-h-fin", label: "Grand H Fin", deltaSgd: 0 },
+        ],
+      },
+    ],
+    highlights: ["Exclusive Hermès finishes", "Signature Hermès straps", "Limited-edition Hermès watch faces"],
+  },
+  {
+    id: "apple-watch-hermes-ultra-4",
+    name: "Apple Watch Hermès Ultra 4",
+    category: "watch",
+    tagline: "Creativity taken to new depths.",
+    summary: "The rugged 49mm titanium Apple Watch Ultra with exclusive Hermès straps and diving-inspired watch faces.",
+    art: "watch-hermes-ultra-4",
+    basePrice: 2049,
+    options: [
+      // the reference ships the Hermès Ultra in one Gris Titane case — the
+      // single-choice option keeps the configurator honest to it
+      {
+        id: "color",
+        label: "Finish",
+        choices: [
+          { id: "gris-titane", label: "Gris Titane", deltaSgd: 0, hex: "#8a8f94" },
+        ],
+      },
+      {
+        id: "band",
+        label: "Band style",
+        choices: [
+          { id: "grand-h-titane", label: "Grand H Titane", deltaSgd: 0 },
+          { id: "scubh-diving", label: "Scub’H Diving", deltaSgd: 0 },
+          { id: "en-mer", label: "En Mer", deltaSgd: 0 },
+        ],
+      },
+    ],
+    highlights: ["Titanium case with Hermès straps", "Diving-inspired watch faces", "Longest battery life of any Apple Watch"],
   },
   {
     id: "airpods-pro-3",

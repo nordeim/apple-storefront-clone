@@ -46,6 +46,7 @@ const ROUTES: Array<{ hash: string; label: string }> = [
   { hash: "#/product/mac-mini", label: "product mac-mini (the session-26 F-6 new-model configurator)" },
   { hash: "#/product/ipad-mini", label: "product ipad-mini (the session-27 F-7 new-model configurator)" },
   { hash: "#/product/iphone-17e", label: "product iphone-17e (the session-28 F-8 new-model configurator)" },
+  { hash: "#/product/apple-watch-se-3", label: "product apple-watch-se-3 (the session-29 F-9 new-model configurator)" },
   { hash: "#/bag", label: "bag" },
   { hash: "#/checkout", label: "checkout" },
   { hash: "#/entertainment", label: "entertainment" },

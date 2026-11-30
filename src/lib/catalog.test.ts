@@ -113,6 +113,65 @@ describe("lookups", () => {
     expect(taglines.get("iphone-17e")).toBe("Feature stacked. Value packed.");
     expect(taglines.get("iphone-16")).toBe("Amazing performance. Durable design.");
   });
+
+  // F-9 (session 29): the watch catalog carries the reference's full measured
+  // buy-watch line-up — 5 models, in the reference's "All models." shelf card
+  // order (fresh .scratch/s29 capture: Apple Watch Series 12 → Apple Watch
+  // Ultra 4 → Apple Watch SE 3 → Apple Watch Hermès Series 12 → Apple Watch
+  // Hermès Ultra 4; the existing Series 12 keeps its first position).
+  it("carries the reference's full five-model watch line-up in its measured card order (F-9)", () => {
+    expect(productsByCategory("watch").map((p) => p.id)).toEqual([
+      "apple-watch-series-12",
+      "apple-watch-ultra-4",
+      "apple-watch-se-3",
+      "apple-watch-hermes-series-12",
+      "apple-watch-hermes-ultra-4",
+    ]);
+  });
+
+  // The measured taglines carry onto the new watch entries: Ultra 4 / SE 3 from
+  // the reference's watch-page line-up tiles, the two Hermès models from the
+  // reference's Hermès collection page hero sections (the D6 convention).
+  it("carries the reference's measured taglines on the new watches (F-9)", () => {
+    const taglines = new Map(productsByCategory("watch").map((p) => [p.id, p.tagline]));
+    expect(taglines.get("apple-watch-ultra-4")).toBe("The ultimate sports and adventure watch.");
+    expect(taglines.get("apple-watch-se-3")).toBe("Essential health features at a great value.");
+    expect(taglines.get("apple-watch-hermes-series-12")).toBe("Forged from a golden era.");
+    expect(taglines.get("apple-watch-hermes-ultra-4")).toBe("Creativity taken to new depths.");
+  });
+
+  // The measured configurator option shapes (the s29 live captures): Ultra 4
+  // carries the two titanium finishes + the 49mm fixed case + the reference's
+  // four band styles; SE 3 the two finishes + the 40/44mm sizes + the strap
+  // materials; the Hermès models their measured finishes + sizes + bands.
+  it("carries the reference's measured option shapes on the new watches (F-9)", () => {
+    const byId = new Map(PRODUCTS.map((p) => [p.id, p]));
+    const ultra = byId.get("apple-watch-ultra-4");
+    const se = byId.get("apple-watch-se-3");
+    const hermes = byId.get("apple-watch-hermes-series-12");
+    const hermesUltra = byId.get("apple-watch-hermes-ultra-4");
+    if (!ultra || !se || !hermes || !hermesUltra) throw new Error("F-9 watch products missing");
+    expect(ultra.options.map((o) => o.label)).toEqual(["Case colour", "Case size", "Band style"]);
+    expect(ultra.options[0]?.choices.map((c) => c.label)).toEqual(["Black Titanium", "Natural Titanium"]);
+    expect(ultra.options[1]?.choices.map((c) => c.label)).toEqual(["49mm"]);
+    expect(ultra.options[2]?.choices.map((c) => c.label)).toEqual([
+      "Alpine Loop", "Trail Loop", "Ocean Band", "Titanium Milanese Loop",
+    ]);
+    expect(se.options.map((o) => o.label)).toEqual(["Finish", "Case size", "Strap"]);
+    expect(se.options[0]?.choices.map((c) => c.label)).toEqual(["Midnight", "Starlight"]);
+    expect(se.options[1]?.choices.map((c) => c.label)).toEqual(["40mm", "44mm"]);
+    expect(se.options[1]?.choices[1]?.deltaSgd).toBe(40);
+    expect(hermes.options[0]?.choices.map((c) => c.label)).toEqual(["Silver", "Radiant Gold"]);
+    expect(hermes.options[1]?.choices.map((c) => c.label)).toEqual(["42mm", "46mm"]);
+    expect(hermes.options[1]?.choices[1]?.deltaSgd).toBe(80);
+    expect(hermes.options[2]?.choices.map((c) => c.label)).toEqual([
+      "Satin Clou de Selle", "Rocabar Club", "Kilim Single Tour", "Toile H Single Tour", "Grand H", "Grand H Fin",
+    ]);
+    expect(hermesUltra.options[0]?.choices.map((c) => c.label)).toEqual(["Gris Titane"]);
+    expect(hermesUltra.options[1]?.choices.map((c) => c.label)).toEqual([
+      "Grand H Titane", "Scub’H Diving", "En Mer",
+    ]);
+  });
 });
 
 describe("searchCatalog", () => {

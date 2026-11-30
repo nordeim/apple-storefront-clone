@@ -84,6 +84,11 @@ export const PRODUCT_EYEBROWS: Readonly<Record<string, string>> = {
   "iphone-duo": "NEW",
   "iphone-18-pro": "NEW",
   "apple-watch-series-12": "NEW",
+  // F-9 (session 29): the reference's buy-watch shelf tags Ultra 4 and the
+  // two Hermès models "- NEW" (SE 3 ships no tag).
+  "apple-watch-ultra-4": "NEW",
+  "apple-watch-hermes-series-12": "NEW",
+  "apple-watch-hermes-ultra-4": "NEW",
   "apple-homeview": "NEW",
   "apple-tv-4k": "NEW",
 };

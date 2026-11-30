@@ -166,7 +166,10 @@ export const STORE_RAILS: readonly StoreRail[] = [
       productCard("Apple HomeView", "NEW"),
       productCard("iPad mini", "NEW"),
       productCard("iPhone Duo", "NEW"),
-      productCard("Apple Watch Ultra 4", "NEW", "From S$1,199"),
+      // F-9 (session 29): Apple Watch Ultra 4 joins the catalog — the measured
+      // price string drops (the helper routes to the product page and the
+      // render price derives from this clone's catalog; the s27 landing lesson)
+      productCard("Apple Watch Ultra 4", "NEW"),
       productCard("MacBook Pro PROLED XDR Display", "NEW", "From S$3,999"),
       productCard("Apple TV 4K", "NEW"),
       productCard("AirPods 5", "NEW", "From S$199"),

@@ -154,6 +154,29 @@ describe("MARKETING_PAGES (the reference's measured /sg/{x}/ marketing pages)", 
     expect(MARKETING_PAGES.iphone.chapternav.find((c) => c.label === "Shop iPhone")?.href).toBe("#/store/iphone");
   });
 
+  // F-9 (session 29): the two new watch catalog products convert their
+  // chapternav chips from generated info pages to the clone's own product
+  // routes (the familyLink rule); Nike/Hermès carry no exact catalog names —
+  // they keep their info routes (the reference's own family rows)
+  it("routes the watch chapternav chips to the clone's own product routes (F-9)", () => {
+    expect(MARKETING_PAGES.watch.chapternav.find((c) => c.label === "Apple Watch Series 12")?.href).toBe("#/product/apple-watch-series-12");
+    expect(MARKETING_PAGES.watch.chapternav.find((c) => c.label === "Apple Watch Ultra 4")?.href).toBe("#/product/apple-watch-ultra-4");
+    expect(MARKETING_PAGES.watch.chapternav.find((c) => c.label === "Apple Watch SE 3")?.href).toBe("#/product/apple-watch-se-3");
+    expect(MARKETING_PAGES.watch.chapternav.find((c) => c.label === "Apple Watch Nike")?.href).toBe("#/info/apple-watch-nike");
+    expect(MARKETING_PAGES.watch.chapternav.find((c) => c.label === "Apple Watch Hermès")?.href).toBe("#/info/apple-watch-herm-s");
+  });
+
+  // F-9 (session 29): the watch page's closing links directory routes the two
+  // converted model rows to the product pages; the family rows stay info
+  it("routes the watch directory rows to the clone's own product routes (F-9)", () => {
+    const directory = sectionsOf(MARKETING_PAGES.watch, "directory")[0];
+    expect(directory.links.find((l) => l.label === "Apple Watch Series 12")?.href).toBe("#/product/apple-watch-series-12");
+    expect(directory.links.find((l) => l.label === "Apple Watch Ultra 4")?.href).toBe("#/product/apple-watch-ultra-4");
+    expect(directory.links.find((l) => l.label === "Apple Watch SE 3")?.href).toBe("#/product/apple-watch-se-3");
+    expect(directory.links.find((l) => l.label === "Apple Watch Nike")?.href).toBe("#/info/apple-watch-nike");
+    expect(directory.links.find((l) => l.label === "Apple Watch Hermès")?.href).toBe("#/info/apple-watch-herm-s");
+  });
+
   it("carries the measured line-up galleries (mac 4 tabs 9/4/3/2; the others single-tab)", () => {
     const macLineup = sectionsOf(MARKETING_PAGES.mac, "lineup")[0];
     expect(macLineup.tabs.map((t) => t.chip)).toEqual(["All products", "Laptops", "Desktops", "Displays"]);
@@ -220,7 +243,15 @@ describe("MARKETING_PAGES (the reference's measured /sg/{x}/ marketing pages)", 
     const home = lineupTiles(MARKETING_PAGES.home).filter((t) => t.productId).map((t) => t.productId);
     expect(home).toEqual(["apple-homeview", "apple-tv-4k"]);
     const watch = lineupTiles(MARKETING_PAGES.watch).filter((t) => t.productId).map((t) => t.productId);
-    expect(watch).toEqual(["apple-watch-series-12"]);
+    // F-9 (session 29): the watch line-up converts fully — the three tiles are
+    // productId cards in the measured order (Series 12/Ultra 4/SE 3)
+    expect(watch).toEqual(["apple-watch-series-12", "apple-watch-ultra-4", "apple-watch-se-3"]);
+    const ultraTile = lineupTiles(MARKETING_PAGES.watch).find((t) => t.productId === "apple-watch-ultra-4");
+    expect(ultraTile?.measuredPrice).toBeNull();
+    expect(ultraTile?.badge).toBe("New");
+    const seTile = lineupTiles(MARKETING_PAGES.watch).find((t) => t.productId === "apple-watch-se-3");
+    expect(seTile?.measuredPrice).toBeNull();
+    expect(seTile?.badge).toBeNull();
     const ipad = lineupTiles(MARKETING_PAGES.ipad).filter((t) => t.productId).map((t) => t.productId);
     // F-7 (session 27): the ipad line-up converts fully — the four tiles are
     // productId cards in the measured order (iPad Pro/Air/iPad/mini)

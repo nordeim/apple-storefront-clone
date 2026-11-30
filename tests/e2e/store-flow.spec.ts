@@ -392,6 +392,58 @@ test.describe("store flow (desktop)", () => {
     await expect(eTile.locator(".marketing-buy-pill")).toHaveAttribute("href", "#/product/iphone-17e?buy");
   });
 
+  test("the buy-watch first shelf renders the full measured line-up with working configurators (F-9)", async ({ page }) => {
+    // Session-29 F-9 parity surface: the reference's buy-watch "All models."
+    // shelf carries five models + the compare card + the accessories card.
+    // The clone's watch catalog now carries all five — every product card is
+    // a working configurator (the production-superset direction).
+    await page.goto("/#/store/watch");
+    const firstShelf = page.locator(".rail-scroller").first();
+    await expect(firstShelf.locator("li")).toHaveCount(7);
+    // the measured card order (fresh .scratch/s29 capture)
+    await expect(firstShelf.locator("li").nth(0).getByText("Apple Watch Series 12")).toBeVisible();
+    await expect(firstShelf.locator("li").nth(1).getByText("Apple Watch Ultra 4")).toBeVisible();
+    await expect(firstShelf.locator("li").nth(2).getByText("Apple Watch SE 3")).toBeVisible();
+    await expect(firstShelf.locator("li").nth(3).getByText("Apple Watch Hermès Series 12")).toBeVisible();
+    await expect(firstShelf.locator("li").nth(4).getByText("Apple Watch Hermès Ultra 4")).toBeVisible();
+    await expect(firstShelf.locator("li").nth(5).getByText("Which Apple Watch is right for you?")).toBeVisible();
+    await expect(firstShelf.locator("li").nth(6).getByText("Explore all Apple Watch accessories.")).toBeVisible();
+    // a new-model Buy pill deep-links and focuses the working configurator
+    // (the bag flow itself is pinned by the earlier store walk)
+    const seCard = firstShelf.locator("li").filter({ hasText: "Apple Watch SE 3" }).first();
+    await expect(seCard.getByRole("link", { name: "Buy Apple Watch SE 3" })).toHaveAttribute("href", "#/product/apple-watch-se-3?buy");
+    await seCard.getByRole("link", { name: "Buy Apple Watch SE 3" }).click();
+    await expect(page).toHaveURL(/#\/product\/apple-watch-se-3\?buy$/);
+    await expect(page.locator("#configure-heading")).toBeFocused();
+    await expect(page.getByRole("heading", { level: 1, name: "Apple Watch SE 3" })).toBeVisible();
+    // the measured option groups render: Finish / Case size / Strap (the
+    // reference's measured configurator panel)
+    await expect(page.locator("legend", { hasText: "Finish" })).toBeVisible();
+    await expect(page.locator("legend", { hasText: "Case size" })).toBeVisible();
+    await expect(page.locator("legend", { hasText: "Strap" })).toBeVisible();
+    await expect(page.locator("label", { hasText: "Midnight" })).toBeVisible();
+    await expect(page.locator("label", { hasText: "Starlight" })).toBeVisible();
+    await expect(page.locator("label", { hasText: "40mm" })).toBeVisible();
+    await expect(page.locator("label", { hasText: "44mm" })).toBeVisible();
+    // the flyout family links re-route to the new product pages (the
+    // exact-name rule — the info placeholders de-list; exact: true for
+    // family uniformity, the s28 lesson applied from birth)
+    await page.goto("/#/watch");
+    await page.locator("a.globalnav-link", { hasText: "Watch" }).hover();
+    const flyout = page.locator("#flyout-watch");
+    await expect(flyout.getByRole("link", { name: "Apple Watch Ultra 4", exact: true })).toHaveAttribute("href", "#/product/apple-watch-ultra-4");
+    await expect(flyout.getByRole("link", { name: "Apple Watch SE 3", exact: true })).toHaveAttribute("href", "#/product/apple-watch-se-3");
+    await expect(flyout.getByRole("link", { name: "Apple Watch Nike", exact: true })).toHaveAttribute("href", "#/info/apple-watch-nike");
+    await expect(flyout.getByRole("link", { name: "Apple Watch Hermès", exact: true })).toHaveAttribute("href", "#/info/apple-watch-herm-s");
+    // the marketing watch page's line-up tiles convert to product destinations
+    const ultraTile = page.locator(".marketing-tile").filter({ hasText: "Apple Watch Ultra 4" }).first();
+    await expect(ultraTile.locator(".link-cta")).toHaveAttribute("href", "#/product/apple-watch-ultra-4");
+    await expect(ultraTile.locator(".marketing-buy-pill")).toHaveAttribute("href", "#/product/apple-watch-ultra-4?buy");
+    const seTile = page.locator(".marketing-tile").filter({ hasText: "Apple Watch SE 3" }).first();
+    await expect(seTile.locator(".link-cta")).toHaveAttribute("href", "#/product/apple-watch-se-3");
+    await expect(seTile.locator(".marketing-buy-pill")).toHaveAttribute("href", "#/product/apple-watch-se-3?buy");
+  });
+
   test("over-long rail labels navigate to their info page, not the 404", async ({ page }) => {
     // S10-1 regression pin: nine session-9 rail labels slugify past the
     // router's old 60-char cap and landed on the 404 page; the cap now

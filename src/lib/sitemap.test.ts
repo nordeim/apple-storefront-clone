@@ -108,6 +108,26 @@ describe("siteRoutes", () => {
     for (const id of ["iphone-air", "iphone-17", "iphone-17e", "iphone-16"]) {
       expect(paths, id).toContain(`/product/${id}`);
     }
+    // s29 F-9: the four new watch catalog products join the product routes —
+    // every one carries the working configurator the Buy pills deep-link.
+    for (const id of ["apple-watch-ultra-4", "apple-watch-se-3", "apple-watch-hermes-series-12", "apple-watch-hermes-ultra-4"]) {
+      expect(paths, id).toContain(`/product/${id}`);
+    }
+    // …and the two watch info routes the conversions abandon de-list (the
+    // marketing chapternav/tiles/directory + the MARKETING_INFO_LABELS sweep;
+    // the flyout family links and the store-rail "Apple Watch Ultra 4" card
+    // re-route via the exact-name rule — five seeding surfaces, all converting
+    // in this change). Collision-checked by natural-label grep: the watch
+    // accessories grid labels are longer different strings with different slugs.
+    // NOT net-zero this time: the two Hermès models add product routes without
+    // abandoning info slugs — their family label "Apple Watch Hermès" stays
+    // seeded by four non-converting surfaces (flyout, chapternav, directory,
+    // MARKETING_INFO_LABELS), so it stays seeded.
+    expect(paths).not.toContain("/info/apple-watch-ultra-4");
+    expect(paths).not.toContain("/info/apple-watch-se-3");
+    // the family labels carry no exact catalog names — they stay seeded
+    expect(paths).toContain("/info/apple-watch-nike");
+    expect(paths).toContain("/info/apple-watch-herm-s");
     // …and the four iphone info routes the conversions abandon de-list (the
     // marketing chapternav/tiles/directory + the MARKETING_INFO_LABELS sweep;
     // the flyout family links and the store-rail "iPhone 17" card re-route
@@ -202,9 +222,15 @@ describe("siteRoutes", () => {
     // (MARKETING_INFO_LABELS, the chapternav/tiles/directory, the flyout
     // family row, the store-rail "iPhone 17" card) convert in the same
     // change. The info split drops 535 → 531.
-    expect(siteRoutes()).toHaveLength(595);
+    // s29 F-9: 595 → 597 — the watch catalog line-up expansion is NOT
+    // net-zero: the four new product routes join (+4) and only the two
+    // abandoned watch info routes de-list (−2) — the Hermès models carry no
+    // dedicated info slugs to abandon (their family label "Apple Watch
+    // Hermès" stays seeded by four non-converting surfaces). The info split
+    // drops 531 → 529; the product split grows 26 → 30.
+    expect(siteRoutes()).toHaveLength(597);
     const info = siteRoutes().filter((r) => r.path.startsWith("/info/"));
-    expect(info).toHaveLength(531);
+    expect(info).toHaveLength(529);
   });
 
   it("routes carry a priority in (0, 1] and a changefreq", () => {

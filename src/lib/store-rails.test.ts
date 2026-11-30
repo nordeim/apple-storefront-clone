@@ -127,6 +127,7 @@ describe("STORE_RAILS (the reference's measured store editorial rails)", () => {
       "Apple HomeView",
       "iPad mini",
       "iPhone Duo",
+      "Apple Watch Ultra 4",
       "MacBook Pro PROLED XDR Display",
       "Apple TV 4K",
       "iMac",
@@ -139,6 +140,13 @@ describe("STORE_RAILS (the reference's measured store editorial rails)", () => {
     expect(ipadMini?.productId).toBe("ipad-mini");
     expect(ipadMini?.desc).toBeUndefined();
     expect(ipadMini?.href).toBe("#/product/ipad-mini");
+    // F-9 (session 29): the Apple Watch Ultra 4 card is a catalog product now —
+    // the measured "From S$1,199" text drops in favour of the catalog-derived
+    // render price (the D12 rule; the same flip iPad mini made in F-7)
+    const ultraCard = latest.cards.find((c) => c.label === "Apple Watch Ultra 4");
+    expect(ultraCard?.productId).toBe("apple-watch-ultra-4");
+    expect(ultraCard?.desc).toBeUndefined();
+    expect(ultraCard?.href).toBe("#/product/apple-watch-ultra-4");
     // F-6: the iMac card is a catalog product now — the measured price text
     // drops in favour of the catalog-derived render price (the D12 rule)
     const imac = latest.cards.find((c) => c.label === "iMac");

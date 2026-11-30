@@ -500,6 +500,170 @@ function WatchArt({ label }: { label?: string }) {
   );
 }
 
+// F-9 (session 29): the four new watch models' art — all geometry inside the
+// 0-700 viewBox floor (the s28 L-1 lesson), uid-scoped gradient ids.
+function WatchUltra4Art({ label }: { label?: string }) {
+  const uid = useId().replace(/:/g, "");
+  return (
+    <Frame label={label}>
+      <defs>
+        <linearGradient id={`${uid}-case`} x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0" stopColor="#4a4a4e" />
+          <stop offset="0.5" stopColor="#2b2b2e" />
+          <stop offset="1" stopColor="#1a1a1c" />
+        </linearGradient>
+        <linearGradient id={`${uid}-band`} x1="0" x2="1">
+          <stop offset="0" stopColor="#3a3f45" />
+          <stop offset="0.5" stopColor="#565d66" />
+          <stop offset="1" stopColor="#2e3439" />
+        </linearGradient>
+      </defs>
+      {/* the chunky alpine-style top and bottom loop sections */}
+      <path d="M420 296l14-88c4-16 16-24 32-24h88c16 0 28 8 32 24l14 88z" fill={`url(#${uid}-band)`} />
+      <path d="M420 604l14 88c4 16 16 24 32 24h88c16 0 28-8 32-24l14-88z" fill={`url(#${uid}-band)`} />
+      {/* the rugged flat-sided titanium case */}
+      <rect x={372} y={284} width={256} height={332} rx={44} fill={`url(#${uid}-case)`} />
+      <rect x={386} y={298} width={228} height={304} rx={34} fill="#060607" />
+      {/* the crown guard + action button */}
+      <rect x={628} y={396} width={22} height={52} rx={9} fill="#4a4a4e" />
+      <rect x={350} y={396} width={20} height={40} rx={9} fill="#ff6a00" />
+      {/* the international-orange wayfinder face */}
+      <circle cx={500} cy={450} r={86} fill="none" stroke="#ff6a00" strokeWidth={5} opacity={0.9} />
+      <text x={500} y={435} textAnchor="middle" fill="#ff9a4d" fontSize={44} fontWeight={700} fontFamily="'SF Pro Display', Helvetica, Arial, sans-serif">
+        42
+      </text>
+      <text x={500} y={478} textAnchor="middle" fill="#ff9a4d" fontSize={15} fontFamily="'SF Pro Text', Helvetica, Arial, sans-serif">
+        DEPTH
+      </text>
+      <text x={500} y={502} textAnchor="middle" fill="#8f8f94" fontSize={13} fontFamily="'SF Pro Text', Helvetica, Arial, sans-serif">
+        10:09
+      </text>
+      <polyline
+        points="432,556 470,556 482,530 500,582 518,524 534,556 568,556"
+        fill="none"
+        stroke="#ff6a00"
+        strokeWidth={6}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </Frame>
+  );
+}
+
+function WatchSe3Art({ label }: { label?: string }) {
+  const uid = useId().replace(/:/g, "");
+  return (
+    <Frame label={label}>
+      <defs>
+        <linearGradient id={`${uid}-case`} x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0" stopColor="#f4f3f0" />
+          <stop offset="1" stopColor="#c9c7c1" />
+        </linearGradient>
+        <linearGradient id={`${uid}-band`} x1="0" x2="1">
+          <stop offset="0" stopColor="#c7d6c3" />
+          <stop offset="1" stopColor="#a3bda0" />
+        </linearGradient>
+      </defs>
+      {/* the sport-band lugs, narrower than Ultra's loops */}
+      <path d="M432 318l10-62c3-12 12-18 24-18h68c12 0 21 6 24 18l10 62z" fill={`url(#${uid}-band)`} />
+      <path d="M432 582l10 62c3 12 12 18 24 18h68c12 0 21-6 24-18l10-62z" fill={`url(#${uid}-band)`} />
+      {/* the value case — softer, smaller */}
+      <rect x={396} y={306} width={208} height={288} rx={62} fill={`url(#${uid}-case)`} />
+      <rect x={408} y={318} width={184} height={264} rx={50} fill="#0a0a0c" />
+      <rect x={642} y={380} width={12} height={48} rx={6} fill="#b0aca5" />
+      {/* the clean essentials face — three live rings */}
+      <circle cx={500} cy={438} r={62} fill="none" stroke="#22d3ee" strokeWidth={14} strokeLinecap="round" strokeDasharray="290 97" transform="rotate(-90 500 438)" opacity={0.95} />
+      <circle cx={500} cy={438} r={46} fill="none" stroke="#8fd14f" strokeWidth={14} strokeLinecap="round" strokeDasharray="215 73" transform="rotate(-90 500 438)" opacity={0.95} />
+      <circle cx={500} cy={438} r={30} fill="none" stroke="#ff9f0a" strokeWidth={14} strokeLinecap="round" strokeDasharray="141 47" transform="rotate(-90 500 438)" opacity={0.95} />
+      <text x={500} y={540} textAnchor="middle" fill="#f2f1ee" fontSize={24} fontWeight={600} fontFamily="'SF Pro Display', Helvetica, Arial, sans-serif">
+        10:09
+      </text>
+    </Frame>
+  );
+}
+
+function WatchHermesSeries12Art({ label }: { label?: string }) {
+  const uid = useId().replace(/:/g, "");
+  return (
+    <Frame label={label}>
+      <defs>
+        <linearGradient id={`${uid}-case`} x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0" stopColor="#f0d9a8" />
+          <stop offset="0.55" stopColor="#d9c7a4" />
+          <stop offset="1" stopColor="#b0916b" />
+        </linearGradient>
+        <linearGradient id={`${uid}-strap`} x1="0" x2="1">
+          <stop offset="0" stopColor="#f07f16" />
+          <stop offset="0.5" stopColor="#d4620a" />
+          <stop offset="1" stopColor="#a84605" />
+        </linearGradient>
+      </defs>
+      {/* the Hermès orange single tour strap */}
+      <path d="M438 320l8-66c3-13 13-20 26-20h56c13 0 23 7 26 20l8 66z" fill={`url(#${uid}-strap)`} />
+      <path d="M438 580l8 66c3 13 13 20 26 20h56c13 0 23-7 26-20l8-66z" fill={`url(#${uid}-strap)`} />
+      {/* the radiant gold case */}
+      <rect x={392} y={308} width={216} height={284} rx={58} fill={`url(#${uid}-case)`} />
+      <rect x={404} y={320} width={192} height={260} rx={46} fill="#17130e" />
+      <rect x={608} y={382} width={14} height={54} rx={7} fill="#d9c7a4" />
+      {/* the elegant face with the Clou de Selle motif dots */}
+      <text x={500} y={418} textAnchor="middle" fill="#f0d9a8" fontSize={52} fontWeight={600} fontFamily="'SF Pro Display', Helvetica, Arial, sans-serif" letterSpacing={2}>
+        10:09
+      </text>
+      <circle cx={500} cy={462} r={3} fill="#f0d9a8" opacity={0.9} />
+      <circle cx={464} cy={486} r={3} fill="#f0d9a8" opacity={0.75} />
+      <circle cx={500} cy={494} r={3} fill="#f0d9a8" opacity={0.75} />
+      <circle cx={536} cy={486} r={3} fill="#f0d9a8" opacity={0.75} />
+      <text x={500} y={530} textAnchor="middle" fill="#f0d9a8" fontSize={14} letterSpacing={3} fontFamily="'SF Pro Text', Helvetica, Arial, sans-serif">
+        HERMÈS
+      </text>
+    </Frame>
+  );
+}
+
+function WatchHermesUltra4Art({ label }: { label?: string }) {
+  const uid = useId().replace(/:/g, "");
+  return (
+    <Frame label={label}>
+      <defs>
+        <linearGradient id={`${uid}-case`} x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0" stopColor="#a8adb2" />
+          <stop offset="0.5" stopColor="#8a8f94" />
+          <stop offset="1" stopColor="#5f6469" />
+        </linearGradient>
+        <linearGradient id={`${uid}-links`} x1="0" x2="1">
+          <stop offset="0" stopColor="#9ba1a6" />
+          <stop offset="0.5" stopColor="#7c8287" />
+          <stop offset="1" stopColor="#5b6065" />
+        </linearGradient>
+      </defs>
+      {/* the Grand H link strap — the H-shaped steel links drawn as cells */}
+      <path d="M420 300l12-92c3-16 14-24 30-24h76c16 0 27 8 30 24l12 92z" fill={`url(#${uid}-links)`} />
+      <path d="M420 600l12 92c3 16 14 24 30 24h76c16 0 27-8 30-24l12-92z" fill={`url(#${uid}-links)`} />
+      {[0, 1, 2, 3].map((i) => (
+        <rect key={`t${i}`} x={424 + i * 38} y={218} width={30} height={54} rx={8} fill="none" stroke="#c8cdd1" strokeWidth={3} opacity={0.65} />
+      ))}
+      {[0, 1, 2, 3].map((i) => (
+        <rect key={`b${i}`} x={424 + i * 38} y={540} width={30} height={54} rx={8} fill="none" stroke="#c8cdd1" strokeWidth={3} opacity={0.65} />
+      ))}
+      {/* the titanium case — flat-sided like the Ultra family */}
+      <rect x={376} y={288} width={248} height={324} rx={42} fill={`url(#${uid}-case)`} />
+      <rect x={390} y={302} width={220} height={296} rx={32} fill="#0d0e10" />
+      <rect x={624} y={398} width={20} height={48} rx={8} fill="#7c8287" />
+      {/* the diving-inspired face — the depth gauge arc + orange accents */}
+      <circle cx={500} cy={450} r={82} fill="none" stroke="#f07f16" strokeWidth={5} opacity={0.85} strokeDasharray="386 129" transform="rotate(-135 500 450)" />
+      <text x={500} y={428} textAnchor="middle" fill="#e8e9eb" fontSize={46} fontWeight={700} fontFamily="'SF Pro Display', Helvetica, Arial, sans-serif">
+        10:09
+      </text>
+      <text x={500} y={462} textAnchor="middle" fill="#f07f16" fontSize={14} letterSpacing={2} fontFamily="'SF Pro Text', Helvetica, Arial, sans-serif">
+        HERMÈS
+      </text>
+      <circle cx={500} cy={492} r={4} fill="#f07f16" opacity={0.9} />
+      <circle cx={452} cy={450} r={3.5} fill="#e8e9eb" opacity={0.6} />
+      <circle cx={548} cy={450} r={3.5} fill="#e8e9eb" opacity={0.6} />
+    </Frame>
+  );
+}
+
 function MacbookProledArt({ label }: { label?: string }) {
   const uid = useId().replace(/:/g, "");
   return (
@@ -906,6 +1070,14 @@ export function ProductArt({ id, label, holiday = "pink" }: ProductArtProps) {
       return <IpadMiniArt label={label} />;
     case "watch":
       return <WatchArt label={label} />;
+    case "watch-ultra-4":
+      return <WatchUltra4Art label={label} />;
+    case "watch-se-3":
+      return <WatchSe3Art label={label} />;
+    case "watch-hermes-series-12":
+      return <WatchHermesSeries12Art label={label} />;
+    case "watch-hermes-ultra-4":
+      return <WatchHermesUltra4Art label={label} />;
     case "macbook-proled":
       return <MacbookProledArt label={label} />;
     case "macbook-m6":

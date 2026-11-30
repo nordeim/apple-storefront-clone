@@ -556,11 +556,6 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
-    <loc>http://localhost:5173/#/info/apple-watch-se-3</loc>
-    <priority>0.3</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
     <loc>http://localhost:5173/#/info/apple-watch-straps</loc>
     <priority>0.3</priority>
     <changefreq>monthly</changefreq>
@@ -572,11 +567,6 @@
   </url>
   <url>
     <loc>http://localhost:5173/#/info/apple-watch-support</loc>
-    <priority>0.3</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
-    <loc>http://localhost:5173/#/info/apple-watch-ultra-4</loc>
     <priority>0.3</priority>
     <changefreq>monthly</changefreq>
   </url>
@@ -2761,7 +2751,27 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
+    <loc>http://localhost:5173/#/product/apple-watch-hermes-series-12</loc>
+    <priority>0.7</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>http://localhost:5173/#/product/apple-watch-hermes-ultra-4</loc>
+    <priority>0.7</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>http://localhost:5173/#/product/apple-watch-se-3</loc>
+    <priority>0.7</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
     <loc>http://localhost:5173/#/product/apple-watch-series-12</loc>
+    <priority>0.7</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>http://localhost:5173/#/product/apple-watch-ultra-4</loc>
     <priority>0.7</priority>
     <changefreq>weekly</changefreq>
   </url>

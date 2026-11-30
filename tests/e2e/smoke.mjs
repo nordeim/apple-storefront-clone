@@ -116,6 +116,13 @@ await p.goto(url+'#/store/iphone'); await p.reload(); await p.waitForTimeout(400
 ok('iphone first shelf full line-up (F-8)', (await p.locator('.rail-scroller').first().locator('li').count())===8 && (await p.locator('.rail-scroller').first().locator('li').filter({hasText:'iPhone Air'}).count())===1 && (await p.locator('.rail-scroller').first().locator('li').filter({hasText:'iPhone 17e'}).count())===1 && (await p.locator('.rail-scroller').first().locator('li').filter({hasText:'iPhone 16'}).count())===1);
 await p.goto(url+'#/product/iphone-17e'); await p.reload(); await p.waitForTimeout(400);
 ok('new iphone-17e product route renders (F-8)', await p.getByRole('heading', {name:'iPhone 17e', exact:true}).isVisible());
+// session-29 F-9: the watch catalog line-up expansion — the buy-watch first
+// shelf carries the reference's full seven-card line-up, and the new-model
+// product route renders its configurator
+await p.goto(url+'#/store/watch'); await p.reload(); await p.waitForTimeout(400);
+ok('watch first shelf full line-up (F-9)', (await p.locator('.rail-scroller').first().locator('li').count())===7 && (await p.locator('.rail-scroller').first().locator('li').filter({hasText:'Apple Watch Ultra 4'}).count())===1 && (await p.locator('.rail-scroller').first().locator('li').filter({hasText:'Apple Watch SE 3'}).count())===1 && (await p.locator('.rail-scroller').first().locator('li').filter({hasText:'Apple Watch Hermès Series 12'}).count())===1);
+await p.goto(url+'#/product/apple-watch-se-3'); await p.reload(); await p.waitForTimeout(400);
+ok('new apple-watch-se-3 product route renders (F-9)', await p.getByRole('heading', {name:'Apple Watch SE 3', exact:true}).isVisible());
 await p.goto(url+'#/store/watch'); await p.reload(); await p.waitForTimeout(400);
 ok('watch shelf service cards (F-2)', (await p.locator('a', {hasText:'Get three months of Apple Fitness+ free'}).first().getAttribute('href'))==='#/apple-fitness' && (await p.locator('a', {hasText:'Get 3 months of Apple Music free with your Apple Watch.'}).first().getAttribute('href'))==='#/apple-music');
 // 404 / hostile routes
