@@ -619,3 +619,30 @@ agent-browser eval "document.querySelector('.marketing-tile').scrollIntoView({ b
 sleep 1
 agent-browser screenshot "$OUT/96-desktop-marketing-home-lineup.png" >/dev/null 2>&1
 echo "captured 96-desktop-marketing-home-lineup"
+
+# ---------- session-31: the F-11 airpods catalog line-up expansion ----------
+# Shot 97 pins the airpods marketing page's converted hero line-up (the
+# three productId heroes with the catalog-derived prices — the reference's
+# measured "Starting at S$199"/"S$749" strings dropped for the clone-honest
+# S$99 / From S$649 — and the product Buy CTAs), shot 98 pins the AirPods
+# Max 2 configurator (the Buy deep-link target with the reference's measured
+# five-colour panel), and shot 99 pins the store page's superset product grid
+# (the LAST category closed: the four-model airpods line-up — every product
+# card a working configurator).
+agent-browser open "$BASE/#/store/airpods" >/dev/null 2>&1
+agent-browser set viewport 1440 900 >/dev/null 2>&1
+sleep 2
+agent-browser screenshot "$OUT/97-desktop-airpods-heroes.png" >/dev/null 2>&1
+echo "captured 97-desktop-airpods-heroes"
+agent-browser open "$BASE/#/product/airpods-max-2?buy" >/dev/null 2>&1
+agent-browser set viewport 1440 900 >/dev/null 2>&1
+sleep 2
+agent-browser screenshot "$OUT/98-desktop-airpodsmax2-configurator.png" >/dev/null 2>&1
+echo "captured 98-desktop-airpodsmax2-configurator"
+agent-browser open "$BASE/#/store/airpods" >/dev/null 2>&1
+agent-browser set viewport 1440 900 >/dev/null 2>&1
+sleep 2
+agent-browser eval "document.querySelector('#store-all-products').scrollIntoView({ block: 'start' }); 'ok'" >/dev/null 2>&1
+sleep 1
+agent-browser screenshot "$OUT/99-desktop-airpods-superset-grid.png" >/dev/null 2>&1
+echo "captured 99-desktop-airpods-superset-grid"

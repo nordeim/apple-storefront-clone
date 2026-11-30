@@ -19,11 +19,11 @@ Apple's proprietary assets were deliberately not copied or hot-linked.
 | Lint | `npm run lint` (ESLint 10 flat config — must exit 0) |
 | Typecheck (app) | `npm run typecheck` |
 | Typecheck (tests + configs) | `npm run typecheck:tests` |
-| Unit tests | `npm run test` (Vitest, jsdom — 21 files / 390 tests) |
+| Unit tests | `npm run test` (Vitest, jsdom — 21 files / 398 tests) |
 | Production build (single file → `dist/index.html`) | `npm run build` |
-| E2E suite (builds + serves `dist/` via `vite preview`) | `npm run test:e2e` (Playwright — 129 tests: 94 pins + 35 axe-core a11y scans) |
-| File-protocol smoke battery | `npm run test:smoke` (152 assertions over `dist/index.html`) |
-| Regenerate `public/sitemap.xml` (598 routes) | `npm run sitemap` |
+| E2E suite (builds + serves `dist/` via `vite preview`) | `npm run test:e2e` (Playwright — 133 tests: 95 pins + 38 axe-core a11y scans) |
+| File-protocol smoke battery | `npm run test:smoke` (157 assertions over `dist/index.html`) |
+| Regenerate `public/sitemap.xml` (594 routes) | `npm run sitemap` |
 | Clean gate order | `npm run lint && npm run typecheck && npm run typecheck:tests && npm run test && npm run build && npm run test:e2e && npm run test:smoke` |
 
 The Playwright E2E suite boots the production build (`npm run build` then `vite preview --host 127.0.0.1 --port 4173`),
@@ -43,9 +43,9 @@ npm run dev          # → http://localhost:5173
 
 ```bash
 npm run typecheck    # clean, no output
-npm run test         # 21 files / 390 tests passed
-npm run build        # dist/index.html (~768.77 kB single file)
-npm run test:e2e     # 129 passed (94 pins + 35 axe a11y scans)
+npm run test         # 21 files / 398 tests passed
+npm run build        # dist/index.html (~775.07 kB single file)
+npm run test:e2e     # 133 passed (95 pins + 38 axe a11y scans)
 ```
 
 Node.js ≥ 20 (verified on Node 24); npm is the package manager and `package-lock.json` is the lockfile.
@@ -112,6 +112,12 @@ HomePod in the reference's measured card order, so the buy-home first shelf carr
 measured cards (the home marketing page's tiles/directory, the flyout family links and the
 store-rail/accessories cards convert the same way — every product a working configurator with
 the reference's measured colour options);
+the session-31 F-11 sweep closed the LAST
+category gap: the airpods catalog expanded to the reference's full four-model line-up —
+AirPods 5/AirPods 5 with Wireless Charging Case/AirPods Pro 3/AirPods Max 2 in the measured
+compare order, so the marketing page's heroes, compare columns and chapternav chips all
+deep-link working configurators (the Max 2 carrying the reference's measured five colour
+finishes; seven info slugs de-list for the new product routes);
 the superset product grid follows below). The AirPods destination is
 the reference's marketing page family (session-11: the six-link chapternav, the sr-only h1, three
 product heroes with the AirPods Pro 3 Buy deep-linking the working configurator, the four-column
@@ -300,7 +306,7 @@ The app reads **no** environment variables. One optional variable drives the sit
 
 ## SEO
 
-`public/sitemap.xml` (598 routes) is generated from the tested `src/lib/sitemap.ts` seam — never a
+`public/sitemap.xml` (594 routes) is generated from the tested `src/lib/sitemap.ts` seam — never a
 hand-maintained list. `public/robots.txt` and `index.html` (OG/Twitter meta, JSON-LD WebSite+Organization)
 are part of the same deliverable — one `VITE_SITE_URL` value stamps both the sitemap's base and the
 robots.txt `Sitemap:` directive. Honest limitation: hash routing means search engines collapse every

@@ -2296,3 +2296,189 @@ The atomic split (fix → feat → docs → log), all on `main`; the SSH-wrapper
 - **Sitemap prediction: 597 → 599 routes / 529 → 528 info / 30 → 32 product (+2 product, −1 info — NOT net-zero on info: `/info/homepod` stays seeded by the two goto surfaces — the refurbished shop chip `routeHref.info(slugify("HomePod"))` + the GOTO_INFO_LABELS static entry — the F-9 "family label stays seeded" pattern repeating).**
 - The new product ids are ≤ 13 chars (under the 130 slug cap); every generated href round-trips `parseHash` (the marketing round-trip guard covers the converted hrefs; the sitemap pins cover the new routes).
 - Count lockstep will move: unit 20/352 → ≈21/360+ (the geometry spec + the F-10 RED blocks land as new its), e2e 127 → ≈129 (the F-10 test + the a11y route), smoke 150 → ≈152 (the two F-10 probes), sitemap 597 → 599 total / 529 → 528 info (measured at gate time), build grows by the 2 products' strings + art (measured at gate time; PAD §8.1 re-swept with the final figure in S30-7).
+
+---
+
+# Remediation Plan — session 31 (2026-11-30): the s30 audit findings + the F-11 airpods catalog line-up expansion
+
+## The session-31 audit verdict (the s30 increment, range 8bd59c5..1b81d49)
+
+**0C / 0H / 1M / 1L / 4I** (the read-only subagent, `skills/` excluded; every machine
+claim re-verified by execution — unit 21/390, e2e 129/129, smoke 152, sitemap 598/528
+byte-identical, the regression scans clean):
+
+- **M-1** — the new ProductArt bounds spec ignores the element's OWN `transform`
+  attribute (`applyAncestorTransforms` walks from `el.parentElement`): an element
+  carrying `rotate()` itself is bounds-checked in its unrotated position. No current
+  false pass (the 10 own-rotate elements hand-verified in-bounds), but a future edit
+  moving such an element out of bounds stays green — in the spec whose sole job is this
+  contract. **Fix: start the walk at `el` (apply the own transform), and pin the
+  supported transform grammar (rotate-with-pivot only) so any unsupported transform
+  function fails the test instead of being silently ignored.**
+- **L-1** — the nested-rotate application order is reversed (`[...rotates].reverse()`
+  applies the outermost first; SVG composition applies innermost first). Latent only
+  (no art nests two rotates). **Fix: drop `.reverse()` — iterate in collection order.**
+- **I-1** — the spec's sampling approximations (arc endpoints only, text anchors only,
+  circles at 4 cardinal points) — documented in the spec header this cycle.
+- **I-2** — the s30 claim imprecision: site-content.ts had no diff in the range (the
+  flyout re-routed automatically via the familyLink rule; the "nine surfaces" enumeration
+  counted a no-diff file). Recorded so the D35 row counts precisely.
+- **I-3** — zero-margin straps (WatchUltra4/Hermes straps terminate at exactly y=700 —
+  legal, zero headroom). Recorded.
+- **I-4** — "Colour" vs the 17-strong "Finish" convention on the two F-10 products —
+  the reference's measured configurator label, deliberate, pinned by e2e. Recorded.
+- **The standing dead-arg sweep (the s30 L-1's pattern class)**: the store-rails
+  accessories rail still passes dead price args at the three aliased call sites
+  ("AirPods Pro 3 - Free engraving", "Apple TV 4K - New", "Apple HomeView - New" — the
+  helper's productId branch drops `desc`, so the args are silently ignored). Completed
+  this cycle (L-class, behavior-neutral).
+
+The mobile-nav standing verification (390×844, agent-browser live): ALL PASS — bar
+geometry byte-equal (logo x=0 48×48; Search x=246 → Bag x=294 → Menu x=342, flush right),
+11 rows + 11 expanders, the Mac 3-section/26-link expansion, sub-link navigation with
+the menu unmount, the re-open check clean (React-state mounting — no Tailwind v4
+display-toggle defect), zero horizontal overflow on the 23 standing routes, zero
+console errors/warnings on fresh load.
+
+## The F-11 scope decision
+
+The D34-recorded candidate: the airpods line-up — the LAST remaining category gap.
+Fresh measurement (`.scratch/s31/f-11-measurement.md`): the reference's `/sg/airpods/`
+family sells **4 models** (AirPods 5 S$199 · AirPods 5 with Wireless Charging Case
+S$219 · AirPods Pro 3 S$349 · AirPods Max 2 S$749 — the compare module's measured
+columns and prices); the clone carries only the Pro 3 → **3 additions**:
+
+1. `airpods-5` — "AirPods 5" — tagline "Discover the magic of Active Noise
+   Cancellation." (the reference's measured hero text) — basePrice S$99 (D6: the
+   reference's S$199 − S$100, the F-10 convention) — `options: []` (the reference's
+   buy page ships no colour/model radios for the base model; the engraving/AppleCare
+   steps are the D6/D12 no-backend deviation) — art: the new `airpods-5` ArtId.
+2. `airpods-5-with-wireless-charging-case` — "AirPods 5 with Wireless Charging Case"
+   (the reference's buy-flow radio name; the existing accessories-grid cards carry this
+   exact label at :387/:672) — basePrice S$119 (S$219 − S$100) — `options: []` — art:
+   the new `airpods-5-wcc` ArtId.
+3. `airpods-max-2` — "AirPods Max 2" — tagline "Listening. Remastered." (the measured
+   hero) — basePrice S$649 (S$749 − S$100) — one option group `Colour` (the reference's
+   measured five finishes, flat-priced): Purple / Blue / Midnight / Starlight / Orange
+   — art: the new `airpods-max-2` ArtId.
+
+Catalog order (the reference's compare order, the superset grid's render order):
+airpods-5 → airpods-5-with-wireless-charging-case → airpods-pro-3 (existing, keeps its
+position) → airpods-max-2. New taglines/summaries carry the reference's measured hero
+text; no PRODUCT_EYEBROWS entries (the airpods category renders no "All models" shelf —
+the category page is the marketing family + the superset grid).
+
+## S31-* task list (TDD order)
+
+### S31-1 (fix tree — the audit's M-1 + L-1 + the dead-arg sweep, TDD where applicable)
+
+- Strengthen `ProductArt.test.tsx`: (a) `applyAncestorTransforms` starts the walk at
+  `el` itself (the own `transform` attribute applies before the ancestors'); (b) drop
+  `.reverse()` (innermost-first application — the correct SVG composition); (c) a
+  grammar guard: every `transform` attribute in the rendered art must fully match the
+  supported `rotate(a px py)` grammar — anything else fails the test; (d) the sampling
+  approximations documented in the spec header (I-1).
+- Run the strengthened spec over the current tree — expected GREEN (the audit
+  hand-verified the 10 own-rotate elements in-bounds); any RED is a real violation to
+  fix before the feat tree.
+- The dead-arg sweep: drop the three dead price args at the aliased accessoryCard
+  call sites in store-rails.ts (AirPods Pro 3 / Apple TV 4K / Apple HomeView) — and the
+  matching store-rails.test.ts pin updates if the pins quote the desc.
+- Gate: lint/typecheck ×2/unit/build green.
+
+### S31-2 (feat tree — F-11, the D34-recorded candidate: RED first)
+
+Write the failing pins BEFORE any GREEN edit (confirmed RED by running the suite):
+- `catalog.test.ts`: the four-model airpods line-up in the measured order; the
+  measured option shapes (Max 2's five flat-priced colour finishes); the D6 prices;
+  the new taglines.
+- `airpods-page.test.ts`: the converted heroes (productId set, product/productBuy
+  hrefs, no measured price string), the compare columns (3 productId conversions),
+  the chapternav chips ("AirPods" → product(airpods-5), "AirPods Max" →
+  product(airpods-max-2)), the INFO_LABELS derivation loss (5 labels leave, "Compare
+  AirPods" stays).
+- `accessories-category-pages.test.ts`: the 6 exact-name cards + 2 WCC cards convert
+  (productId + no price string); the 4 promo CTAs route to the product page; the
+  label-list derivation drops the converted labels.
+- `accessories-page.test.ts`: the landing promo CTA conversion.
+- `site-content.test.ts`: the flyout family-row auto-conversions (AirPods 5/Max 2
+  re-route via the exact-name rule) + the two shop-link conversions.
+- `store-rails.test.ts`: the accessories rail "AirPods 5 - New" alias + the dead
+  price arg drop; the railCardHref exact-name pin for the three new names.
+- `sitemap.test.ts`: the sentinel re-lock + the product-route additions + the 7
+  de-listed info slugs.
+
+### S31-3 (GREEN — the data + the art)
+
+- catalog.ts: the 3 entries (measured order); ArtId union + 3 new ids.
+- ProductArt.tsx: 3 new art components (the AirPods 5 earbuds, the WCC variant with
+  its case, the over-ear Max 2) — hand-drawn, uid-scoped gradients, all geometry
+  inside the 0-700 viewBox (pinned by the bounds spec — now with own-transform
+  handling).
+- airpods-page.ts: the hero/compare/chapternav conversions + the header comment update.
+- site-content.ts: the two shop-link conversions (the airpods flyout branch).
+- store-rails.ts: the PRODUCT_ALIASES entry + the dead-arg drop.
+- accessories-category-pages.ts + accessories-page.ts: the card/promo conversions +
+  the label-list drops.
+- Regenerate the sitemap; verify the sentinel against the measured truth.
+
+### S31-4 (the e2e + smoke layer)
+
+- store-flow.spec.ts: the F-11 test (the airpods marketing page's hero Buy → the
+  configurator → Max 2 colour → Add to Bag → the bag line walk).
+- a11y.spec.ts: the route list gains the 3 new product routes (35 → 38 axe scans... the
+  measured count at gate time).
+- smoke.mjs: the F-11 probes (the airpods page's converted hero/compare routing + the
+  new product pages' presence in the built artifact).
+
+### S31-5..S31-6 (live verification + screenshots)
+
+- Live dev-server verification at 1440×900 + 390×844: the airpods marketing page's
+  converted heroes/compare (clone-honest derived prices), the flyout re-routes, the
+  search finds the new models, the configurator walks (AirPods 5 → bag; Max 2 →
+  Purple → bag), zero overflow, zero console errors.
+- Screenshots: extend the capture script with shots 97-99 (the converted airpods
+  marketing page, the Max 2 configurator, the airpods superset grid); the full re-run
+  over the final tree — 96 → 99 valid PNGs.
+
+### S31-7 (docs lockstep sweep)
+
+README/AGENTS/CLAUDE/DEPLOYMENT counts; PAD → v2.20 (the revision block + §6.1
+inventory + §7.1 rows + §8.1 build figures); SKILL → v2.20.0 (the figures + the §12 s31
+lessons — the own-transform bounds-gap lesson + Appendix B project_state = session-31);
+reference-investigation (the D34 row annotated landed + the D35 row — the airpods
+line-up landed, the LAST category closed); worklog Task 143; `docs/session_49.md`;
+`.env.example` re-verified (zero runtime env reads, VITE_SITE_URL sitemap-only).
+
+### S31-8 (commit + push)
+
+The atomic split (fix → feat → docs → log), all on `main`; the SSH-wrapper push with
+the dry-run first; the remote verification via the independent https path; the key
+shred.
+
+## Plan validation notes (session 31, against the codebase)
+
+- The blast radius of the 3 additions (grep-verified this cycle): the flyout family
+  row (site-content.ts:52 EXPLORE_FAMILY — the exact-name `familyLink` rule auto-re-routes
+  "AirPods 5" + "AirPods Max 2"), the flyout shop links (:317/:319 — manual
+  conversions), the store-rail accessories card (the "AirPods 5 - New" alias — the
+  Apple HomeView - New pattern), the accessories landing promo (accessories-page.ts:158)
+  + the four accessories-grid promos + the eight cards (accessories-category-pages.ts) +
+  the label-list drops, the airpods marketing page's heroes/compare/chapternav (manual
+  conversions), the sitemap (+3 product routes derived; the 7 de-listed info slugs
+  enumerated), search/routeTitle/bag/checkout (derive from the catalog automatically).
+- The 7 de-listed slugs' seeding surfaces ALL convert in this change (grep-verified:
+  the 20 slug sites enumerated in `.scratch/s31/f-11-measurement.md`; the
+  colour-suffixed variants "AirPods Max 2 - Midnight/-Starlight/-Blue/-Orange" are
+  different strings → different slugs, stay info; "Which AirPods 5 are right for
+  you?" and the Tech21/ear-cushion accessories stay).
+- **Sitemap prediction: 598 → 594 routes / 528 → 521 info (the executed sentinel
+  governs).**
+- The new product ids (27 chars max) are under the 130 slug cap; every generated href
+  round-trips parseHash (the router's 60-char family cap does not apply — the
+  product-route family regex covers these ids).
+- Count lockstep will move: unit 21/390 → ≈21/395+ (the F-11 RED blocks land as new
+  its), e2e 129 → ≈131+ (the F-11 test + the a11y route additions), smoke 152 → ≈154+
+  (the F-11 probes), sitemap 598 → 594/528 → 521 (measured at gate time), build grows
+  by the 3 products' strings + art (measured at gate time; PAD §8.1 re-swept with the
+  final figure in S31-7).

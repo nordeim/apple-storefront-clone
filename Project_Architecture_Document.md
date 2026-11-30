@@ -1,4 +1,4 @@
-# apple-storefront-clone — Master Project Architecture Document (PAD) v2.19
+# apple-storefront-clone — Master Project Architecture Document (PAD) v2.20
 
 **Classification:** Internal Engineering Reference
 **Status:** DEFINITIVE, PRODUCTION-LOCKED BLUEPRINT
@@ -7,6 +7,86 @@
 **Audience:** Senior Engineers, Tech Leads, DevOps, and Onboarding Engineers
 **Rule:** Every architectural decision in this document traces to a specific rationale.
 Nothing is here "because it's popular."
+
+#### Revision Block — v2.20 (the session-31 cycle — the s30 audit findings + the F-11 airpods catalog line-up expansion)
+
+- `[FIX]` **The session-31 audit: 0C/0H/1M/1L/4I** — the increment shipped
+  clean; the findings live in the NEW bounds spec's own machinery: the M-1
+  own-transform gap (`applyAncestorTransforms` walked from
+  `el.parentElement`, so an element carrying its own `rotate()` was
+  bounds-checked unrotated — no current false pass, the 10 own-rotate
+  elements hand-verified in-bounds, but a future edit moving such an
+  element out of bounds would stay green) and the L-1 reversed
+  nested-rotate application order (`.reverse()` applied the outermost
+  rotate first; latent only — no art nests two rotates). Both fixed in
+  `ProductArt.test.tsx`: the walk starts at the element itself, the chain
+  applies innermost-first (the correct SVG composition order), and a
+  grammar guard FAILS any transform string outside the modeled
+  `rotate(a px py)` grammar instead of silently skipping it; the spec's
+  sampling approximations (arc endpoints, text anchors, circle cardinal
+  points) documented in the header (the I-1). The s30 L-1 dead-arg class
+  swept to completion: the three aliased accessoryCard call sites' dead
+  measured-price args dropped (AirPods Pro 3 - Free engraving / Apple TV
+  4K - New / Apple HomeView - New), pinned by the tightened
+  store-rails spec. The strengthened spec re-ran GREEN over the whole
+  tree (33/33 — the audit's hand-math held).
+- `[FEAT]` **F-11 landed: the airpods catalog line-up expansion — the
+  D34 ledger's named candidate, the LAST remaining category gap closed**
+  (fresh captures under `.scratch/s31/`; the reference's `/sg/airpods/`
+  family sells 4 models — AirPods 5 S$199, AirPods 5 with Wireless
+  Charging Case S$219, AirPods Pro 3 S$349, AirPods Max 2 S$749 — the
+  compare module's measured columns; the clone's airpods catalog carried
+  only the Pro 3). The clone's airpods catalog grows 1 → 4 products in
+  the measured compare order; every new model carries a working
+  configurator (the reference's measured option shapes: the Max 2's
+  Colour group — Purple/Blue/Midnight/Starlight/Orange, five flat-priced
+  finishes; the two AirPods 5 models ship no option group, the Pro 3's own
+  convention — the reference's buy pages carry no colour choice for
+  them), clone-own illustrative pricing (D6: exactly S$100 below the
+  reference's measured prices — S$99 / S$119 / S$649) and its own
+  hand-drawn SVG art (3 new ArtIds — the earbud pair with its wide flat
+  case, the WCC variant with its Qi arcs, the over-ear Max 2 with its
+  canopy band and digital crown; all geometry in-bounds — pinned by the
+  strengthened bounds spec). TEN derived surfaces upgraded in the one
+  change: the marketing page's three heroes + four compare columns +
+  two chapternav chips (all product/productBuy routed, the measured price
+  strings dropped for the catalog-derived render prices), the flyout's
+  family links + two shop rows (the exact-name rule + the manual
+  conversion), the store-rail "The latest." card + the accessories-rail
+  "- New" alias card (with its NBSP-spelled sibling — the reference's
+  no-wrap typography, the word-joiner alias precedent), the accessories
+  landing's gallery promo CTA + curated grid card, the four accessories
+  grids' gallery cards + the six exact-name curated cards + the two WCC
+  cards, and the ipad accessories shelf's card (the S11-2 D10 guard
+  class).
+- `[SEO]` Sitemap **598 → 594 routes / 528 → 521 info pages** (+3
+  product: airpods-5, airpods-5-with-wireless-charging-case,
+  airpods-max-2; −7 info: airpods-5, airpods-5-new,
+  airpods-5-wireless-charging-case, airpods-5-with-wireless-charging-case,
+  airpods-max-2, shop-airpods-5, shop-airpods-max-2 — every seeding
+  surface enumerated in `.scratch/s31/f-11-measurement.md`, all converting
+  in the same change; the colour-suffixed Max 2 variant slugs and the
+  /info/airpods-pro-3 index-nav route stay seeded — the colour-suffix
+  convention). The delta was measured after the change (594/521/35) and
+  matched the plan's prediction exactly (the s30 mis-summed-prediction
+  lesson applied).
+- Gates: lint 0 (+3 accepted) · typecheck ×2 · unit **21 files / 398**
+  (18 seam / 343 + 3 component / 55 — the F-11 RED blocks + the tightened
+  store-rails pins) · build **775.07 kB / 194.94 kB gzip** (CSS 85,796
+  bytes / 1,194 rules) · e2e **133/133** (95 pins + 38 axe scans — the
+  F-11 marketing-page line-up/bag-walk pin + the three new-model a11y
+  routes) · smoke **157/157** zero FAIL lines, zero console errors (the
+  five F-11 probes) · sitemap **594 routes / 521 info** idempotent. 99
+  screenshots (shots 97-99: the converted airpods heroes, the Max 2
+  configurator, the four-model superset grid). Live verification at
+  1440×900 and 390×844: the marketing page renders the converted
+  heroes/compare/chapternav (S$99 / S$349 / From S$649), the Max 2
+  configurator → Purple → Add to Bag → "AirPods Max 2 Purple · Qty 1
+  S$649" bag popover walk, the flyout re-routes, the search finds the new
+  models, zero horizontal overflow on 24 routes, zero console errors; the
+  mobile navigation standing focus ALL PASS (bar geometry byte-equal,
+  11 rows + expanders, the re-open check clean — the React-state mounting
+  contract holds).
 
 #### Revision Block — v2.19 (the session-30 cycle — the s29 audit findings + the F-10 home catalog line-up expansion)
 
@@ -1749,17 +1829,17 @@ credentials.
 
 | Category | Files | Tests | Location | Framework |
 |---|---|---|---|---|
-| Unit (seam) | 18 | 338 | `src/lib/*.test.ts` | Vitest 4 + jsdom |
-| Unit (component) | 3 | 52 | `src/components/{ErrorBoundary,ServiceSections,ProductArt}.test.tsx` | Vitest 4 + jsdom (React `act`; the art bounds spec) |
+| Unit (seam) | 18 | 343 | `src/lib/*.test.ts` | Vitest 4 + jsdom |
+| Unit (component) | 3 | 55 | `src/components/{ErrorBoundary,ServiceSections,ProductArt}.test.tsx` | Vitest 4 + jsdom (React `act`; the art bounds spec — 36 cases incl. the F-11 arts) |
 | E2E — desktop | 1 | 9 | `tests/e2e/home.spec.ts` | Playwright (1440×900) |
 | E2E — mobile nav | 1 | 11 | `tests/e2e/mobile-navigation.spec.ts` | Playwright (iPhone 13 viewport, touch) |
-| E2E — store flow | 1 | 25 | `tests/e2e/store-flow.spec.ts` | Playwright (1440×900) |
+| E2E — store flow | 1 | 26 | `tests/e2e/store-flow.spec.ts` | Playwright (1440×900) |
 | E2E — marketing | 1 | 9 | `tests/e2e/marketing.spec.ts` | Playwright (1440×900) |
 | E2E — goto | 1 | 9 | `tests/e2e/goto.spec.ts` | Playwright (1440×900 + 390×844) |
 | E2E — entertainment | 1 | 6 | `tests/e2e/entertainment.spec.ts` | Playwright (1440×900; the services family pins + the marquee state machine) |
 | E2E — service pages | 1 | 25 | `tests/e2e/service-pages.spec.ts` | Playwright (1440×900; the per-service family pins + the rail state machine, sessions 17–21 blocks) |
-| E2E — a11y scans | 1 | 35 | `tests/e2e/a11y.spec.ts` | Playwright + @axe-core/playwright (WCAG 2 A+AA) |
-| File:// smoke battery | 1 | 152 assertions | `tests/e2e/smoke.mjs` | Playwright library |
+| E2E — a11y scans | 1 | 38 | `tests/e2e/a11y.spec.ts` | Playwright + @axe-core/playwright (WCAG 2 A+AA) |
+| File:// smoke battery | 1 | 157 assertions | `tests/e2e/smoke.mjs` | Playwright library |
 
 ### 7.2 Test Patterns
 
@@ -1776,10 +1856,10 @@ credentials.
 
 - [ ] `npm run lint` exit 0
 - [ ] `npm run typecheck` && `npm run typecheck:tests` clean
-- [ ] `npm run test` — 21 files / 390 tests
-- [ ] `npm run build` — single-file `dist/index.html` (768.77 kB / 194.02 kB gzip)
-- [ ] `npm run test:e2e` — 129 passed (94 pins + 35 axe scans)
-- [ ] `npm run test:smoke` — 152 assertions, zero FAIL lines, zero console errors
+- [ ] `npm run test` — 21 files / 398 tests
+- [ ] `npm run build` — single-file `dist/index.html` (775.07 kB / 194.94 kB gzip)
+- [ ] `npm run test:e2e` — 133 passed (95 pins + 38 axe scans)
+- [ ] `npm run test:smoke` — 157 assertions, zero FAIL lines, zero console errors
 - [ ] Docs touched in the same commit; counts in lockstep
 
 ---
@@ -1789,8 +1869,8 @@ credentials.
 ### 8.1 Production Build
 
 `npm run build` → `vite build` with `react()`, `@tailwindcss/vite`, and
-`viteSingleFile()` → **one artifact: `dist/index.html`** (measured 768.77 kB /
-194.02 kB gzip this cycle; CSS 85,796 bytes / 1,194 rules). No server bundle, no image
+`viteSingleFile()` → **one artifact: `dist/index.html`** (measured 775.07 kB /
+194.94 kB gzip this cycle; CSS 85,796 bytes / 1,194 rules). No server bundle, no image
 pipeline, no external requests.
 
 ### 8.2 Environment Variables
