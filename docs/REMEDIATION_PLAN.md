@@ -2651,3 +2651,146 @@ one INFO spec-faithfulness micro-fix.
   Task 145; `docs/session_53.md`; `.env.example` re-verified.
 - Atomic commits (fix tree → docs → session log), all on `main`; the
   SSH-wrapper push with the dry-run first; the key shred.
+
+## Session 34 (S34) — the store-top drift cycle: the F-14 seasonal top-band re-model + the s33 audit findings paid
+
+The cycle's context: D37 records the F-13 zero-drift re-measurement (the second
+consecutive zero-drift cycle) and no recorded next-cycle candidate. The cycle
+runs the standing methodology on the s33 increment and pays THIS cycle's audit
+findings — and the F-14 drift re-measurement found the FIRST real reference
+drift since F-2..F-11, on ONE surface: the store index's top band.
+
+The audit (read-only subagent, range 28ba1c1..2c73c1b, code delta = 5ba5c1a's
+2 test files): **0 CRITICAL / 0 HIGH / 1 MEDIUM / 2 LOW / 4 INFO** — the
+increment ships clean; all six machine-claims (the 3068-label walk replayed
+exactly, the U+2011 net, the four collector keys mutation-checked, the sentinels
+byte-verified in the sources, the SVG-faithful stroke parse) Verified. The one
+MEDIUM is the guard's own home seam left unwalked (the "audit the auditor"
+discipline applied to the s33 hardening itself).
+
+The F-14 drift re-measurement (live reference, DOM-side): the five buy shelves
+byte-stable with every From price; the airpods family byte-stable
+(S$199/S$219/S$349/S$749 — the raw-indexOf misses re-confirming the NBSP lesson
+on its home ground); the seasonal home page byte-stable (hero + 6-promo
+sequence, "PROLED XDR Display" line-wrapped); the store chip row byte-stable
+(9 chips at 136px, Mac→Accessories, x=140 at 980px); all seven editorial rails
+byte-stable (headers, subheads, card orders, eyebrows, prices); ALL ELEVEN
+flyouts re-diffed programmatically against `flyoutSections()` — MATCH. **But
+the store index's top band drifted**: the reference replaced the s9-measured
+five-label quick-links strip (Shop Gifts · Find a Store · AirPods · Apple
+Intelligence · Apple Trade In, pinned in the unit/e2e/smoke suites) with a
+seasonal right-aligned subhead band, ADDED two second-headline links to the
+"Only at Apple." rail's trade-in/returns cards (both currently pinned ABSENT),
+and renders a bottom "Quick Links" section the clone does not model.
+
+### The F-14 measured state (the reference, live, 2026-11-30)
+
+- **The top band** (`rs-shop-header` + `rs-shop-subheader`): h1 "Store"
+  80px/600 left; a right-aligned block beside it — subhead "Find gifts
+  they\u2019ll love this\u00A0holiday." (the measured NBSP) 28px/600
+  rgb(129,8,49), then two right-aligned external CTAs 14px/400 rgb(0,102,204):
+  "Connect with a Specialist" (Opens in a new window; the reference's href="#"
+  chat widget) and "Find an Apple Store" (opens in a new window; →
+  /sg/retail). Below: the chip row at y=326 (unchanged). Mobile (390px): the
+  reference itself ships scrollWidth 1024 (the subhead block at x=685) — the
+  clone's no-overflow pin stays authoritative; the band stacks under the h1
+  below the nav breakpoint (a documented clone improvement, not a deviation).
+- **The "Only at Apple." rail**: the trade-in and returns cards each carry a
+  SECOND headline link under the main label (24px/600, both links stacked
+  inside the same 313-wide card): "Trade in your device, get credit towards a
+  new one." + "Pay in full or pay over time. Your choice." (→ the reference's
+  financing overlay) and "Free extended returns between now and 8/1/2027." +
+  "Set up your new device with help from a Specialist." (→ the personal-setup
+  overlay). The clone routes the sub-links to its OWN goto pages (#/financing,
+  #/personal-setup — the working superset destinations).
+- **The bottom Quick Links section** (after "Savings and offers.", before the
+  footer): head "Quick Links" 28px/600 rgb(29,29,31) + five secondary buttons
+  14px/400 in a 980px wrap row: "Find a Store" (→ /sg/retail), "Order Status"
+  (→ the reference's order list), "Shopping Help" (→ /sg/shop/help), "Returns"
+  (→ /sg/shop/help/returns_refund), "Your Saves" (→ /sg/shop/yoursaves). The
+  clone routes: Find a Store → the existing info route; Order Status → the
+  Support page's working lookup (the F-2 precedent); Shopping Help → the
+  #/shopping-help goto page; Returns and Your Saves → generated info routes.
+
+### S34-1 (the guard fix tree — TDD, RED first, test-only)
+
+- **M-1 (the walk omits the store-rails seam's own labels — the seam the
+  alias map exists to serve):** `STORE_RAILS`/`STORE_QUICK_LINKS` labels are
+  never collected; the it()-name overclaims ("every label-bearing seam") while
+  the audit proved 22 of 34 walk-call deletions fail no assertion — and the
+  home seam of the NBSP alias map itself ("AirPods 5 - New") is unwalked. Fix:
+  add `collectLabels(STORE_RAILS, labels)` + `collectLabels(STORE_QUICK_LINKS,
+  labels)` to the walk (RAIL_INFO_LABELS NOT added — its info-routed subset
+  derives from these two; pure duplication). RED pins (two): the collected
+  set must contain "AirPods 5 - New" (unique to STORE_RAILS — the alias map's
+  home seam) and "Apple Intelligence" (unique to STORE_QUICK_LINKS); then the
+  threshold comment re-measured (3068 + the seam's ~71 labels).
+- **L-1 (the vacuous "ALIASED U+2011" self-check):** the pin at :109-113
+  feeds the detector the ASCII-only alias key — no variant bytes — so the
+  first filter drops it and the test cannot fail under any detector
+  regression. No U+2011 alias key exists (the map's only variant-byte key is
+  the NBSP "AirPods\u00A05"), so a full-power aliased-U+2011 pin is not
+  writable with real data. Fix: rename the test to what it pins ("a raw ASCII
+  alias key does not fire it") + note the non-writability honestly.
+- **I-2 (the stroke-extent ledger gap):** `parseFloat` takes the leading
+  number of unit/percentage stroke-widths ("50%" → 50, "2em" → 2), an
+  under-pad relative to SVG's resolved semantics — latent only (all 87
+  shipped stroke elements are unitless). Fix: one ledger line in the
+  ProductArt spec header.
+- **I-4 (the walk-scope exclusions):** one comment block naming the
+  deliberate exclusions (NAV_LINKS' own labels carry explicit hrefs, not
+  derived routes; PRODUCT_EYEBROWS/HOME_FOOTNOTES are non-routing display
+  fields) so "every routing-label seam" has a documented boundary.
+- **L-2 (the PAD's blanket sentinel claim):** fixed in the docs sweep — the
+  v2.23 revision block states the accurate mechanism (sentinels pin the
+  seam-contributing calls; the >3000 floor is the blunt regression net), not
+  "deleting any walk call fails a test by name".
+- **I-1 (the s33 "48 U+2011-carrying labels" figure):** recorded in D38 with
+  the reproducing bases (126 occurrences / 63 distinct across all seam string
+  fields; 83/23 in the walked set) — mid-flight counting bases are not
+  final-tree claims.
+
+### S34-2 (the F-14 feature tree — the store index re-model, RED first)
+
+- **The top band (replaces STORE_QUICK_LINKS):** new
+  `STORE_TOP_BAND` model — subhead "Find gifts they\u2019ll love
+  this\u00A0holiday." (the measured NBSP) + CTAs "Connect with a Specialist"
+  (→ generated info route; the reference's chat "#" has no clone equivalent)
+  and "Find an Apple Store" (→ generated info route; the reference's
+  /sg/retail). Component: `StoreTopBand` renders the h1 row's right block at
+  ≥nav width, stacking below the h1 under it (the reference's own mobile
+  overflow is not reproduced — the no-overflow pin stays). The five old strip
+  labels de-list from the sitemap derivation where unique to the strip;
+  the new info labels join it (measured at gate time).
+- **The "Only at Apple." two-link cards:** `editorialCard` gains an optional
+  second link (`sublink`) — "Pay in full or pay over time. Your choice." →
+  #/financing and "Set up your new device with help from a Specialist." →
+  #/personal-setup (the clone's working goto destinations). The two absence
+  pins (e2e store-flow :163-164, smoke :88) flip to presence pins with the
+  goto hrefs.
+- **The bottom Quick Links section:** new `STORE_PAGE_QUICK_LINKS` — head
+  "Quick Links" + the five buttons routing per the measured destinations
+  (Find a Store → info; Order Status → the Support working lookup; Shopping
+  Help → the goto page; Returns/Your Saves → info). Rendered after the rails,
+  before the superset grid (the standing "superset below" convention).
+- **E2E/smoke:** the store-flow spec's quick-links-strip test re-pins to the
+  top band + the bottom section; the absence pins flip; new pins for the
+  band's NBSP subhead and the two CTAs; the a11y route scan covers the new
+  band. Sitemap delta measured at gate time (predicted: − the old strip's
+  unique info labels, + the new band/section info labels); counts swept
+  across README/AGENTS/CLAUDE/DEPLOYMENT/PAD/SKILL in the same commit.
+
+### S34-3..S34-6 (gate, screenshots, docs, commit, push)
+
+- The full gate on the final tree (lint/typecheck ×2/unit/build/e2e/smoke/
+  sitemap — the sitemap delta measured, not predicted).
+- Screenshots: the standing capture script re-run over the final tree
+  (the store-page shots re-captured for the new top band + bottom section;
+  the rail shot for the two-link cards).
+- Docs lockstep: README/AGENTS/CLAUDE/DEPLOYMENT count updates; PAD → v2.23
+  (the revision block with the accurate sentinel-mechanism wording — L-2);
+  SKILL → v2.23.0 (the figures + the §12 s34 lesson); reference-investigation
+  D38 (the F-14 drift record + the reproducing U+2011 bases — I-1); worklog
+  Task 146; `docs/session_55.md`; `.env.example` re-verified.
+- Atomic commits (fix tree → feat tree → docs → session log), all on
+  `main`; the SSH-wrapper push with the dry-run first; the key shred.

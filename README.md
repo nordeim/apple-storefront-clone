@@ -19,11 +19,11 @@ Apple's proprietary assets were deliberately not copied or hot-linked.
 | Lint | `npm run lint` (ESLint 10 flat config — must exit 0) |
 | Typecheck (app) | `npm run typecheck` |
 | Typecheck (tests + configs) | `npm run typecheck:tests` |
-| Unit tests | `npm run test` (Vitest, jsdom — 22 files / 412 tests) |
+| Unit tests | `npm run test` (Vitest, jsdom — 22 files / 414 tests) |
 | Production build (single file → `dist/index.html`) | `npm run build` |
-| E2E suite (builds + serves `dist/` via `vite preview`) | `npm run test:e2e` (Playwright — 133 tests: 95 pins + 38 axe-core a11y scans) |
-| File-protocol smoke battery | `npm run test:smoke` (157 assertions over `dist/index.html`) |
-| Regenerate `public/sitemap.xml` (594 routes) | `npm run sitemap` |
+| E2E suite (builds + serves `dist/` via `vite preview`) | `npm run test:e2e` (Playwright — 134 tests: 96 pins + 38 axe-core a11y scans) |
+| File-protocol smoke battery | `npm run test:smoke` (160 assertions over `dist/index.html`) |
+| Regenerate `public/sitemap.xml` (597 routes) | `npm run sitemap` |
 | Clean gate order | `npm run lint && npm run typecheck && npm run typecheck:tests && npm run test && npm run build && npm run test:e2e && npm run test:smoke` |
 
 The Playwright E2E suite boots the production build (`npm run build` then `vite preview --host 127.0.0.1 --port 4173`),
@@ -43,9 +43,9 @@ npm run dev          # → http://localhost:5173
 
 ```bash
 npm run typecheck    # clean, no output
-npm run test         # 22 files / 412 tests passed
-npm run build        # dist/index.html (~775.20 kB single file)
-npm run test:e2e     # 133 passed (95 pins + 38 axe a11y scans)
+npm run test         # 22 files / 414 tests passed
+npm run build        # dist/index.html (~777.63 kB single file)
+npm run test:e2e     # 134 passed (96 pins + 38 axe a11y scans)
 ```
 
 Node.js ≥ 20 (verified on Node 24); npm is the package manager and `package-lock.json` is the lockfile.
@@ -65,8 +65,10 @@ from the reference's CSS — `docs/reference-investigation.md` holds the measure
 deviations ledger. The mobile navigation matches the reference's measured bar layout (logo flush left;
 Search, Bag and the hamburger flush right) and its two-level accordion menu (every one of the 11 rows
 carries an expand button; expansions reveal the same flyout content the desktop shows). The store page
-carries the reference's measured quick-links strip (Shop Gifts · Find a Store · AirPods · Apple
-Intelligence · Apple Trade In), the measured chip row (full-form labels, iPhone before iPad, AirTag
+carries the reference's measured seasonal top band (F-14, s34: the burgundy NBSP subhead "Find gifts
+they'll love this holiday." with the two Specialist/Apple-Store CTAs right-aligned beside the h1 —
+the s9 quick-links strip was replaced by the reference's seasonal state), the measured chip row
+(full-form labels, iPhone before iPad, AirTag
 chip) and the reference's seven measured editorial rails — "The latest." / "Personalisation." /
 "Holiday picks." / "Colourful finds." / "Home essentials." / "Only at Apple." / "Savings and
 offers." — as a horizontal-scroller card family (measured headers, subheads, eyebrows, labels,
@@ -262,7 +264,7 @@ src/lib/        pure, tested logic: catalog, cart reducer, router (hash), money,
                 content + the flyout content model (per-category structures measured off the live
                 reference; feeds nav flyouts, the mobile accordion menu and the sitemap route
                 enumeration), store-rails (the store index's seven measured editorial rails + the
-                quick-links strip; feeds the rail markup and the sitemap info routes),
+                top band + bottom Quick Links section; feeds the rail markup and the sitemap info routes),
                 category-rails (the six device category pages' measured shelf models — the
                 "All models." product cards derive from this catalog with working Buy deep
                 links, the content shelves carry the reference's measured text; feeds the
@@ -306,7 +308,7 @@ The app reads **no** environment variables. One optional variable drives the sit
 
 ## SEO
 
-`public/sitemap.xml` (594 routes) is generated from the tested `src/lib/sitemap.ts` seam — never a
+`public/sitemap.xml` (597 routes) is generated from the tested `src/lib/sitemap.ts` seam — never a
 hand-maintained list. `public/robots.txt` and `index.html` (OG/Twitter meta, JSON-LD WebSite+Organization)
 are part of the same deliverable — one `VITE_SITE_URL` value stamps both the sitemap's base and the
 robots.txt `Sitemap:` directive. Honest limitation: hash routing means search engines collapse every

@@ -1,12 +1,62 @@
-# apple-storefront-clone — Master Project Architecture Document (PAD) v2.22
+# apple-storefront-clone — Master Project Architecture Document (PAD) v2.23
 
 **Classification:** Internal Engineering Reference
 **Status:** DEFINITIVE, PRODUCTION-LOCKED BLUEPRINT
 **Companion Document:** `README.md` (quick start), `AGENTS.md` (agent traps), `CLAUDE.md` (conventions), `docs/reference-investigation.md` (parity dossier)
-**Last Updated:** 2026-11-30 (session 33)
+**Last Updated:** 2026-11-30 (session 34)
 **Audience:** Senior Engineers, Tech Leads, DevOps, and Onboarding Engineers
 **Rule:** Every architectural decision in this document traces to a specific rationale.
 Nothing is here "because it's popular."
+
+#### Revision Block — v2.23 (the session-34 cycle — the store-top drift cycle: the F-14 seasonal top-band re-model + the s33 audit findings paid)
+
+- `[MEASURE]` **The F-14 live drift re-measurement: the FIRST real reference
+  drift since F-2..F-11, on one surface.** Zero drift re-verified on the five
+  buy shelves (card orders + every From price), the airpods family
+  (S$199/S$219/S$349/S$749), the seasonal home page (hero + 6-promo sequence),
+  the store chip row (9 chips at 136px), all seven editorial rails
+  (headers/subheads/card orders/eyebrows/prices — the two-link additions
+  excepted below) and ALL ELEVEN flyouts (re-diffed programmatically against
+  `flyoutSections()` — section counts + label sets + order, MATCH). The store
+  index's top band drifted: the reference replaced the s9-measured five-label
+  quick-links strip with a right-aligned seasonal band (subhead "Find gifts
+  they\u2019ll love this\u00A0holiday." 28px/600 rgb(129,8,49) with the
+  reference's own NBSP + two 14px CTAs), added second 24px/600 headline links
+  to the "Only at Apple." trade-in/returns cards (both previously
+  absence-pinned), and renders a bottom "Quick Links" section (head + five
+  secondary buttons) the clone did not model.
+- `[FIX]` **The s33 audit findings paid (0C/0H/1M/2L/4I) — the guard's home
+  seam walked:** M-1 the tripwire walk now collects STORE_RAILS +
+  STORE_TOP_BAND + STORE_PAGE_QUICK_LINKS (the alias map's home seam —
+  "AirPods 5 - New", "Connect with a Specialist" and "Your Saves" pin its
+  reach; 3139 labels, the threshold comment re-measured); L-1 the vacuous
+  "ALIASED U+2011" self-check renamed to what it pins (a raw ASCII alias key
+  — no U+2011 alias key exists to write the full-power pin); I-2 the
+  ProductArt ledger gains the parseFloat unit/percentage approximation line;
+  I-4 the walk's deliberate exclusions documented (NAV_LINKS' own labels,
+  PRODUCT_EYEBROWS, HOME_FOOTNOTES). The sentinel mechanism stated honestly
+  (L-2): the sentinels pin the seam-contributing walk calls; the >3000 floor
+  is the blunt regression net — NOT "deleting any walk call fails a test by
+  name" (22 of 34 deletions fail nothing).
+- `[FEAT]` **The F-14 store-index re-model (TDD, RED-first):** `STORE_TOP_BAND`
+  (the seasonal subhead with the measured NBSP + the two info-routed CTAs —
+  the reference's chat-widget/retail destinations have no clone equivalents)
+  replaces `STORE_QUICK_LINKS`; `STORE_PAGE_QUICK_LINKS` (the bottom section —
+  Order Status routes to the working Support lookup, Shopping Help to the goto
+  page) renders after the rails, before the superset grid; the
+  `editorialCard` gains the two-link `sublink` anatomy (sibling links, never
+  nested — a nested `<a>` is invalid HTML and a WCAG nested-interactive
+  violation) routing to the clone's working #/trade-in, #/financing and
+  #/personal-setup pages. The reference's own mobile top band overflows
+  horizontally (scrollWidth 1024 on a 390 viewport) — the clone stacks the
+  band under the h1 and keeps the no-overflow contract (a documented
+  improvement, not a deviation).
+- Gates: lint 0 (+3 accepted) · typecheck ×2 · unit **22 files / 414
+  tests** (19 seam / 353 + 3 component / 61) · build **777.63 kB / 195.42 kB
+  gzip** (CSS 86,559 bytes / 1,202 rules) · e2e **134/134** (96 pins + 38
+  axe) · smoke **160/160** zero FAIL lines, zero console errors · sitemap
+  **597 routes / 524 info** (−1 de-list +4 seeded, idempotent). 99
+  screenshots re-captured over the final tree, all valid PNGs.
 
 #### Revision Block — v2.22 (the session-33 cycle — the guard-hardening cycle: the tripwire's own blind spots closed + the F-13 zero-drift re-measurement)
 
@@ -1167,7 +1217,7 @@ Nothing is here "because it's popular."
   `src/components/StoreRails.tsx` (98 lines) rendering the measured rail anatomy (400×500
   white product cards with a 28px/600 name, 313×500 accessory cards, theme-coloured editorial
   cards with the reference's measured bg/fg pairs; 28px/600 burgundy `#810831` rail headers;
-  20px gaps, a horizontal snap scroller, a 119px rail rhythm) + the quick-links strip (5
+  20px gaps, a horizontal snap scroller, a 119px rail rhythm) + the F-14 seasonal top band + bottom Quick Links (5
   measured labels; AirPods routes to the clone's category page). The store index now follows
   the reference's measured order (h1 → quick links → chips → rails) with the superset
   product grid below ("All products." + the sort control); category pages keep their pinned
@@ -1667,7 +1717,7 @@ apple-storefront-clone/
 │   │                             EntertainmentGallery, Footer, ProductArt (SVG art),
 │   │                             ProductCard, Ribbon, Icons, PageShell, ErrorBoundary
 │   │                             (page-level render guard), BagLineRow, BagSummary,
-│   │                             StoreRails (the editorial rails + quick-links strip +
+│   │                             StoreRails (the editorial rails + F-14 top band/bottom section +
 │   │                             the category shelf family), AirPodsSections (the
 │   │                             marketing-page family), AccessoriesSections (the
 │   │                             filtered-grid family, WAI-ARIA tabs), MarketingSections
@@ -1691,7 +1741,7 @@ apple-storefront-clone/
 │   ├── lib/                    ← THE SEAM: catalog, cart, router, money, checkout,
 │   │                             home-content, site-content (+flyoutSections), sitemap,
 │   │                             route-title, store-rails (the seven measured editorial
-│   │                             rails + quick-links strip), category-rails (the six
+│   │                             rails + the F-14 top band/bottom section), category-rails (the six
 │   │                             device pages' measured shelves), airpods-page (the
 │   │                             marketing page's chapternav/heroes/compare/consider/
 │   │                             music), accessories-page (the grid's chapternav/gallery/
@@ -1802,7 +1852,7 @@ There is no database. The domain model is typed constants + in-memory state:
   `lastOrder` and clears it — the support page's order-status lookup reads that
   snapshot in-session.
 - **Store rails** (`src/lib/store-rails.ts`): the reference's seven measured editorial
-  rails + the quick-links strip as typed constants — 68 cards (eyebrow/label/desc,
+  rails + the F-14 top band/bottom Quick Links as typed constants — 68 cards (eyebrow/label/desc,
   catalog matches carrying `productId`, editorial cards carrying the measured
   bg/fg theme) routed by the flyout `familyLink` rule; `RAIL_INFO_LABELS` feeds the
   `INFO_TITLES` derivation so the sitemap's routes stay derived from one source.
@@ -1914,17 +1964,17 @@ credentials.
 
 | Category | Files | Tests | Location | Framework |
 |---|---|---|---|---|
-| Unit (seam) | 19 | 348 | `src/lib/*.test.ts` | Vitest 4 + jsdom |
-| Unit (component) | 3 | 59 | `src/components/{ErrorBoundary,ServiceSections,ProductArt}.test.tsx` | Vitest 4 + jsdom (React `act`; the art bounds spec — 36 cases incl. the F-11 arts + the 4 stroke-extent cases) |
+| Unit (seam) | 19 | 353 | `src/lib/*.test.ts` | Vitest 4 + jsdom (the s34 F-14 store-rails re-model pins; the s34-hardened tripwire walks 3139 labels) |
+| Unit (component) | 3 | 61 | `src/components/{ErrorBoundary,ServiceSections,ProductArt}.test.tsx` | Vitest 4 + jsdom (React `act`; the art bounds spec — 42 cases incl. the 6 stroke-extent cases) |
 | E2E — desktop | 1 | 9 | `tests/e2e/home.spec.ts` | Playwright (1440×900) |
 | E2E — mobile nav | 1 | 11 | `tests/e2e/mobile-navigation.spec.ts` | Playwright (iPhone 13 viewport, touch) |
-| E2E — store flow | 1 | 26 | `tests/e2e/store-flow.spec.ts` | Playwright (1440×900) |
+| E2E — store flow | 1 | 27 | `tests/e2e/store-flow.spec.ts` | Playwright (1440×900; the F-14 top band + bottom Quick Links pins) |
 | E2E — marketing | 1 | 9 | `tests/e2e/marketing.spec.ts` | Playwright (1440×900) |
 | E2E — goto | 1 | 9 | `tests/e2e/goto.spec.ts` | Playwright (1440×900 + 390×844) |
 | E2E — entertainment | 1 | 6 | `tests/e2e/entertainment.spec.ts` | Playwright (1440×900; the services family pins + the marquee state machine) |
 | E2E — service pages | 1 | 25 | `tests/e2e/service-pages.spec.ts` | Playwright (1440×900; the per-service family pins + the rail state machine, sessions 17–21 blocks) |
 | E2E — a11y scans | 1 | 38 | `tests/e2e/a11y.spec.ts` | Playwright + @axe-core/playwright (WCAG 2 A+AA) |
-| File:// smoke battery | 1 | 157 assertions | `tests/e2e/smoke.mjs` | Playwright library |
+| File:// smoke battery | 1 | 160 assertions | `tests/e2e/smoke.mjs` | Playwright library |
 
 ### 7.2 Test Patterns
 
@@ -1941,10 +1991,10 @@ credentials.
 
 - [ ] `npm run lint` exit 0
 - [ ] `npm run typecheck` && `npm run typecheck:tests` clean
-- [ ] `npm run test` — 22 files / 412 tests
-- [ ] `npm run build` — single-file `dist/index.html` (775.20 kB / 195.00 kB gzip)
-- [ ] `npm run test:e2e` — 133 passed (95 pins + 38 axe scans)
-- [ ] `npm run test:smoke` — 157 assertions, zero FAIL lines, zero console errors
+- [ ] `npm run test` — 22 files / 414 tests
+- [ ] `npm run build` — single-file `dist/index.html` (777.63 kB / 195.42 kB gzip)
+- [ ] `npm run test:e2e` — 134 passed (96 pins + 38 axe scans)
+- [ ] `npm run test:smoke` — 160 assertions, zero FAIL lines, zero console errors
 - [ ] Docs touched in the same commit; counts in lockstep
 
 ---
@@ -1954,8 +2004,8 @@ credentials.
 ### 8.1 Production Build
 
 `npm run build` → `vite build` with `react()`, `@tailwindcss/vite`, and
-`viteSingleFile()` → **one artifact: `dist/index.html`** (measured 775.20 kB /
-195.00 kB gzip this cycle; CSS 85,796 bytes / 1,194 rules). No server bundle, no image
+`viteSingleFile()` → **one artifact: `dist/index.html`** (measured 777.63 kB /
+195.42 kB gzip this cycle; CSS 86,559 bytes / 1,202 rules). No server bundle, no image
 pipeline, no external requests.
 
 ### 8.2 Environment Variables
@@ -2043,7 +2093,7 @@ The full remediation history of this cycle: `docs/REMEDIATION_PLAN.md`.
 | `src/components/BagLineRow.tsx` | 31 | The shared bag-line summary row (popover + checkout aside) |
 | `src/components/ErrorBoundary.tsx` | 67 | Page-level render guard: graceful fallback, nav/bag state survive; `resetKey` re-arm |
 | `src/components/BagSummary.tsx` | 25 | The shared Subtotal/Delivery/GST/Total ledger (bag page + checkout) |
-| `src/lib/store-rails.ts` | 302 | The store index's seven measured editorial rails + quick-links strip (the rail content model, `railCardHref`, `productPriceLabel`, the exported `PRODUCT_ALIASES` + `findProductId`) |
+| `src/lib/store-rails.ts` | 366 | The store index's seven measured editorial rails + the F-14 seasonal top band + bottom Quick Links (the rail content model, `railCardHref`, `productPriceLabel`, the exported `PRODUCT_ALIASES` + `findProductId`) |
 | `src/lib/category-rails.ts` | 404 | The six device category pages' measured shelf models (the D12 product cards, the F-5 re-measured content shelves, `CATEGORY_RAIL_INFO_LABELS`; airpods/accessories empty — their own seams below) |
 | `src/lib/airpods-page.ts` | 210 | The AirPods marketing page's measured model (chapternav, 3 heroes with the D10-derived Pro 3 price, compare, consider, music; `AIRPODS_INFO_LABELS` set-equality-pinned) |
 | `src/lib/accessories-page.ts` | 366 | The Accessories grid page's measured model (chapternav, 8-card gallery, 5-tab/53-item curated grid, value props, index nav; `ACCESSORIES_INFO_LABELS`) |
@@ -2054,7 +2104,7 @@ The full remediation history of this cycle: `docs/REMEDIATION_PLAN.md`.
 | `src/components/MarketingSections.tsx` | 358 | The nav-main marketing family rendering (chapternav, the tabbed/plain line-up gallery, value props, banner cards, accordion, directory, statement sections; per-section-index heading ids since session 14) |
 | `src/pages/MarketingPage.tsx` | 33 | The marketing route page (PageTitle h1 + sections + the superset "Shop X" band to the store) |
 | `src/lib/slug.ts` | 9 | The one label→slug grammar (extracted session 9 to keep the module graph acyclic) |
-| `src/components/StoreRails.tsx` | 223 | The rail + quick-links rendering (measured card anatomy, theme-coloured editorial cards) + the category shelf family (CategoryShelves, the D12 product card with its Buy deep link) |
+| `src/components/StoreRails.tsx` | 275 | The rail + F-14 top band/bottom section rendering (measured card anatomy, theme-coloured editorial cards) + the category shelf family (CategoryShelves, the D12 product card with its Buy deep link) |
 | `src/pages/StorePage.tsx` | 169 | Store index (h1 → quick links → chips → rails → grid), the six device pages (h1 → chips → shelves → grid), the AirPods marketing page, the Accessories grid page and the seven per-category accessories grids (their measured sections → superset grid) |
 | `src/App.tsx` | 115 | Route switch, navigation side-effects, the page-level ErrorBoundary |
 | `tests/e2e/mobile-navigation.spec.ts` | 178 | The mobile-menu contract (bar layout, accordion, the v4 display trap) |
