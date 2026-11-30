@@ -301,17 +301,18 @@ function IpadMiniArt({ label }: { label?: string }) {
           <stop offset="1" stopColor="#64d2ff" stopOpacity={0} />
         </radialGradient>
       </defs>
-      {/* the compact one-hand frame — deliberately smaller than the others */}
-      <rect x={330} y={300} width={340} height={420} rx={24} fill={`url(#${uid}-mini)`} stroke="#232327" strokeWidth={3} />
-      <rect x={344} y={314} width={312} height={392} rx={14} fill="#0b0b0d" />
-      <rect x={354} y={324} width={292} height={372} rx={8} fill={`url(#${uid}-glow)`} />
+      {/* the compact one-hand frame — deliberately smaller than the others,
+          on the family baseline (bottom = 700 — the s28 audit L-1 fix) */}
+      <rect x={330} y={280} width={340} height={420} rx={24} fill={`url(#${uid}-mini)`} stroke="#232327" strokeWidth={3} />
+      <rect x={344} y={294} width={312} height={392} rx={14} fill="#0b0b0d" />
+      <rect x={354} y={304} width={292} height={372} rx={8} fill={`url(#${uid}-glow)`} />
       {/* the pocketable stack — two minis offset */}
-      <rect x={396} y={560} width={210} height={130} rx={14} fill="#f2f1ee" opacity={0.14} transform="rotate(-8 501 625)" />
+      <rect x={396} y={540} width={210} height={130} rx={14} fill="#f2f1ee" opacity={0.14} transform="rotate(-8 501 605)" />
       {/* the Home-touch dots */}
       {[0, 1, 2].map((i) => (
-        <circle key={i} cx={480 + i * 20} cy={690} r={4} fill="#fff" opacity={0.5} />
+        <circle key={i} cx={480 + i * 20} cy={670} r={4} fill="#fff" opacity={0.5} />
       ))}
-      <circle cx={337} cy={510} r={3} fill="#6b7a8c" />
+      <circle cx={337} cy={490} r={3} fill="#6b7a8c" />
     </Frame>
   );
 }
@@ -778,4 +779,9 @@ export function ProductArt({ id, label, holiday = "pink" }: ProductArtProps) {
     case "charger":
       return <ChargerArt label={label} />;
   }
+  // Exhaustiveness guard (the s28 audit I-2 fix): every ArtId case returns
+  // above, so `id` can only be `never` here — a future ArtId without a case
+  // fails the build instead of silently rendering undefined.
+  const _exhaustive: never = id;
+  return _exhaustive;
 }
