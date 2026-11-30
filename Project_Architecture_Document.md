@@ -1,12 +1,53 @@
-# apple-storefront-clone — Master Project Architecture Document (PAD) v2.21
+# apple-storefront-clone — Master Project Architecture Document (PAD) v2.22
 
 **Classification:** Internal Engineering Reference
 **Status:** DEFINITIVE, PRODUCTION-LOCKED BLUEPRINT
 **Companion Document:** `README.md` (quick start), `AGENTS.md` (agent traps), `CLAUDE.md` (conventions), `docs/reference-investigation.md` (parity dossier)
-**Last Updated:** 2026-11-30 (session 29)
+**Last Updated:** 2026-11-30 (session 33)
 **Audience:** Senior Engineers, Tech Leads, DevOps, and Onboarding Engineers
 **Rule:** Every architectural decision in this document traces to a specific rationale.
 Nothing is here "because it's popular."
+
+#### Revision Block — v2.22 (the session-33 cycle — the guard-hardening cycle: the tripwire's own blind spots closed + the F-13 zero-drift re-measurement)
+
+- `[MEASURE]` **The F-13 live drift re-measurement: ZERO reference drift,
+  the second consecutive zero-drift cycle.** The live reference re-verified
+  against every recorded baseline: the five buy shelves byte-stable (mac
+  9-card with all From prices S$999/S$1,899/S$2,699/S$3,999/S$2,099/
+  S$1,299/S$3,499/S$2,199/S$4,499; ipad Pro S$1,799/Air S$1,149/iPad
+  S$649/mini S$999; iphone 3,099/1,899/1,749/1,449/1,099/1,249; watch
+  Series 12→Ultra 4→SE 3→Hermès ×2; home S$399/S$399/S$199/S$499), the
+  airpods family byte-stable (S$199/S$219/S$349/S$749 — the indexOf
+  misses that re-confirmed the s31 lesson: the reference hides NBSP in
+  the very hero strings), the seasonal home page matches the clone's
+  landed state, and ALL ELEVEN flyouts re-verified DOM-side against the
+  live reference — every section byte-identical.
+- `[FIX]` **The session-32 audit findings paid (0C/0H/0M/2L/4I) — the guard
+  itself audited and hardened (the "audit the auditor" discipline applied to
+  the s32 tripwire):** L-2 the detector's variant-byte net extended to U+2011
+  (the non-breaking hyphen the reference's own typography uses in "USB‑C"/
+  "11‑inch" — one codepoint family over the s31 lesson it was built from),
+  normalized to "-" not " " and pinned by direction; L-1 the walk's coverage
+  gaps closed — ENTERTAINMENT_PAGE, GOTO_PAGES, the footer/store-category/
+  info-title groups, the accessories value-props/index-nav, the airpods
+  consider block and the TV gallery joined the net (string[]/Record/Map
+  exports pushed explicitly), the collector extended from `label`-only to
+  label/name/title/headline (the marketing line-up's WJ `name:` spellings
+  were invisible to the s32 guard), the 3068-label walk pinned by sentinels
+  (the marketing WJ name, the TV gallery title, the goto cta — deleting any
+  walk call fails a test by name) and the overclaiming header comment
+  rewritten to the tested reality; INFO-1 the stroke-extent spec's parse
+  fallback made SVG-faithful (an unparseable stroke-width counts as unset —
+  the ancestor walk continues — and a painted stroke with no declared width
+  falls back to the default 1, pinned by a 699.75+0.5 floor-crosser the
+  pre-s33 spec false-passed).
+- Gates: lint 0 (+3 accepted) · typecheck ×2 · unit **22 files / 412
+  tests** (407 + the 3 tripwire hardening pins + the 2 SVG-faithful
+  stroke-extent pins) · build **775.20 kB / 195.00 kB gzip** — byte-identical
+  to v2.21 (a test-only cycle: zero shipped-code change, CSS unchanged
+  85,796 bytes / 1,194 rules) · e2e **133/133** · smoke **157/157** ·
+  sitemap **594 routes / 521 info** idempotent (no routes added, as
+  predicted). 99 screenshots re-captured over the final tree, all valid.
 
 #### Revision Block — v2.21 (the session-32 cycle — the drift-sweep cycle: zero reference drift + the s31 audit findings paid)
 
@@ -1900,7 +1941,7 @@ credentials.
 
 - [ ] `npm run lint` exit 0
 - [ ] `npm run typecheck` && `npm run typecheck:tests` clean
-- [ ] `npm run test` — 22 files / 407 tests
+- [ ] `npm run test` — 22 files / 412 tests
 - [ ] `npm run build` — single-file `dist/index.html` (775.20 kB / 195.00 kB gzip)
 - [ ] `npm run test:e2e` — 133 passed (95 pins + 38 axe scans)
 - [ ] `npm run test:smoke` — 157 assertions, zero FAIL lines, zero console errors

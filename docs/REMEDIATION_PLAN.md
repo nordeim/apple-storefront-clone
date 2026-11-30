@@ -2544,3 +2544,110 @@ s31 audit's findings.
   worklog Task 144; `docs/session_51.md`; `.env.example` re-verified.
 - Atomic commits (fix tree → docs), all on `main`; the SSH-wrapper push with
   the dry-run first; the key shred.
+
+## Session 33 (S33) — the guard-hardening cycle: the tripwire's own blind spots closed + the F-13 zero-drift re-measurement
+
+The cycle's context: D36 records "zero reference drift on every standing
+surface" and "no recorded next-cycle candidate" (all category line-ups F-6..F-11
+and the services family D21..D25 landed). The cycle runs the standing
+methodology on the s32 increment and pays THIS cycle's audit findings.
+
+The audit (read-only subagent, range ca9680f..28ba1c1, code delta = de8ac66's
+5 files): **0 CRITICAL / 0 HIGH / 0 MEDIUM / 2 LOW / 4 INFO** — the increment
+ships clean; all four machine-claims (A–D) Verified, Q1–Q4 answered clean, all
+three mutation-checks pass by reading the math. The F-13 drift re-measurement
+(live reference vs every recorded baseline): the five buy shelves byte-stable
+(mac 9-card + From prices / ipad 4 + prices / iphone 6 + prices / watch 5 /
+home 4 + prices), the airpods family byte-stable (S$199/S$219/S$349/S$749),
+the seasonal home page matches, and ALL ELEVEN flyouts re-verified DOM-side
+against the live reference (Store/Mac/iPad/iPhone/Watch/Vision/AirPods/Home/
+Entertainment/Accessories/Support — every section byte-identical). **ZERO
+reference drift — the second consecutive zero-drift cycle.** No feature tree;
+the remediation is the audit's two LOW findings (the tripwire's own coverage
+gaps — the s32 guard itself now gets the "audit the auditor" treatment) plus
+one INFO spec-faithfulness micro-fix.
+
+### S33-1 (the fix tree — TDD, RED first)
+
+- **L-2 (the detector's U+2011 blind spot — fix first, the L-1 walk depends
+  on the detector):** the s32 tripwire normalizes only U+00A0/U+2060, but the
+  reference's own typography uses U+2011 (non-breaking hyphen) throughout the
+  very labels it guards ("Magic Mouse (USB‑C)", "11‑inch" — byte-verified in
+  the seam sources). A label whose hyphen-variant spelling names a product
+  (modulo the variant) while the raw compare fails would silently info-route
+  WITHOUT tripping the guard — one codepoint family over the s31 lesson. Fix:
+  extend the pattern to `/[\u00A0\u2060\u2011]/` and normalize U+2011 → "-"
+  (a hyphen, NOT a space). RED pins (two): a synthetic
+  `"AirPods 5 \u2011 New"` spelling must fire (currently invisible); and
+  `"AirTag 4 pack \u2011 Free engraving"` must fire — its U+2011-normalized
+  form equals the alias key `AirTag 4 pack - Free engraving` (regular hyphen),
+  pinning the hyphen-direction of the normalization (a wrong " " direction
+  makes the pin fail: the normalized form then matches no canonical name).
+- **L-1 (the walk's coverage gaps + the collector's field blindness + the
+  comment's overclaim):** the walk imports 8 label-seam modules and makes 19
+  collectLabels calls, but the in-file comment claims "walks EVERY
+  label-bearing seam" while the audit lists the gaps: entertainment-page.ts
+  and goto-pages.ts unwalked entirely; site-content's FOOTER_GROUPS /
+  STORE_CATEGORY_LABELS / LEGAL_LINKS / INFO_TITLES unwalked;
+  accessories-page's ACCESSORIES_VALUE_PROPS / ACCESSORIES_INDEX_NAV /
+  ACCESSORIES_INFO_LABELS unwalked; airpods-page's AIRPODS_CONSIDER /
+  AIRPODS_INFO_LABELS unwalked; home-content's TV_GALLERY unwalked; and the
+  collector only reads `label` fields, so the marketing line-up cards' `name:`
+  fields (carrying real WJ product spellings like
+  `"MacBook Pro 14″ a⁠n⁠d⁠ 1⁠6″"`) are invisible to the guard. Fix:
+  (a) the collector also collects `name`, `title` and `headline` string
+  fields (the routing/display fields; prose stays out); (b) the walk adds the
+  missing calls — ENTERTAINMENT_PAGE, ENTERTAINMENT_INFO_LABELS, GOTO_PAGES,
+  GOTO_INFO_LABELS (string[] — pushed directly), FOOTER_GROUPS, LEGAL_LINKS,
+  Object.values(STORE_CATEGORY_LABELS), INFO_TITLES.values() (Map — iterated
+  explicitly, a Map's values are invisible to the object walk),
+  ACCESSORIES_VALUE_PROPS, ACCESSORIES_INDEX_NAV, ACCESSORIES_INFO_LABELS,
+  AIRPODS_CONSIDER, AIRPODS_INFO_LABELS, TV_GALLERY; (c) the header comment
+  rewritten to describe the ACTUAL coverage honestly (the seam list + the
+  collected field set), replacing the overclaim. RED pins (three + threshold):
+  the collected set must contain the marketing WJ name
+  `"MacBook Pro 14″ a⁠n⁠d⁠ 1⁠6⁠″"` (proves name-collection — the audit's own
+  example), the TV_GALLERY title "The Family Plan 2" (proves title-collection
+  + the new seam walk), the goto label "Recycle your device" (proves the goto
+  seam joined the net); the walk-growth threshold re-pinned at the measured
+  post-extension count (regression guard against future walk shrinkage — the
+  old >500 stays, the new floor is the measured reality). The union detector
+  then runs over the extended set: any REAL un-aliased spelling it catches is
+  a genuine finding to fix this cycle (the s32 precedent: the strengthened
+  spec caught four real overshoots).
+- **INFO-1 (the stroke-width parse fallback's SVG unfaithfulness):**
+  `effectiveStrokeWidth` maps an unparseable `stroke-width` to 0
+  (`parseFloat(sw) || 0`), padding nothing — but SVG treats an invalid
+  presentation attribute as unset (inheritance applies; the default is 1).
+  Unreachable today (no art carries a garbage stroke-width) but the
+  direction of error is "less conservative", the exact class the s32
+  "audit the auditor" lesson names. Fix: `parseFloat` failure → the
+  attribute counts as unset (the ancestor walk continues; the self-attr
+  fallback default becomes 1, per the SVG default table). RED pin: an
+  element with `stroke-width="garbage"` (no ancestor setting one) whose
+  anchor sits in-bounds at 699.75 — the faithful default-1 padding flags
+  699.75 + 0.5 = 700.25 > 700; the current 0-padding false-passes it.
+- **No-action ledger entries (INFO):** INFO-2 the unsampled-arc-bulge
+  approximation stays documented (the spec header's honest ledger);
+  INFO-3 the `href.startsWith("#/product/")` one-liner ×3 stays (a shared
+  helper is churn without behavior value — the duplication predates this
+  cycle and is convention-consistent); INFO-4 the hand-curated walk list is
+  inherent to test-file walks (the count threshold + this cycle's sentinel
+  pins are the standing mitigation).
+
+### S33-2..S33-6 (gate, screenshots, docs, commit, push)
+
+- The full gate on the final tree (lint/typecheck ×2/unit/build/e2e/smoke/
+  sitemap — the sitemap stays 594/521: this cycle adds NO routes, predicted
+  and verified).
+- Screenshots: the standing capture script re-run over the final tree
+  (99 shots, all valid PNGs, content-verified).
+- Docs lockstep: README/AGENTS/CLAUDE/DEPLOYMENT test-count updates (unit
+  22 → 23 files, 407 → the measured count); PAD → v2.22 (the revision
+  block + §7.1 distribution); SKILL → v2.22.0 (the figures + the §12 s33
+  lesson — "a guard's own coverage claim is a spec: pin the sentinels that
+  prove the walk, not the comment that claims it"); reference-investigation
+  D37 (the F-13 zero-drift record + the tripwire hardening paid); worklog
+  Task 145; `docs/session_53.md`; `.env.example` re-verified.
+- Atomic commits (fix tree → docs → session log), all on `main`; the
+  SSH-wrapper push with the dry-run first; the key shred.

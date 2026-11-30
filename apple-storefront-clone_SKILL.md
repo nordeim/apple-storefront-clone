@@ -8,12 +8,12 @@ description: >
   to it. Covers the architecture, design tokens, the Tailwind v4 trap log, the
   three-tier test suite, the build/SEO posture, and the hard lessons of the 2026-11
   remediation cycle.
-version: 2.21.0
+version: 2.22.0
 last_updated: 2026-11-30
 tags: [react, vite, tailwindcss-v4, typescript, spa, e-commerce-clone, e2e-testing, accessibility]
 ---
 
-# apple-storefront-clone — Engineering Skill (v2.21.0)
+# apple-storefront-clone — Engineering Skill (v2.22.0)
 
 > **What this is:** the distilled, codebase-verified engineering reference for
 > the remediated `apple-storefront-clone`. Every number below was measured in
@@ -48,7 +48,7 @@ entertainment/support pages. Philosophy:
 | TypeScript | 5.9.3 | `strict`, `noUnusedLocals/Parameters`, bundler resolution, `@/*` → `src/*` |
 | Vite | 7.3.7 | `react()` + `@tailwindcss/vite` + `viteSingleFile()`; dep scan pinned to `index.html` |
 | Tailwind CSS | 4.1.17 | CSS-first: `@theme` tokens in `src/index.css`; NO JS config; NO PostCSS config |
-| Vitest | 4.1.12 (jsdom 29.1.1) | 22 files / 407 tests (19 seam, 348 cases — incl. the goto-pages spec with its session-15 text-fidelity guard, the entertainment-page spec with its session-16 guard tier, the service-pages spec with its session-17..21 measured models + href round-trips + no-new-slugs guard + the D22-fidelity restoration tier, the store-rails, category-rails, airpods-page, accessories-page, accessories-category-pages and marketing-pages specs with their session-14 text-fidelity guards — + 3 render-level component specs, 59 cases: the ErrorBoundary + the service sections render family incl. the localnav pills + the scroll interception + the session-30 ProductArt geometry-bounds spec (36 cases, one per ArtId — the SVG viewBox floor contract, the s31 own-transform strengthening)) |
+| Vitest | 4.1.12 (jsdom 29.1.1) | 22 files / 412 tests (19 seam, 351 cases — incl. the goto-pages spec with its session-15 text-fidelity guard, the entertainment-page spec with its session-16 guard tier, the service-pages spec with its session-17..21 measured models + href round-trips + no-new-slugs guard + the D22-fidelity restoration tier, the store-rails, category-rails, airpods-page, accessories-page, accessories-category-pages and marketing-pages specs with their session-14 text-fidelity guards, and the s33-hardened nbsp-tripwire (6 tests: the NBSP/WJ/U+2011 self-checks + the 3068-label exhaustive walk) — + 3 render-level component specs, 61 cases: the ErrorBoundary + the service sections render family incl. the localnav pills + the scroll interception + the session-30 ProductArt geometry-bounds spec (42 cases — 36 one-per-ArtId, the s31 own-transform strengthening + the 6 stroke-extent cases incl. the s33 SVG-default-1/garbage-unset pins)) |
 | Playwright | 1.65.1 | 133 e2e over the production build (95 pins + 38 axe-core a11y scans); Chromium only (WebKit unavailable in the sandbox) |
 | axe-core | @axe-core/playwright ^4.14.1 (devDep) | WCAG 2 A+AA scan tier (`tests/e2e/a11y.spec.ts`); nothing ships in the single-file artifact |
 | ESLint | 10.15.0 (typescript-eslint 8.74.0) | Flat config; `skills/**` and `docs/**` ignored |
@@ -246,7 +246,7 @@ real screen readers (documented Unknown).
 
 ```bash
 npm run lint && npm run typecheck && npm run typecheck:tests   # 0 / clean / clean
-npm run test                       # 22 files / 407 tests
+npm run test                       # 22 files / 412 tests
 npm run build                      # dist/index.html ~775.20 kB (CSS 85.8 kB)
 npm run test:e2e                   # 133/133 (95 pins + 38 axe scans)
 npm run test:smoke                 # 157 assertions, 0 console errors
@@ -698,6 +698,22 @@ The session-31 additions (encoded this cycle):
   a lesson costs a debugging detour, encode it as a standing tripwire the
   same cycle, not a comment — the next seam to copy reference typography
   trips the wire before it ships.
+- **A guard's coverage claim is a spec, not a comment — pin the sentinels.**
+  The s33 audit audited the s32 tripwire itself and found the guard's own
+  claim wider than its walk: 8 label-seam modules imported while the
+  comment said "EVERY label-bearing seam"; the collector read only `label`
+  fields so the marketing line-up's WJ `name:` spellings were invisible;
+  the detector normalized U+00A0/U+2060 but not U+2011 — the non-breaking
+  hyphen the reference's own typography uses in "USB‑C"/"11‑inch" — one
+  codepoint family over the lesson it was built from. The hardening: the
+  walk now covers every routing-label seam the audit listed (3068 labels,
+  string[]/Record/Map exports pushed explicitly), the collector reads
+  label/name/title/headline, the detector's net spans all three variant-
+  byte families (U+2011 normalizes to "-", pinned by direction), and the
+  coverage is pinned by sentinels — the marketing WJ name, the TV gallery
+  title, the goto cta — so deleting any walk call fails a test by name.
+  Lesson: a guard is code — audit it like code, and pin its coverage with
+  sentinel assertions instead of prose that can silently overclaim.
 
 ## §13 Pitfalls to Avoid
 
@@ -824,9 +840,9 @@ lockfiles, running app) → IMPLEMENT (small typed test-backed increments) →
 VERIFY (the full gate, browser-verified UI) → DELIVER (atomic conventional
 commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
 
-## Appendix B — project_state (measured 2026-11-30, session 32)
+## Appendix B — project_state (measured 2026-11-30, session 33)
 
-- Unit: **22 files / 407 tests** (19 seam files, 348 cases — cart (+ `bagLineSummary`),
+- Unit: **22 files / 412 tests** (19 seam files, 351 cases — cart (+ `bagLineSummary`),
   catalog, checkout, the per-category flyout content model, home tiles,
   money, router (+ `hasBuyParam` + the per-category accessories view + the six
   D17 marketing routes + the five D18 goto routes), route-title (+ the seven D16
@@ -871,8 +887,15 @@ commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
   tracking-stripped external links (the strip list grew `cid`), the no-new-slugs
   guard, the service-factory round-trip, the session-17..19 text-fidelity tier,
   the D22-fidelity restoration tier (M-1..M-3) + the Explicit/inline-digit guard
-  classes), sitemap + robots — plus the render-level component specs
-  (`ErrorBoundary.test.tsx` with 4 cases incl. the resetKey re-arm/re-latch pair;
+  classes), the s33-hardened nbsp-tripwire (6 tests: the NBSP fires/aliased pair,
+  the U+2011 fires/direction/aliased triple, and the exhaustive 3068-label walk
+  over every routing-label seam — the sentinels pin the marketing WJ name, the
+  TV gallery title and the goto cta), sitemap + robots — plus the render-level
+  component specs (`ErrorBoundary.test.tsx` with 4 cases incl. the resetKey
+  re-arm/re-latch pair; `ProductArt.test.tsx` with 42 cases — 36 one-per-ArtId
+  viewBox-floor pins + the 6 stroke-extent cases (the s32 sw/2 padding family +
+  the s33 SVG-faithful pair: an unparseable stroke-width counts as unset and a
+  painted stroke with no declared width falls back to the default 1);
   `ServiceSections.test.tsx` with 15 cases: the M-4 hostile shapes + the
   consecutive-headed-rails band boundary + the regression tier + the
   session-20 localnav/light-ribbon/closing-marker renders + the headless

@@ -136,7 +136,7 @@ this automatically).
 
 ```bash
 npm run lint && npm run typecheck && npm run typecheck:tests
-npm run test                 # 22 files / 407 tests
+npm run test                 # 22 files / 412 tests
 npm run build                # single file, ~775.20 kB
 npm run test:e2e             # 133 Playwright tests against the artifact (95 pins + 38 axe a11y scans)
 npm run test:smoke           # 157 assertions, zero console errors
