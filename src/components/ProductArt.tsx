@@ -241,8 +241,10 @@ function IphoneLineupArt({ label }: { label?: string }) {
 }
 
 /** F-15 (s35): the (RED) Collection hero tile's seasonal art — a montage of
- * (RED)-finish products (an over-ear headphone, a watch, a small speaker and
- * a key ring, all in the (RED) red family; original art, D1). */
+ * (RED)-finish products (an over-ear headphone, a watch, a small speaker,
+ * earbuds on a strap and a key ring, all in the (RED) red family; original
+ * art, D1). The s36 audit's M-2: the artLabel's five objects all draw — the
+ * earbuds-on-a-strap is the (RED) AirPods Pro 3 with Wrist Strap. */
 function RedCollectionArt({ label }: { label?: string }) {
   const uid = useId().replace(/:/g, "");
   return (
@@ -273,6 +275,16 @@ function RedCollectionArt({ label }: { label?: string }) {
       {/* the key ring: ring + tag */}
       <circle cx={806} cy={258} r={46} fill="none" stroke="#e02b2f" strokeWidth={12} />
       <rect x={784} y={318} width={44} height={84} rx={16} fill="#c02427" stroke="#8e1719" strokeWidth={3} />
+      {/* the earbuds on a strap (the s36 audit's M-2 — the artLabel's fifth
+          object, the (RED) AirPods Pro 3 with Wrist Strap): two earbuds
+          hanging from a connecting strap arc */}
+      <path d="M374 590 C 402 538, 498 538, 526 590" fill="none" stroke="#c02427" strokeWidth={10} strokeLinecap="round" />
+      <rect x={352} y={586} width={44} height={58} rx={20} fill="#e02b2f" stroke="#8e1719" strokeWidth={3} />
+      <circle cx={374} cy={608} r={11} fill="#f2797c" opacity={0.55} />
+      <rect x={504} y={586} width={44} height={58} rx={20} fill="#e02b2f" stroke="#8e1719" strokeWidth={3} />
+      <circle cx={526} cy={608} r={11} fill="#f2797c" opacity={0.55} />
+      <rect x={368} y={640} width={12} height={24} rx={6} fill="#c02427" />
+      <rect x={520} y={640} width={12} height={24} rx={6} fill="#c02427" />
     </Frame>
   );
 }

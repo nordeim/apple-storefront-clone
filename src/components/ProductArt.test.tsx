@@ -3,6 +3,7 @@ import { act, type ReactNode } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { ProductArt } from "./ProductArt";
 import { PRODUCTS, type ArtId } from "../lib/catalog";
+import { HERO_TILES, PROMO_TILES } from "../lib/home-content";
 
 // The SVG art geometry bounds contract (the session-30 audit's I-1 — two
 // consecutive increments shipped bottom-strap anchors past the Frame's
@@ -296,16 +297,31 @@ function artViolations(container: HTMLElement): string[] {
   return violations;
 }
 
-// The exhaustive id set: every catalog art value plus the standalone holiday
-// tile art (the only ArtId used outside the catalog, via home-content.ts).
+// The exhaustive id set, derived from every seam that names an ArtId: the
+// catalog's art values plus every home-content tile art — the hero tiles'
+// (incl. the standalone "holiday" art) and the promo tiles' (the s36 audit's
+// M-1: the literal list shipped two F-15 hero arts outside the guard).
 const ART_IDS: readonly ArtId[] = [
-  ...new Set(PRODUCTS.map((p) => p.art)),
-  "holiday",
+  ...new Set([...PRODUCTS.map((p) => p.art), ...HERO_TILES.map((t) => t.art), ...PROMO_TILES.map((t) => t.art)]),
 ];
 
 describe("ProductArt geometry bounds (the viewBox floor contract)", () => {
   afterEach(() => {
     while (cleanups.length > 0) cleanups.pop()?.();
+  });
+
+  // The s36 audit's M-1: F-15 shipped two hero-tile arts outside this guard
+  // (ART_IDS named only catalog arts + "holiday" while home-content.ts used
+  // "iphone-lineup" and "red-collection"). The guard's coverage is now a pin,
+  // not a comment: every art referenced by any home-content tile must be in
+  // the exhaustive bounds set — a new seam art that escapes the set fails here.
+  it("covers every home-content tile art in the exhaustive bounds set", () => {
+    for (const tile of [...HERO_TILES, ...PROMO_TILES]) {
+      expect(
+        ART_IDS.includes(tile.art),
+        `${tile.id} uses art "${tile.art}" which the bounds set does not cover`,
+      ).toBe(true);
+    }
   });
 
   for (const id of ART_IDS) {

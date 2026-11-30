@@ -1,7 +1,9 @@
 import { expect, test } from "@playwright/test";
 
 // Desktop contract (1440×900): reference-token parity, tile structure, flyouts,
-// the TV+ gallery state machine, the holiday play/pause, and the duo reveal.
+// the TV+ gallery state machine, the holiday play/pause, and the (RED)
+// Collection + merged iPhone hero-tile pins (the F-15 re-model; the s36
+// audit's L-1: the duo-reveal pin went with the tile it named).
 // Console errors/warnings fail the run — the app must boot clean.
 
 test.describe("home (desktop)", () => {
