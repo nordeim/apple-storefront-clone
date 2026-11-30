@@ -312,9 +312,13 @@ describe("ProductArt geometry bounds (the viewBox floor contract)", () => {
 
   // The s36 audit's M-1: F-15 shipped two hero-tile arts outside this guard
   // (ART_IDS named only catalog arts + "holiday" while home-content.ts used
-  // "iphone-lineup" and "red-collection"). The guard's coverage is now a pin,
-  // not a comment: every art referenced by any home-content tile must be in
-  // the exhaustive bounds set — a new seam art that escapes the set fails here.
+  // "iphone-lineup" and "red-collection"). The coverage pin's actual
+  // contract: the DERIVATION above is the coverage — a tile art joins the
+  // bounds loop by construction — and this pin fails only if ART_IDS ever
+  // reverts to a literal list (verified by that mutation). A new SEAM that
+  // names an ArtId outside PRODUCTS/HERO_TILES/PROMO_TILES escapes both the
+  // derivation and this pin (the s37 audit's L-1) — extend both when one
+  // lands.
   it("covers every home-content tile art in the exhaustive bounds set", () => {
     for (const tile of [...HERO_TILES, ...PROMO_TILES]) {
       expect(

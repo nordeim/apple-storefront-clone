@@ -173,9 +173,11 @@ test.describe("home (desktop)", () => {
     );
     await expect(ribbon.getByRole("link", { name: "Shop, Red" })).toHaveAttribute("href", "#/store");
     // the "*" footnote marker scrolls to the home footnotes (the reference's
-    // in-page #footnote-asterisk-1 anchor, mirrored without a hash-href)
+    // in-page #footnote-asterisk-1 anchor, mirrored without a hash-href) —
+    // toBeVisible, not toBeAttached: the marker must actually scroll HERE
+    // (the s36 audit's I-1 — toBeAttached would pass under display:none)
     await expect(ribbon.getByRole("button", { name: "Footnote * symbol" })).toBeVisible();
-    await expect(page.locator("#home-footnotes")).toBeAttached();
+    await expect(page.locator("#home-footnotes")).toBeVisible();
   });
 
   test("zero console errors or warnings on load", async ({ page }) => {

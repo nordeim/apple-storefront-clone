@@ -26,7 +26,10 @@ export function Ribbon() {
         </sup>{" "}
         <a className="ribbon-link" href={RIBBON.shopHref} aria-label="Shop, Red">
           {RIBBON.shopLabel}
-          <span aria-hidden="true" className="ribbon-chevron">
+          {/* The bare span stays: it is the flex item the .ribbon-link gap
+              spaces the chevron against (the s36 audit's L-3 dropped the
+              dead `ribbon-chevron` class — no such rule ever shipped). */}
+          <span aria-hidden="true">
             <Chevron />
           </span>
         </a>

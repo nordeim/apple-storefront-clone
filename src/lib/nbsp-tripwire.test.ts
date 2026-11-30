@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { PRODUCTS } from "./catalog";
 import { PRODUCT_ALIASES, STORE_PAGE_QUICK_LINKS, STORE_RAILS, STORE_TOP_BAND, findProductId } from "./store-rails";
-import { NAV_LINKS, flyoutSections, STORE_CHIPS } from "./site-content";
+import { NAV_LINKS, flyoutSections, FOOTER_GROUPS, INFO_TITLES, LEGAL_LINKS, SEARCH_QUICK_LINKS, STORE_CATEGORY_LABELS, STORE_CHIPS } from "./site-content";
 import { CATEGORY_RAILS, CATEGORY_RAIL_INFO_LABELS } from "./category-rails";
 import { ACCESSORIES_CHAPTERNAV, ACCESSORIES_GALLERY, ACCESSORIES_CURATED } from "./accessories-page";
 import { ACCESSORIES_CATEGORY_PAGES, ACCESSORIES_CATEGORY_INFO_LABELS } from "./accessories-category-pages";
@@ -11,7 +11,6 @@ import { AIRPODS_CHAPTERNAV, AIRPODS_HEROES, AIRPODS_COMPARE, AIRPODS_CONSIDER, 
 import { HERO_TILES, PROMO_TILES, TV_GALLERY } from "./home-content";
 import { ENTERTAINMENT_PAGE, ENTERTAINMENT_INFO_LABELS } from "./entertainment-page";
 import { GOTO_PAGES, GOTO_INFO_LABELS } from "./goto-pages";
-import { FOOTER_GROUPS, INFO_TITLES, LEGAL_LINKS, STORE_CATEGORY_LABELS } from "./site-content";
 import { ACCESSORIES_VALUE_PROPS, ACCESSORIES_INDEX_NAV, ACCESSORIES_INFO_LABELS } from "./accessories-page";
 
 // The s32 audit's I-4 — the cross-seam tripwire for the s31 lesson
@@ -55,11 +54,23 @@ import { ACCESSORIES_VALUE_PROPS, ACCESSORIES_INDEX_NAV, ACCESSORIES_INFO_LABELS
 // future-proofing — a future product-matched or variant-byte label in
 // either seam joins the pool only through them.
 //
+// S37 (the s36 audit's L-2): SEARCH_QUICK_LINKS joined the walk. Its
+// labels are all duplicated in the pool ("Shop Gifts" via the Store
+// flyout, "Find a Store"/"Apple Intelligence" via INFO_TITLES which
+// SEARCH_QUICK_LINKS itself seeds, "Apple Trade In" via the flyout shop
+// rows), so a label sentinel would be vacuous — the s35 M-1 lesson; the
+// seam is pinned by SHAPE below (its exact measured labels, which carry
+// the reference's own NBSP bytes since F-17c) and the walk call is the
+// detector's future-proofing reach for the seam.
+//
 // Deliberate exclusions (documented, s34 — the s34 audit's I-4): NAV_LINKS'
 // own `label` fields (they carry explicit hrefs — the label-derived-misroute
 // bug class does not apply; only flyoutSections(nav) is walked),
 // PRODUCT_EYEBROWS (a non-routing display field) and HOME_FOOTNOTES (prose)
-// are not walked. RAIL_INFO_LABELS is derived from STORE_RAILS +
+// are not walked. RIBBON stays excluded the same way (s37, the s36 audit's
+// L-2: `sentence`/`shopLabel`/`footnoteMarker` are prose/display fields the
+// label/name/title/headline collector never reads — its SHOP href is
+// explicit). RAIL_INFO_LABELS is derived from STORE_RAILS +
 // STORE_TOP_BAND.ctas + STORE_PAGE_QUICK_LINKS (walking it would only
 // duplicate labels).
 
@@ -176,6 +187,10 @@ describe("the NBSP/WJ/U+2011 product-spelling tripwire (the s32 audit's I-4, har
     labels.push(...GOTO_INFO_LABELS);
     collectLabels(FOOTER_GROUPS, labels);
     collectLabels(LEGAL_LINKS, labels);
+    // S37 (the s36 audit's L-2): the search overlay's seam joins the walk
+    // (its labels reach the pool via other seams — the s35 M-1 lesson — so
+    // the seam is pinned by SHAPE below, not by a label sentinel).
+    collectLabels(SEARCH_QUICK_LINKS, labels);
     labels.push(...Object.values(STORE_CATEGORY_LABELS));
     labels.push(...INFO_TITLES.values());
     collectLabels(ACCESSORIES_VALUE_PROPS, labels);
@@ -202,6 +217,18 @@ describe("the NBSP/WJ/U+2011 product-spelling tripwire (the s32 audit's I-4, har
       "Shopping Help",
       "Returns",
       "Your Saves",
+    ]);
+    // S37 (the s36 audit's L-2): the search overlay's seam-SHAPE pin —
+    // every label reaches the pool via other seams, so a label sentinel
+    // would be vacuous; the shape at least fails a refactor that drops or
+    // renames the export, and the walk call above keeps the detector's
+    // reach over the seam.
+    expect(SEARCH_QUICK_LINKS.map((link) => link.label)).toEqual([
+      "Shop Gifts",
+      "Find a Store",
+      "AirPods",
+      "Apple Intelligence",
+      "Apple Trade In",
     ]);
     expect(labels.length).toBeGreaterThan(3000); // the walk reached every seam incl. the s33/s34/s35 extensions (measured 3136 on the s35 tree; the s34 comment's 3139 never reproduced — the s35 audit's L-2)
     // S33 (the s33 audit's L-1): the walk's reach is pinned by sentinels that

@@ -3194,3 +3194,239 @@ flyouts re-diffed programmatically against `flyoutSections()` — MATCH.
   via `docs/ssh_git_wrapper_v3.py --remote
   git@github.com:nordeim/apple-storefront-clone.git` (dry-run first, the key
   shredded after).
+
+# Session 37 (S37) — the NBSP typography cycle: the F-17 nav-family label corpus re-model + the s36 audit findings paid (2026-12-01)
+
+Workspace refreshed at HEAD `e7cb0c2` (the pushed session-36 tree +
+`docs/session_60.md`, the operator's session-36 chat-log paste). Baseline
+gates re-verified first, all byte-matching the docs: lint 0 (+3 accepted) ·
+typecheck ×2 · unit 22/425 · build 782.26/196.51 kB · e2e 135/135 · smoke
+163/163 · sitemap 592/519 (idempotent). PostgreSQL 17 verified via the
+idempotent `docs/setup_pg_z.sh` (postgres@app_db @ 127.0.0.1:5432).
+
+## The audit (read-only subagent, range e870c23..1880c4d)
+
+**0C / 0H / 0M / 3L / 2I** — the F-16 model functionally clean: every gate
+re-run green by the auditor, all byte-level pins verified exact, all 8
+AGENTS.md traps respected, zero new security surface. The findings:
+
+- **L-1** — the M-1 "coverage meta-pin" is tautological by construction
+  (the derivation and the pin iterate the same two arrays), so its comment
+  ("a new seam art that escapes the set fails here") overclaims twice: a
+  new TILE art cannot escape (auto-derived), and a new SEAM naming an
+  ArtId (a future `GALLERY_TILES` array) escapes both silently. The
+  comment must say what the pin actually does: fail if `ART_IDS` ever
+  reverts to a literal list (the derivation itself is the coverage).
+- **L-2** — the NBSP/WJ tripwire's walk did not grow with the increment's
+  two new label-bearing seams: `SEARCH_QUICK_LINKS` (five `label` fields
+  in the most-walked file) and `RIBBON` never joined the walk nor got the
+  documented-exclusion treatment `NAV_LINKS`' own labels received.
+- **L-3** — dead class name `ribbon-chevron` (Ribbon.tsx:29): no such rule
+  exists in `src/index.css`; the span is functionally needed (the flex
+  item the `.ribbon-link` gap spaces against) but the class styles
+  nothing.
+- **I-1** — the `#home-footnotes` e2e pin uses the weaker `toBeAttached()`
+  (passes under `display:none`); the comment's intent (the marker scrolls
+  HERE) wants `toBeVisible()`.
+- **I-2** — two more structurally-identical `{label, href}` interfaces
+  (`SearchQuickLink`, `RibbonSpec`) — a convention call, recorded not paid.
+
+## The mobile-nav standing verification (390×844, BEFORE the changes)
+
+ALL PASS — the bar geometry byte-equal (logo x=0 w=48; Search@246, Bag@294,
+Menu@342, all 48×48 flush right; only the logo link visible); the menu
+mounts 11 rows + 11 expanders (display=block, visibility=visible, top=48);
+the Mac expansion renders its 3 sections (Explore Mac / Shop Mac / More
+from Mac, 26 links, 37 total); a sub-link navigates (#/product/macbook-air,
+title updates, menu unmounts); **the re-open trap check PASSES**
+(Remounted display=block, visibility=visible, 11 rows/expanders —
+React-state mounting, no Tailwind v4 display-toggling defect); zero
+horizontal overflow on 25 routes; zero console errors/warnings. (The e2e
+mobile-navigation spec — 135/135 — is the authoritative touch-viewport
+contract; this DOM pass re-verifies it live.)
+
+## The F-17 drift re-measurement — the NBSP typography cycle (live, apple.com/sg, 2026-12-01)
+
+Zero drift re-verified on every standing surface: all 11 flyout CONTENT
+models re-diffed programmatically against `flyoutSections()` — MATCH
+(the DOM wrapper changed — the 11 category LIs are now DIVs inside one
+`li.globalnav-menu > .globalnav-menu-list`, and the section heading moved
+from `.globalnav-submenu-heading` to `h2.globalnav-submenu-header` — an
+invisible implementation detail, not a parity surface); all 9 home tiles
+(3 hero + 6 promo, every subhead byte-checked); the (RED) Apple Pay
+ribbon (sentence, canvas rgb(29,29,31), #f5f5f7/14px/20, Shop link
+#2997ff, the "*" anchor); the store top band (subhead NBSP + both CTAs
+"Connect with a Specialist" / "Find an Apple Store"); the 7 rail heads;
+the (RED) rail's five card labels + every price (S$199.00 / S$1,049 /
+S$749.00 / S$89.00 / S$379.00); the bottom Quick Links (5); the chip row
+(9 + the clone's documented "All" superset); the buy-page h1s; the
+reference's mobile drawer (11 category rows + the hidden search panel —
+`visibility:hidden` while the menu is open, byte-verified).
+
+**But the byte-level census found the reference's own NBSP typography
+corpus — invisible to every standing harness (the flyout diff's `norm`
+collapses NBSP→space; the label pins shipped regular spaces). Measured
+byte-precisely on EVERY nav-family surface, the reference NBSP-joins the
+no-wrap compounds, per-surface inconsistently (each surface's own bytes):**
+
+1. **F-17a — the flyout label corpus** (28 labels + 1 heading):
+   `STORE_CATEGORY_LABELS.watch` = "Apple\u00A0Watch" (feeds the store
+   flyout's category row, the watch flyout's "Explore All/Shop Apple
+   Watch" template links, the accessories flyout's row, the buy-watch
+   h1 "Shop Apple\u00A0Watch" — ALL measured NBSP; the chip row is a
+   separate literal and stays regular; the support flyout uses short
+   labels). EXPLORE_FAMILY.mac: "MacBook\u00A0Air", "MacBook\u00A0Pro",
+   "Mac\u00A0mini", "Mac\u00A0Studio" (Neo/iMac/Displays stay regular).
+   EXPLORE_FAMILY.ipad: "iPad\u00A0Pro", "iPad\u00A0Air",
+   "iPad\u00A0mini", "Apple\u00A0Pencil" (iPad/Keyboards stay).
+   EXPLORE_FAMILY.watch: "Apple\u00A0Watch\u00A0Nike",
+   "Apple\u00A0Watch\u00A0Hermès" (Series 12/Ultra 4/SE 3 stay). The
+   vision flyout's "Explore Apple\u00A0Vision\u00A0Pro" (its "Shop Apple
+   Vision Pro"/"…Accessories" stay regular). The home flyout:
+   "Apple\u00A0TV\u00A04K" (family), "Apple\u00A0TV app" (info row;
+   HomeView/HomePod/HomePod mini 2 stay). The entertainment flyout:
+   "Apple\u00A0Music", "Apple\u00A0Arcade", "Apple\u00A0Podcasts",
+   "Apple\u00A0Books", "App\u00A0Store" ("Apple TV" and "Apple Fitness+"
+   in its Explore section stay REGULAR — measured), Support section
+   "Apple\u00A0TV Support", "Apple\u00A0Music\u00A0Support". The support
+   flyout: "Apple\u00A0Account and Password". The iphone flyout heading
+   "Explore\u00A0iPhone" (the only variant-byte heading). The watch
+   flyout: "Why Apple\u00A0Watch" (explore extra), "Apple\u00A0Watch
+   Support" (more-from row) — its "Apple Watch Straps"/"Apple Watch
+   Accessories"/"Apple Watch For Your Kids"/"Apple Watch Series 12"… stay
+   REGULAR (measured). The ipad flyout's "Compare\u00A0iPad". The
+   airpods flyout: all regular (measured).
+2. **F-17b — the footer label corpus** (9 labels): "Apple\u00A0Pay"
+   (Apple Wallet column), "Manage Your Apple\u00A0Account" (Account),
+   "Apple\u00A0TV", "Apple\u00A0Music", "Apple\u00A0Arcade",
+   "Apple\u00A0Fitness+", "Apple\u00A0Books", "App\u00A0Store"
+   (Entertainment — "Apple Podcasts" stays REGULAR, measured), and
+   "Apple\u00A0Trade\u00A0In" (Apple Store column, both NBSPs).
+3. **F-17c — the search overlay's quick link**: "Apple Trade\u00A0In"
+   (ONE NBSP, between Trade/In — a different form than the footer's).
+4. **F-17d — the chip row**: "Apple Vision\u00A0Pro" (one NBSP).
+5. **F-17e — the home footnotes** (sentence typography): fn0 "Until
+   4\u00A0December\u00A02026" + "Apple\u00A0Pay" + "Apple\u00A0Store" ×2 +
+   "health\u00A0programmes"; fn2 "August\u00A02026" + "June\u00A02026" +
+   "visit\u00A0apple.com/HRAccuracy"; fn3 "Apple\u00A0TV"; fn4
+   "all\u00A0languages"; fn1 has none (measured).
+6. **F-17f — the (RED) rail's fifth card title**: "AirPods\u00A0Pro\u00A03\u00A0with
+   Wrist\u00A0Strap\u00A0(RED)" (the reference's own five-word no-wrap
+   join; the other four cards are regular — measured).
+
+**Out of scope this cycle (recorded as the D41 next-cycle candidate):**
+the store/marketing-family product-name NBSP corpus — the reference
+NBSP-joins catalog names on the store rails and buy shelves ("iPhone
+18\u00A0Pro", "Apple\u00A0Watch\u00A0Series\u00A012", "MacBook\u00A0Neo",
+"iPhone\u00A0Duo", "AirPods\u00A05"…), accessory card names (Tech21/
+ShiftCam/mophie/Smart Folio — incl. a measured U+2011 in "11‑inch"),
+rail card copy and the marketing/goto/entertainment page corpora. That
+re-model moves catalog.ts product names and every surface that renders
+them (search, bag, configurators, shelves) — a full-corpus arc, next
+cycle's surface. Also noted: the reference's /sg/store serves a STALE
+CACHED footer variant (older labels "TV & Home"/"Apple One"/no
+"Group Reservations"/"Supply Chain"/regular-space "Apple Trade In" —
+no NBSPs): the clone models the CURRENT build's footer (the home
+family's) site-wide, the reference's own inconsistency documented like
+the s34 "mobile defects are not parity targets" lesson.
+
+## The clone-side routing decisions (validated before the plan)
+
+- `slugify` maps `[^a-z0-9]+` → "-", so every info-routed NBSP label keeps
+  its EXACT slug ("Apple\u00A0Pay" → "apple-pay", "Apple\u00A0Account and
+  Password" → "apple-account-and-password"): **the sitemap delta is ZERO**
+  (592/519 unchanged — the count-lockstep sentinel must NOT fire).
+- The product-routed family labels need alias coverage: `familyLink`
+  currently exact-matches catalog names, so an NBSP label would silently
+  info-route. `familyLink` delegates to the exported alias-aware
+  `railCardHref` (store-rails — the s13-4 "one routing rule" convention;
+  no import cycle: store-rails imports catalog/router/money/slug only).
+  `PRODUCT_ALIASES` gains the nine raw-byte keys: "MacBook\u00A0Air",
+  "MacBook\u00A0Pro", "Mac\u00A0mini", "Mac\u00A0Studio", "iPad\u00A0Pro",
+  "iPad\u00A0Air", "iPad\u00A0mini", "Apple\u00A0TV\u00A04K" and
+  "AirPods\u00A0Pro\u00A03\u00A0with Wrist\u00A0Strap\u00A0(RED) - New".
+- The watch shop section's "Apple Watch Accessories" is produced by the
+  `${label} Accessories` template — with the NBSP label it would render
+  "Apple\u00A0Watch Accessories" but the reference ships it REGULAR
+  (measured): the watch branch gets an explicit literal; "Shop Apple
+  Watch" (template, NBSP per `STORE_CATEGORY_LABELS`) stays.
+- The flyouts' own "Apple Trade In" shop-section labels stay REGULAR
+  (measured) — only the footer's and the search overlay's forms carry
+  NBSPs, and they differ from each other (one vs two NBSPs, both
+  measured twice).
+- The tripwire walk grows `SEARCH_QUICK_LINKS` only (the audit's L-2; the
+  plan-validation pass corrected the draft: `FOOTER_GROUPS` and
+  `LEGAL_LINKS` are ALREADY walked — nbsp-tripwire.test.ts:177-178). Every
+  SEARCH_QUICK_LINKS label reaches the pool via other seams ("Shop Gifts"
+  via the store flyout, "Apple Intelligence" via INFO_TITLES, "Apple
+  Trade In" via the flyout shop rows), so a toContain sentinel is vacuous
+  — the s35 M-1 lesson; the payment is the walk call itself + a seam-SHAPE
+  pin (the s35 precedent), which pins the seam's export shape;
+  `RIBBON` and `HOME_FOOTNOTES` get the documented-exclusion note (prose
+  fields the collector never reads — `sentence`/`shopLabel`/`footnoteMarker`
+  are not label/name/title/headline keys).
+
+## S37-1 (the fix tree — TDD, RED first, test-only except L-3/I-1)
+
+- **L-1**: `ProductArt.test.tsx` — the ART_IDS coverage comment reworded to
+  the pin's actual contract: the derivation is the coverage; the pin fails
+  if `ART_IDS` ever reverts to a literal list (RED-verified by mutation:
+  reverting the derivation to a literal list must fail the pin).
+- **L-2**: `nbsp-tripwire.test.ts` — the walk grows `collectLabels(
+  SEARCH_QUICK_LINKS, labels)` + the seam-SHAPE pin (the s35 precedent —
+  every label reaches the pool via other seams, so a toContain sentinel
+  would be vacuous); the walk's header comment corrected + the
+  `RIBBON`/`HOME_FOOTNOTES` exclusion noted.
+- **L-3**: `Ribbon.tsx` — the dead `ribbon-chevron` class dropped (the
+  span keeps `aria-hidden`; the flex behavior is unchanged).
+- **I-1**: `home.spec.ts` — the `#home-footnotes` pin upgraded
+  `toBeAttached()` → `toBeVisible()`.
+
+## S37-2 (the feature tree — the F-17 re-model, RED first)
+
+- `src/lib/site-content.ts`: every measured label gains the reference's
+  own bytes (the F-17a/b/c/d lists above — 28 flyout labels + the iphone
+  heading + `STORE_CATEGORY_LABELS.watch` + 9 footer labels + the search
+  quick link + the chip label); `familyLink` delegates to
+  `railCardHref`; the watch shop branch's accessories row becomes the
+  explicit regular-space literal.
+- `src/lib/home-content.ts`: the five `HOME_FOOTNOTES` sentences gain
+  the reference's own NBSP joins (F-17e).
+- `src/lib/store-rails.ts`: `PRODUCT_ALIASES` gains the nine raw-byte
+  keys (F-17f's card title + the eight family names); the (RED) rail's
+  fifth card label becomes "AirPods\u00A0Pro\u00A03\u00A0with
+  Wrist\u00A0Strap\u00A0(RED) - New".
+- Unit pins RED-first: site-content.test.ts (flyout labels/heading
+  templates, footer groups, SEARCH_QUICK_LINKS, STORE_CHIPS), 
+  home-content.test.ts (HOME_FOOTNOTES), store-rails.test.ts (the (RED)
+  card + alias map), sitemap.test.ts (the count sentinel — 592/519
+  UNCHANGED, verifying the zero-delta prediction), nbsp-tripwire.test.ts
+  (the walk's new labels + the alias self-check for the new NBSP keys).
+- E2E/smoke re-pins: mobile-navigation.spec.ts:83 (the Mac expansion's
+  "MacBook\u00A0Pro" form), store-flow.spec.ts:17-23 (the search quick
+  links' allTextContents — NBSP form), home.spec.ts (the footnotes'
+  raw textContent pins), smoke.mjs probes (flyout/footer/search/chip/
+  footnote/(RED)-card labels — every probe quoting a re-modeled label).
+
+## S37-3..S37-6 (gate, screenshots, docs, commit, push)
+
+- The full clean gate on the final tree (lint → typecheck ×2 → unit →
+  build → e2e → smoke → sitemap — the sitemap delta MEASURED at zero,
+  the count-lockstep swept in the same commit).
+- The mobile-nav standing verification re-run AFTER the changes (the
+  re-open trap check + the route overflow scan + the console check).
+- Screenshots: the standing 99 re-captured over the final tree.
+- Docs lockstep: README (the counts + the NBSP-corpus narrative), AGENTS
+  + CLAUDE (the counts), DEPLOYMENT (the counts + build/CSS figures),
+  PAD → v2.26 (the revision block + §7.1/§8.1), SKILL → v2.26.0 (the
+  figures + the §12 s37 lesson: the harness-normalized-blind-spot lesson
+  — a diff harness's normalization is a blind spot; pin the raw bytes of
+  every surface the harness normalizes + Appendix B project_state =
+  session 37), reference-investigation D41 (the F-17 drift record + the
+  next-cycle product-name corpus candidate + the stale store-footer
+  note), worklog Task 149, `docs/session_61.md`, `.env.example`
+  re-verified.
+- Atomic commits on main (fix tree → feat tree → docs → session log), pushed
+  via `docs/ssh_git_wrapper_v3.py --remote
+  git@github.com:nordeim/apple-storefront-clone.git` (dry-run first, the key
+  shredded after).
