@@ -27,6 +27,14 @@ import { PRODUCTS, type ArtId } from "../lib/catalog";
 // square) and sound: no painted stroke can cross the viewBox without a
 // padded point crossing it first.
 //
+// Stroke-width parse approximation (the s34 audit's I-2, documented):
+// parseFloat takes the leading number of a unit/percentage value
+// ("50%" → 50, "2em" → 2), under-padding relative to SVG's resolved
+// viewport-percentage semantics. Latent only: every shipped stroke
+// element carries a plain unitless number (87/87 stroke ⟺ strokeWidth
+// pairs; zero painted-no-width, zero width-without-stroke), so the parse
+// fallback paths never fire on the current corpus.
+//
 // Transform grammar (the s31 audit's M-1/L-1): only rotate(a px py) (and its
 // pivot-less degenerate rotate(a)) is modeled — a transform string in any
 // other grammar FAILS the spec instead of being silently skipped (a silent
