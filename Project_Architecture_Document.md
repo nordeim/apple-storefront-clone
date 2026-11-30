@@ -1,12 +1,74 @@
-# apple-storefront-clone — Master Project Architecture Document (PAD) v2.17
+# apple-storefront-clone — Master Project Architecture Document (PAD) v2.18
 
 **Classification:** Internal Engineering Reference
 **Status:** DEFINITIVE, PRODUCTION-LOCKED BLUEPRINT
 **Companion Document:** `README.md` (quick start), `AGENTS.md` (agent traps), `CLAUDE.md` (conventions), `docs/reference-investigation.md` (parity dossier)
-**Last Updated:** 2026-11-30 (session 27)
+**Last Updated:** 2026-11-30 (session 29)
 **Audience:** Senior Engineers, Tech Leads, DevOps, and Onboarding Engineers
 **Rule:** Every architectural decision in this document traces to a specific rationale.
 Nothing is here "because it's popular."
+
+#### Revision Block — v2.18 (the session-29 cycle — the s28 audit Infos + the F-9 watch catalog line-up expansion)
+
+- `[FIX]` **The session-29 audit: 0C/0H/0M/0L/3I** — the seventh clean
+  increment in a row; zero logic findings, all machine-claims Verified. The
+  three Informationals landed as the S29-1 polish: the iphone-air 1TB delta
+  divergence recorded at the catalog entry (the +900 ladder mirrors the
+  reference's own measured Air deltas while duo/18-pro ship +600 — each
+  model keeps its measured ladder; a comment, not a data change), the F-8
+  flyout locator `iPhone Air` gains `exact: true` for family uniformity with
+  the 17/17e/16 locators (the s28 SKILL lesson applied evenly — no collision
+  today, Playwright strict mode would fail loudly), and the capture-script
+  eval redirects stay the house convention (recorded-only; the battery is
+  non-gating tooling).
+- `[FEAT]` **F-9 landed: the watch catalog line-up expansion — the D32
+  ledger's named candidate** (fresh as_loc=SG captures; the reference's
+  buy-watch "All models." shelf re-measured — the five product cards
+  byte-stable vs the s28 captures — the named gap stood alone). The clone's
+  watch catalog grows 1 → 5 products in the reference's measured card order
+  (Apple Watch Series 12 → Apple Watch Ultra 4 → Apple Watch SE 3 → Apple
+  Watch Hermès Series 12 → Apple Watch Hermès Ultra 4 — the existing Series
+  12 keeps its first position); every new model carries a working
+  configurator (measured option shapes: Ultra 4 Black/Natural Titanium +
+  49mm fixed + four band styles, SE 3 Midnight/Starlight + 40mm/44mm + the
+  three strap materials, Hermès Series 12 Silver/Radiant Gold + 42/46mm +
+  six Hermès band styles, Hermès Ultra 4 Gris Titane fixed + three band
+  styles), clone-own illustrative pricing (D6: one step below the
+  reference's measured From prices — Ultra 4 1,099 / SE 3 249 / Hermès
+  Series 12 1,899 / Hermès Ultra 4 2,049) and its own hand-drawn SVG art
+  (the D1 convention; all geometry inside the 0-700 viewBox — the s28 L-1
+  lesson). The derived surfaces upgrade through the established seams: the
+  buy-watch first shelf reaches the full seven-card measured line-up, the
+  flyout family links (Ultra 4 + SE 3 re-route; the Nike/Hermès family
+  labels stay info — the reference's own family rows) / the store-rail
+  "Apple Watch Ultra 4" card (its dead measured-price desc dropped on
+  landing) / the marketing page's chapternav, two line-up tiles and
+  closing directory all re-route from generated info pages to the new
+  product pages.
+- `[SEO]` Sitemap **595 → 597 routes / 531 → 529 info pages — NOT
+  net-zero this time** (+4 product: apple-watch-ultra-4, apple-watch-se-3,
+  apple-watch-hermes-series-12, apple-watch-hermes-ultra-4; −2 info: the
+  two abandoned watch slugs — all five seeding surfaces convert in the same
+  change; the two Hermès models carry no dedicated info slugs to abandon —
+  their family label "Apple Watch Hermès" stays seeded by four
+  non-converting surfaces). The delta was measured after the change and
+  matched the derivation's prediction exactly.
+- Gates: lint 0 (+3 accepted) · typecheck ×2 · unit **20 files / 352** ·
+  build **765.02 kB / 193.26 kB gzip** (CSS 85,718 bytes / 1,192 rules —
+  byte-identical CSS; the new content is data) · e2e **127/127** (93 pins
+  + 34 axe scans — the F-9 line-up render-path pin + the apple-watch-se-3
+  a11y route) · smoke **150/150** zero FAIL lines, zero console errors (the
+  two F-9 probes) · sitemap **597 routes / 529 info** idempotent. 93
+  screenshots (shots 91-93: the seven-card buy-watch line-up, the Apple
+  Watch SE 3 configurator, the converted marketing watch line-up).
+  Live verification at 1440×900 and 390×844: the first shelf renders the
+  full line-up (Series 12 S$579 / Ultra 4 S$1,099 / SE 3 S$249 / Hermès
+  Series 12 S$1,899 / Hermès Ultra 4 S$2,049), the flyout/marketing/store-rail
+  links navigate to the new product pages, the Apple Watch SE 3 configurator →
+  bag walk completes (Midnight · 40mm · Rubber S$249), zero horizontal
+  overflow, zero console errors; the mobile navigation standing focus ALL
+  PASS (no Tailwind v4 display-toggling defect — the React-state mounting
+  contract holds).
 
 #### Revision Block — v2.17 (the session-28 cycle — the s27 Lows + the F-8 iphone catalog line-up expansion)
 
@@ -1417,11 +1479,11 @@ apple-storefront-clone/
 │   │                             marketing.spec.ts, goto.spec.ts, entertainment.spec.ts (the services family),
 │   │                             service-pages.spec.ts (the per-service family),
 │   │                             a11y.spec.ts (the axe-core scan tier),
-│   │                             smoke.mjs (the 148-assertion file:// battery)
+│   │                             smoke.mjs (the 150-assertion file:// battery)
 ├── scripts/
 │   └── build-sitemap.mjs       ← regenerates public/sitemap.xml + public/robots.txt from the seam
 ├── public/
-│   ├── sitemap.xml             ← 595 routes (531 info), generated (npm run sitemap)
+│   ├── sitemap.xml             ← 597 routes (529 info), generated (npm run sitemap)
 │   └── robots.txt              ← generated alongside the sitemap (same VITE_SITE_URL)
 ├── docs/                       ← reference-investigation.md (parity dossier), DEPLOYMENT.md,
 │                                 REMEDIATION_PLAN.md (this cycle's audits), screenshots/,
@@ -1623,17 +1685,17 @@ credentials.
 
 | Category | Files | Tests | Location | Framework |
 |---|---|---|---|---|
-| Unit (seam) | 18 | 327 | `src/lib/*.test.ts` | Vitest 4 + jsdom |
+| Unit (seam) | 18 | 333 | `src/lib/*.test.ts` | Vitest 4 + jsdom |
 | Unit (component) | 2 | 19 | `src/components/{ErrorBoundary,ServiceSections}.test.tsx` | Vitest 4 + jsdom (React `act`) |
 | E2E — desktop | 1 | 9 | `tests/e2e/home.spec.ts` | Playwright (1440×900) |
 | E2E — mobile nav | 1 | 11 | `tests/e2e/mobile-navigation.spec.ts` | Playwright (iPhone 13 viewport, touch) |
-| E2E — store flow | 1 | 23 | `tests/e2e/store-flow.spec.ts` | Playwright (1440×900) |
+| E2E — store flow | 1 | 24 | `tests/e2e/store-flow.spec.ts` | Playwright (1440×900) |
 | E2E — marketing | 1 | 9 | `tests/e2e/marketing.spec.ts` | Playwright (1440×900) |
 | E2E — goto | 1 | 9 | `tests/e2e/goto.spec.ts` | Playwright (1440×900 + 390×844) |
 | E2E — entertainment | 1 | 6 | `tests/e2e/entertainment.spec.ts` | Playwright (1440×900; the services family pins + the marquee state machine) |
 | E2E — service pages | 1 | 25 | `tests/e2e/service-pages.spec.ts` | Playwright (1440×900; the per-service family pins + the rail state machine, sessions 17–21 blocks) |
-| E2E — a11y scans | 1 | 33 | `tests/e2e/a11y.spec.ts` | Playwright + @axe-core/playwright (WCAG 2 A+AA) |
-| File:// smoke battery | 1 | 148 assertions | `tests/e2e/smoke.mjs` | Playwright library |
+| E2E — a11y scans | 1 | 34 | `tests/e2e/a11y.spec.ts` | Playwright + @axe-core/playwright (WCAG 2 A+AA) |
+| File:// smoke battery | 1 | 150 assertions | `tests/e2e/smoke.mjs` | Playwright library |
 
 ### 7.2 Test Patterns
 
@@ -1652,7 +1714,7 @@ credentials.
 - [ ] `npm run typecheck` && `npm run typecheck:tests` clean
 - [ ] `npm run test` — 20 files / 339 tests
 - [ ] `npm run build` — single-file `dist/index.html`
-- [ ] `npm run test:e2e` — 121 passed (90 pins + 31 axe scans)
+- [ ] `npm run test:e2e` — 127 passed (93 pins + 34 axe scans)
 - [ ] `npm run test:smoke` — 144 assertions, zero FAIL lines, zero console errors
 - [ ] Docs touched in the same commit; counts in lockstep
 
@@ -1663,8 +1725,8 @@ credentials.
 ### 8.1 Production Build
 
 `npm run build` → `vite build` with `react()`, `@tailwindcss/vite`, and
-`viteSingleFile()` → **one artifact: `dist/index.html`** (measured 754.45 kB /
-191.23 kB gzip this cycle; CSS 85,718 bytes / 1,192 rules). No server bundle, no image
+`viteSingleFile()` → **one artifact: `dist/index.html`** (measured 765.02 kB /
+193.26 kB gzip this cycle; CSS 85,718 bytes / 1,192 rules). No server bundle, no image
 pipeline, no external requests.
 
 ### 8.2 Environment Variables
@@ -1740,26 +1802,26 @@ The full remediation history of this cycle: `docs/REMEDIATION_PLAN.md`.
 |---|---|---|
 | `src/lib/router.ts` | 195 | The hash-route grammar; every href factory + `hasBuyParam` + the per-category accessories view + the six marketing routes (D16/D17) |
 | `src/lib/route-title.ts` | 112 | The tab-title seam (full-form store labels, matching the h1; airpods/accessories + the seven accessories views + the six marketing pages carry their reference's own titles — D14/D15/D16/D17) |
-| `src/lib/catalog.ts` | 787 | The typed catalog: 8 categories, 26 products, option matrices, search, the exported `DeviceCategoryId` |
+| `src/lib/catalog.ts` | 946 | The typed catalog: 8 categories, 30 products, option matrices, search, the exported `DeviceCategoryId` |
 | `src/lib/cart.ts` | 103 | The bag reducer + price/line-key seam (`bagLineSummary`) |
 | `src/lib/checkout.ts` | 49 | Singapore checkout validation + order numbers |
-| `src/lib/sitemap.ts` | 90 | Route-set enumeration + sitemap.xml/robots.txt rendering (595 URLs — 4 bare + 16 store incl. the 7 accessories views + 6 marketing + 5 goto + 7 service + 26 product + 531 info) |
+| `src/lib/sitemap.ts` | 90 | Route-set enumeration + sitemap.xml/robots.txt rendering (597 URLs — 4 bare + 16 store incl. the 7 accessories views + 6 marketing + 5 goto + 7 service + 30 product + 529 info) |
 | `src/lib/site-content.ts` | 517 | Nav links (the device categories route to the marketing pages), the per-category flyout content model, footer directory, info-page map |
 | `src/index.css` | 1203 | Tailwind v4 tokens + all component CSS (incl. the marketing-* family) + source scoping |
 | `src/components/GlobalNav.tsx` | 253 | Desktop flyouts, mobile accordion menu, bag popover, search trigger |
-| `src/components/ProductArt.tsx` | 943 | The original SVG art library (27 ArtId cases — type-enforced exhaustive) |
+| `src/components/ProductArt.tsx` | 1,115 | The original SVG art library (31 ArtId cases — type-enforced exhaustive) |
 | `src/components/EntertainmentGallery.tsx` | 153 | The TV+ gallery state machine (dwell, pause, keys) |
 | `src/components/BagLineRow.tsx` | 31 | The shared bag-line summary row (popover + checkout aside) |
 | `src/components/ErrorBoundary.tsx` | 67 | Page-level render guard: graceful fallback, nav/bag state survive; `resetKey` re-arm |
 | `src/components/BagSummary.tsx` | 25 | The shared Subtotal/Delivery/GST/Total ledger (bag page + checkout) |
-| `src/lib/store-rails.ts` | 296 | The store index's seven measured editorial rails + quick-links strip (the rail content model, `railCardHref`, `productPriceLabel`, the exported `PRODUCT_ALIASES` + `findProductId`) |
-| `src/lib/category-rails.ts` | 399 | The six device category pages' measured shelf models (the D12 product cards, the F-5 re-measured content shelves, `CATEGORY_RAIL_INFO_LABELS`; airpods/accessories empty — their own seams below) |
+| `src/lib/store-rails.ts` | 302 | The store index's seven measured editorial rails + quick-links strip (the rail content model, `railCardHref`, `productPriceLabel`, the exported `PRODUCT_ALIASES` + `findProductId`) |
+| `src/lib/category-rails.ts` | 404 | The six device category pages' measured shelf models (the D12 product cards, the F-5 re-measured content shelves, `CATEGORY_RAIL_INFO_LABELS`; airpods/accessories empty — their own seams below) |
 | `src/lib/airpods-page.ts` | 210 | The AirPods marketing page's measured model (chapternav, 3 heroes with the D10-derived Pro 3 price, compare, consider, music; `AIRPODS_INFO_LABELS` set-equality-pinned) |
 | `src/lib/accessories-page.ts` | 366 | The Accessories grid page's measured model (chapternav, 8-card gallery, 5-tab/53-item curated grid, value props, index nav; `ACCESSORIES_INFO_LABELS`) |
 | `src/lib/accessories-category-pages.ts` | 1,080 | The seven per-category accessories grids' measured models (D16 — 226 curated cards incl. 26 promos, chips, galleries, value props, index navs; `ACCESSORIES_CATEGORY_INFO_LABELS`; generated from the live captures by the session-12 converter) |
 | `src/components/AirPodsSections.tsx` | 161 | The marketing-page family rendering (the keyboard-focusable consider scroller) |
 | `src/components/AccessoriesSections.tsx` | 267 | The grid-page family rendering (the WAI-ARIA tabs over the curated grid; parameterized by an optional model prop — the all-page constants default, the per-category models render the same family, D16) |
-| `src/lib/marketing-pages.ts` | 1,357 | The six nav-main marketing pages' measured models (D17 — chapternavs, line-up galleries, value props, cards/accordion/directory sections, the vision statement family rebuilt to the measured structure in session 14; `MARKETING_INFO_LABELS`; hand-maintained measured data — the scratch converter expired, every patch re-measured against the live reference) |
+| `src/lib/marketing-pages.ts` | 1,355 | The six nav-main marketing pages' measured models (D17 — chapternavs, line-up galleries, value props, cards/accordion/directory sections, the vision statement family rebuilt to the measured structure in session 14; `MARKETING_INFO_LABELS`; hand-maintained measured data — the scratch converter expired, every patch re-measured against the live reference) |
 | `src/components/MarketingSections.tsx` | 358 | The nav-main marketing family rendering (chapternav, the tabbed/plain line-up gallery, value props, banner cards, accordion, directory, statement sections; per-section-index heading ids since session 14) |
 | `src/pages/MarketingPage.tsx` | 33 | The marketing route page (PageTitle h1 + sections + the superset "Shop X" band to the store) |
 | `src/lib/slug.ts` | 9 | The one label→slug grammar (extracted session 9 to keep the module graph acyclic) |

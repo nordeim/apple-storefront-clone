@@ -8,7 +8,7 @@ description: >
   to it. Covers the architecture, design tokens, the Tailwind v4 trap log, the
   three-tier test suite, the build/SEO posture, and the hard lessons of the 2026-11
   remediation cycle.
-version: 2.17.0
+version: 2.18.0
 last_updated: 2026-11-30
 tags: [react, vite, tailwindcss-v4, typescript, spa, e-commerce-clone, e2e-testing, accessibility]
 ---
@@ -48,8 +48,8 @@ entertainment/support pages. Philosophy:
 | TypeScript | 5.9.3 | `strict`, `noUnusedLocals/Parameters`, bundler resolution, `@/*` → `src/*` |
 | Vite | 7.3.7 | `react()` + `@tailwindcss/vite` + `viteSingleFile()`; dep scan pinned to `index.html` |
 | Tailwind CSS | 4.1.17 | CSS-first: `@theme` tokens in `src/index.css`; NO JS config; NO PostCSS config |
-| Vitest | 4.1.12 (jsdom 29.1.1) | 20 files / 346 tests (18 seam — incl. the goto-pages spec with its session-15 text-fidelity guard, the entertainment-page spec with its session-16 guard tier, the service-pages spec with its session-17..21 measured models + href round-trips + no-new-slugs guard + the D22-fidelity restoration tier, the store-rails, category-rails, airpods-page, accessories-page, accessories-category-pages and marketing-pages specs with their session-14 text-fidelity guards — + 2 render-level component specs, 19 cases: the ErrorBoundary + the service sections render family incl. the localnav pills + the scroll interception) |
-| Playwright | 1.65.1 | 125 e2e over the production build (92 pins + 33 axe-core a11y scans); Chromium only (WebKit unavailable in the sandbox) |
+| Vitest | 4.1.12 (jsdom 29.1.1) | 20 files / 352 tests (18 seam — incl. the goto-pages spec with its session-15 text-fidelity guard, the entertainment-page spec with its session-16 guard tier, the service-pages spec with its session-17..21 measured models + href round-trips + no-new-slugs guard + the D22-fidelity restoration tier, the store-rails, category-rails, airpods-page, accessories-page, accessories-category-pages and marketing-pages specs with their session-14 text-fidelity guards — + 2 render-level component specs, 19 cases: the ErrorBoundary + the service sections render family incl. the localnav pills + the scroll interception) |
+| Playwright | 1.65.1 | 127 e2e over the production build (93 pins + 34 axe-core a11y scans); Chromium only (WebKit unavailable in the sandbox) |
 | axe-core | @axe-core/playwright ^4.14.1 (devDep) | WCAG 2 A+AA scan tier (`tests/e2e/a11y.spec.ts`); nothing ships in the single-file artifact |
 | ESLint | 10.15.0 (typescript-eslint 8.74.0) | Flat config; `skills/**` and `docs/**` ignored |
 | (removed) | — | `clsx`/`tailwind-merge` and the dead `cn()` helper were dropped in session 3 (zero importers) |
@@ -173,7 +173,7 @@ with the reference's own measured artwork base colour as its art (D1), the
 marquee play/pause state machine, the light Apple One section and the four
 measured footnotes; `ENTERTAINMENT_INFO_LABELS` joins the derivation).
 The
-sitemap seam (`src/lib/sitemap.ts`) enumerates 595 routes from exactly
+sitemap seam (`src/lib/sitemap.ts`) enumerates 597 routes from exactly
 these sources — the route set can never drift from the catalog.
 
 ## §8 Accessibility Implementation
@@ -246,12 +246,12 @@ real screen readers (documented Unknown).
 
 ```bash
 npm run lint && npm run typecheck && npm run typecheck:tests   # 0 / clean / clean
-npm run test                       # 20 files / 346 tests
-npm run build                      # dist/index.html ~754.45 kB (CSS 85.7 kB)
-npm run test:e2e                   # 125/125 (92 pins + 33 axe scans)
-npm run test:smoke                 # 148 assertions, 0 console errors
+npm run test                       # 20 files / 352 tests
+npm run build                      # dist/index.html ~765.02 kB (CSS 85.7 kB)
+npm run test:e2e                   # 127/127 (93 pins + 34 axe scans)
+npm run test:smoke                 # 150 assertions, 0 console errors
 npm run sitemap                    # if routes changed: regenerate + re-check the
-                                   #   count (595 / 531 info) and idempotency
+                                   #   count (597 / 529 info) and idempotency
 ```
 
 Plus: counts swept in README/PAD/SKILL; no `TODO`/placeholder text; docs and
@@ -280,9 +280,29 @@ The session-26 additions (encoded this cycle):
   (ipad 1/4, iphone 2/6, watch 1/5, home 2/4 models) stay the documented
   D12 deviation this cycle; each needs its own measured capture +
   configurator + art work, the same shape as this cycle's mac sweep.
-  [Status as of session 28: mac 9/9, ipad 4/4 (F-7) and iphone 6/6 (F-8)
-  landed; watch 1/5, home 2/4 and airpods 2/5 remain the next candidates —
-  one per cycle, the D-ledger records the order.]
+  [Status as of session 29: mac 9/9, ipad 4/4 (F-7), iphone 6/6 (F-8) and
+  watch 5/5 (F-9) landed; home 2/4 and airpods 2/5 remain the next
+  candidates — one per cycle, the D-ledger records the order.]
+
+The session-29 additions (encoded this cycle):
+
+- **A line-up expansion is NOT always sitemap-net-zero — the Hermès
+  pattern.** The F-9 watch expansion joined +4 product routes and
+  de-listed only −2 info routes: the two Hermès models carry no
+  dedicated info slugs to abandon because their family label "Apple
+  Watch Hermès" stays seeded by four non-converting surfaces (the
+  flyout family row, the marketing chapternav + directory, the
+  MARKETING_INFO_LABELS entry). Count the dedicated slugs a new model
+  actually abandons — a family label shared by multiple models seeds
+  no per-model slug. The delta prediction (595 → 597 total) matched
+  the measured result exactly.
+- **A family's exact-name locator lesson applies to non-prefix
+  families too — uniformity is cheaper than reasoning per-case
+  (session-29).** The watch flyout labels share no prefix (Series 12 /
+  Ultra 4 / SE 3 / Nike / Hermès are distinct words), yet the F-9 pins
+  all carry `{ exact: true }` from birth — the s28 lesson applied as a
+  family convention rather than a per-locator decision. The one-line
+  cost buys immunity from any future label that introduces a collision.
 
 The session-28 additions (encoded this cycle):
 
@@ -715,9 +735,9 @@ lockfiles, running app) → IMPLEMENT (small typed test-backed increments) →
 VERIFY (the full gate, browser-verified UI) → DELIVER (atomic conventional
 commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
 
-## Appendix B — project_state (measured 2026-11-30, session 28)
+## Appendix B — project_state (measured 2026-11-30, session 29)
 
-- Unit: **20 files / 346 tests** (18 seam files — cart (+ `bagLineSummary`),
+- Unit: **20 files / 352 tests** (18 seam files — cart (+ `bagLineSummary`),
   catalog, checkout, the per-category flyout content model, home tiles,
   money, router (+ `hasBuyParam` + the per-category accessories view + the six
   D17 marketing routes + the five D18 goto routes), route-title (+ the seven D16
@@ -768,7 +788,7 @@ commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
   standalone-cta guard — the service-pages spec grows the D24 model block:
   the plan-table/blocks/plantable/canvas pins, the marked-link pills, the
   10-row FAQ, the 13 footnotes and the de-seed expectation updates)
-- E2e: **125 tests** (home 9 (incl. the S16-1 no-dead-info-links class guard),
+- E2e: **127 tests** (home 9 (incl. the S16-1 no-dead-info-links class guard),
   entertainment 6 (the measured model, the rails, the marquee state machine),
   service-pages 25 (the per-service family: the TV promo/hero/statements, the
   featured 7 + both rails 2×20 with each rail's own first card, the play/pause
@@ -786,8 +806,8 @@ commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
   the 70px dark heads; the session-21 D25 page — the iCloud+ light hero +
   plan chips + the promo panel + the mosaic bands + the scroll row + the
   FAQ + the closing art pair),
-  mobile-navigation 11, store-flow 23 (the s24 F-4 seasonal-placement pin + the s25 F-5
-  category-shelf card-set pin + the s26 F-6, s27 F-7 and s28 F-8 full line-up pins join), marketing 9,
+  mobile-navigation 11, store-flow 24 (the s24 F-4 seasonal-placement pin + the s25 F-5
+  category-shelf card-set pin + the s26 F-6, s27 F-7, s28 F-8 and s29 F-9 full line-up pins join), marketing 9,
   goto 9 — the session-15 goto pins: the five pages' measured models, the FAQ
   accordion state machine (filter + expand/aria-expanded/mount), the topic
   tabs, the D10/D12 featured-grid derivation, the footer/mobile-menu
@@ -797,15 +817,20 @@ commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
   the five goto routes + mobile resting/menu-open states — the session-26
   route addition: `#/product/mac-mini`; the session-27 route addition:
   `#/product/ipad-mini`; the session-28 route addition:
-  `#/product/iphone-17e`)
+  `#/product/iphone-17e`; the session-29 route addition:
+  `#/product/apple-watch-se-3`)
   over `vite preview --host 127.0.0.1:4173`; the a11y tier =
   `tests/e2e/a11y.spec.ts` (axe-core WCAG 2 A+AA, two measured-reference
   exclusions documented in the spec header)
-- Smoke: **148 assertions**, `file://dist/index.html`, 0 console errors — the
+- Smoke: **150 assertions**, `file://dist/index.html`, 0 console errors — the
   battery is now JSDoc-typed and covered by `typecheck:tests`; the green
   check counts the FAIL lines too (the session-21 lesson: the fix tree
   shipped two latent smoke FAILs a count-only check missed)
-- Sitemap: **595 routes / 531 info pages** generated from the seam (session 28: the F-8
+- Sitemap: **597 routes / 529 info pages** generated from the seam (session 29: the F-9
+  watch line-up expansion is NOT net-zero — the four new product routes join and only
+  the two abandoned watch info routes de-list (−2), because the two Hermès models
+  carry no dedicated info slugs to abandon — their family label "Apple Watch Hermès"
+  stays seeded by four non-converting surfaces; 531 → 529 info; session 28: the F-8
   iphone line-up expansion is NET-ZERO on the total — the four new product routes
   join and the four abandoned iphone info routes de-list as all five seeding
   surfaces (MARKETING_INFO_LABELS, the chapternav/tiles/directory, the flyout
@@ -853,7 +878,7 @@ commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
   promo) — 564 info pages, 612 unchanged again: +1 service −1 info);
   robots.txt rendered by the same seam + generator (one `VITE_SITE_URL` stamps
   both; the value resolves from the shell or a `.env` file via Vite `loadEnv`)
-- Build: `dist/index.html` **754.45 kB / 191.23 kB gzip**; CSS **85,718 bytes /
+- Build: `dist/index.html` **765.02 kB / 193.26 kB gzip**; CSS **85,718 bytes /
   1,192 rules** (the session-17 `service-*` family added ~7.5 kB / 100 rules,
   the session-18 D22 block ~4 kB / 52 rules, the session-19 D23 families
   ~1.3 kB / 15 rules + the session-21 S21-1/D25 families ~6.3 kB / 84 rules,

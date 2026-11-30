@@ -565,3 +565,28 @@ agent-browser eval "document.querySelector('.marketing-tile') ? 'ok' : document.
 sleep 1
 agent-browser screenshot "$OUT/90-desktop-marketing-iphone-lineup.png" >/dev/null 2>&1
 echo "captured 90-desktop-marketing-iphone-lineup"
+
+# 91 — the F-9 buy-watch full line-up (the reference's seven-card "All models." shelf)
+agent-browser open "$BASE/#/store/watch" >/dev/null 2>&1
+agent-browser set viewport 1440 900 >/dev/null 2>&1
+sleep 2
+agent-browser eval "document.querySelector('.rail-scroller').scrollIntoView({ block: 'start' }); 'ok'" >/dev/null 2>&1
+sleep 1
+agent-browser screenshot "$OUT/91-desktop-buywatch-full-lineup.png" >/dev/null 2>&1
+echo "captured 91-desktop-buywatch-full-lineup"
+
+# 92 — the F-9 Apple Watch SE 3 configurator (the measured Finish/Case size/Strap panel)
+agent-browser open "$BASE/#/product/apple-watch-se-3?buy" >/dev/null 2>&1
+agent-browser set viewport 1440 900 >/dev/null 2>&1
+sleep 2
+agent-browser screenshot "$OUT/92-desktop-watchse3-configurator.png" >/dev/null 2>&1
+echo "captured 92-desktop-watchse3-configurator"
+
+# 93 — the F-9 marketing watch line-up (the three converted tiles)
+agent-browser open "$BASE/#/watch" >/dev/null 2>&1
+agent-browser set viewport 1440 900 >/dev/null 2>&1
+sleep 2
+agent-browser eval "document.querySelector('.marketing-tile').scrollIntoView({ block: 'start' }); 'ok'" >/dev/null 2>&1
+sleep 1
+agent-browser screenshot "$OUT/93-desktop-marketing-watch-lineup.png" >/dev/null 2>&1
+echo "captured 93-desktop-marketing-watch-lineup"

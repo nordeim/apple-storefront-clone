@@ -2163,3 +2163,62 @@ The atomic split (fix → feat → docs → log), all on `main`; the SSH-wrapper
 - **Sitemap prediction: net-zero on the total — 595 → 595 routes / 535 → 531 info** (+4 product, −4 info).
 - The new product ids are ≤ 10 chars (well under the 130 slug cap); every generated href round-trips `parseHash` (the marketing round-trip guard covers the converted hrefs; the sitemap pins cover the new routes).
 - Count lockstep will move: unit 20/342 → ≈20/348+ (the F-8 RED blocks land as new its), e2e 123 → ≈125 (the F-8 test + the a11y route), smoke 146 → ≈148 (the two F-8 probes), sitemap 595 total / 535 → 531 info (measured at gate time), build grows by the 4 products' strings + art (measured at gate time; PAD §8.1 re-swept with the final figure in S28-7).
+
+# Remediation Plan — session 29 (2026-11-30): the s28 audit Infos + the F-9 watch catalog line-up expansion
+
+**Inputs (all Verified this cycle):** the pulled tree at `851d660` (the pushed session-28 tree `0512dca` + the operator's chat-log paste as `docs/session_44.md`); every baseline gate byte-matched the docs (lint 0+3, typecheck ×2, unit 20/346, build 754.45 kB / 191.23 kB gzip, e2e 125/125, smoke 148/148, sitemap 595/531 idempotent); the session-28 audit verdict **0C / 0H / 0M / 0L / 3I** (the seventh clean increment in a row — all machine-claims Verified); the mobile-nav standing verification ALL PASS (the s28 log's figures re-run); the F-9 measurement (the reference's buy-watch "All models." shelf re-captured fresh under `.scratch/s29/` — the five product cards byte-stable vs the s28 capture: Apple Watch Series 12 From S$599 NEW → Apple Watch Ultra 4 From S$1,199 NEW → Apple Watch SE 3 From S$349 → Apple Watch Hermès Series 12 From S$1,999 NEW → Apple Watch Hermès Ultra 4 From S$2,149 NEW + the compare + accessories cards, while the clone's watch catalog carries 1 — the first shelf renders 1 product card).
+
+**The reference configurators measured live this cycle:** Apple Watch Ultra 4 — Black Titanium / Natural Titanium + 49mm fixed + 4 band styles (Alpine Loop "For outdoor adventure and hiking.", Trail Loop "For all sports and workouts.", Ocean Band "For water sports and recreational diving.", Titanium Milanese Loop "Designed for the ocean, yet elegant for any occasion."); Apple Watch SE 3 — Midnight / Starlight + 40mm (From S$349) / 44mm (From S$389) + GPS / GPS + Cellular + Rubber / Textile / Stainless Steel straps; Apple Watch Hermès Series 12 — Silver / Radiant Gold + 42mm (From S$1,999) / 46mm (From S$2,079) + 6 Hermès band styles (Satin Clou de Selle, Rocabar Club, Kilim Single Tour, Toile H Single Tour, Grand H, Grand H Fin); Apple Watch Hermès Ultra 4 — Gris Titane fixed + 3 Hermès band styles (Grand H Titane, Scub'H Diving, En Mer). The Hermès marketing taglines measured from the collection page sections: Series 12 "Forged from a golden era." / Ultra 4 "Creativity taken to new depths."
+
+## S29-1 (fix tree — the audit's I-1 + I-2, behavior-neutral)
+
+- **I-1:** record the iphone-air 1TB delta divergence in a catalog comment — the +900 ladder mirrors the reference's own measured Air deltas (0/+300/+900) while the duo/18-pro family ships 0/+300/+600; the divergence is reference-faithful, documented at the entry (no data change).
+- **I-2:** the F-8 flyout locator `getByRole("link", { name: "iPhone Air" })` gains `exact: true` for family uniformity with the 17/17e/16 locators (the s28 SKILL lesson applied evenly; no collision today — Playwright strict mode would fail loudly).
+- I-3 (the capture-script eval `2>&1` convention) stays recorded-only — pre-existing house convention, the battery is non-gating tooling and the e2e/smoke suites pin the same surfaces functionally.
+- Doc+comment+one-test-line only — no RED pins; the tree must stay green through S29-1 (346/346, lint 0).
+
+## S29-2 (feat tree — F-9, the D32 candidate: RED first)
+
+The **watch catalog line-up expansion** — the clone's watch catalog grows **1 → 5 products** in the reference's measured card order. RED pins across 6 specs (mirroring the F-8 pattern):
+
+1. `catalog.test.ts`: the watch 5-model order pin (series-12 → ultra-4 → se-3 → hermes-series-12 → hermes-ultra-4) + the measured taglines pin on the 4 new entries.
+2. `category-rails.test.ts`: the watch first-shelf seven-card pin (the measured card labels in order + the COMPARE + accessories editorial cards).
+3. `marketing-pages.test.ts`: the 2 converted tiles' productId + learnHref/buyHref pins; the chapternav product-route pins (Ultra 4 / SE 3); the directory product-route pins.
+4. `site-content.test.ts` (flyout): the 2 family links re-route to product routes (Apple Watch Nike / Apple Watch Hermès stay info).
+5. `store-rails.test.ts`: the "Apple Watch Ultra 4" product card carries no dead measured-price desc on landing.
+6. `sitemap.test.ts`: the sentinel 597/529 + the 4 product-route pins + the 2 de-list pins.
+
+## S29-3 (GREEN — the data + the art)
+
+- The catalog edit: 4 new entries (apple-watch-ultra-4, apple-watch-se-3, apple-watch-hermes-series-12, apple-watch-hermes-ultra-4) after apple-watch-series-12, each with the measured option shapes — **Ultra 4**: Case colour Black Titanium / Natural Titanium + 49mm single-choice "Case size" + 4-choice "Band style" (all delta 0 — the reference's `rf-bfe-selector-noprice` group); **SE 3**: Finish Midnight / Starlight + Case size 40mm (0) / 44mm (+40, the reference's measured S$349 → S$389) + Strap Rubber / Textile / Stainless Steel; **Hermès Series 12**: Finish Silver / Radiant Gold + Case size 42mm (0) / 46mm (+80, the reference's S$1,999 → S$2,079) + Band style Satin Clou de Selle / Rocabar Club / Kilim Single Tour / Toile H Single Tour / Grand H / Grand H Fin; **Hermès Ultra 4**: Finish Gris Titane single-choice + Band style Grand H Titane / Scub'H Diving / En Mer — clone-honest pricing (D6 one step below the reference's measured From prices: Ultra 4 1,099 / SE 3 249 / Hermès Series 12 1,899 / Hermès Ultra 4 2,049), the measured taglines as catalog taglines, and 3 highlights each.
+- The ArtId union gains the 4 ids; 4 new SVG art components (WatchUltra4Art — the rugged titanium case with the dual-loop crown and adventure palette; WatchSe3Art — the clean value watch with the light sport band; WatchHermesSeries12Art — the elegant case with the Hermès orange strap accent; WatchHermesUltra4Art — the big titanium case with the Grand H link strap) — all geometry within the 0-700 viewBox (the s28 L-1 lesson), uid-scoped gradient ids, no external refs.
+- PRODUCT_EYEBROWS gains the 3 measured NEW tags (ultra-4, hermes-series-12, hermes-ultra-4; SE 3 ships none).
+- The marketing watch page conversions: 2 chapternav chips (Ultra 4, SE 3) → product routes; 2 line-up tiles → productId + product hrefs + `?buy` (the measuredPrice drops — the catalog derives); 2 directory rows → product routes; the 2-label MARKETING_INFO_LABELS sweep (Apple Watch SE 3 / Apple Watch Ultra 4 de-list). Apple Watch Nike / Apple Watch Hermès chapternav + directory rows stay info (family labels — no exact-name catalog products; the reference's own family rows).
+- The store-rails `productCard("Apple Watch Ultra 4", "NEW", "From S$1,199")` — drop the dead measured-price arg on landing (the s27/s28 lesson).
+
+## S29-4 (the e2e + smoke layer)
+
+- `store-flow.spec.ts` gains the F-9 test (the seven-card line-up in the measured order, the Apple Watch SE 3 Buy deep-link + configurator walk with the Midnight/Starlight + 40mm/44mm + strap option shapes, the flyout re-routes with `exact: true` on the prefix-family locators — the s28 lesson applied evenly from birth, the marketing tile conversions) — e2e 125 → 127.
+- `a11y.spec.ts`'s route list gains `#/product/apple-watch-se-3` — the axe count 33 → 34.
+- `smoke.mjs` gains the two F-9 probes (the seven-card first shelf, the new product route) — 148 → 150.
+
+## S29-5..S29-6 (live verification + screenshots)
+
+- Live dev-server verification at 1440×900 + 390×844: the buy-watch first shelf renders the full seven-card line-up (measured order + eyebrows + clone-honest prices: Series 12 S$579 / Ultra 4 S$1,099 / SE 3 S$249 / Hermès Series 12 S$1,899 / Hermès Ultra 4 S$2,049), zero overflow, zero console errors; the Apple Watch SE 3 configurator → Add to Bag → bag line item walk (Midnight · 40mm S$249); the marketing watch page's 2 tiles deep-link the configurators; the flyout re-routes (native hover); the search finds the new models.
+- Screenshots: extend the capture script with shots 91-93 (the seven-card buy-watch line-up, the Apple Watch SE 3 configurator, the converted marketing watch line-up); the full re-run over the final tree — 90 → 93 valid PNGs.
+
+## S29-7 (docs lockstep sweep)
+
+README/AGENTS/CLAUDE/DEPLOYMENT counts; PAD → v2.18 (the revision block + §6.1 inventory + §7.1 rows + §8.1 build figures); SKILL → v2.18.0 (the figures + the §12 s29 lessons + Appendix B project_state = session-29); reference-investigation (the D32 row annotated landed + the D33 row — the home line-up the next candidate); worklog Task 141; `docs/session_45.md`; `.env.example` re-verified (zero runtime env reads).
+
+## S29-8 (commit + push)
+
+The atomic split (fix → feat → docs → log), all on `main`; the SSH-wrapper push with the dry-run first; the remote verification via the independent https path; the key shred.
+
+## Plan validation notes (session 29, against the codebase)
+
+- The blast radius of the 4 additions (grep-verified this cycle): the first shelf (`categoryProductCards("watch")` — category-rails.ts derives from the catalog), the flyout family row (site-content.ts:51 — the exact-name `familyLink` rule auto-reroutes Ultra 4 + SE 3; Nike/Hermès stay info), the store-rail card (store-rails.ts:169 — the exact-name `railCardHref` rule auto-flips; the dead desc drops), the marketing page (static — 2 chips + 2 tiles + 2 directory rows + the 2-label MARKETING_INFO_LABELS sweep, manual), the sitemap (+4 product routes derived; −2 info slugs de-list), search/routeTitle/bag/checkout (derive from the catalog automatically).
+- The 2 de-listed slugs' seeding surfaces all convert in this change (the marketing chapternav/tiles/directory + the MARKETING_INFO_LABELS sweep + the flyout familyLink auto-reroute + the store-rail card auto-flip — grep-verified: no other seam seeds `#/info/apple-watch-ultra-4|apple-watch-se-3`; the watch accessories-page watch grid labels are different strings).
+- **Sitemap prediction: 595 → 597 routes / 531 → 529 info / 26 → 30 product (+4 product, −2 info — NOT net-zero this time: the two Hermès models add product routes without abandoning any info slugs, since their family label "Apple Watch Hermès" stays seeded by four non-converting surfaces).**
+- The new product ids are ≤ 22 chars (under the 130 slug cap); every generated href round-trips `parseHash` (the marketing round-trip guard covers the converted hrefs; the sitemap pins cover the new routes).
+- Count lockstep will move: unit 20/346 → ≈20/350+ (the F-9 RED blocks land as new its), e2e 125 → ≈127 (the F-9 test + the a11y route), smoke 148 → ≈150 (the two F-9 probes), sitemap 595 → 597 total / 531 → 529 info (measured at gate time), build grows by the 4 products' strings + art (measured at gate time; PAD §8.1 re-swept with the final figure in S29-7).
