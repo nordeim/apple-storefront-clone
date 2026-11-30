@@ -536,3 +536,32 @@ agent-browser eval "document.querySelector('.marketing-tile') ? 'ok' : document.
 sleep 1
 agent-browser screenshot "$OUT/87-desktop-marketing-ipad-lineup.png" >/dev/null 2>&1
 echo "captured 87-desktop-marketing-ipad-lineup"
+
+# ---------- session-28: the F-8 iphone catalog line-up expansion ----------
+# Shot 88 pins the buy-iphone first shelf's full eight-card line-up (the
+# reference's measured order: iPhone Duo NEW → iPhone 18 Pro NEW → iPhone
+# Air → iPhone 17 → iPhone 17e → iPhone 16 → the compare card → the
+# accessories card — every product card now a working configurator).
+# Shot 89 pins a new-model configurator page (iPhone 17e — the Buy
+# deep-link target), and shot 90 pins the marketing iphone page's converted
+# line-up gallery (the six productId tiles with the clone-priced cards +
+# Buy pills).
+agent-browser open "$BASE/#/store/iphone" >/dev/null 2>&1
+agent-browser set viewport 1440 900 >/dev/null 2>&1
+sleep 2
+agent-browser eval "document.querySelector('.store-rail').scrollIntoView({ block: 'start' }); 'ok'" >/dev/null 2>&1
+sleep 1
+agent-browser screenshot "$OUT/88-desktop-buyiphone-full-lineup.png" >/dev/null 2>&1
+echo "captured 88-desktop-buyiphone-full-lineup"
+agent-browser open "$BASE/#/product/iphone-17e?buy" >/dev/null 2>&1
+agent-browser set viewport 1440 900 >/dev/null 2>&1
+sleep 2
+agent-browser screenshot "$OUT/89-desktop-iphone17e-configurator.png" >/dev/null 2>&1
+echo "captured 89-desktop-iphone17e-configurator"
+agent-browser open "$BASE/#/iphone" >/dev/null 2>&1
+agent-browser set viewport 1440 900 >/dev/null 2>&1
+sleep 2
+agent-browser eval "document.querySelector('.marketing-tile') ? 'ok' : document.querySelector('[class*=marketing]').scrollIntoView({ block: 'start' }); 'ok'" >/dev/null 2>&1
+sleep 1
+agent-browser screenshot "$OUT/90-desktop-marketing-iphone-lineup.png" >/dev/null 2>&1
+echo "captured 90-desktop-marketing-iphone-lineup"

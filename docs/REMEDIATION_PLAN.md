@@ -2105,3 +2105,61 @@ The derived surfaces upgrade automatically through the established seams (grep-v
 - The new product ids are ≤ 9 chars (well under the 130 slug cap); every generated href round-trips `parseHash` (the marketing round-trip guard covers the converted hrefs automatically; the routeable() checks in the RED pins cover the rest).
 - Count lockstep will move: unit 20/339 → ≈20/345+ (the F-7 RED blocks land as new its), e2e 121 → ≈122 (the F-7 test + the a11y route), smoke 144 → ≈146 (the two F-7 probes), sitemap 595 total / 538 → 535 info (measured at gate time), build grows by the 3 products' strings + art (measured at gate time; PAD §8.1 re-swept with the final figure in S27-7).
 - The F-6 dead-desc call sites (iMac, MacBook Neo) drop their dead strings in S27-1 (the audit's I-2); the iPad mini call site drops on landing in S27-2 (same class, fixed forward).
+
+## Session-28 remediation plan (S28-1..S28-8)
+
+**Inputs (all Verified this cycle):** the pulled tree at `6d2a793` (the pushed session-27 tree `d2c263a` + the operator's chat-log paste as `docs/session_42.md`); every baseline gate byte-matched the docs (lint 0+3, typecheck ×2, unit 20/342, build 746.75 kB / 189.57 kB gzip, e2e 123/123, smoke 146/146, sitemap 595/535 idempotent); the session-27 audit verdict 0C/0H/0M/1L/3I; the mobile-nav standing verification ALL PASS; the F-8 measurement (all six reference buy-pages byte-stable vs s27; the reference's buy-iphone "All models." shelf carries 6 product cards — iPhone Duo S$3,099-ref NEW → iPhone 18 Pro S$1,899-ref NEW → iPhone Air S$1,749-ref → iPhone 17 S$1,449-ref → iPhone 17e S$1,099-ref → iPhone 16 S$1,249-ref — + the compare + accessories cards while the clone's iphone catalog carries 2: the first shelf renders 2 product cards).
+
+**The reference configurators measured live this cycle:** iPhone Air — Sky Blue / Cloud White / Space Black / Light Gold + 256GB (S$1,749) / 512GB (S$2,049) / 1TB (S$2,649); iPhone 17 — Lavender / Mist Blue / White / Sage / Black + 256GB (S$1,449) / 512GB (S$1,749); iPhone 17e — Soft Pink / White / Black + 256GB (S$1,099) / 512GB (S$1,399); iPhone 16 — Ultramarine / Teal / White / Pink / Black + 128GB only ("Storage comes with 128GB").
+
+### S28-1 (fix tree — the audit's L-1 + I-2)
+
+- **L-1:** `IpadMiniArt`'s outer body rect (`y=300 h=420`) extends 20 SVG units past the Frame's 0-700 viewBox floor — the shipped iPad mini art renders with a clipped flat bottom. Fix to the family baseline: shift the body rect to `y=280 h=420` (bottom = 700 flush with Pro/Air) and move the bezel/glow/stack/dots/pencil-dot up 20 units with it. Cosmetic geometry only — no logic, no tests pin geometry.
+- **I-2:** `ProductArt`'s switch is un-enforced by the type system (a future ArtId without a case would silently render `undefined`). Add the exhaustiveness guard after the switch: `const _exhaustive: never = id; return _exhaustive;` — a missing case becomes a compile error.
+- Doc+comment-only plus the two code edits above — no RED pins (behavior-neutral); the tree must stay green through S28-1 (342/342, lint 0).
+
+### S28-2 (feat tree — F-8, the D31 candidate: RED first)
+
+The **iphone catalog line-up expansion** — the clone's iphone catalog grows **2 → 6 products** in the reference's measured card order. RED pins across 6 specs (mirroring the F-7 pattern):
+
+1. `catalog.test.ts`: the iphone 6-model order pin (duo → 18-pro → air → 17 → 17e → 16) + the measured marketing-tile taglines pin on the 4 new entries.
+2. `category-rails.test.ts`: the iphone first-shelf six-card pin (the measured card labels in order).
+3. `marketing-pages.test.ts`: the 4 converted tiles' productId + learnHref/buyHref pins; the chapternav product-route pins (Air/17/17e/16); the directory product-route pins.
+4. `site-content.test.ts` (flyout): the 4 family links re-route to product routes.
+5. `store-rails.test.ts`: the "iPhone 17" accessory card flips to the product route.
+6. `sitemap.test.ts`: the sentinel 595/531 + the 4 product-route pins + the 4 de-list pins.
+
+### S28-3 (GREEN — the data + the art)
+
+- The catalog edit: 4 new entries (iphone-air, iphone-17, iphone-17e, iphone-16) after iphone-18-pro, each with the measured option shapes (Air: 4 finishes + 3 storage tiers with the reference's measured deltas 0/+300/+900; 17: 5 finishes + 256/512GB; 17e: 3 finishes + 256/512GB; 16: 5 finishes + single 128GB), clone-honest pricing (D6 one step below: Air 1,649 / 17 1,349 / 17e 999 / 16 1,149), the measured tile taglines as catalog taglines, and 3 highlights each.
+- The ArtId union gains the 4 ids; 4 new SVG art components (IphoneAirArt — the ultra-thin profile with the feather-light streaks; Iphone17Art — the classic front with the colourful Lavender/Mist/Sage wall; Iphone17eArt — the clean two-tone value frame; Iphone16Art — the classic back with the vertical camera module) — all geometry within the 0-700 viewBox (the L-1 lesson), uid-scoped gradient ids, no external refs.
+- No PRODUCT_EYEBROWS additions (the reference shows no NEW eyebrow on the 4 new models).
+- The marketing iphone page conversions: 4 chapternav chips, 4 line-up tiles (productId + product hrefs + `?buy`), 4 directory rows, the 4-label MARKETING_INFO_LABELS sweep.
+- The store-rails `accessoryCard("iPhone 17", "From S$1,449")` — drop the dead measured-price desc on landing (the s27 lesson: the helper discards desc on product match).
+
+### S28-4 (the e2e + smoke layer)
+
+- `store-flow.spec.ts` gains the F-8 test (the six-card line-up in the measured order, the iPhone 17e Buy deep-link + configurator walk, the flyout re-routes, the marketing tile conversions) — e2e 123 → 125.
+- `a11y.spec.ts`'s route list gains `#/product/iphone-17e` — the axe count 32 → 33.
+- `smoke.mjs` gains the two F-8 probes (the six-card first shelf, the new product route) — 146 → 148.
+
+### S28-5..S28-6 (live verification + screenshots)
+
+- Live dev-server verification at 1440×900 + 390×844: the buy-iphone first shelf renders the full six-card line-up (measured order + clone-honest prices: Duo S$2,799 / 18 Pro S$1,799 / Air S$1,649 / 17 S$1,349 / 17e S$999 / 16 S$1,149), zero overflow, zero console errors; the iPhone 17e configurator → Add to Bag → bag line item walk; the marketing iphone page's tiles deep-link the configurators; the flyout re-routes (native hover); the search finds the new models.
+- Screenshots: extend the capture script with shots 88-90 (the six-card buy-iphone line-up, the iPhone 17e configurator, the converted marketing iphone line-up); the full re-run over the final tree — 87 → 90 valid PNGs.
+
+### S28-7 (docs lockstep sweep)
+
+README/AGENTS/CLAUDE/DEPLOYMENT counts; PAD → v2.17 (the revision block + §6.1 inventory + §7.1 rows + §8.1 build figures); SKILL → v2.17.0 (the figures + the §12 s28 lessons + Appendix B project_state = session-28); reference-investigation (the D31 row annotated landed + the D32 row — the watch line-up the next candidate); worklog Task 140; `docs/session_43.md`; `.env.example` re-verified (zero runtime env reads).
+
+### S28-8 (commit + push)
+
+The atomic split (fix → feat → docs → log), all on `main`; the SSH-wrapper push with the dry-run first; the remote verification via the independent https path; the key shred.
+
+## Plan validation notes (session 28, against the codebase)
+
+- The blast radius of the 4 additions (grep-verified this cycle): the first shelf (`categoryProductCards("iphone")` — category-rails.ts derives from the catalog), the flyout family row (site-content.ts:50 — the exact-name `familyLink` rule auto-reroutes), the store-rail card (store-rails.ts:204 — the exact-name `railCardHref` rule auto-flips; the dead desc drops), the marketing page (static — 4 chips + 4 tiles + 4 directory rows + the 4-label MARKETING_INFO_LABELS sweep, manual), the sitemap (+4 product routes derived; −4 info slugs de-list), search/routeTitle/bag/checkout (derive from the catalog automatically).
+- The 4 de-listed slugs' seeding surfaces all convert in this change (the MARKETING_INFO_LABELS hand-sweep + the chapternav/tiles/directory conversions + the flyout familyLink auto-reroute + the store-rail "iPhone 17" card auto-flip — 5 surfaces, grep-verified: no other seam seeds `#/info/iphone-air|iphone-17|iphone-17e|iphone-16`; "iPhone Air MagSafe Battery" and the Tech21 case are different strings → different slugs, stay info).
+- **Sitemap prediction: net-zero on the total — 595 → 595 routes / 535 → 531 info** (+4 product, −4 info).
+- The new product ids are ≤ 10 chars (well under the 130 slug cap); every generated href round-trips `parseHash` (the marketing round-trip guard covers the converted hrefs; the sitemap pins cover the new routes).
+- Count lockstep will move: unit 20/342 → ≈20/348+ (the F-8 RED blocks land as new its), e2e 123 → ≈125 (the F-8 test + the a11y route), smoke 146 → ≈148 (the two F-8 probes), sitemap 595 total / 535 → 531 info (measured at gate time), build grows by the 4 products' strings + art (measured at gate time; PAD §8.1 re-swept with the final figure in S28-7).

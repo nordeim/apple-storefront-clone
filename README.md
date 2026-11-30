@@ -19,10 +19,10 @@ Apple's proprietary assets were deliberately not copied or hot-linked.
 | Lint | `npm run lint` (ESLint 10 flat config — must exit 0) |
 | Typecheck (app) | `npm run typecheck` |
 | Typecheck (tests + configs) | `npm run typecheck:tests` |
-| Unit tests | `npm run test` (Vitest, jsdom — 20 files / 342 tests) |
+| Unit tests | `npm run test` (Vitest, jsdom — 20 files / 346 tests) |
 | Production build (single file → `dist/index.html`) | `npm run build` |
-| E2E suite (builds + serves `dist/` via `vite preview`) | `npm run test:e2e` (Playwright — 123 tests: 91 pins + 32 axe-core a11y scans) |
-| File-protocol smoke battery | `npm run test:smoke` (146 assertions over `dist/index.html`) |
+| E2E suite (builds + serves `dist/` via `vite preview`) | `npm run test:e2e` (Playwright — 125 tests: 92 pins + 33 axe-core a11y scans) |
+| File-protocol smoke battery | `npm run test:smoke` (148 assertions over `dist/index.html`) |
 | Regenerate `public/sitemap.xml` (595 routes) | `npm run sitemap` |
 | Clean gate order | `npm run lint && npm run typecheck && npm run typecheck:tests && npm run test && npm run build && npm run test:e2e && npm run test:smoke` |
 
@@ -43,9 +43,9 @@ npm run dev          # → http://localhost:5173
 
 ```bash
 npm run typecheck    # clean, no output
-npm run test         # 20 files / 342 tests passed
-npm run build        # dist/index.html (~746.75 kB single file)
-npm run test:e2e     # 123 passed (91 pins + 32 axe a11y scans)
+npm run test         # 20 files / 346 tests passed
+npm run build        # dist/index.html (~754.45 kB single file)
+npm run test:e2e     # 125 passed (92 pins + 33 axe a11y scans)
 ```
 
 Node.js ≥ 20 (verified on Node 24); npm is the package manager and `package-lock.json` is the lockfile.
@@ -96,7 +96,11 @@ the store-rail cards re-route from generated info pages to the new product pages
 the session-27 F-7 sweep expanded the ipad catalog to the reference's full four-model line-up —
 iPad Pro/Air/iPad/iPad mini in the reference's measured card order, so the buy-ipad first shelf
 carries all six measured cards (the ipad marketing page's chapternav/tiles/directory and the
-flyout/store-rail cards convert the same way);
+flyout/store-rail cards convert the same way); the session-28 F-8 sweep expanded the iphone
+catalog to the reference's full six-model line-up — iPhone Duo/18 Pro/Air/17/17e/16 in the
+reference's measured card order, so the buy-iphone first shelf carries all eight measured cards
+(the iphone marketing page's chapternav/tiles/directory and the flyout/store-rail cards convert
+the same way);
 the superset product grid follows below). The AirPods destination is
 the reference's marketing page family (session-11: the six-link chapternav, the sr-only h1, three
 product heroes with the AirPods Pro 3 Buy deep-linking the working configurator, the four-column
