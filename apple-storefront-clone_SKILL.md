@@ -8,12 +8,12 @@ description: >
   to it. Covers the architecture, design tokens, the Tailwind v4 trap log, the
   three-tier test suite, the build/SEO posture, and the hard lessons of the 2026-11
   remediation cycle.
-version: 2.24.0
+version: 2.25.0
 last_updated: 2026-11-30
 tags: [react, vite, tailwindcss-v4, typescript, spa, e-commerce-clone, e2e-testing, accessibility]
 ---
 
-# apple-storefront-clone — Engineering Skill (v2.24.0)
+# apple-storefront-clone — Engineering Skill (v2.25.0)
 
 > **What this is:** the distilled, codebase-verified engineering reference for
 > the remediated `apple-storefront-clone`. Every number below was measured in
@@ -48,8 +48,8 @@ entertainment/support pages. Philosophy:
 | TypeScript | 5.9.3 | `strict`, `noUnusedLocals/Parameters`, bundler resolution, `@/*` → `src/*` |
 | Vite | 7.3.7 | `react()` + `@tailwindcss/vite` + `viteSingleFile()`; dep scan pinned to `index.html` |
 | Tailwind CSS | 4.1.17 | CSS-first: `@theme` tokens in `src/index.css`; NO JS config; NO PostCSS config |
-| Vitest | 4.1.12 (jsdom 29.1.1) | 22 files / 417 tests (19 seam, 356 cases — incl. the goto-pages spec with its session-15 text-fidelity guard, the entertainment-page spec with its session-16 guard tier, the service-pages spec with its session-17..21 measured models + href round-trips + no-new-slugs guard + the D22-fidelity restoration tier, the store-rails, category-rails, airpods-page, accessories-page, accessories-category-pages and marketing-pages specs with their session-14 text-fidelity guards, and the s33-hardened nbsp-tripwire (6 tests: the NBSP/WJ/U+2011 self-checks + the 3136-label exhaustive walk) — + 3 render-level component specs, 61 cases: the ErrorBoundary + the service sections render family incl. the localnav pills + the scroll interception + the session-30 ProductArt geometry-bounds spec (42 cases — 36 one-per-ArtId, the s31 own-transform strengthening + the 6 stroke-extent cases incl. the s33 SVG-default-1/garbage-unset pins)) |
-| Playwright | 1.65.1 | 134 e2e over the production build (96 pins + 38 axe-core a11y scans); Chromium only (WebKit unavailable in the sandbox) |
+| Vitest | 4.1.12 (jsdom 29.1.1) | 22 files / 425 tests (19 seam, 361 cases — incl. the goto-pages spec with its session-15 text-fidelity guard, the entertainment-page spec with its session-16 guard tier, the service-pages spec with its session-17..21 measured models + href round-trips + no-new-slugs guard + the D22-fidelity restoration tier, the store-rails, category-rails, airpods-page, accessories-page, accessories-category-pages and marketing-pages specs with their session-14 text-fidelity guards, and the s33-hardened nbsp-tripwire (6 tests: the NBSP/WJ/U+2011 self-checks + the 3136-label exhaustive walk) — + 3 render-level component specs, 64 cases: the ErrorBoundary + the service sections render family incl. the localnav pills + the scroll interception + the session-30 ProductArt geometry-bounds spec (45 cases — 38 one-per-ArtId (the s36 seam-derived exhaustive set), the s36 coverage pin, the s31 own-transform strengthening + the 6 stroke-extent cases incl. the s33 SVG-default-1/garbage-unset pins)) |
+| Playwright | 1.65.1 | 135 e2e over the production build (97 pins + 38 axe-core a11y scans); Chromium only (WebKit unavailable in the sandbox) |
 | axe-core | @axe-core/playwright ^4.14.1 (devDep) | WCAG 2 A+AA scan tier (`tests/e2e/a11y.spec.ts`); nothing ships in the single-file artifact |
 | ESLint | 10.15.0 (typescript-eslint 8.74.0) | Flat config; `skills/**` and `docs/**` ignored |
 | (removed) | — | `clsx`/`tailwind-merge` and the dead `cn()` helper were dropped in session 3 (zero importers) |
@@ -173,7 +173,7 @@ with the reference's own measured artwork base colour as its art (D1), the
 marquee play/pause state machine, the light Apple One section and the four
 measured footnotes; `ENTERTAINMENT_INFO_LABELS` joins the derivation).
 The
-sitemap seam (`src/lib/sitemap.ts`) enumerates 591 routes from exactly
+sitemap seam (`src/lib/sitemap.ts`) enumerates 592 routes from exactly
 these sources — the route set can never drift from the catalog.
 
 ## §8 Accessibility Implementation
@@ -246,18 +246,45 @@ real screen readers (documented Unknown).
 
 ```bash
 npm run lint && npm run typecheck && npm run typecheck:tests   # 0 / clean / clean
-npm run test                       # 22 files / 417 tests
-npm run build                      # dist/index.html ~780.60 kB (CSS 85.7 kB)
-npm run test:e2e                   # 134/134 (96 pins + 38 axe scans)
-npm run test:smoke                 # 161 assertions, 0 console errors
+npm run test                       # 22 files / 425 tests
+npm run build                      # dist/index.html ~782.26 kB (CSS 86.0 kB)
+npm run test:e2e                   # 135/135 (97 pins + 38 axe scans)
+npm run test:smoke                 # 163 assertions, 0 console errors
 npm run sitemap                    # if routes changed: regenerate + re-check the
-                                   #   count (591 / 518 info) and idempotency
+                                   #   count (592 / 519 info) and idempotency
 ```
 
 Plus: counts swept in README/PAD/SKILL; no `TODO`/placeholder text; docs and
 code in the same commit; `git status` clean before the SSH-wrapper push.
 
 ## §12 Lessons Learnt (the 2026-11 remediation cycle)
+
+The session-36 additions (encoded this cycle):
+
+- **A guard's exhaustive list is a pin, not a comment — derive it from the
+  seams it guards.** The s35 audit found the two new hero arts shipped
+  outside the ProductArt bounds guard because ART_IDS was a literal list
+  ("catalog arts + holiday") whose comment claimed exhaustiveness the list
+  had silently lost. The fix derives ART_IDS from every seam that names an
+  ArtId (the catalog + the hero/promo tiles), so a new tile art joins the
+  bounds loop by construction, and a meta-pin asserts the coverage —
+  RED-confirmed before the fix. Any "the only X" comment in front of a
+  hand-maintained list is a latent lie; derive the list or pin the claim.
+- **A component's accessible description is part of the artifact — audit the
+  label against what the SVG actually draws.** The (RED) tile's artLabel
+  named five objects while the art drew four; every gate stayed green
+  because no test renders-and-counts SVG objects. The artLabel of a
+  role="img" is the only description screen-reader users get, so
+  label/artifact consistency is a parity surface, not prose polish.
+- **The reference's in-page anchors cannot be copied verbatim under a hash
+  router — mirror the intent, not the href.** The (RED) ribbon's "*"
+  footnote anchor is `href="#footnote-asterisk-1"` on the reference (path
+  routing); under this repo's hash routing a raw `#...` href parses as a
+  route and 404s (trap #6). The clone's marker is a scroll control that
+  jumps to `id="home-footnotes"` — same intent, no router contract break.
+  Measure where the reference anchors a footnote before assuming a
+  footnote set is anchorless (the s35 audit's L-2 was answered by the
+  ribbon, not by any tile).
 
 The session-35 additions (encoded this cycle):
 
@@ -897,9 +924,9 @@ lockfiles, running app) → IMPLEMENT (small typed test-backed increments) →
 VERIFY (the full gate, browser-verified UI) → DELIVER (atomic conventional
 commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
 
-## Appendix B — project_state (measured 2026-11-30, session 35)
+## Appendix B — project_state (measured 2026-12-01, session 36)
 
-- Unit: **22 files / 417 tests** (19 seam files, 356 cases — cart (+ `bagLineSummary`),
+- Unit: **22 files / 425 tests** (19 seam files, 361 cases — cart (+ `bagLineSummary`),
   catalog, checkout, the per-category flyout content model, home tiles,
   money, router (+ `hasBuyParam` + the per-category accessories view + the six
   D17 marketing routes + the five D18 goto routes), route-title (+ the seven D16
@@ -964,7 +991,7 @@ commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
   standalone-cta guard — the service-pages spec grows the D24 model block:
   the plan-table/blocks/plantable/canvas pins, the marked-link pills, the
   10-row FAQ, the 13 footnotes and the de-seed expectation updates)
-- E2e: **134 tests** (home 9 (incl. the S16-1 no-dead-info-links class guard),
+- E2e: **135 tests** (home 10 (incl. the S16-1 no-dead-info-links class guard),
   entertainment 6 (the measured model, the rails, the marquee state machine),
   service-pages 25 (the per-service family: the TV promo/hero/statements, the
   featured 7 + both rails 2×20 with each rail's own first card, the play/pause
@@ -1002,11 +1029,11 @@ commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
   over `vite preview --host 127.0.0.1:4173`; the a11y tier =
   `tests/e2e/a11y.spec.ts` (axe-core WCAG 2 A+AA, two measured-reference
   exclusions documented in the spec header)
-- Smoke: **161 assertions**, `file://dist/index.html`, 0 console errors — the
+- Smoke: **163 assertions**, `file://dist/index.html`, 0 console errors — the
   battery is now JSDoc-typed and covered by `typecheck:tests`; the green
   check counts the FAIL lines too (the session-21 lesson: the fix tree
   shipped two latent smoke FAILs a count-only check missed)
-- Sitemap: **591 routes / 518 info pages** generated from the seam (session 31: the F-11
+- Sitemap: **592 routes / 519 info pages** generated from the seam (session 31: the F-11
   watch line-up expansion is NOT net-zero — the four new product routes join and only
   the two abandoned watch info routes de-list (−2), because the two Hermès models
   carry no dedicated info slugs to abandon — their family label "Apple Watch Hermès"
@@ -1058,8 +1085,8 @@ commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
   promo) — 564 info pages, 612 unchanged again: +1 service −1 info);
   robots.txt rendered by the same seam + generator (one `VITE_SITE_URL` stamps
   both; the value resolves from the shell or a `.env` file via Vite `loadEnv`)
-- Build: `dist/index.html` **780.60 kB / 196.12 kB gzip**; CSS **85,675 bytes /
-  1,202 rules** (the session-17 `service-*` family added ~7.5 kB / 100 rules,
+- Build: `dist/index.html` **782.26 kB / 196.51 kB gzip**; CSS **85,987 bytes /
+  1,190 rules** (the session-17 `service-*` family added ~7.5 kB / 100 rules,
   the session-18 D22 block ~4 kB / 52 rules, the session-19 D23 families
   ~1.3 kB / 15 rules + the session-21 S21-1/D25 families ~6.3 kB / 84 rules,
   all inside `@layer components` — the smoke guard

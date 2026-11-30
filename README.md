@@ -19,11 +19,11 @@ Apple's proprietary assets were deliberately not copied or hot-linked.
 | Lint | `npm run lint` (ESLint 10 flat config — must exit 0) |
 | Typecheck (app) | `npm run typecheck` |
 | Typecheck (tests + configs) | `npm run typecheck:tests` |
-| Unit tests | `npm run test` (Vitest, jsdom — 22 files / 417 tests) |
+| Unit tests | `npm run test` (Vitest, jsdom — 22 files / 425 tests) |
 | Production build (single file → `dist/index.html`) | `npm run build` |
-| E2E suite (builds + serves `dist/` via `vite preview`) | `npm run test:e2e` (Playwright — 134 tests: 96 pins + 38 axe-core a11y scans) |
-| File-protocol smoke battery | `npm run test:smoke` (161 assertions over `dist/index.html`) |
-| Regenerate `public/sitemap.xml` (591 routes) | `npm run sitemap` |
+| E2E suite (builds + serves `dist/` via `vite preview`) | `npm run test:e2e` (Playwright — 135 tests: 97 pins + 38 axe-core a11y scans) |
+| File-protocol smoke battery | `npm run test:smoke` (163 assertions over `dist/index.html`) |
+| Regenerate `public/sitemap.xml` (592 routes) | `npm run sitemap` |
 | Clean gate order | `npm run lint && npm run typecheck && npm run typecheck:tests && npm run test && npm run build && npm run test:e2e && npm run test:smoke` |
 
 The Playwright E2E suite boots the production build (`npm run build` then `vite preview --host 127.0.0.1 --port 4173`),
@@ -43,23 +43,26 @@ npm run dev          # → http://localhost:5173
 
 ```bash
 npm run typecheck    # clean, no output
-npm run test         # 22 files / 417 tests passed
+npm run test         # 22 files / 425 tests passed
 npm run build        # dist/index.html (~780.60 kB single file)
-npm run test:e2e     # 134 passed (96 pins + 38 axe a11y scans)
+npm run test:e2e     # 135 passed (97 pins + 38 axe a11y scans)
 ```
 
 Node.js ≥ 20 (verified on Node 24); npm is the package manager and `package-lock.json` is the lockfile.
 
 ## What is in it
 
-**Parity with the reference home page:** blue→charcoal ribbon, translucent global nav with hover flyouts (the
+**Parity with the reference home page:** the (RED) Apple Pay donation ribbon (F-16c, s36: the measured
+"Until 4 December.*" sentence with the reference's own NBSP typography, the "*" footnote marker that
+jumps to the home footnotes, and the Shop link → the store index), translucent global nav with hover flyouts (the
 reference's measured per-category content model — Mac/iPad/iPhone/Watch/AirPods/Vision carry the
 Explore/Shop/More-from structure with the reference's full product-family rows in Explore; Home carries
 the reference's restructured Explore/Shop/More-from model; Entertainment and Accessories carry
 two-section flyouts; Store and Support carry their captured three-section models), 3 hero tiles +
 6 promo tiles (2-column grid ≥735px; F-15, s35: the (RED) Collection seasonal tile with its NBSP
 subhead and footnote marker + the MERGED "iPhone" line-up tile with the reference's own U+2060 word-joiner
-subhead — the iPhone Duo "Hello, hello." reveal went with the tile it named), the PROLED subhead light sweep,
+subhead — the iPhone Duo "Hello, hello." reveal went with the tile it named; F-16a/b, s36: all three
+hero subheads carry the reference's own NBSP typography — "holiday\u00A0season", "up\u00A0ever"), the PROLED subhead light sweep,
 the colour-cycling holiday tile with play/pause, the 9-title Apple TV+ gallery (auto-advance 4.16 s,
 dot navigation, pause, swipe, arrow keys), the legal footnotes and the full footer directory (accordion
 on ≤734px). Type scale, button geometry (980px pill), tile heights and breakpoints (734 / 1068) are taken
@@ -252,7 +255,10 @@ routing to the working store category page).
 **Superset:** store with category filters and sorting, product pages with a configurator (options change
 price), an in-memory bag with a nav popover, GST-inclusive totals (9%), validated Singapore checkout
 (6-digit postal code, 8-digit +65 numbers), order confirmation, order-status lookup, live search
-(overlay + results page), entertainment and support pages, 404 handling, skip link, focus management on
+(overlay + results page; the empty-query overlay carries the reference's measured five-label Quick
+Links set, F-16d — Shop Gifts / Find a Store / AirPods / Apple Intelligence / Apple Trade In, modeled
+in the site-content seam so the labels join the sitemap derivation), entertainment and support pages,
+404 handling, skip link, focus management on
 navigation, `prefers-reduced-motion` support, a page-level error boundary that keeps the shell usable after
 a render crash (and recovers on the next navigation), and an axe-core WCAG 2 A+AA e2e scan tier.
 
@@ -314,7 +320,7 @@ The app reads **no** environment variables. One optional variable drives the sit
 
 ## SEO
 
-`public/sitemap.xml` (591 routes) is generated from the tested `src/lib/sitemap.ts` seam — never a
+`public/sitemap.xml` (592 routes) is generated from the tested `src/lib/sitemap.ts` seam — never a
 hand-maintained list. `public/robots.txt` and `index.html` (OG/Twitter meta, JSON-LD WebSite+Organization)
 are part of the same deliverable — one `VITE_SITE_URL` value stamps both the sitemap's base and the
 robots.txt `Sitemap:` directive. Honest limitation: hash routing means search engines collapse every

@@ -3016,3 +3016,181 @@ on 22 routes, zero console errors/warnings.
   via `docs/ssh_git_wrapper_v3.py --remote
   git@github.com:nordeim/apple-storefront-clone.git` (dry-run first, the key
   shredded after).
+
+# Session 36 (S36) — the (RED) ribbon cycle + the s35 audit findings paid (2026-12-01)
+
+Workspace refreshed at HEAD `e870c23` (the pushed session-35 tree +
+`docs/session_58.md`, the operator's session-35 chat-log paste). Baseline
+gates re-verified first, all byte-matching the docs: lint 0 (+3 accepted) ·
+typecheck ×2 · unit 22/417 · build 780.60/196.12 kB · e2e 134/134 · smoke
+161/161 · sitemap 591/518 (idempotent). PostgreSQL 17 verified via the
+idempotent `docs/setup_pg_z.sh` (postgres@app_db @ 127.0.0.1:5432).
+
+## The audit (read-only subagent, range 3b9aab4..2286884)
+
+**0C / 0H / 2M / 2L / 3I** — the F-15 model substantively clean: every href
+round-trips `parseHash`, the s34-fix payments are genuine (non-vacuous), the
+sitemap delta reconciles label-by-label, traps #4/#5 respected, zero new
+security surface. The findings:
+
+- **M-1** — the two new hero arts ("iphone-lineup", "red-collection") escape
+  the exhaustive ProductArt bounds guard: `ART_IDS` is
+  `[...new Set(PRODUCTS.map((p) => p.art)), "holiday"]` with the now-false
+  comment "the only ArtId used outside the catalog". Both new arts are
+  in-bounds today (audit-verified by manual geometry) but UNGUARDED — the
+  exact defect class the guard exists for.
+- **M-2** — the (RED) Collection `artLabel` describes five objects ("an
+  over-ear headphone, a watch, a small speaker, earbuds on a strap and a key
+  ring") but `RedCollectionArt` draws four (no earbuds) — the label is the
+  sole accessible description of a `role="img"` SVG.
+- **L-1** — the home e2e spec's header comment still names "the duo reveal"
+  (removed by F-15 itself).
+- **L-2** — the Apple Pay "*" footnote entry ships with no marker anchor on
+  any clone surface (where the live reference anchors it: measured below —
+  ON THE RIBBON, paid by F-16c).
+- **I-1/I-2/I-3** — the two walk-call deletions remain unpinned (honestly
+  documented residual risk); `redCard`'s discarded-price args (deliberate,
+  in-code documentation of the measured values); the docs-sweep commit
+  convention (process observation, consistent with s34).
+
+Out-of-scope pre-existing doc drift (folded into S36-5): AGENTS.md:77 +
+CLAUDE.md:134 claim the a11y tier scans "31 routes" — `a11y.spec.ts`'s ROUTES
+has 36 entries (36 + 2 mobile states = the 38 axe tests; 96 + 38 = 134).
+
+## The mobile-nav standing verification (390×844, BEFORE the changes)
+
+ALL PASS — the bar geometry byte-equal (logo x=0 w=48, Search@246, Bag@294,
+Menu@342, all 48×48 flush right, nav links hidden), the menu mounts 11 rows +
+11 expanders (display=block, visibility=visible, top=48), the Mac expansion
+renders its 3 sections (26 links), a sub-link navigates (#/product/macbook-air,
+title updates, menu unmounts), the re-open trap check PASSES (React-state
+mounting — no Tailwind v4 display-toggling defect), zero horizontal overflow
+on 23 routes, zero console errors/warnings.
+
+## The F-16 drift re-measurement — the (RED) ribbon cycle (live, apple.com/sg, 2026-12-01)
+
+Zero drift re-verified on every standing surface: the five buy shelves with
+every From price (mac 9-card S$999..4,499 · ipad 1,799/1,149/649/999 ·
+iphone 3,099/1,899/1,749/1,449/1,099/1,249 · watch 599/1,049/1,199/349/
+1,999/2,149 · home 399/399/199/499), the airpods family, the store top band
+(the F-14 landed state — subhead 28px/600 rgb(129,8,49), both CTAs), the
+store chip row (9 chips), the 6-promo grid, all seven editorial rails (the
+"(RED)." rail in slot 2 with its five "New"-badged cards re-measured —
+S$199.00 / From S$1,049 / S$749.00 / S$89.00 / S$379.00), the bottom Quick
+Links (5), the home footnotes (the 5-entry set re-measured), and ALL ELEVEN
+flyouts re-diffed programmatically against `flyoutSections()` — MATCH.
+
+**But the (RED) seasonal cycle drifted FOUR surfaces:**
+
+1. **F-16a — the hero tile 1 subhead**: the reference's own NBSP — "Find
+   their perfect match this holiday\u00A0season." (the clone ships a regular
+   space; never pinned).
+2. **F-16b — the hero tile 3 subhead**: the reference's NBSP after "up" —
+   "Meet the most powerful iPhone line\u2060-\u2060up\u00A0ever." (the clone
+   ships "up ever" with a regular space; pinned in home-content.test.ts:76,
+   home.spec.ts:145, smoke.mjs:191).
+3. **F-16c — the home RIBBON**: the reference's ribbon is now the (RED)
+   Apple Pay donation ribbon — "For every purchase made with Apple\u00A0Pay
+   at\u00A0Apple, we\u2019re making a donation to the Global Fund\u2019s
+   fight to end\u00A0AIDS. Until\u00A04\u00A0December.*" + a "Shop" link →
+   /sg/shop/goto/store (the reference's own NBSP typography; the "*" is a
+   footnote sup link with aria-label "Footnote * symbol" jumping to the
+   footnote set; the settled ribbon is the dark canvas rgb(29,29,31) with
+   #f5f5f7 text, 14px/20px — the clone's existing ribbon styling; the Shop
+   link #2997ff with the SF-Pro-Icons chevron). The clone still ships the
+   pre-(RED) "Shop online and get Specialist help..." ribbon. This pays the
+   audit's L-2: the "*" footnote's anchor lives ON THE RIBBON.
+4. **F-16d — the search overlay's Quick Links**: the reference's measured
+   set is "Shop Gifts" → /sg/shop/goto/store · "Find a Store" → /sg/retail/
+   · "AirPods" → /sg/airpods/ · "Apple Intelligence" →
+   /sg/apple-intelligence/ · "Apple Trade In" → /sg/shop/goto/trade_in
+   (the clone ships "Shop iPhone / Shop Mac / Shop AirPods / Entertainment /
+   Support" — an unmeasured set from the initial build).
+
+## The clone-side routing decisions (D-rules applied)
+
+- The ribbon's "Shop" routes to the clone's store index (`#/store` — the
+  reference's /sg/shop/goto/store). The ribbon's "*" is an in-page footnote
+  anchor: the reference's `href="#footnote-asterisk-1"` cannot be copied
+  verbatim (the hash router owns the URL — trap #6: a raw `#...` href would
+  404 the route), so the clone's "*" renders as a same-page scroll control
+  (aria-label "Footnote * symbol") that scrollIntoView()s the home footnotes
+  (`id="home-footnotes"` on the footer's legal-notes block) — the superset
+  behavior honoring both the reference's intent and the router contract.
+- The search Quick Links route per the standing D-rules: "Shop Gifts" → the
+  store index (`#/store`); "Find a Store" → a generated info page (no clone
+  equivalent — the F-14 STORE_TOP_BAND precedent); "AirPods" → the airpods
+  marketing family (`#/store/airpods` — session-11 D14: the reference's
+  /sg/airpods/); "Apple Intelligence" → a generated info page (no clone
+  equivalent); "Apple Trade In" → the working goto page (`#/trade-in` — the
+  reference's /sg/shop/goto/trade_in).
+- The Quick Links move to the content seam (`SEARCH_QUICK_LINKS` in
+  `src/lib/site-content.ts`) so the search panel's labels and the sitemap
+  derivation cannot drift apart; the info-routed labels join `INFO_TITLES`
+  (the isInfoRouted filter keeps the category/goto-routed labels out).
+- M-2 fix: DRAW the earbuds-on-a-strap (AirPods Pro 3 with Wrist Strap is a
+  measured (RED) product — the label is the accurate description); the
+  artLabel stays.
+
+## S36-1 (the fix tree — TDD, RED first, test-only except M-2's art)
+
+- **M-1**: `ProductArt.test.tsx` ART_IDS derives from the seams —
+  `[...new Set([...PRODUCTS.map((p) => p.art), ...HERO_TILES.map((t) => t.art),
+  ...PROMO_TILES.map((t) => t.art)])]` — the exhaustive guard now covers
+  every ArtId any seam uses ("holiday" arrives via the hero tile). RED pin:
+  a meta-test asserting every home-content tile art appears in ART_IDS
+  (fails on the current literal list: the two new arts are uncovered). The
+  bounds loop grows 36 → 38 per-art tests. The stale comment is corrected.
+- **M-2**: `RedCollectionArt` gains the earbuds-on-a-strap (two small
+  earbuds hanging from a strap arc, the red family, in the free bottom-centre
+  region — in-bounds, guarded by the M-1 extension); the component doc
+  comment names five objects to match the artLabel.
+- **L-1**: the home.spec.ts header comment names the (RED)/merged-tile pins
+  (the duo reveal is gone).
+
+## S36-2 (the feature tree — the F-16 re-model, RED first)
+
+- `src/lib/home-content.ts`: HERO_TILES[0].subhead gains the reference's
+  NBSP ("holiday\u00A0season"); HERO_TILES[2].subhead gains the NBSP after
+  "up" ("line\u2060-\u2060up\u00A0ever"); a new `RIBBON` seam (the measured
+  (RED) sentence with the reference's own NBSPs/U+2019s + the Shop link
+  target) feeds `Ribbon.tsx`.
+- `src/components/Ribbon.tsx`: renders the (RED) sentence, the "*" footnote
+  sup control (scrolls to `#home-footnotes`), and the "Shop" link with the
+  clone's ChevronRightIcon convention (the reference's SF Pro Icons chevron
+  is proprietary — D1).
+- `src/components/Footer.tsx`: the legal-notes block carries
+  `id="home-footnotes"` (the "*" anchor target).
+- `src/lib/site-content.ts`: `SEARCH_QUICK_LINKS` (the five measured labels
+  + the D-rule hrefs) + the labels join the `INFO_TITLES` sources;
+  `SearchPanel.tsx` renders the seam.
+- Sitemap delta predicted +1 info route ("Apple Intelligence" re-seeds;
+  "Find a Store" already seeded via the flyout/goto seams — MEASURED at gate
+  time; the count-lockstep sentinel fires on any wrong prediction).
+- Unit pins RED-first: home-content.test.ts (the two NBSP subheads + the
+  RIBBON seam), site-content.test.ts (the five search quick links + their
+  hrefs), sitemap.test.ts (the measured counts).
+- E2E/smoke re-pins: home.spec.ts:145 + smoke.mjs:191 (the tile 3 subhead),
+  home.spec.ts (the ribbon text + the Shop link), the search quick-links
+  pin in store-flow.spec.ts (the search overlay opens with the measured
+  five labels + the AirPods/Trade In routings), smoke.mjs probes (the
+  ribbon, the search quick links).
+
+## S36-3..S36-6 (gate, screenshots, docs, commit, push)
+
+- The full clean gate on the final tree (lint → typecheck ×2 → unit → build
+  → e2e → smoke → sitemap — the sitemap delta MEASURED, the count-lockstep
+  swept in the same commit).
+- The mobile-nav standing verification re-run AFTER the changes (the
+  re-open trap check + the route overflow scan + the console check).
+- Screenshots: the standing 99 re-captured over the final tree.
+- Docs lockstep: README (the ribbon + search quick-links narratives + the
+  counts), AGENTS + CLAUDE (the counts + the a11y "36 routes" correction),
+  DEPLOYMENT (the counts), PAD → v2.25 (the revision block + §7.1/§8.1),
+  SKILL → v2.25.0 (the figures), reference-investigation D40 (the F-16
+  drift record), worklog Task 148, `docs/session_59.md`, `.env.example`
+  re-verified.
+- Atomic commits on main (fix tree → feat tree → docs → session log), pushed
+  via `docs/ssh_git_wrapper_v3.py --remote
+  git@github.com:nordeim/apple-storefront-clone.git` (dry-run first, the key
+  shredded after).

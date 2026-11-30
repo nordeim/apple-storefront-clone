@@ -1,12 +1,51 @@
-# apple-storefront-clone — Master Project Architecture Document (PAD) v2.24
+# apple-storefront-clone — Master Project Architecture Document (PAD) v2.25
 
 **Classification:** Internal Engineering Reference
 **Status:** DEFINITIVE, PRODUCTION-LOCKED BLUEPRINT
 **Companion Document:** `README.md` (quick start), `AGENTS.md` (agent traps), `CLAUDE.md` (conventions), `docs/reference-investigation.md` (parity dossier)
-**Last Updated:** 2026-11-30 (session 34)
+**Last Updated:** 2026-12-01 (session 35)
 **Audience:** Senior Engineers, Tech Leads, DevOps, and Onboarding Engineers
 **Rule:** Every architectural decision in this document traces to a specific rationale.
 Nothing is here "because it's popular."
+
+#### Revision Block — v2.25 (the session-36 cycle — the (RED) ribbon cycle: the F-16 NBSP/ribbon/search re-model + the s35 audit findings paid)
+
+- `[FIX]` **The s35 audit findings paid (0C/0H/2M/2L/3I):** M-1 the
+  ProductArt exhaustive bounds guard now derives `ART_IDS` from every seam
+  that names an ArtId (the catalog + the home-content hero/promo tile arts —
+  the literal list had shipped the two F-15 hero arts outside the guard with
+  a now-false "the only ArtId used outside the catalog" comment) and the
+  guard's coverage is now a pin, not a comment (every home-content tile art
+  must appear in the set — RED-confirmed on the pre-change tree); M-2 the
+  (RED) Collection art draws the artLabel's fifth object (the
+  earbuds-on-a-strap — the (RED) AirPods Pro 3 with Wrist Strap; the label
+  is the sole accessible description of the role=img SVG and named five
+  objects while the art drew four); L-1 the home e2e spec's header comment
+  names the (RED)/merged-tile pins. L-2 (the "*" footnote anchor) is paid by
+  F-16c below — the anchor lives on the ribbon.
+- `[FEAT]` **The F-16 re-model (TDD, RED-first — 7 pins failed on the
+  pre-change tree):** all three hero subheads carry the reference's own NBSP
+  typography (F-16a "holiday\u00A0season" + F-16b "up\u00A0ever" — the
+  clone had shipped regular spaces); the home ribbon is the (RED) Apple Pay
+  donation ribbon (F-16c — the measured sentence with the reference's own
+  NBSPs/U+2019s, the "*" footnote marker as an in-page scroll control to
+  `id="home-footnotes"` on the footer's legal-notes block (mirroring the
+  reference's `#footnote-asterisk-1` anchor without a hash-href that would
+  404 the route), and the Shop link with the inline-SVG chevron (the SF Pro
+  Icons glyph is proprietary, D1); the settled reference measures the same
+  dark canvas/#f5f5f7/14px the clone's ribbon CSS already ships); the search
+  overlay's Quick Links carry the measured five-label set (F-16d — Shop
+  Gifts / Find a Store / AirPods / Apple Intelligence / Apple Trade In; the
+  initial build's set was never measured; modeled as `SEARCH_QUICK_LINKS`
+  in the site-content seam so the labels join the `INFO_TITLES` derivation —
+  "Apple Intelligence" is the one new seed).
+- Gates: lint 0 (+3 accepted) · typecheck ×2 · unit **22 files / 425
+  tests** (19 seam / 361 + 3 component / 64 — the ProductArt bounds spec 45
+  incl. the new coverage pin) · build **782.26 kB / 196.51 kB gzip** (CSS
+  85,987 bytes / 1,190 rules) · e2e **135/135** (97 pins + 38 axe) · smoke
+  **163/163** zero FAIL lines, zero console errors · sitemap **592 routes /
+  519 info** (the +1 "Apple Intelligence" prediction held; MEASURED
+  idempotent). 99 screenshots re-captured over the final tree.
 
 #### Revision Block — v2.24 (the session-35 cycle — the (RED) seasonal drift cycle: the F-15 home-hero + store-rail re-model + the s34 audit findings paid)
 
@@ -2026,9 +2065,9 @@ credentials.
 
 | Category | Files | Tests | Location | Framework |
 |---|---|---|---|---|
-| Unit (seam) | 19 | 356 | `src/lib/*.test.ts` | Vitest 4 + jsdom (the s35 F-15 (RED) re-model pins; the s35-hardened tripwire walks 3136 labels) |
-| Unit (component) | 3 | 61 | `src/components/{ErrorBoundary,ServiceSections,ProductArt}.test.tsx` | Vitest 4 + jsdom (React `act`; the art bounds spec — 42 cases incl. the 6 stroke-extent cases) |
-| E2E — desktop | 1 | 9 | `tests/e2e/home.spec.ts` | Playwright (1440×900) |
+| Unit (seam) | 19 | 361 | `src/lib/*.test.ts` | Vitest 4 + jsdom (the s36 F-16 NBSP/ribbon/search pins; the s35-hardened tripwire walks 3136 labels) |
+| Unit (component) | 3 | 64 | `src/components/{ErrorBoundary,ServiceSections,ProductArt}.test.tsx` | Vitest 4 + jsdom (React `act`; the art bounds spec — 45 cases incl. the coverage pin + the 6 stroke-extent cases) |
+| E2E — desktop | 1 | 10 | `tests/e2e/home.spec.ts` | Playwright (1440×900; the (RED) ribbon pin, F-16c) |
 | E2E — mobile nav | 1 | 11 | `tests/e2e/mobile-navigation.spec.ts` | Playwright (iPhone 13 viewport, touch) |
 | E2E — store flow | 1 | 27 | `tests/e2e/store-flow.spec.ts` | Playwright (1440×900; the F-14 top band + bottom Quick Links pins) |
 | E2E — marketing | 1 | 9 | `tests/e2e/marketing.spec.ts` | Playwright (1440×900) |
@@ -2036,7 +2075,7 @@ credentials.
 | E2E — entertainment | 1 | 6 | `tests/e2e/entertainment.spec.ts` | Playwright (1440×900; the services family pins + the marquee state machine) |
 | E2E — service pages | 1 | 25 | `tests/e2e/service-pages.spec.ts` | Playwright (1440×900; the per-service family pins + the rail state machine, sessions 17–21 blocks) |
 | E2E — a11y scans | 1 | 38 | `tests/e2e/a11y.spec.ts` | Playwright + @axe-core/playwright (WCAG 2 A+AA) |
-| File:// smoke battery | 1 | 161 assertions | `tests/e2e/smoke.mjs` | Playwright library |
+| File:// smoke battery | 1 | 163 assertions | `tests/e2e/smoke.mjs` | Playwright library |
 
 ### 7.2 Test Patterns
 
@@ -2053,10 +2092,10 @@ credentials.
 
 - [ ] `npm run lint` exit 0
 - [ ] `npm run typecheck` && `npm run typecheck:tests` clean
-- [ ] `npm run test` — 22 files / 417 tests
+- [ ] `npm run test` — 22 files / 425 tests
 - [ ] `npm run build` — single-file `dist/index.html` (780.60 kB / 196.12 kB gzip)
-- [ ] `npm run test:e2e` — 134 passed (96 pins + 38 axe scans)
-- [ ] `npm run test:smoke` — 161 assertions, zero FAIL lines, zero console errors
+- [ ] `npm run test:e2e` — 135 passed (97 pins + 38 axe scans)
+- [ ] `npm run test:smoke` — 163 assertions, zero FAIL lines, zero console errors
 - [ ] Docs touched in the same commit; counts in lockstep
 
 ---
@@ -2066,8 +2105,8 @@ credentials.
 ### 8.1 Production Build
 
 `npm run build` → `vite build` with `react()`, `@tailwindcss/vite`, and
-`viteSingleFile()` → **one artifact: `dist/index.html`** (measured 780.60 kB /
-196.12 kB gzip this cycle; CSS 85,675 bytes / 1,186 rules). No server bundle, no image
+`viteSingleFile()` → **one artifact: `dist/index.html`** (measured 782.26 kB /
+196.51 kB gzip this cycle; CSS 85,987 bytes / 1,190 rules). No server bundle, no image
 pipeline, no external requests.
 
 ### 8.2 Environment Variables
@@ -2146,7 +2185,7 @@ The full remediation history of this cycle: `docs/REMEDIATION_PLAN.md`.
 | `src/lib/catalog.ts` | 946 | The typed catalog: 8 categories, 30 products, option matrices, search, the exported `DeviceCategoryId` |
 | `src/lib/cart.ts` | 103 | The bag reducer + price/line-key seam (`bagLineSummary`) |
 | `src/lib/checkout.ts` | 49 | Singapore checkout validation + order numbers |
-| `src/lib/sitemap.ts` | 90 | Route-set enumeration + sitemap.xml/robots.txt rendering (591 URLs — 4 bare + 16 store incl. the 7 accessories views + 6 marketing + 5 goto + 7 service + 35 product + 518 info) |
+| `src/lib/sitemap.ts` | 90 | Route-set enumeration + sitemap.xml/robots.txt rendering (592 URLs — 4 bare + 16 store incl. the 7 accessories views + 6 marketing + 5 goto + 7 service + 35 product + 519 info) |
 | `src/lib/site-content.ts` | 517 | Nav links (the device categories route to the marketing pages), the per-category flyout content model, footer directory, info-page map |
 | `src/index.css` | 1203 | Tailwind v4 tokens + all component CSS (incl. the marketing-* family) + source scoping |
 | `src/components/GlobalNav.tsx` | 253 | Desktop flyouts, mobile accordion menu, bag popover, search trigger |
