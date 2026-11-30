@@ -19,11 +19,11 @@ Apple's proprietary assets were deliberately not copied or hot-linked.
 | Lint | `npm run lint` (ESLint 10 flat config — must exit 0) |
 | Typecheck (app) | `npm run typecheck` |
 | Typecheck (tests + configs) | `npm run typecheck:tests` |
-| Unit tests | `npm run test` (Vitest, jsdom — 22 files / 414 tests) |
+| Unit tests | `npm run test` (Vitest, jsdom — 22 files / 417 tests) |
 | Production build (single file → `dist/index.html`) | `npm run build` |
 | E2E suite (builds + serves `dist/` via `vite preview`) | `npm run test:e2e` (Playwright — 134 tests: 96 pins + 38 axe-core a11y scans) |
-| File-protocol smoke battery | `npm run test:smoke` (160 assertions over `dist/index.html`) |
-| Regenerate `public/sitemap.xml` (597 routes) | `npm run sitemap` |
+| File-protocol smoke battery | `npm run test:smoke` (161 assertions over `dist/index.html`) |
+| Regenerate `public/sitemap.xml` (591 routes) | `npm run sitemap` |
 | Clean gate order | `npm run lint && npm run typecheck && npm run typecheck:tests && npm run test && npm run build && npm run test:e2e && npm run test:smoke` |
 
 The Playwright E2E suite boots the production build (`npm run build` then `vite preview --host 127.0.0.1 --port 4173`),
@@ -43,8 +43,8 @@ npm run dev          # → http://localhost:5173
 
 ```bash
 npm run typecheck    # clean, no output
-npm run test         # 22 files / 414 tests passed
-npm run build        # dist/index.html (~777.63 kB single file)
+npm run test         # 22 files / 417 tests passed
+npm run build        # dist/index.html (~780.60 kB single file)
 npm run test:e2e     # 134 passed (96 pins + 38 axe a11y scans)
 ```
 
@@ -57,7 +57,9 @@ reference's measured per-category content model — Mac/iPad/iPhone/Watch/AirPod
 Explore/Shop/More-from structure with the reference's full product-family rows in Explore; Home carries
 the reference's restructured Explore/Shop/More-from model; Entertainment and Accessories carry
 two-section flyouts; Store and Support carry their captured three-section models), 3 hero tiles +
-6 promo tiles (2-column grid ≥735px), the "Hello, hello." subhead reveal, the PROLED subhead light sweep,
+6 promo tiles (2-column grid ≥735px; F-15, s35: the (RED) Collection seasonal tile with its NBSP
+subhead and footnote marker + the MERGED "iPhone" line-up tile with the reference's own U+2060 word-joiner
+subhead — the iPhone Duo "Hello, hello." reveal went with the tile it named), the PROLED subhead light sweep,
 the colour-cycling holiday tile with play/pause, the 9-title Apple TV+ gallery (auto-advance 4.16 s,
 dot navigation, pause, swipe, arrow keys), the legal footnotes and the full footer directory (accordion
 on ≤734px). Type scale, button geometry (980px pill), tile heights and breakpoints (734 / 1068) are taken
@@ -69,10 +71,14 @@ carries the reference's measured seasonal top band (F-14, s34: the burgundy NBSP
 they'll love this holiday." with the two Specialist/Apple-Store CTAs right-aligned beside the h1 —
 the s9 quick-links strip was replaced by the reference's seasonal state), the measured chip row
 (full-form labels, iPhone before iPad, AirTag
-chip) and the reference's seven measured editorial rails — "The latest." / "Personalisation." /
-"Holiday picks." / "Colourful finds." / "Home essentials." / "Only at Apple." / "Savings and
+chip) and the reference's seven measured editorial rails — "The latest." /
+"(RED)." / "Personalisation." / "Holiday picks." / "Home essentials." / "Only at Apple." / "Savings and
 offers." — as a horizontal-scroller card family (measured headers, subheads, eyebrows, labels,
-prices and card themes; the seasonal card placement re-measured live per the session-24 F-4 sweep —
+prices and card themes; F-15, s35: the "(RED)." World AIDS Day rail replaced the s24 "Colourful
+finds." rail in the measured slot 2 — its four product-naming (RED) labels route to working
+configurators via the alias map with catalog-derived prices (D10), the AirTag-with-key-ring card
+carries the measured S$89.00 and the editorial promo routes to the one (RED) info page the home
+tile's Learn more also routes to; the seasonal card placement re-measured live per the session-24 F-4 sweep —
 the editorial cards interleave with the accessory cards in Personalisation./Home essentials., the
 ALL ACCESSORIES card closes Holiday picks., and Only at Apple. carries the reference's current seven
 cards; catalog-matched cards route to the clone's product pages, the service-editorial
@@ -308,7 +314,7 @@ The app reads **no** environment variables. One optional variable drives the sit
 
 ## SEO
 
-`public/sitemap.xml` (597 routes) is generated from the tested `src/lib/sitemap.ts` seam — never a
+`public/sitemap.xml` (591 routes) is generated from the tested `src/lib/sitemap.ts` seam — never a
 hand-maintained list. `public/robots.txt` and `index.html` (OG/Twitter meta, JSON-LD WebSite+Organization)
 are part of the same deliverable — one `VITE_SITE_URL` value stamps both the sitemap's base and the
 robots.txt `Sitemap:` directive. Honest limitation: hash routing means search engines collapse every

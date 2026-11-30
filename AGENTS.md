@@ -13,11 +13,11 @@ in-memory bag, Singapore checkout). The evidence dossier (measured tokens, devia
 | Lint | `npm run lint` (ESLint 10 flat config — must exit 0) |
 | Typecheck (app) | `npm run typecheck` |
 | Typecheck (tests + configs) | `npm run typecheck:tests` |
-| Unit tests | `npm run test` (Vitest/jsdom — **22 files / 414 tests**; update this count in README + PAD when it changes) |
-| Production build | `npm run build` (single file → `dist/index.html`, ~777.63 kB) |
+| Unit tests | `npm run test` (Vitest/jsdom — **22 files / 417 tests**; update this count in README + PAD when it changes) |
+| Production build | `npm run build` (single file → `dist/index.html`, ~780.60 kB) |
 | E2E | `npm run test:e2e` (Playwright — **134 tests**: 96 pins + 38 axe-core a11y scans; builds and serves `dist/` itself) |
-| File:// smoke battery | `npm run test:smoke` (160 assertions over `dist/index.html`) |
-| Regenerate sitemap | `npm run sitemap` (writes `public/sitemap.xml` + `public/robots.txt` from the tested `src/lib/sitemap.ts` seam — **597 routes / 524 info pages**) |
+| File:// smoke battery | `npm run test:smoke` (161 assertions over `dist/index.html`) |
+| Regenerate sitemap | `npm run sitemap` (writes `public/sitemap.xml` + `public/robots.txt` from the tested `src/lib/sitemap.ts` seam — **591 routes / 518 info pages**) |
 | Clean gate order | lint → typecheck → typecheck:tests → test → build → test:e2e → test:smoke |
 
 Use `npm`; the lockfile is `package-lock.json`. Commit to `main` only (no feature branches);
@@ -76,5 +76,5 @@ shell wins — the `.env.example` `cp` flow works as documented). See `.env.exam
   (search → configurator → bag → checkout → confirmation → order lookup, incl. hostile routes rendered
   as text), and the axe-core WCAG 2 A+AA a11y scans (`a11y.spec.ts` — 31 routes + mobile resting/menu-open
   states; two measured-reference exclusions documented in the spec header).
-- `tests/e2e/smoke.mjs` is the exhaustive file:// battery (160 assertions) kept as the parity net;
+- `tests/e2e/smoke.mjs` is the exhaustive file:// battery (161 assertions) kept as the parity net;
   it needs `npm run build` first and uses the same Playwright Chromium as the spec suite.

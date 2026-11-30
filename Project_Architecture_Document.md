@@ -1,4 +1,4 @@
-# apple-storefront-clone — Master Project Architecture Document (PAD) v2.23
+# apple-storefront-clone — Master Project Architecture Document (PAD) v2.24
 
 **Classification:** Internal Engineering Reference
 **Status:** DEFINITIVE, PRODUCTION-LOCKED BLUEPRINT
@@ -7,6 +7,68 @@
 **Audience:** Senior Engineers, Tech Leads, DevOps, and Onboarding Engineers
 **Rule:** Every architectural decision in this document traces to a specific rationale.
 Nothing is here "because it's popular."
+
+#### Revision Block — v2.24 (the session-35 cycle — the (RED) seasonal drift cycle: the F-15 home-hero + store-rail re-model + the s34 audit findings paid)
+
+- `[MEASURE]` **The F-15 live drift re-measurement — the (RED) seasonal
+  cycle (World AIDS Day, 1 December).** Zero drift re-verified on the five
+  buy shelves (card orders + every From price), the airpods family
+  (S$199/S$219/S$349/S$749), the store top band (the F-14 landed state),
+  the store chip row, the 6-promo grid, the six unchanged rails' text, the
+  bottom Quick Links and ALL ELEVEN flyouts (re-diffed programmatically via
+  `scripts/flyout-diff.mjs` — MATCH). Two real drifts: (1) the home hero row
+  — a NEW (RED) Collection tile (light #f5f5f7, h2 "(RED) Collection",
+  subhead "Join us in the fight to end\u00A0AIDS." with the reference's own
+  NBSP + the footnote marker 1, Learn more → /sg/red/, Shop →
+  /sg/shop/goto/store) and the two iPhone tiles MERGED into one "iPhone"
+  tile (light #f5f5f7, subhead "Meet the most powerful iPhone
+  line\u2060-\u2060up ever." with 2x U+2060, Learn more → /sg/iphone/,
+  Shop iPhone → /sg/shop/goto/buy_iphone); (2) the store rails — a NEW
+  "(RED)." rail in slot 2 (subhead "Make a purchase with purpose.", five
+  "New"-badged rf-recommcard product cards + the editorial promo → /sg/red)
+  and "Colourful finds." gone. The home footnote set moved to the measured
+  (RED) seasonal five-entry state (the Apple Pay donation footnote *, the
+  (RED) proceeds footnote 1, the heart-rate study footnote 2 with its
+  apple.com/HRAccuracy tail) and the Watch tile's subhead marker follows
+  ("wearable.2").
+- `[FIX]` **The s34 audit findings paid (0C/0H/1M/3L/6I) — the sentinel
+  honesty tree:** M-1 the two vacuous tripwire sentinels replaced with
+  direct seam-shape pins (both labels also reach the pool via the
+  INFO_TITLES derivation — no full-power label sentinel exists for either
+  seam, stated in the comment); L-1 the dead `align-items: flex-end` vs
+  `items-start` cascade contradiction resolved (the utility dropped; the
+  reference's measured right-aligned CTAs restored — paid with a
+  bounding-box geometry pin that closes the audit's I-4 gap); L-2 the
+  walk-count comment corrected on the measured 3136 (the s34 "3139" never
+  reproduced); L-3 the stale STORE_QUICK_LINKS exclusion rationale now
+  names STORE_TOP_BAND.ctas + STORE_PAGE_QUICK_LINKS; I-1 the redundant
+  `.rail-card-two-link` position rule dropped; I-4 the exactly-two-sublink
+  count pin + the returns card's main href pin added; I-5 the bottom Quick
+  Links' render reach documented against the live reference (its
+  per-category accessories pages carry neither the rails nor the section —
+  the clone's full store layer there is the documented superset play).
+- `[FEAT]` **The F-15 re-model (TDD, RED-first):** HERO_TILES →
+  ["holiday-2026", "red-collection", "iphone"] (the (RED) tile's Learn more
+  and the (RED). rail's editorial promo route to ONE info page — the
+  reference's single /sg/red/ destination mirrored; the merged iPhone
+  tile's Learn more routes to the clone's #/iphone marketing page, Shop
+  iPhone to #/store/iphone); the duo-subhead reveal + its CSS go with the
+  removed tile; the "(RED)." rail (a `redCard` helper: badge "New", the
+  accessory recomm anatomy, alias-routed, catalog-priced per D10) with four
+  new (RED) alias spellings; two new original SVG arts (iphone-lineup +
+  red-collection); HOME_FOOTNOTES → the measured five-entry set. The
+  sitemap delta MEASURED 597 → 591 routes / 524 → 518 info (the
+  count-lockstep sentinel fired on the predicted 589 — only 8 of the old
+  rail's 10 info labels de-list: "Lots of bright ideas." stays seeded via
+  the Accessories page promo, the Beats 360 Pink-with-Pink card via the
+  per-category accessories grids; the s34 measure-don't-predict lesson
+  again).
+- Gates: lint 0 (+3 accepted) · typecheck ×2 · unit **22 files / 417
+  tests** (19 seam / 356 + 3 component / 61) · build **780.60 kB / 196.12 kB
+  gzip** (CSS 85,675 bytes / 1,186 rules) · e2e **134/134** (96 pins + 38
+  axe) · smoke **161/161** zero FAIL lines, zero console errors · sitemap
+  **591 routes / 518 info** (−8 de-list +2 seeded, idempotent). 99
+  screenshots re-captured over the final tree, all valid PNGs.
 
 #### Revision Block — v2.23 (the session-34 cycle — the store-top drift cycle: the F-14 seasonal top-band re-model + the s33 audit findings paid)
 
@@ -1964,7 +2026,7 @@ credentials.
 
 | Category | Files | Tests | Location | Framework |
 |---|---|---|---|---|
-| Unit (seam) | 19 | 353 | `src/lib/*.test.ts` | Vitest 4 + jsdom (the s34 F-14 store-rails re-model pins; the s34-hardened tripwire walks 3139 labels) |
+| Unit (seam) | 19 | 356 | `src/lib/*.test.ts` | Vitest 4 + jsdom (the s35 F-15 (RED) re-model pins; the s35-hardened tripwire walks 3136 labels) |
 | Unit (component) | 3 | 61 | `src/components/{ErrorBoundary,ServiceSections,ProductArt}.test.tsx` | Vitest 4 + jsdom (React `act`; the art bounds spec — 42 cases incl. the 6 stroke-extent cases) |
 | E2E — desktop | 1 | 9 | `tests/e2e/home.spec.ts` | Playwright (1440×900) |
 | E2E — mobile nav | 1 | 11 | `tests/e2e/mobile-navigation.spec.ts` | Playwright (iPhone 13 viewport, touch) |
@@ -1974,7 +2036,7 @@ credentials.
 | E2E — entertainment | 1 | 6 | `tests/e2e/entertainment.spec.ts` | Playwright (1440×900; the services family pins + the marquee state machine) |
 | E2E — service pages | 1 | 25 | `tests/e2e/service-pages.spec.ts` | Playwright (1440×900; the per-service family pins + the rail state machine, sessions 17–21 blocks) |
 | E2E — a11y scans | 1 | 38 | `tests/e2e/a11y.spec.ts` | Playwright + @axe-core/playwright (WCAG 2 A+AA) |
-| File:// smoke battery | 1 | 160 assertions | `tests/e2e/smoke.mjs` | Playwright library |
+| File:// smoke battery | 1 | 161 assertions | `tests/e2e/smoke.mjs` | Playwright library |
 
 ### 7.2 Test Patterns
 
@@ -1991,10 +2053,10 @@ credentials.
 
 - [ ] `npm run lint` exit 0
 - [ ] `npm run typecheck` && `npm run typecheck:tests` clean
-- [ ] `npm run test` — 22 files / 414 tests
-- [ ] `npm run build` — single-file `dist/index.html` (777.63 kB / 195.42 kB gzip)
+- [ ] `npm run test` — 22 files / 417 tests
+- [ ] `npm run build` — single-file `dist/index.html` (780.60 kB / 196.12 kB gzip)
 - [ ] `npm run test:e2e` — 134 passed (96 pins + 38 axe scans)
-- [ ] `npm run test:smoke` — 160 assertions, zero FAIL lines, zero console errors
+- [ ] `npm run test:smoke` — 161 assertions, zero FAIL lines, zero console errors
 - [ ] Docs touched in the same commit; counts in lockstep
 
 ---
@@ -2004,8 +2066,8 @@ credentials.
 ### 8.1 Production Build
 
 `npm run build` → `vite build` with `react()`, `@tailwindcss/vite`, and
-`viteSingleFile()` → **one artifact: `dist/index.html`** (measured 777.63 kB /
-195.42 kB gzip this cycle; CSS 86,559 bytes / 1,202 rules). No server bundle, no image
+`viteSingleFile()` → **one artifact: `dist/index.html`** (measured 780.60 kB /
+196.12 kB gzip this cycle; CSS 85,675 bytes / 1,186 rules). No server bundle, no image
 pipeline, no external requests.
 
 ### 8.2 Environment Variables
@@ -2084,7 +2146,7 @@ The full remediation history of this cycle: `docs/REMEDIATION_PLAN.md`.
 | `src/lib/catalog.ts` | 946 | The typed catalog: 8 categories, 30 products, option matrices, search, the exported `DeviceCategoryId` |
 | `src/lib/cart.ts` | 103 | The bag reducer + price/line-key seam (`bagLineSummary`) |
 | `src/lib/checkout.ts` | 49 | Singapore checkout validation + order numbers |
-| `src/lib/sitemap.ts` | 90 | Route-set enumeration + sitemap.xml/robots.txt rendering (597 URLs — 4 bare + 16 store incl. the 7 accessories views + 6 marketing + 5 goto + 7 service + 30 product + 529 info) |
+| `src/lib/sitemap.ts` | 90 | Route-set enumeration + sitemap.xml/robots.txt rendering (591 URLs — 4 bare + 16 store incl. the 7 accessories views + 6 marketing + 5 goto + 7 service + 35 product + 518 info) |
 | `src/lib/site-content.ts` | 517 | Nav links (the device categories route to the marketing pages), the per-category flyout content model, footer directory, info-page map |
 | `src/index.css` | 1203 | Tailwind v4 tokens + all component CSS (incl. the marketing-* family) + source scoping |
 | `src/components/GlobalNav.tsx` | 253 | Desktop flyouts, mobile accordion menu, bag popover, search trigger |
