@@ -8,12 +8,12 @@ description: >
   to it. Covers the architecture, design tokens, the Tailwind v4 trap log, the
   three-tier test suite, the build/SEO posture, and the hard lessons of the 2026-11
   remediation cycle.
-version: 2.18.0
+version: 2.19.0
 last_updated: 2026-11-30
 tags: [react, vite, tailwindcss-v4, typescript, spa, e-commerce-clone, e2e-testing, accessibility]
 ---
 
-# apple-storefront-clone — Engineering Skill (v2.6.0)
+# apple-storefront-clone — Engineering Skill (v2.19.0)
 
 > **What this is:** the distilled, codebase-verified engineering reference for
 > the remediated `apple-storefront-clone`. Every number below was measured in
@@ -48,8 +48,8 @@ entertainment/support pages. Philosophy:
 | TypeScript | 5.9.3 | `strict`, `noUnusedLocals/Parameters`, bundler resolution, `@/*` → `src/*` |
 | Vite | 7.3.7 | `react()` + `@tailwindcss/vite` + `viteSingleFile()`; dep scan pinned to `index.html` |
 | Tailwind CSS | 4.1.17 | CSS-first: `@theme` tokens in `src/index.css`; NO JS config; NO PostCSS config |
-| Vitest | 4.1.12 (jsdom 29.1.1) | 20 files / 352 tests (18 seam — incl. the goto-pages spec with its session-15 text-fidelity guard, the entertainment-page spec with its session-16 guard tier, the service-pages spec with its session-17..21 measured models + href round-trips + no-new-slugs guard + the D22-fidelity restoration tier, the store-rails, category-rails, airpods-page, accessories-page, accessories-category-pages and marketing-pages specs with their session-14 text-fidelity guards — + 2 render-level component specs, 19 cases: the ErrorBoundary + the service sections render family incl. the localnav pills + the scroll interception) |
-| Playwright | 1.65.1 | 127 e2e over the production build (93 pins + 34 axe-core a11y scans); Chromium only (WebKit unavailable in the sandbox) |
+| Vitest | 4.1.12 (jsdom 29.1.1) | 21 files / 390 tests (18 seam, 338 cases — incl. the goto-pages spec with its session-15 text-fidelity guard, the entertainment-page spec with its session-16 guard tier, the service-pages spec with its session-17..21 measured models + href round-trips + no-new-slugs guard + the D22-fidelity restoration tier, the store-rails, category-rails, airpods-page, accessories-page, accessories-category-pages and marketing-pages specs with their session-14 text-fidelity guards — + 3 render-level component specs, 52 cases: the ErrorBoundary + the service sections render family incl. the localnav pills + the scroll interception + the session-30 ProductArt geometry-bounds spec (33 cases, one per ArtId — the SVG viewBox floor contract)) |
+| Playwright | 1.65.1 | 129 e2e over the production build (94 pins + 35 axe-core a11y scans); Chromium only (WebKit unavailable in the sandbox) |
 | axe-core | @axe-core/playwright ^4.14.1 (devDep) | WCAG 2 A+AA scan tier (`tests/e2e/a11y.spec.ts`); nothing ships in the single-file artifact |
 | ESLint | 10.15.0 (typescript-eslint 8.74.0) | Flat config; `skills/**` and `docs/**` ignored |
 | (removed) | — | `clsx`/`tailwind-merge` and the dead `cn()` helper were dropped in session 3 (zero importers) |
@@ -173,7 +173,7 @@ with the reference's own measured artwork base colour as its art (D1), the
 marquee play/pause state machine, the light Apple One section and the four
 measured footnotes; `ENTERTAINMENT_INFO_LABELS` joins the derivation).
 The
-sitemap seam (`src/lib/sitemap.ts`) enumerates 597 routes from exactly
+sitemap seam (`src/lib/sitemap.ts`) enumerates 598 routes from exactly
 these sources — the route set can never drift from the catalog.
 
 ## §8 Accessibility Implementation
@@ -246,12 +246,12 @@ real screen readers (documented Unknown).
 
 ```bash
 npm run lint && npm run typecheck && npm run typecheck:tests   # 0 / clean / clean
-npm run test                       # 20 files / 352 tests
-npm run build                      # dist/index.html ~765.02 kB (CSS 85.7 kB)
-npm run test:e2e                   # 127/127 (93 pins + 34 axe scans)
-npm run test:smoke                 # 150 assertions, 0 console errors
+npm run test                       # 21 files / 390 tests
+npm run build                      # dist/index.html ~768.77 kB (CSS 85.8 kB)
+npm run test:e2e                   # 129/129 (94 pins + 35 axe scans)
+npm run test:smoke                 # 152 assertions, 0 console errors
 npm run sitemap                    # if routes changed: regenerate + re-check the
-                                   #   count (597 / 529 info) and idempotency
+                                   #   count (598 / 528 info) and idempotency
 ```
 
 Plus: counts swept in README/PAD/SKILL; no `TODO`/placeholder text; docs and
@@ -280,9 +280,9 @@ The session-26 additions (encoded this cycle):
   (ipad 1/4, iphone 2/6, watch 1/5, home 2/4 models) stay the documented
   D12 deviation this cycle; each needs its own measured capture +
   configurator + art work, the same shape as this cycle's mac sweep.
-  [Status as of session 29: mac 9/9, ipad 4/4 (F-7), iphone 6/6 (F-8) and
-  watch 5/5 (F-9) landed; home 2/4 and airpods 2/5 remain the next
-  candidates — one per cycle, the D-ledger records the order.]
+  [Status as of session 30: mac 9/9, ipad 4/4 (F-7), iphone 6/6 (F-8),
+  watch 5/5 (F-9) and home 4/4 (F-10) landed; airpods 2/5 is the last
+  remaining candidate — the D-ledger records the order.]
 
 The session-29 additions (encoded this cycle):
 
@@ -610,6 +610,43 @@ The session-22 additions (encoded this cycle):
   sixteen more hrefs across five seams still routing to the placeholders).
 
 
+The session-30 additions (encoded this cycle):
+
+- **SVG art geometry needs a TEST, not a lesson comment — the bounds-test
+  catch.** Two consecutive cycles shipped viewBox-floor violations (s28:
+  IpadMiniArt y=720; s29: two Ultra watch straps at y=716) that every gate
+  was blind to, and the s29 "lesson comment" (claiming in-bounds geometry)
+  was itself false when written. The s30 `ProductArt.test.tsx` bounds spec
+  (33 cases — one per ArtId) renders each art, parses every path
+  anchor/control point, rect/circle corner and text anchor, applies every
+  ancestor `rotate()` transform and asserts 0 ≤ x ≤ 1000 / 0 ≤ y ≤ 700 —
+  and it immediately caught a FOURTH violation the manual path-trace audit
+  missed: the rotated Iphone18ProArt body (a `<g transform="rotate(-7 …)">`
+  group) reached y=746 at its bottom-left corner — pre-transform geometry
+  checks are insufficient when the art carries transforms; the rotated hull
+  is the render truth. Encode visual invariants as executable pins, and
+  trace TRANSFORMED coordinates, not source coordinates.
+- **A sitemap delta prediction must be re-derived, not extrapolated — the
+  mis-summed sentinel.** The s30 plan predicted 597 → 599 (+2 product, −1
+  info) but the measured truth was 598: the plan summed "+2 product routes
+  join" and "−1 info route de-lists" as 597+2 (net-zero framing) instead
+  of 597+2−1. The RED sentinel pinned the MEASURED number first
+  (599 → RED → re-measured 598 → corrected pin), which is the right order:
+  the sentinel exists to catch exactly this class of arithmetic drift.
+  When a delta has mixed signs, re-derive the total from the enumeration,
+  never extrapolate from the previous cycle's total.
+- **A dead argument is a finding wherever a helper drops it silently — the
+  third instance.** The PROLED rail card's dead measured-price desc (s29
+  audit L-1) survived three cycles because the `productCard` helper
+  silently ignores its third argument when the exact-name rule resolves.
+  The house rule firms up: when a helper's signature has conditional
+  effect (an argument only honored on one branch), grep the OTHER call
+  sites of the branch on every flip — the s27/s28/s29/s30 sequence each
+  found one more. Consider asserting the dead-arg shape in the helper
+  itself (a dev-time warning) the next time a fifth instance appears.
+
+
+
 ## §13 Pitfalls to Avoid
 
 - Renaming `tests/e2e/smoke.mjs` away from `file://` (its whole point).
@@ -735,9 +772,9 @@ lockfiles, running app) → IMPLEMENT (small typed test-backed increments) →
 VERIFY (the full gate, browser-verified UI) → DELIVER (atomic conventional
 commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
 
-## Appendix B — project_state (measured 2026-11-30, session 29)
+## Appendix B — project_state (measured 2026-11-30, session 30)
 
-- Unit: **20 files / 352 tests** (18 seam files — cart (+ `bagLineSummary`),
+- Unit: **21 files / 390 tests** (18 seam files, 338 cases — cart (+ `bagLineSummary`),
   catalog, checkout, the per-category flyout content model, home tiles,
   money, router (+ `hasBuyParam` + the per-category accessories view + the six
   D17 marketing routes + the five D18 goto routes), route-title (+ the seven D16
@@ -788,7 +825,7 @@ commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
   standalone-cta guard — the service-pages spec grows the D24 model block:
   the plan-table/blocks/plantable/canvas pins, the marked-link pills, the
   10-row FAQ, the 13 footnotes and the de-seed expectation updates)
-- E2e: **127 tests** (home 9 (incl. the S16-1 no-dead-info-links class guard),
+- E2e: **129 tests** (home 9 (incl. the S16-1 no-dead-info-links class guard),
   entertainment 6 (the measured model, the rails, the marquee state machine),
   service-pages 25 (the per-service family: the TV promo/hero/statements, the
   featured 7 + both rails 2×20 with each rail's own first card, the play/pause
@@ -822,11 +859,11 @@ commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
   over `vite preview --host 127.0.0.1:4173`; the a11y tier =
   `tests/e2e/a11y.spec.ts` (axe-core WCAG 2 A+AA, two measured-reference
   exclusions documented in the spec header)
-- Smoke: **150 assertions**, `file://dist/index.html`, 0 console errors — the
+- Smoke: **152 assertions**, `file://dist/index.html`, 0 console errors — the
   battery is now JSDoc-typed and covered by `typecheck:tests`; the green
   check counts the FAIL lines too (the session-21 lesson: the fix tree
   shipped two latent smoke FAILs a count-only check missed)
-- Sitemap: **597 routes / 529 info pages** generated from the seam (session 29: the F-9
+- Sitemap: **598 routes / 528 info pages** generated from the seam (session 30: the F-10
   watch line-up expansion is NOT net-zero — the four new product routes join and only
   the two abandoned watch info routes de-list (−2), because the two Hermès models
   carry no dedicated info slugs to abandon — their family label "Apple Watch Hermès"
@@ -878,7 +915,7 @@ commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
   promo) — 564 info pages, 612 unchanged again: +1 service −1 info);
   robots.txt rendered by the same seam + generator (one `VITE_SITE_URL` stamps
   both; the value resolves from the shell or a `.env` file via Vite `loadEnv`)
-- Build: `dist/index.html` **765.02 kB / 193.26 kB gzip**; CSS **85,718 bytes /
+- Build: `dist/index.html` **768.77 kB / 194.02 kB gzip**; CSS **85,796 bytes /
   1,192 rules** (the session-17 `service-*` family added ~7.5 kB / 100 rules,
   the session-18 D22 block ~4 kB / 52 rules, the session-19 D23 families
   ~1.3 kB / 15 rules + the session-21 S21-1/D25 families ~6.3 kB / 84 rules,

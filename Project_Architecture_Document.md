@@ -1,4 +1,4 @@
-# apple-storefront-clone — Master Project Architecture Document (PAD) v2.18
+# apple-storefront-clone — Master Project Architecture Document (PAD) v2.19
 
 **Classification:** Internal Engineering Reference
 **Status:** DEFINITIVE, PRODUCTION-LOCKED BLUEPRINT
@@ -7,6 +7,70 @@
 **Audience:** Senior Engineers, Tech Leads, DevOps, and Onboarding Engineers
 **Rule:** Every architectural decision in this document traces to a specific rationale.
 Nothing is here "because it's popular."
+
+#### Revision Block — v2.19 (the session-30 cycle — the s29 audit findings + the F-10 home catalog line-up expansion)
+
+- `[FIX]` **The session-30 audit: 0C/0H/1M/2L/2I** — the first M-class
+  finding in three cycles: the two new watch art components' bottom straps
+  terminated at on-curve anchors y=716 — 16 SVG units past the Frame's 0-700
+  viewBox floor (path-trace arithmetic, Verified) while the code comment, the
+  worklog and the D33 ledger row all claimed in-bounds geometry. Fixed by
+  shortening the three violating straps (the pre-existing Series-12 strap at
+  y=708 fixed alongside — the L-2). The audit's I-1 landed as the new
+  `ProductArt.test.tsx` geometry-bounds spec (33 cases — one per ArtId):
+  renders every art, parses every path anchor/control point, rect/circle
+  corner and text anchor, applies every ancestor `rotate()` transform, and
+  asserts **0 ≤ x ≤ 1000 and 0 ≤ y ≤ 700** — the bounds test immediately
+  caught a FOURTH violation the manual audit missed (the rotated
+  Iphone18ProArt body rect's bottom-left corner reached y=746 — clipped
+  flat since the art shipped; the whole rotated group shifted 47 units up,
+  pivot with it). The L-1 dead measured-price arg on the PROLED rail card
+  dropped (the s29/s30 landing-arg lesson).
+- `[FEAT]` **F-10 landed: the home catalog line-up expansion — the D33
+  ledger's named candidate** (fresh as_loc=SG captures under
+  `.scratch/s30/`; the reference's buy-home "Apple Home." shelf carries 4
+  product cards — Apple HomeView NEW S$399 → Apple TV 4K NEW S$399 →
+  HomePod mini 2 NEW S$199 → HomePod S$499 — + the accessories card, NO
+  compare card; the clone's home catalog carried 2). The clone's home
+  catalog grows 2 → 4 products in the reference's measured card order;
+  every new model carries a working configurator (measured option shapes:
+  mini 2 White/Pink/Blue/Green/Midnight — the reference's five colour
+  finishes; HomePod White/Midnight — all delta 0), clone-own illustrative
+  pricing (D6: exactly S$100 below the reference's measured From prices —
+  mini 2 S$99, HomePod S$399) and its own hand-drawn SVG art (the D1
+  convention; all geometry inside the 0-700 viewBox — now PINNED by the
+  bounds test). Nine derived surfaces upgraded: the buy-home first shelf
+  (full five-card line-up), the flyout family links (HomePod + mini 2
+  re-route via the exact-name rule), the store-rail card (dead desc
+  dropped), the accessories landing gallery promo CTA + rail card, the home
+  accessories grid gallery card (the sibling Apple TV 4K productId
+  pattern), the marketing home page's two tiles + two directory rows +
+  the 2-label MARKETING_INFO_LABELS sweep.
+- `[SEO]` Sitemap **597 → 598 routes / 529 → 528 info pages — NOT
+  net-zero on the info split** (+2 product: homepod-mini-2, homepod; −1
+  info: the homepod-mini-2 slug — all NINE of its seeding surfaces convert
+  in the same change; `/info/homepod` stays seeded by the two goto surfaces
+  — the refurbished shop chip + the GOTO_INFO_LABELS static entry — the
+  F-9 "family label stays seeded" pattern repeating). The delta was
+  measured after the change (598/528/32) and matched the derivation's
+  corrected prediction exactly (the plan's first draft mis-summed 599 —
+  the sentinel's measured truth governs).
+- Gates: lint 0 (+3 accepted) · typecheck ×2 · unit **21 files / 390**
+  (18 seam / 338 + 3 component / 52 — the new bounds spec 33 + the F-10
+  RED blocks) · build **768.77 kB / 194.02 kB gzip** (CSS 85,796 bytes /
+  1,194 rules) · e2e **129/129** (94 pins + 35 axe scans — the F-10
+  line-up render-path pin + the homepod-mini-2 a11y route) · smoke
+  **152/152** zero FAIL lines, zero console errors (the two F-10 probes) ·
+  sitemap **598 routes / 528 info** idempotent. 96 screenshots (shots
+  94-96: the five-card buy-home line-up, the HomePod mini 2 configurator,
+  the converted marketing home line-up). Live verification at 1440×900
+  and 390×844: the first shelf renders the full line-up (HomeView S$449 /
+  TV 4K S$229 / mini 2 S$99 / HomePod S$399), the HomePod mini 2
+  configurator → bag walk completes (Pink S$99), the flyout/marketing/
+  store-rail/accessories links navigate to the new product pages, zero
+  horizontal overflow, zero console errors; the mobile navigation standing
+  focus ALL PASS (no Tailwind v4 display-toggling defect — the React-state
+  mounting contract holds; menu re-open verified).
 
 #### Revision Block — v2.18 (the session-29 cycle — the s28 audit Infos + the F-9 watch catalog line-up expansion)
 
@@ -1479,11 +1543,11 @@ apple-storefront-clone/
 │   │                             marketing.spec.ts, goto.spec.ts, entertainment.spec.ts (the services family),
 │   │                             service-pages.spec.ts (the per-service family),
 │   │                             a11y.spec.ts (the axe-core scan tier),
-│   │                             smoke.mjs (the 150-assertion file:// battery)
+│   │                             smoke.mjs (the 152-assertion file:// battery)
 ├── scripts/
 │   └── build-sitemap.mjs       ← regenerates public/sitemap.xml + public/robots.txt from the seam
 ├── public/
-│   ├── sitemap.xml             ← 597 routes (529 info), generated (npm run sitemap)
+│   ├── sitemap.xml             ← 598 routes (528 info), generated (npm run sitemap)
 │   └── robots.txt              ← generated alongside the sitemap (same VITE_SITE_URL)
 ├── docs/                       ← reference-investigation.md (parity dossier), DEPLOYMENT.md,
 │                                 REMEDIATION_PLAN.md (this cycle's audits), screenshots/,
@@ -1685,17 +1749,17 @@ credentials.
 
 | Category | Files | Tests | Location | Framework |
 |---|---|---|---|---|
-| Unit (seam) | 18 | 333 | `src/lib/*.test.ts` | Vitest 4 + jsdom |
-| Unit (component) | 2 | 19 | `src/components/{ErrorBoundary,ServiceSections}.test.tsx` | Vitest 4 + jsdom (React `act`) |
+| Unit (seam) | 18 | 338 | `src/lib/*.test.ts` | Vitest 4 + jsdom |
+| Unit (component) | 3 | 52 | `src/components/{ErrorBoundary,ServiceSections,ProductArt}.test.tsx` | Vitest 4 + jsdom (React `act`; the art bounds spec) |
 | E2E — desktop | 1 | 9 | `tests/e2e/home.spec.ts` | Playwright (1440×900) |
 | E2E — mobile nav | 1 | 11 | `tests/e2e/mobile-navigation.spec.ts` | Playwright (iPhone 13 viewport, touch) |
-| E2E — store flow | 1 | 24 | `tests/e2e/store-flow.spec.ts` | Playwright (1440×900) |
+| E2E — store flow | 1 | 25 | `tests/e2e/store-flow.spec.ts` | Playwright (1440×900) |
 | E2E — marketing | 1 | 9 | `tests/e2e/marketing.spec.ts` | Playwright (1440×900) |
 | E2E — goto | 1 | 9 | `tests/e2e/goto.spec.ts` | Playwright (1440×900 + 390×844) |
 | E2E — entertainment | 1 | 6 | `tests/e2e/entertainment.spec.ts` | Playwright (1440×900; the services family pins + the marquee state machine) |
 | E2E — service pages | 1 | 25 | `tests/e2e/service-pages.spec.ts` | Playwright (1440×900; the per-service family pins + the rail state machine, sessions 17–21 blocks) |
-| E2E — a11y scans | 1 | 34 | `tests/e2e/a11y.spec.ts` | Playwright + @axe-core/playwright (WCAG 2 A+AA) |
-| File:// smoke battery | 1 | 150 assertions | `tests/e2e/smoke.mjs` | Playwright library |
+| E2E — a11y scans | 1 | 35 | `tests/e2e/a11y.spec.ts` | Playwright + @axe-core/playwright (WCAG 2 A+AA) |
+| File:// smoke battery | 1 | 152 assertions | `tests/e2e/smoke.mjs` | Playwright library |
 
 ### 7.2 Test Patterns
 
@@ -1712,10 +1776,10 @@ credentials.
 
 - [ ] `npm run lint` exit 0
 - [ ] `npm run typecheck` && `npm run typecheck:tests` clean
-- [ ] `npm run test` — 20 files / 339 tests
-- [ ] `npm run build` — single-file `dist/index.html`
-- [ ] `npm run test:e2e` — 127 passed (93 pins + 34 axe scans)
-- [ ] `npm run test:smoke` — 144 assertions, zero FAIL lines, zero console errors
+- [ ] `npm run test` — 21 files / 390 tests
+- [ ] `npm run build` — single-file `dist/index.html` (768.77 kB / 194.02 kB gzip)
+- [ ] `npm run test:e2e` — 129 passed (94 pins + 35 axe scans)
+- [ ] `npm run test:smoke` — 152 assertions, zero FAIL lines, zero console errors
 - [ ] Docs touched in the same commit; counts in lockstep
 
 ---
@@ -1725,8 +1789,8 @@ credentials.
 ### 8.1 Production Build
 
 `npm run build` → `vite build` with `react()`, `@tailwindcss/vite`, and
-`viteSingleFile()` → **one artifact: `dist/index.html`** (measured 765.02 kB /
-193.26 kB gzip this cycle; CSS 85,718 bytes / 1,192 rules). No server bundle, no image
+`viteSingleFile()` → **one artifact: `dist/index.html`** (measured 768.77 kB /
+194.02 kB gzip this cycle; CSS 85,796 bytes / 1,194 rules). No server bundle, no image
 pipeline, no external requests.
 
 ### 8.2 Environment Variables

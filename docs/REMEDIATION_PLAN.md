@@ -2222,3 +2222,77 @@ The atomic split (fix → feat → docs → log), all on `main`; the SSH-wrapper
 - **Sitemap prediction: 595 → 597 routes / 531 → 529 info / 26 → 30 product (+4 product, −2 info — NOT net-zero this time: the two Hermès models add product routes without abandoning any info slugs, since their family label "Apple Watch Hermès" stays seeded by four non-converting surfaces).**
 - The new product ids are ≤ 22 chars (under the 130 slug cap); every generated href round-trips `parseHash` (the marketing round-trip guard covers the converted hrefs; the sitemap pins cover the new routes).
 - Count lockstep will move: unit 20/346 → ≈20/350+ (the F-9 RED blocks land as new its), e2e 125 → ≈127 (the F-9 test + the a11y route), smoke 148 → ≈150 (the two F-9 probes), sitemap 595 → 597 total / 531 → 529 info (measured at gate time), build grows by the 4 products' strings + art (measured at gate time; PAD §8.1 re-swept with the final figure in S29-7).
+
+# Remediation Plan — session 30 (2026-11-30): the s29 audit findings + the F-10 home catalog line-up expansion
+
+**Inputs (all Verified this cycle):** the pulled tree at `8bd59c5` (the pushed session-29 tree); every baseline gate byte-matched the docs (lint 0+3, typecheck ×2, unit 20/352, build 765.02 kB / 193.26 kB gzip, e2e 127/127, smoke 150/150, sitemap 597/529 idempotent); rootless PostgreSQL 17 re-verified on the contract via the idempotent `docs/setup_pg_z.sh` (`postgresql://postgres:postgres@127.0.0.1:5432/app_db`); the homenest reference re-pulled (the Tailwind v4 trap log + the superset methodology re-read).
+
+**The audit (read-only subagent, `skills/` excluded, range 0512dca..8bd59c5): 0C / 0H / 1M / 2L / 2I** — the eighth consecutive increment with no Critical/High findings. All machine-claims Verified by execution (the unit/e2e/smoke/sitemap counts re-ran byte-identical; the sitemap regeneration idempotent; no weakened assertions; the regression scans all clean — no postcss/tailwind config, the nine `@source not` exclusions, zero env reads, no JS-toggled display utilities, no console.log, no eval/innerHTML). The findings:
+
+- **M-1** — WatchUltra4Art + WatchHermesUltra4Art bottom straps terminate at on-curve anchors y=716 — 16 SVG units past the Frame's 0-700 viewBox floor (path-trace arithmetic, Verified). The shipped art clips flat at the canvas edge on every render surface (product page, first shelf, marketing tile, rail cards) — while the code comment, the worklog and the D33 ledger row all claim "all geometry inside the 0-700 viewBox." Fix the geometry AND the three claims.
+- **L-1** — the "MacBook Pro PROLED XDR Display" rail card (store-rails.ts:173) passes a dead third argument (`"From S$3,999"`) — the `productCard` exact-name rule resolves the productId and drops desc; the arg is silently ignored (the card renders the catalog-derived "From S$3,299"). Pre-existing; the F-9 increment dropped its sibling dead arg but left this one.
+- **L-2** — the pre-existing WatchArt (Series 12) bottom strap reaches y=708 — 8 units over the floor. Same defect class as M-1, in the baseline art.
+- **I-1** — SVG art geometry has no test coverage; two consecutive increments shipped floor violations the gates cannot see. A bounds test (walk all ArtIds, parse the d/rect attrs, assert 0≤y≤700 / 0≤x≤1000) pins the invariant the docs keep claiming.
+- **I-2** — the "Apple Watch Hermès" family label stays info-routed while the catalog sells two Hermès models — the documented exact-name convention (recorded so the next auditor doesn't flag it).
+
+**The mobile-nav standing verification (390×844, dev server, agent-browser): ALL PASS** — the bar geometry byte-equal (logo x=0 48×48; Search x=246 → Bag x=294 → Menu x=342, all 48×48 flush right); 11 rows + 11 independent expanders; the Mac expansion's three sections (Explore Mac / Shop Mac / More from Mac) with 26 links; the sub-link navigation (`#/store/mac`) with the menu unmount; the menu re-opens after close (the Tailwind v4 display-toggle trap is NOT present — React-state mounting, `#mobile-menu` 0/1); zero horizontal overflow on the nine standing routes; zero console errors on fresh load.
+
+**The F-10 measurement (fresh as_loc=SG captures under `.scratch/s30/`, 1440×900, DOM order monotonic):** the reference's buy-home "Apple Home." shelf carries **4 product cards** — Apple HomeView From S$399 NEW → Apple TV 4K From S$399 NEW → HomePod mini 2 From S$199 NEW → HomePod From S$499 — closed by the "Explore all smart home accessories." editorial card (NO compare card on the home shelf), while the clone's home catalog carried 2 — the first shelf rendered 2 product cards. The two new models' reference configurators measured live: **HomePod mini 2** — Colour White / Pink / Blue / Green / Midnight (5 finishes, no deltas), S$199; **HomePod** — Colour White / Midnight (2 finishes, no deltas), S$499. The reference's home marketing page links the three products to their marketing destinations.
+
+## S30-1 (fix tree — the audit's M-1 + L-1 + L-2 + the I-1 bounds test, TDD)
+
+- **RED first (the I-1 bounds test):** a new `ProductArt` geometry spec — walk the `ArtId` union through the switch, parse every `d`-path's numeric coordinates (the anchor/command stream) and every rect/circle/text node's geometry, assert **0 ≤ x ≤ 1000 and 0 ≤ y ≤ 700** per component. The three violating components (WatchUltra4Art, WatchHermesUltra4Art y=716; WatchArt y=708) fail the pin — RED confirmed before any fix.
+- **M-1 fix:** shorten the two bottom straps' on-curve geometry to end at ≤700 (the straps keep their natural curve — the terminal curve anchors move from y=716 to y=698/700; the strap bodies shift with them).
+- **L-2 fix:** the WatchArt strap's terminal curve anchor moves from y=708 to ≤700.
+- **L-1 fix:** drop the dead `"From S$3,999"` third argument on the PROLED rail card (store-rails.ts:173).
+- The three in-bounds claims corrected: the ProductArt.tsx comment + this plan's companion doc sweeps (worklog/session log/D34 row carry the true statement).
+- The tree must stay green through S30-1 (352 unit + the new geometry spec, lint 0).
+
+## S30-2 (feat tree — F-10, the D33-recorded candidate: RED first)
+
+The **home catalog line-up expansion** — the clone's home catalog grows **2 → 4 products** in the reference's measured card order. RED pins across 7 specs (mirroring the F-9 pattern):
+
+1. `catalog.test.ts`: the home 4-model order pin (homeview → tv-4k → homepod-mini-2 → homepod) + the measured taglines pin on the 2 new entries + the measured option-shapes pin (mini 2's 5 colour finishes; HomePod's 2).
+2. `category-rails.test.ts`: the home first-shelf five-card pin (the 4 measured product cards + the "Explore all smart home accessories." editorial card; NO compare card — the reference's home shelf carries none).
+3. `marketing-pages.test.ts`: the 2 converted tiles' productId + learnHref/buyHref pins (the measuredPrice drops — the catalog derives); the home directory's 2 product-route rows.
+4. `site-content.test.ts` (flyout): the 2 family links re-route to product routes (Explore Home's "HomePod" and "HomePod mini 2").
+5. `store-rails.test.ts`: the "HomePod mini 2" product card carries no dead measured-price desc on landing + routes to the product page.
+6. `accessories-page.test.ts` + `accessories-category-pages.test.ts`: the two promo CTA conversions (the accessories landing gallery's "HomePod mini 2" Buy CTA routes to `#/product/homepod-mini-2?buy`; the home accessories grid's gallery card the same way — the sibling Apple TV 4K pattern) + the two INFO_LABELS drops.
+7. `sitemap.test.ts`: the sentinel 599/528 + the 2 product-route pins + the 1 de-list pin (`/info/homepod-mini-2` de-lists; `/info/homepod` stays seeded by the goto surfaces).
+
+## S30-3 (GREEN — the data + the art)
+
+- The catalog edit: 2 new entries (homepod-mini-2, homepod) after apple-tv-4k, each with the measured option shapes — **HomePod mini 2**: Colour White / Pink / Blue / Green / Midnight (all delta 0, hex swatches); **HomePod**: Colour White / Midnight (delta 0) — clone-honest pricing (D6, the F-9 convention of exactly S$100 below the reference's measured From prices: mini 2 S$99, HomePod S$399), the measured taglines as catalog taglines, 3 highlights each.
+- The ArtId union gains 2 ids (`homepod-mini-2`, `homepod`); 2 new SVG art components (HomePodMini2Art — the compact sphere with the woven mesh sphere and the light-touch top plate; HomePodArt — the tall mesh cylinder with the backlit touch top) — **all geometry inside the 0-700 viewBox (the M-1 lesson, now pinned by the S30-1 bounds test)**, uid-scoped gradient ids, no external refs.
+- PRODUCT_EYEBROWS gains the 1 measured NEW tag (homepod-mini-2; HomePod ships none — the reference's shelf card carries no tag).
+- The marketing home page conversions: 2 line-up tiles → productId + product hrefs + `?buy` (the measuredPrice drops); 2 directory rows → product routes; the 2-label MARKETING_INFO_LABELS sweep (HomePod / HomePod mini 2 de-list).
+- The accessories landing promo CTA (accessories-page.ts:129-131) converts to `routeHref.productBuy("homepod-mini-2")` + productId (the sibling Apple TV 4K pattern); the "HomePod mini 2" label drops from INFO_LABELS (the href/label lockstep rule).
+- The home accessories grid's gallery promo CTA (accessories-category-pages.ts:754) converts to the product `?buy` route + productId (the sibling Apple TV 4K gallery pattern); the "HomePod mini 2" label drops from that seam's INFO_LABELS.
+- The store-rails `productCard("HomePod mini 2", "NEW", "S$199")` — drop the dead measured-price arg on landing (the s27/s28/s29 lesson).
+
+## S30-4 (the e2e + smoke layer)
+
+- `store-flow.spec.ts` gains the F-10 test (the five-card line-up in the measured order, the HomePod mini 2 Buy deep-link + configurator walk with the 5-colour option group, the flyout re-route, the marketing tile conversions) — e2e 127 → 129.
+- `a11y.spec.ts`'s route list gains `#/product/homepod-mini-2` — the axe count 34 → 35.
+- `smoke.mjs` gains the two F-10 probes (the five-card first shelf, the new product route) — 150 → 152.
+
+## S30-5..S30-6 (live verification + screenshots)
+
+- Live dev-server verification at 1440×900 + 390×844: the buy-home first shelf renders the full five-card line-up (4 products + accessories card; measured order + eyebrows + clone-honest prices: HomeView S$449 / TV 4K S$229 / mini 2 S$99 / HomePod S$399), zero overflow, zero console errors; the HomePod mini 2 configurator → Add to Bag → bag line item walk (White S$99); the marketing home page's 2 tiles deep-link the configurators; the flyout re-routes the 2 family links; the search finds the new models.
+- Screenshots: extend the capture script with shots 94-96 (the five-card buy-home line-up, the HomePod mini 2 configurator, the converted marketing home line-up); the full re-run over the final tree — 93 → 96 valid PNGs.
+
+## S30-7 (docs lockstep sweep)
+
+README/AGENTS/CLAUDE/DEPLOYMENT counts; PAD → v2.19 (the revision block + §6.1 inventory + §7.1 rows + §8.1 build figures); SKILL → v2.19.0 (the figures + the §12 s30 lessons — the M-1 geometry-bounds-test lesson + Appendix B project_state = session-30); reference-investigation (the D33 row annotated landed + the D34 row — the airpods line-up the next candidate); worklog Task 142; `docs/session_47.md`; `.env.example` re-verified (zero runtime env reads, VITE_SITE_URL sitemap-generator-only).
+
+## S30-8 (commit + push)
+
+The atomic split (fix → feat → docs → log), all on `main`; the SSH-wrapper push with the dry-run first; the remote verification via the independent https path; the key shred.
+
+## Plan validation notes (session 30, against the codebase)
+
+- The blast radius of the 2 additions (grep-verified this cycle): the first shelf (`categoryProductCards("home")` — category-rails.ts derives from the catalog), the flyout family row (site-content.ts:204 — the exact-name `familyLink` rule auto-re-routes "HomePod" + "HomePod mini 2"), the store-rail card (store-rails.ts:176 — the exact-name `railCardHref` rule auto-flips; the dead desc drops), the accessories landing rail card (accessories-page.ts:243 — auto-flips the same way), the accessories landing promo CTA + the home accessories grid gallery CTA + the marketing home page (static, manual — the sibling Apple TV 4K patterns), the sitemap (+2 product routes derived; −1 info slug de-lists), search/routeTitle/bag/checkout (derive from the catalog automatically).
+- The 1 de-listed slug's seeding surfaces all convert in this change (the accessories landing promo CTA + INFO_LABELS drop, the home accessories gallery CTA + its label-list drop, the marketing tile + directory row + the MARKETING_INFO_LABELS sweep, the flyout familyLink auto-re-route, the store-rail + accessories-rail auto-flips — grep-verified: no other seam seeds `#/info/homepod-mini-2`; "HomePod mini 2 - Pink" and "HomePod - Midnight" are different strings → different slugs, stay info).
+- **Sitemap prediction: 597 → 599 routes / 529 → 528 info / 30 → 32 product (+2 product, −1 info — NOT net-zero on info: `/info/homepod` stays seeded by the two goto surfaces — the refurbished shop chip `routeHref.info(slugify("HomePod"))` + the GOTO_INFO_LABELS static entry — the F-9 "family label stays seeded" pattern repeating).**
+- The new product ids are ≤ 13 chars (under the 130 slug cap); every generated href round-trips `parseHash` (the marketing round-trip guard covers the converted hrefs; the sitemap pins cover the new routes).
+- Count lockstep will move: unit 20/352 → ≈21/360+ (the geometry spec + the F-10 RED blocks land as new its), e2e 127 → ≈129 (the F-10 test + the a11y route), smoke 150 → ≈152 (the two F-10 probes), sitemap 597 → 599 total / 529 → 528 info (measured at gate time), build grows by the 2 products' strings + art (measured at gate time; PAD §8.1 re-swept with the final figure in S30-7).

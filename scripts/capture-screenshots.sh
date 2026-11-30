@@ -590,3 +590,32 @@ agent-browser eval "document.querySelector('.marketing-tile').scrollIntoView({ b
 sleep 1
 agent-browser screenshot "$OUT/93-desktop-marketing-watch-lineup.png" >/dev/null 2>&1
 echo "captured 93-desktop-marketing-watch-lineup"
+
+# ---------- session-30: the F-10 home catalog line-up expansion ----------
+# Shot 94 pins the buy-home first shelf's full five-card line-up (the
+# reference's measured order: Apple HomeView NEW → Apple TV 4K NEW →
+# HomePod mini 2 NEW → HomePod → the accessories card — no compare card on
+# the reference's home shelf — every product card now a working configurator).
+# Shot 95 pins a new-model configurator page (HomePod mini 2 — the Buy
+# deep-link target with the reference's measured five-colour panel), and
+# shot 96 pins the marketing home page's converted line-up gallery (the
+# four productId tiles with the clone-priced cards + Buy pills).
+agent-browser open "$BASE/#/store/home" >/dev/null 2>&1
+agent-browser set viewport 1440 900 >/dev/null 2>&1
+sleep 2
+agent-browser eval "document.querySelector('.rail-scroller').scrollIntoView({ block: 'start' }); 'ok'" >/dev/null 2>&1
+sleep 1
+agent-browser screenshot "$OUT/94-desktop-buyhome-full-lineup.png" >/dev/null 2>&1
+echo "captured 94-desktop-buyhome-full-lineup"
+agent-browser open "$BASE/#/product/homepod-mini-2?buy" >/dev/null 2>&1
+agent-browser set viewport 1440 900 >/dev/null 2>&1
+sleep 2
+agent-browser screenshot "$OUT/95-desktop-homepodmini2-configurator.png" >/dev/null 2>&1
+echo "captured 95-desktop-homepodmini2-configurator"
+agent-browser open "$BASE/#/home" >/dev/null 2>&1
+agent-browser set viewport 1440 900 >/dev/null 2>&1
+sleep 2
+agent-browser eval "document.querySelector('.marketing-tile').scrollIntoView({ block: 'start' }); 'ok'" >/dev/null 2>&1
+sleep 1
+agent-browser screenshot "$OUT/96-desktop-marketing-home-lineup.png" >/dev/null 2>&1
+echo "captured 96-desktop-marketing-home-lineup"
