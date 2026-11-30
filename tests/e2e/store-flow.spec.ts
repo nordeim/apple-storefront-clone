@@ -495,6 +495,74 @@ test.describe("store flow (desktop)", () => {
     await expect(homepodTile.locator(".marketing-buy-pill")).toHaveAttribute("href", "#/product/homepod?buy");
   });
 
+  test("the airpods marketing page renders the full measured line-up with working configurators (F-11)", async ({ page }) => {
+    // Session-31 F-11 parity surface: the reference's /sg/airpods/ family
+    // sells four models (the measured compare columns — AirPods 5, the
+    // Wireless Charging Case variant, Pro 3, Max 2). The clone's airpods
+    // catalog now carries all four — the LAST category gap closed; every
+    // hero and compare column is a working configurator (the production-
+    // superset direction).
+    await page.goto("/#/store/airpods");
+    // the three measured heroes render with the catalog-derived prices (the
+    // measured price strings dropped, D10 — the reference quotes
+    // "Starting at S$199"/"S$749", the clone derives S$99 / From S$649)
+    const heroes = page.locator(".airpods-hero");
+    await expect(heroes).toHaveCount(3);
+    await expect(heroes.filter({ hasText: "AirPods 5" }).first().getByText("S$99")).toBeVisible();
+    await expect(heroes.filter({ hasText: "AirPods Pro 3" }).first().getByText("S$349")).toBeVisible();
+    await expect(heroes.filter({ hasText: "AirPods Max 2" }).first().getByText("From S$649")).toBeVisible();
+    // a new-model hero Buy deep-links and focuses the working configurator
+    await heroes.filter({ hasText: "AirPods Max 2" }).first().getByRole("link", { name: "Buy AirPods Max 2" }).click();
+    await expect(page).toHaveURL(/#\/product\/airpods-max-2\?buy$/);
+    await expect(page.locator("#configure-heading")).toBeFocused();
+    await expect(page.getByRole("heading", { level: 1, name: "AirPods Max 2" })).toBeVisible();
+    // the measured option group renders: Colour — the reference's five
+    // finishes (the reference's measured configurator panel)
+    await expect(page.locator("legend", { hasText: "Colour" })).toBeVisible();
+    for (const finish of ["Purple", "Blue", "Midnight", "Starlight", "Orange"]) {
+      await expect(page.locator("label", { hasText: finish })).toBeVisible();
+    }
+    // the full bag walk: pick the measured Purple finish, add, open the bag
+    // popover, the line carries the clone-honest derived price
+    await page.locator("label", { hasText: "Purple" }).click();
+    await page.getByRole("button", { name: "Add to Bag" }).click();
+    await expect(page.getByRole("status").filter({ hasText: "Added AirPods Max 2" })).toBeVisible();
+    await page.getByRole("button", { name: /Shopping Bag/ }).click();
+    await expect(page.locator("#bag-popover", { hasText: "AirPods Max 2" })).toBeVisible();
+    await expect(page.locator("#bag-popover", { hasText: "Purple · Qty 1" })).toBeVisible();
+    await expect(page.locator("#bag-popover", { hasText: "S$649" })).toBeVisible();
+    // the compare module's new columns deep-link their configurators (the
+    // reference's own two AirPods 5 Buy destinations — with and without the
+    // wireless charging case — land on the clone's two configurators)
+    await page.goto("/#/store/airpods");
+    const compare = page.locator(".airpods-compare-column");
+    await expect(compare).toHaveCount(4);
+    await expect(compare.filter({ hasText: "AirPods 5" }).first().getByRole("link", { name: "Buy AirPods 5" })).toHaveAttribute("href", "#/product/airpods-5?buy");
+    await expect(compare.filter({ hasText: "AirPods 5 Wireless Charging Case" }).first().getByRole("link", { name: "Buy AirPods 5 Wireless Charging Case" })).toHaveAttribute("href", "#/product/airpods-5-with-wireless-charging-case?buy");
+    // the chapternav chips re-route to the product pages (the Pro chip's
+    // own convention)
+    await expect(page.locator(".airpods-chapternav a", { hasText: "AirPods" }).first()).toHaveAttribute("href", "#/product/airpods-5");
+    await expect(page.locator(".airpods-chapternav a", { hasText: "AirPods Max" }).first()).toHaveAttribute("href", "#/product/airpods-max-2");
+    // the flyout's shop rows re-route to the product pages (the Pro 3 row's
+    // own convention — the info placeholders de-list)
+    await page.goto("/#/home");
+    await page.locator("a.globalnav-link", { hasText: "AirPods" }).hover();
+    const flyout = page.locator("#flyout-airpods");
+    await expect(flyout.getByRole("link", { name: "Shop AirPods 5", exact: true })).toHaveAttribute("href", "#/product/airpods-5");
+    await expect(flyout.getByRole("link", { name: "Shop AirPods Pro 3", exact: true })).toHaveAttribute("href", "#/product/airpods-pro-3");
+    await expect(flyout.getByRole("link", { name: "Shop AirPods Max 2", exact: true })).toHaveAttribute("href", "#/product/airpods-max-2");
+    await expect(flyout.getByRole("link", { name: "AirPods 5", exact: true })).toHaveAttribute("href", "#/product/airpods-5");
+    await expect(flyout.getByRole("link", { name: "AirPods Max 2", exact: true })).toHaveAttribute("href", "#/product/airpods-max-2");
+    // the search finds the new models (the catalog seam derives
+    // automatically)
+    await page.goto("/#/store");
+    await page.getByRole("button", { name: "Search apple.com" }).click();
+    await page.getByRole("searchbox").fill("AirPods Max");
+    await expect(page.locator("#search-panel a", { hasText: "AirPods Max 2" })).toBeVisible();
+    await page.getByRole("searchbox").fill("Wireless Charging Case");
+    await expect(page.locator("#search-panel a", { hasText: "AirPods 5 with Wireless Charging Case" })).toBeVisible();
+  });
+
   test("over-long rail labels navigate to their info page, not the 404", async ({ page }) => {
     // S10-1 regression pin: nine session-9 rail labels slugify past the
     // router's old 60-char cap and landed on the 404 page; the cap now

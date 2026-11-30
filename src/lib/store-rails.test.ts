@@ -130,6 +130,10 @@ describe("STORE_RAILS (the reference's measured store editorial rails)", () => {
       "Apple Watch Ultra 4",
       "MacBook Pro PROLED XDR Display",
       "Apple TV 4K",
+      // F-11 (session 31): AirPods 5 joins the catalog — its latest-rail
+      // card converts to the product route too (the dead measured-price
+      // desc dropped)
+      "AirPods 5",
       // F-10 (session 30): HomePod mini 2 joins the catalog — its
       // latest-rail card converts to the product route too
       "HomePod mini 2",
@@ -258,6 +262,19 @@ describe("STORE_RAILS (the reference's measured store editorial rails)", () => {
       expect(card?.desc, label).toBeUndefined();
       expect(card?.href, label).toBe(`#/product/${id}`);
     }
+    // F-11 (session 31): "AirPods 5 - New" joins the alias class — the rail
+    // card converts to the product route and its measured price arg drops
+    // (the Apple HomeView - New pattern; the colour-suffixed Max 2 card
+    // stays info-routed with its measured price — the colour-suffix
+    // convention)
+    const airpods5 = byHeader("Home essentials.")?.cards.find((c) => c.label === "AirPods 5 - New");
+    expect(airpods5?.productId).toBe("airpods-5");
+    expect(airpods5?.desc).toBeUndefined();
+    expect(airpods5?.href).toBe("#/product/airpods-5");
+    const max2Orange = byHeader("Home essentials.")?.cards.find((c) => c.label === "AirPods Max 2 - Orange - Free engraving");
+    expect(max2Orange?.productId).toBeUndefined();
+    expect(max2Orange?.desc).toBe("S$749.00");
+    expect(max2Orange?.href.startsWith("#/info/")).toBe(true);
     // Home essentials. — the four service-editorial cards interleave with
     // the accessory cards instead of following the HOME APP card as a block
     expect(byHeader("Home essentials.")?.cards.map((c) => c.label)).toEqual([

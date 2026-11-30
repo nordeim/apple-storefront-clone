@@ -118,6 +118,33 @@ describe("siteRoutes", () => {
     for (const id of ["homepod-mini-2", "homepod"]) {
       expect(paths, id).toContain(`/product/${id}`);
     }
+    // s31 F-11: the three new airpods catalog products join the product
+    // routes — every one carries the working configurator the Buy pills
+    // deep-link.
+    for (const id of ["airpods-5", "airpods-5-with-wireless-charging-case", "airpods-max-2"]) {
+      expect(paths, id).toContain(`/product/${id}`);
+    }
+    // …and the SEVEN airpods info routes the conversions abandon de-list
+    // (the marketing page's chapternav + heroes + compare module, the
+    // flyout's two shop rows, the accessories landing promo, the four
+    // accessories-grid gallery cards, the six exact-name curated cards, the
+    // two WCC curated cards, the store-rail "- New" alias — every seeding
+    // surface enumerated in .scratch/s31/f-11-measurement.md, all converting
+    // in this change). Collision-checked by natural-label grep: the
+    // colour-suffixed "AirPods Max 2 - Midnight/-Starlight/-Blue" and the
+    // "AirPods Pro 3" index-nav entries are different strings with different
+    // slugs, stay seeded.
+    for (const slug of [
+      "airpods-5",
+      "shop-airpods-5",
+      "airpods-max-2",
+      "shop-airpods-max-2",
+      "airpods-5-wireless-charging-case",
+      "airpods-5-with-wireless-charging-case",
+      "airpods-5-new",
+    ]) {
+      expect(paths, slug).not.toContain(`/info/${slug}`);
+    }
     // …and the one home info route the conversions abandon de-lists (the
     // marketing tiles/directory + the MARKETING_INFO_LABELS sweep; the flyout
     // family links, the store-rail card and the accessories landing rail card
@@ -253,9 +280,20 @@ describe("siteRoutes", () => {
     // shop chip + the GOTO_INFO_LABELS static entry — the F-9 "family label
     // stays seeded" pattern repeating). The info split drops 529 → 528; the
     // product split grows 30 → 32.
-    expect(siteRoutes()).toHaveLength(598);
+    // s31 F-11: 598 → 594 — the airpods catalog line-up expansion: the three
+    // new product routes join (+3) and SEVEN info routes de-list (−7): the
+    // airpods-5, shop-airpods-5, airpods-max-2, shop-airpods-max-2 and
+    // airpods-5-wireless-charging-case slugs (the marketing page's chapternav
+    // + heroes + compare module, the flyout's two shop rows, the accessories
+    // landing promo, the four accessories-grid gallery cards) plus the
+    // airpods-5-with-wireless-charging-case slug (the two curated grid cards)
+    // plus the airpods-5-new slug (the store-rail accessories card, via the
+    // new "- New" alias). The colour-suffixed Max 2 variant slugs stay seeded
+    // (the colour-suffix convention). The info split drops 528 → 521; the
+    // product split grows 32 → 35.
+    expect(siteRoutes()).toHaveLength(594);
     const info = siteRoutes().filter((r) => r.path.startsWith("/info/"));
-    expect(info).toHaveLength(528);
+    expect(info).toHaveLength(521);
   });
 
   it("routes carry a priority in (0, 1] and a changefreq", () => {

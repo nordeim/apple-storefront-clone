@@ -990,6 +990,116 @@ function AirpodsArt({ label }: { label?: string }) {
   );
 }
 
+// F-11 (session 31): the three new airpods models' art — the AirPods 5
+// earbud pair with its wide flat case, the Wireless Charging Case variant
+// with its Qi arcs, and the over-ear Max 2 with its canopy band and digital
+// crown. All geometry inside the 0-700 viewBox floor, pinned by
+// ProductArt.test.tsx (the s30 bounds test, now with own-transform
+// handling); uid-scoped gradient ids.
+function Airpods5Art({ label }: { label?: string }) {
+  const uid = useId().replace(/:/g, "");
+  return (
+    <Frame label={label}>
+      <defs>
+        <linearGradient id={`${uid}-bud`} x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0" stopColor="#ffffff" />
+          <stop offset="1" stopColor="#d6d6dc" />
+        </linearGradient>
+        <linearGradient id={`${uid}-case`} x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stopColor="#f2f2f4" />
+          <stop offset="1" stopColor="#c9c9d0" />
+        </linearGradient>
+      </defs>
+      {/* the earbud pair — heads with speaker grilles, inward-angled stems */}
+      {[
+        { x: 365, r: -12 },
+        { x: 635, r: 12 },
+      ].map(({ x, r }) => (
+        <g key={x} transform={`rotate(${r} ${x} 310)`}>
+          <circle cx={x} cy={310} r={46} fill={`url(#${uid}-bud)`} stroke="#c6c6cc" strokeWidth={2} />
+          <circle cx={x} cy={296} r={18} fill="#8d8d95" opacity={0.5} />
+          <rect x={x - 15} y={330} width={30} height={150} rx={15} fill={`url(#${uid}-bud)`} stroke="#c6c6cc" strokeWidth={2} />
+          <rect x={x - 15} y={382} width={30} height={12} rx={6} fill="#b9b9c1" opacity={0.7} />
+        </g>
+      ))}
+      {/* the wide flat charging case with its seam, hinge and status LED */}
+      <rect x={390} y={520} width={220} height={130} rx={44} fill={`url(#${uid}-case)`} stroke="#b5b5bd" strokeWidth={2} />
+      <path d="M390 556 h220" stroke="#bcbcc4" strokeWidth={3} />
+      <circle cx={500} cy={596} r={7} fill="#34c759" />
+      {/* the ANC hint — the two outward sound arcs between the earbuds */}
+      <path d="M452 280 a 26 26 0 0 1 26 26" stroke="#8f8f97" strokeWidth={4} fill="none" strokeLinecap="round" />
+      <path d="M548 306 a 26 26 0 0 1 26 -26" stroke="#8f8f97" strokeWidth={4} fill="none" strokeLinecap="round" />
+    </Frame>
+  );
+}
+
+function Airpods5CaseArt({ label }: { label?: string }) {
+  const uid = useId().replace(/:/g, "");
+  return (
+    <Frame label={label}>
+      <defs>
+        <linearGradient id={`${uid}-bud`} x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0" stopColor="#ffffff" />
+          <stop offset="1" stopColor="#d6d6dc" />
+        </linearGradient>
+        <linearGradient id={`${uid}-wcc`} x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stopColor="#f6f6f8" />
+          <stop offset="1" stopColor="#c4c4cc" />
+        </linearGradient>
+      </defs>
+      {/* the Qi wireless charging case — closed, with the charge arcs above */}
+      <rect x={440} y={420} width={220} height={160} rx={48} fill={`url(#${uid}-wcc)`} stroke="#b5b5bd" strokeWidth={2} />
+      <path d="M440 456 h220" stroke="#bcbcc4" strokeWidth={3} />
+      <circle cx={550} cy={514} r={7} fill="#34c759" />
+      <path d="M530 400 a 20 20 0 0 1 40 0" stroke="#64d2ff" strokeWidth={5} fill="none" strokeLinecap="round" />
+      <path d="M510 400 a 40 40 0 0 1 80 0" stroke="#64d2ff" strokeWidth={5} fill="none" opacity={0.66} strokeLinecap="round" />
+      <path d="M490 400 a 60 60 0 0 1 120 0" stroke="#64d2ff" strokeWidth={5} fill="none" opacity={0.33} strokeLinecap="round" />
+      {/* the earbud resting beside the case, stem angled inward */}
+      <g transform="rotate(-12 320 320)">
+        <circle cx={320} cy={320} r={44} fill={`url(#${uid}-bud)`} stroke="#c6c6cc" strokeWidth={2} />
+        <circle cx={320} cy={306} r={17} fill="#8d8d95" opacity={0.5} />
+        <rect x={305} y={340} width={30} height={140} rx={15} fill={`url(#${uid}-bud)`} stroke="#c6c6cc" strokeWidth={2} />
+      </g>
+      {/* the USB-C charge port at the case's base */}
+      <rect x={536} y={572} width={28} height={10} rx={5} fill="#3a3a40" />
+    </Frame>
+  );
+}
+
+function AirpodsMax2Art({ label }: { label?: string }) {
+  const uid = useId().replace(/:/g, "");
+  return (
+    <Frame label={label}>
+      <defs>
+        <linearGradient id={`${uid}-cup`} x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0" stopColor="#f4f2ec" />
+          <stop offset="1" stopColor="#b9b2a6" />
+        </linearGradient>
+        <linearGradient id={`${uid}-band`} x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0" stopColor="#e8e4dc" />
+          <stop offset="1" stopColor="#a8a29a" />
+        </linearGradient>
+      </defs>
+      {/* the canopy headband — the knit band over the telescoping arms */}
+      <path d="M330 330 C330 200 670 200 670 330" stroke={`url(#${uid}-band)`} strokeWidth={34} fill="none" strokeLinecap="round" />
+      <path d="M330 330 C330 200 670 200 670 330" stroke="#9c968c" strokeWidth={2} fill="none" opacity={0.5} />
+      {/* the telescoping arms down into the cups */}
+      <line x1={345} y1={318} x2={345} y2={384} stroke="#8f8f96" strokeWidth={12} strokeLinecap="round" />
+      <line x1={655} y1={318} x2={655} y2={384} stroke="#8f8f96" strokeWidth={12} strokeLinecap="round" />
+      {/* the two ear cups — the knit cushions with their inner rings */}
+      <rect x={278} y={380} width={134} height={216} rx={62} fill={`url(#${uid}-cup)`} stroke="#a29c92" strokeWidth={2} />
+      <rect x={588} y={380} width={134} height={216} rx={62} fill={`url(#${uid}-cup)`} stroke="#a29c92" strokeWidth={2} />
+      <ellipse cx={345} cy={488} rx={40} ry={74} fill="#8f8f96" opacity={0.35} />
+      <ellipse cx={655} cy={488} rx={40} ry={74} fill="#8f8f96" opacity={0.35} />
+      {/* the digital crown and the noise button on the right cup's top */}
+      <circle cx={672} cy={368} r={14} fill="#d6d2c8" stroke="#8f8f96" strokeWidth={2} />
+      <circle cx={638} cy={360} r={9} fill="#d6d2c8" stroke="#8f8f96" strokeWidth={2} />
+      {/* the smart case hint resting below — the flattened transport shell */}
+      <rect x={430} y={624} width={140} height={44} rx={22} fill="#cfc9bf" stroke="#a29c92" strokeWidth={2} opacity={0.75} />
+    </Frame>
+  );
+}
+
 function VisionArt({ label }: { label?: string }) {
   const uid = useId().replace(/:/g, "");
   return (
@@ -1182,6 +1292,12 @@ export function ProductArt({ id, label, holiday = "pink" }: ProductArtProps) {
       return <StudioDisplayXdrArt label={label} />;
     case "airpods":
       return <AirpodsArt label={label} />;
+    case "airpods-5":
+      return <Airpods5Art label={label} />;
+    case "airpods-5-case":
+      return <Airpods5CaseArt label={label} />;
+    case "airpods-max-2":
+      return <AirpodsMax2Art label={label} />;
     case "vision":
       return <VisionArt label={label} />;
     case "tv":

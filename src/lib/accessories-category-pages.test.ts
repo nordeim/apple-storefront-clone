@@ -7,6 +7,7 @@ import {
   type AccessoriesCategoryPage,
 } from "./accessories-category-pages";
 import { findProductId } from "./store-rails";
+import type { AccessoriesCuratedCard } from "./accessories-page";
 
 /** Every generated href must survive the router — the session-10 drift guard
  *  (H-1's lesson), applied to this seam from day one. */
@@ -158,6 +159,18 @@ describe("ACCESSORIES_CATEGORY_PAGES (the reference's measured /sg/shop/{cat}/ac
     // the home page's Apple TV 4K gallery card deep-links the configurator
     const tvGallery = ACCESSORIES_CATEGORY_PAGES.home.gallery.cards.find((c) => c.headline === "Apple TV 4K");
     expect(tvGallery?.cta).toMatchObject({ productId: "apple-tv-4k", href: "#/product/apple-tv-4k?buy" });
+    // F-11 (session 31): the AirPods 5 gallery card on the four grids that
+    // carry it (mac/ipad/iphone/airpods) deep-links the configurator too —
+    // the reference's own Shop CTA routes to the buy flow (the same flip
+    // the mini 2 / TV 4K gallery cards made)
+    const fiveGalleries = PAGES.flatMap((p) =>
+      p.gallery.cards.filter((c) => c.headline === "AirPods 5").map((c) => ({ page: p.id, cta: c.cta })),
+    );
+    expect(fiveGalleries).toHaveLength(4);
+    for (const { page, cta } of fiveGalleries) {
+      expect(cta, page).toMatchObject({ label: "Shop", productId: "airpods-5" });
+      expect(cta.href, page).toBe("#/product/airpods-5?buy");
+    }
   });
 
   it("models the measured value props (the shared service set, footnotes trimmed)", () => {
@@ -192,6 +205,48 @@ describe("ACCESSORIES_CATEGORY_PAGES (the reference's measured /sg/shop/{cat}/ac
     // the home page's index carries the Home link too (10 links, measured)
     expect(ACCESSORIES_CATEGORY_PAGES.home.indexNav.groups[0]?.links).toHaveLength(10);
     expect(ACCESSORIES_CATEGORY_PAGES.mac.indexNav.groups[0]?.links).toHaveLength(9);
+  });
+
+  it("routes the AirPods 5 / WCC curated cards to their configurators (F-11)", () => {
+    const cards = PAGES.flatMap((p) => everyCard(p))
+      .map(({ card }) => card)
+      .filter((c): c is AccessoriesCuratedCard => c.kind === "card");
+    // the six exact-name "AirPods 5" cards across the grids — productId set,
+    // measured price string dropped (derived from the catalog, D10/D12)
+    const five = cards.filter((c) => c.kind === "card" && c.label === "AirPods 5");
+    expect(five).toHaveLength(6);
+    for (const card of five) {
+      expect(card.productId, card.href).toBe("airpods-5");
+      expect(card.href, card.label).toBe("#/product/airpods-5");
+      expect(card.price, card.label).toBeUndefined();
+    }
+    // the two "AirPods 5 with Wireless Charging Case" cards (iphone/airpods)
+    const wcc = cards.filter((c) => c.kind === "card" && c.label === "AirPods 5 with Wireless Charging Case");
+    expect(wcc).toHaveLength(2);
+    for (const card of wcc) {
+      expect(card.productId, card.href).toBe("airpods-5-with-wireless-charging-case");
+      expect(card.href, card.label).toBe("#/product/airpods-5-with-wireless-charging-case");
+      expect(card.price, card.label).toBeUndefined();
+    }
+    // the colour-suffixed Max 2 variant cards stay info-routed with the
+    // reference's measured prices (the standing colour-suffix convention —
+    // a colour-variant label is an accessory-family string, not a product
+    // name; the HomePod - Midnight pattern)
+    const max2Variants = cards.filter((c) => /^AirPods Max 2 - (Midnight|Starlight|Blue)/.test(c.label));
+    expect(max2Variants).toHaveLength(4);
+    for (const card of max2Variants) {
+      expect(card.productId, card.label).toBeUndefined();
+      expect(card.href.startsWith("#/info/"), card.label).toBe(true);
+      expect(card.price, card.label).toBe("S$749.00");
+    }
+    // the labels left the INFO_LABELS derivation (they route to product
+    // pages now; the href set-equality guard below covers the rest)
+    const derivedLabels = ACCESSORIES_CATEGORY_INFO_LABELS.map((l) => l.label);
+    expect(derivedLabels).not.toContain("AirPods 5");
+    expect(derivedLabels).not.toContain("AirPods 5 with Wireless Charging Case");
+    expect(derivedLabels).toContain("AirPods Max 2 - Midnight");
+    expect(derivedLabels).toContain("AirPods Max 2 - Blue");
+    expect(derivedLabels).toContain("AirPods Max 2 - Starlight");
   });
 
   it("exposes every info-routed label for the INFO_TITLES derivation (sitemap lockstep)", () => {

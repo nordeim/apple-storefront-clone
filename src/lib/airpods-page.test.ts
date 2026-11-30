@@ -31,6 +31,11 @@ describe("AIRPODS_* (the reference's measured /sg/airpods/ marketing page)", () 
     }
     // the flyout's own routing: the Pro item is the clone's catalog product
     expect(AIRPODS_CHAPTERNAV[1]?.href).toBe("#/product/airpods-pro-3");
+    // F-11 (session 31): the AirPods 5 and Max 2 join the catalog — their
+    // chapternav chips re-route to the product pages (the Pro chip's own
+    // convention; the D12 play)
+    expect(AIRPODS_CHAPTERNAV[0]?.href).toBe("#/product/airpods-5");
+    expect(AIRPODS_CHAPTERNAV[2]?.href).toBe("#/product/airpods-max-2");
     expect(AIRPODS_CHAPTERNAV[3]?.href).toBe("#/info/compare-airpods");
     expect(AIRPODS_CHAPTERNAV[4]?.href).toBe("#/store/accessories");
     expect(AIRPODS_CHAPTERNAV[5]?.href).toBe("#/apple-music");
@@ -39,12 +44,14 @@ describe("AIRPODS_* (the reference's measured /sg/airpods/ marketing page)", () 
   it("models the three measured heroes with the reference's themes and CTAs", () => {
     expect(AIRPODS_HEROES).toHaveLength(3);
     const [five, pro, max] = AIRPODS_HEROES;
+    const fiveProduct = getProduct(five.productId ?? "");
+    const maxProduct = getProduct(max.productId ?? "");
     expect(five).toMatchObject({
       headline: "AirPods 5",
       headlineSize: "display",
       theme: "dark",
       tagline: "Discover the magic of Active Noise Cancellation.",
-      price: "Starting at S$199",
+      productId: "airpods-5",
     });
     expect(pro).toMatchObject({
       headline: "AirPods Pro 3",
@@ -65,17 +72,26 @@ describe("AIRPODS_* (the reference's measured /sg/airpods/ marketing page)", () 
       headlineSize: "chapter",
       theme: "light",
       tagline: "Listening. Remastered.",
-      price: "S$749",
+      productId: "airpods-max-2",
     });
+    // F-11 (session 31): every hero names a catalog product now — the two
+    // remaining measured price strings drop for the catalog-derived render
+    // price (the D10 rule the Pro 3 hero already follows)
+    expect(five.price).toBeUndefined();
+    expect(max.price).toBeUndefined();
+    expect(fiveProduct && productPriceLabel(fiveProduct)).toBe("S$99");
+    // the Max 2 carries a colour group — its derived render price is the
+    // "From" form (the productPriceLabel convention for optioned products)
+    expect(maxProduct && productPriceLabel(maxProduct)).toBe("From S$649");
     // D12: the catalog-matched hero's Buy deep-links the working configurator
     expect(pro.buyHref).toBe("#/product/airpods-pro-3?buy");
     expect(getProduct(pro.productId ?? "")?.name).toBe("AirPods Pro 3");
-    // non-catalog heroes route their CTAs to generated info pages (D6/D11),
-    // matching the flyout's own shop routing
-    expect(five.buyHref).toBe("#/info/shop-airpods-5");
-    expect(five.learnHref).toBe("#/info/airpods-5");
-    expect(max.buyHref).toBe("#/info/shop-airpods-max-2");
-    expect(max.learnHref).toBe("#/info/airpods-max-2");
+    // F-11: the AirPods 5 and Max 2 heroes re-route the same way (the D12
+    // play; the measured "Starting at S$199"/"S$749" strings are gone)
+    expect(five.buyHref).toBe("#/product/airpods-5?buy");
+    expect(five.learnHref).toBe("#/product/airpods-5");
+    expect(max.buyHref).toBe("#/product/airpods-max-2?buy");
+    expect(max.learnHref).toBe("#/product/airpods-max-2");
     for (const hero of AIRPODS_HEROES) {
       expect(routeable(hero.learnHref), hero.headline).toBe(true);
       expect(routeable(hero.buyHref ?? ""), hero.headline).toBe(true);
@@ -86,18 +102,33 @@ describe("AIRPODS_* (the reference's measured /sg/airpods/ marketing page)", () 
     expect(AIRPODS_COMPARE.headline).toBe("Compare AirPods models");
     expect(AIRPODS_COMPARE.columns).toHaveLength(4);
     const [five, wirelessCase, pro, max] = AIRPODS_COMPARE.columns;
-    expect(five).toMatchObject({ eyebrow: "New", name: "AirPods 5", price: "S$199" });
+    expect(five).toMatchObject({ eyebrow: "New", name: "AirPods 5", productId: "airpods-5" });
     expect(wirelessCase).toMatchObject({
       eyebrow: "New",
       name: "AirPods 5 Wireless Charging Case",
-      price: "S$219",
+      productId: "airpods-5-with-wireless-charging-case",
     });
     expect(pro).toMatchObject({ name: "AirPods Pro 3", productId: "airpods-pro-3" });
-    expect(max).toMatchObject({ name: "AirPods Max 2", price: "S$749" });
+    expect(max).toMatchObject({ name: "AirPods Max 2", productId: "airpods-max-2" });
     // D10: the catalog-matched column derives its price from the catalog —
-    // the measured string is carried only for info-routed columns
+    // the measured string is carried only for info-routed columns.
+    // F-11 (session 31): every column is catalog-matched now — the three
+    // measured price strings (S$199/S$219/S$749) drop for the derived ones
+    expect(five.price).toBeUndefined();
+    expect(wirelessCase.price).toBeUndefined();
     expect(pro.price).toBeUndefined();
+    expect(max.price).toBeUndefined();
     expect(pro.buyHref).toBe("#/product/airpods-pro-3?buy");
+    // F-11: the three new columns' Buy deep-links their configurators (the
+    // D12 play; the reference's own two AirPods 5 Buy destinations — with
+    // and without the wireless charging case — land on the clone's two
+    // product configurators)
+    expect(five.buyHref).toBe("#/product/airpods-5?buy");
+    expect(wirelessCase.buyHref).toBe("#/product/airpods-5-with-wireless-charging-case?buy");
+    expect(max.buyHref).toBe("#/product/airpods-max-2?buy");
+    expect(five.learnHref).toBe("#/product/airpods-5");
+    expect(wirelessCase.learnHref).toBe("#/product/airpods-5-with-wireless-charging-case");
+    expect(max.learnHref).toBe("#/product/airpods-max-2");
     // the reference's footnote markers (the compare taglines carry \u25ca) are
     // trimmed per the D11 footnote rule
     for (const column of AIRPODS_COMPARE.columns) {
@@ -133,7 +164,10 @@ describe("AIRPODS_* (the reference's measured /sg/airpods/ marketing page)", () 
   });
 
   it("exposes every info-routed label for the INFO_TITLES derivation (sitemap lockstep)", () => {
-    expect(AIRPODS_INFO_LABELS.length).toBeGreaterThan(4);
+    // F-11 (session 31): the airpods family converted — five labels left the
+    // derivation for product routes; "Compare AirPods" (the chapternav chip)
+    // is the page's one remaining info-routed label
+    expect(AIRPODS_INFO_LABELS.map((l) => l.label)).toEqual(["Compare AirPods"]);
     for (const { label, href } of AIRPODS_INFO_LABELS) {
       expect(href.startsWith("#/info/"), label).toBe(true);
       expect(routeable(href), label).toBe(true);

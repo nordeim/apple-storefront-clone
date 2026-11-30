@@ -77,6 +77,12 @@ export const PRODUCT_ALIASES: Readonly<Record<string, string>> = {
   "Apple HomeView - New": "apple-homeview",
   "iPhone 18 Pro - New": "iphone-18-pro",
   "Apple TV 4K - New": "apple-tv-4k",
+  // F-11 (session 31): the airpods family joins the catalog — the rail's
+  // "- New" annotation alias (the Apple HomeView - New pattern), plus the
+  // landing curated grid's NBSP-spelled label (the reference's own
+  // no-wrap typography, the word-joiner alias precedent)
+  "AirPods 5": "airpods-5",
+  "AirPods 5 - New": "airpods-5",
   // the accessories grid quotes the charger with its cable length (session-11)
   "MagSafe Charger (1m)": "magsafe-charger",
   // the marketing line-up quotes the two MacBook Pros with their display sizes
@@ -175,7 +181,10 @@ export const STORE_RAILS: readonly StoreRail[] = [
       // catalog — the s29 audit L-1, the same dead-arg lesson as Ultra 4)
       productCard("MacBook Pro PROLED XDR Display", "NEW"),
       productCard("Apple TV 4K", "NEW"),
-      productCard("AirPods 5", "NEW", "From S$199"),
+      // F-11 (session 31): AirPods 5 joins the catalog — the measured price
+      // string drops (the exact-name rule resolves the product route and the
+      // render price derives from the catalog; the s29 L-1 dead-arg class)
+      productCard("AirPods 5", "NEW"),
       // F-10 (session 30): HomePod mini 2 joins the catalog — the measured
       // price string drops (the helper routes to the product page and the
       // render price derives from this clone's catalog; the s27 lesson)
@@ -191,7 +200,7 @@ export const STORE_RAILS: readonly StoreRail[] = [
       // interleave with the accessory cards (fresh capture, DOM order =
       // visual order verified monotonic)
       editorialCard("FREE ENGRAVING", "It’s your thought that counts.", undefined, INK_ON_DARK),
-      accessoryCard("AirPods Pro 3 - Free engraving"),
+      accessoryCard("AirPods Pro 3 - Free engraving", "S$349.00"),
       accessoryCard("iPad", "From S$649"),
       accessoryCard("AirTag 4 pack - Free engraving", "S$149.00"),
       editorialCard(undefined, "Style an Apple Watch just for them.", "Select a case. Pick a strap. Make their Apple Watch unique.", INK),
@@ -254,8 +263,8 @@ export const STORE_RAILS: readonly StoreRail[] = [
       accessoryCard("HomePod mini 2 - Green - New", "S$199.00"),
       accessoryCard("HomePod - White", "S$499.00"),
       editorialCard("APPLE MUSIC", "Get 3 months of Apple Music free.", "Included with the purchase of selected Apple devices.", INK_ON_DARK, MUSIC_OFFER_HREF),
-      accessoryCard("AirPods 5 - New", "S$199.00"),
-      accessoryCard("AirPods Pro 3 - Free engraving", "S$349.00"),
+      accessoryCard("AirPods 5 - New"),
+      accessoryCard("AirPods Pro 3 - Free engraving"),
       accessoryCard("AirPods Max 2 - Orange - Free engraving", "S$749.00"),
       editorialCard("APPLE TV", "Get 3 months of Apple TV free when you buy an eligible Apple device.", undefined, WHITE_ON_BLACK, TV_OFFER_HREF),
       accessoryCard("Apple TV 4K - New"),

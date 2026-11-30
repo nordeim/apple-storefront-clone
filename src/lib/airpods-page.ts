@@ -13,9 +13,11 @@ import { slugify } from "./slug";
  * - D12: the AirPods Pro 3 hero and its compare column ARE this clone's
  *   catalog product — their Buy CTAs deep-link the working configurator
  *   (`#/product/airpods-pro-3?buy`; the reference's Buy is a marketing link).
- * - D6/D11: every non-catalog destination (AirPods 5, AirPods Max 2, the
- *   Wireless Charging Case) routes to a generated info page, matching the
- *   airpods flyout's own shop routing (`Shop AirPods 5` → info, etc.).
+ * - F-11 (session 31): the AirPods 5, the AirPods 5 with Wireless Charging
+ *   Case and the AirPods Max 2 join the catalog — every hero and every
+ *   compare column is a catalog product now, their Buy CTAs deep-linking
+ *   the working configurators (the D12 play) and their prices deriving from
+ *   the catalog at render (D10).
  * - D1: the reference's hero photography, "View in AR" links and footnote
  *   markers (◊ and trailing digits) are not reproduced — the taglines carry
  *   the measured text with the markers trimmed.
@@ -66,9 +68,11 @@ export interface AirPodsFeature {
 const info = (label: string): string => routeHref.info(slugify(label));
 
 export const AIRPODS_CHAPTERNAV: readonly AirPodsChapterLink[] = [
-  { label: "AirPods", note: "New", href: info("AirPods 5") },
+  // F-11 (session 31): the AirPods 5 and Max 2 chips re-route to the product
+  // pages (the Pro chip's own convention; the D12 play)
+  { label: "AirPods", note: "New", href: routeHref.product("airpods-5") },
   { label: "AirPods Pro", href: routeHref.product("airpods-pro-3") },
-  { label: "AirPods Max", href: info("AirPods Max 2") },
+  { label: "AirPods Max", href: routeHref.product("airpods-max-2") },
   { label: "Compare", href: info("Compare AirPods") },
   { label: "Accessories", href: routeHref.store("accessories") },
   { label: "Apple Music", href: routeHref.service("apple-music") },
@@ -81,9 +85,9 @@ export const AIRPODS_HEROES: readonly AirPodsHero[] = [
     headlineSize: "display",
     theme: "dark",
     tagline: "Discover the magic of Active Noise Cancellation.",
-    price: "Starting at S$199",
-    learnHref: info("AirPods 5"),
-    buyHref: info("Shop AirPods 5"),
+    learnHref: routeHref.product("airpods-5"),
+    buyHref: routeHref.productBuy("airpods-5"),
+    productId: "airpods-5",
   },
   {
     id: "airpods-pro-3",
@@ -101,9 +105,9 @@ export const AIRPODS_HEROES: readonly AirPodsHero[] = [
     headlineSize: "chapter",
     theme: "light",
     tagline: "Listening. Remastered.",
-    price: "S$749",
-    learnHref: info("AirPods Max 2"),
-    buyHref: info("Shop AirPods Max 2"),
+    learnHref: routeHref.product("airpods-max-2"),
+    buyHref: routeHref.productBuy("airpods-max-2"),
+    productId: "airpods-max-2",
   },
 ];
 
@@ -117,17 +121,17 @@ export const AIRPODS_COMPARE: {
       eyebrow: "New",
       name: "AirPods 5",
       tagline: "Discover the magic of Active Noise Cancellation.",
-      price: "S$199",
-      learnHref: info("AirPods 5"),
-      buyHref: info("Shop AirPods 5"),
+      learnHref: routeHref.product("airpods-5"),
+      buyHref: routeHref.productBuy("airpods-5"),
+      productId: "airpods-5",
     },
     {
       eyebrow: "New",
       name: "AirPods 5 Wireless Charging Case",
       tagline: "Active Noise Cancellation, volume swipe and longer battery life.",
-      price: "S$219",
-      learnHref: info("AirPods 5 Wireless Charging Case"),
-      buyHref: info("AirPods 5 Wireless Charging Case"),
+      learnHref: routeHref.product("airpods-5-with-wireless-charging-case"),
+      buyHref: routeHref.productBuy("airpods-5-with-wireless-charging-case"),
+      productId: "airpods-5-with-wireless-charging-case",
     },
     {
       name: "AirPods Pro 3",
@@ -139,9 +143,9 @@ export const AIRPODS_COMPARE: {
     {
       name: "AirPods Max 2",
       tagline: "The ultimate over-ear personal listening experience.",
-      price: "S$749",
-      learnHref: info("AirPods Max 2"),
-      buyHref: info("Shop AirPods Max 2"),
+      learnHref: routeHref.product("airpods-max-2"),
+      buyHref: routeHref.productBuy("airpods-max-2"),
+      productId: "airpods-max-2",
     },
   ],
 };
@@ -190,17 +194,11 @@ export const AIRPODS_MUSIC: { label: string; desc: string; href: string } = {
  * session-12 S12-1 guard (a dropped label is a test failure, never a silent
  * dead route). */
 const INFO_LABELS: readonly string[] = [
-  // the chapternav's info-routed destinations (AirPods → "AirPods 5",
-  // Compare → "Compare AirPods"; Pro routes to the product page and
-  // Accessories to the store — neither seeds an info route)
-  "AirPods 5",
-  "AirPods Max 2",
+  // F-11 (session 31): the five converted labels left the derivation — every
+  // hero, compare column and chapternav chip routes to a product page now;
+  // "Compare AirPods" (the chapternav chip) is the one remaining info-routed
+  // destination on the page
   "Compare AirPods",
-  // the heroes' info-routed CTAs (the Pro 3 hero routes to the product)
-  "Shop AirPods 5",
-  "Shop AirPods Max 2",
-  // the compare module's info-routed columns (the Pro 3 column is productId)
-  "AirPods 5 Wireless Charging Case",
 ];
 
 export const AIRPODS_INFO_LABELS: readonly { label: string; href: string }[] = INFO_LABELS.map((label) => ({

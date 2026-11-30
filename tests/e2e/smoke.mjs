@@ -130,6 +130,18 @@ await p.goto(url+'#/store/home'); await p.reload(); await p.waitForTimeout(400);
 ok('home first shelf full line-up (F-10)', (await p.locator('.rail-scroller').first().locator('li').count())===5 && (await p.locator('.rail-scroller').first().locator('li').filter({hasText:'HomePod mini 2'}).count())===1 && ((await p.locator('.rail-scroller').first().locator('li').filter({hasText:'HomePod'}).count()) - (await p.locator('.rail-scroller').first().locator('li').filter({hasText:'HomePod mini 2'}).count()))===1);
 await p.goto(url+'#/product/homepod-mini-2'); await p.reload(); await p.waitForTimeout(400);
 ok('new homepod-mini-2 product route renders (F-10)', await p.getByRole('heading', {name:'HomePod mini 2', exact:true}).isVisible());
+// session-31 F-11: the airpods catalog line-up expansion — the marketing
+// page's heroes carry the catalog-derived prices with product Buy hrefs, and
+// the three new-model product routes render their configurators
+await p.goto(url+'#/store/airpods'); await p.reload(); await p.waitForTimeout(400);
+ok('airpods heroes convert to product configurators (F-11)', (await p.locator('.airpods-hero a[aria-label="Buy AirPods 5"]').getAttribute('href'))==='#/product/airpods-5?buy' && (await p.locator('.airpods-hero a[aria-label="Buy AirPods Max 2"]').getAttribute('href'))==='#/product/airpods-max-2?buy' && (await p.locator('.airpods-hero').filter({hasText:'From S$649'}).count())===1);
+ok('airpods compare columns convert (F-11)', (await p.locator('.airpods-compare-column a[aria-label="Buy AirPods 5"]').getAttribute('href'))==='#/product/airpods-5?buy' && (await p.locator('.airpods-compare-column a[aria-label="Buy AirPods 5 Wireless Charging Case"]').getAttribute('href'))==='#/product/airpods-5-with-wireless-charging-case?buy');
+await p.goto(url+'#/product/airpods-5'); await p.reload(); await p.waitForTimeout(400);
+ok('new airpods-5 product route renders (F-11)', await p.getByRole('heading', {name:'AirPods 5', exact:true}).isVisible());
+await p.goto(url+'#/product/airpods-5-with-wireless-charging-case'); await p.reload(); await p.waitForTimeout(400);
+ok('new airpods-5-with-wireless-charging-case product route renders (F-11)', await p.getByRole('heading', {name:'AirPods 5 with Wireless Charging Case', exact:true}).isVisible());
+await p.goto(url+'#/product/airpods-max-2'); await p.reload(); await p.waitForTimeout(400);
+ok('new airpods-max-2 product route renders (F-11)', await p.getByRole('heading', {name:'AirPods Max 2', exact:true}).isVisible() && (await p.locator('label').filter({hasText:'Purple'}).count())===1 && (await p.locator('label').filter({hasText:'Orange'}).count())===1);
 await p.goto(url+'#/store/watch'); await p.reload(); await p.waitForTimeout(400);
 ok('watch shelf service cards (F-2)', (await p.locator('a', {hasText:'Get three months of Apple Fitness+ free'}).first().getAttribute('href'))==='#/apple-fitness' && (await p.locator('a', {hasText:'Get 3 months of Apple Music free with your Apple Watch.'}).first().getAttribute('href'))==='#/apple-music');
 // 404 / hostile routes

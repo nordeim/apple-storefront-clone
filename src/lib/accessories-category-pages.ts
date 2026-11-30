@@ -82,7 +82,7 @@ const MAC_PAGE: AccessoriesCategoryPage = {
     headline: "Just in for Mac.",
     cards: [
       { theme: "light", headline: "Works like magic.", body: "Discover Magic accessories — a collection of wireless keyboards, mice and trackpads.", cta: { label: "Shop all", href: "#/info/mice-keyboards-mac-accessories" } },
-      { theme: "dark", headline: "AirPods 5", body: "Discover the magic of Active Noise Cancellation.", cta: { label: "Shop", href: "#/info/airpods-5" } },
+      { theme: "dark", headline: "AirPods 5", body: "Discover the magic of Active Noise Cancellation.", cta: { label: "Shop", href: "#/product/airpods-5?buy", productId: "airpods-5" } },
     ],
   },
   curated: {
@@ -205,7 +205,7 @@ const IPAD_PAGE: AccessoriesCategoryPage = {
     cards: [
       { theme: "dark", headline: "Dream it up. Jot it down.", body: "Get pixel-perfect precision, tilt sensitivity and more. See which Apple Pencil is right for you.", cta: { label: "Learn more", href: "#/info/dream-it-up-jot-it-down" } },
       { theme: "light", headline: "From tap to type.", body: "Discover keyboards designed to complement your iPad.", cta: { label: "Learn more", href: "#/info/from-tap-to-type" } },
-      { theme: "dark", headline: "AirPods 5", body: "Discover the magic of Active Noise Cancellation.", cta: { label: "Shop", href: "#/info/airpods-5" } },
+      { theme: "dark", headline: "AirPods 5", body: "Discover the magic of Active Noise Cancellation.", cta: { label: "Shop", href: "#/product/airpods-5?buy", productId: "airpods-5" } },
     ],
   },
   curated: {
@@ -223,7 +223,7 @@ const IPAD_PAGE: AccessoriesCategoryPage = {
         { kind: "card", badge: "New", label: "Beats 360 Over‑Ear Headphones – Black with Black Performance Knit Cushions", price: "S$429.00", href: "#/info/beats-360-over-ear-headphones-black-with-black-performance-knit-cushions" },
         { kind: "card", label: "Logitech Combo Touch Keyboard Case for iPad Pro 11-inch (M5)", price: "S$339.00", href: "#/info/logitech-combo-touch-keyboard-case-for-ipad-pro-11-inch-m5" },
         { kind: "card", label: "MOFT Float Folio for 11” iPad Pro", price: "S$89.00", href: "#/info/moft-float-folio-for-11-ipad-pro" },
-        { kind: "card", badge: "New", label: "AirPods 5", price: "S$199.00", href: "#/info/airpods-5" },
+        { kind: "card", badge: "New", label: "AirPods 5", productId: "airpods-5", href: "#/product/airpods-5" },
       ] },
       { label: "iPad Air", cards: [
         { kind: "promo", eyebrow: "iPad Air Cases & Protection", headline: "Fresh looks built to last.", ctaLabel: "Learn more", href: "#/info/fresh-looks-built-to-last" },
@@ -251,7 +251,7 @@ const IPAD_PAGE: AccessoriesCategoryPage = {
         { kind: "card", label: "35W Dual Port Power Adapter", price: "S$79.00", href: "#/info/35w-dual-port-power-adapter" },
         { kind: "card", label: "60W USB-C Charge Cable (1m)", price: "S$29.00", href: "#/info/60w-usb-c-charge-cable-1m" },
         { kind: "card", label: "USB-C to Apple Pencil Adapter", price: "S$15.00", href: "#/info/usb-c-to-apple-pencil-adapter" },
-        { kind: "card", badge: "New", label: "AirPods 5", price: "S$199.00", href: "#/info/airpods-5" },
+        { kind: "card", badge: "New", label: "AirPods 5", productId: "airpods-5", href: "#/product/airpods-5" },
         { kind: "card", label: "Beats Solo 4 – On-Ear Wireless Headphones – Slate Blue", price: "S$269.00", href: "#/info/beats-solo-4-on-ear-wireless-headphones-slate-blue" },
         { kind: "card", label: "Magic Mouse (USB‑C) - White Multi-Touch Surface", price: "S$99.00", href: "#/info/magic-mouse-usb-c-white-multi-touch-surface" },
       ] },
@@ -262,7 +262,7 @@ const IPAD_PAGE: AccessoriesCategoryPage = {
         { kind: "card", label: "USB-C Digital AV Multiport Adapter", price: "S$89.00", href: "#/info/usb-c-digital-av-multiport-adapter" },
         { kind: "card", label: "35W Dual Port Power Adapter", price: "S$79.00", href: "#/info/35w-dual-port-power-adapter" },
         { kind: "card", badge: "New", label: "Smart Folio for iPad mini (A20 Pro) - Navy Blue", price: "S$119.00", href: "#/info/smart-folio-for-ipad-mini-a20-pro-navy-blue" },
-        { kind: "card", badge: "New", label: "AirPods 5", price: "S$199.00", href: "#/info/airpods-5" },
+        { kind: "card", badge: "New", label: "AirPods 5", productId: "airpods-5", href: "#/product/airpods-5" },
         { kind: "card", label: "240W USB-C Charge Cable (2m)", price: "S$39.00", href: "#/info/240w-usb-c-charge-cable-2m" },
       ] },
     ],
@@ -334,7 +334,7 @@ const IPHONE_PAGE: AccessoriesCategoryPage = {
       { theme: "light", headline: "Made for iPhone Duo.", body: "Protect your device with a thin, light case for iPhone Duo. Available in fresh new colours.", cta: { label: "Shop", href: "#/info/made-for-iphone-duo" } },
       { theme: "light", headline: "Mix it. Match it. Make it yours.", body: "Pair your iPhone with a MagSafe case or wallet, Wrist Strap or Crossbody Strap in a new mix of colours and textures.", cta: { label: "Shop all", href: "#/info/cases-protection-iphone-accessories" } },
       { theme: "light", headline: "Accessorise in a snap.", body: "Find a MagSafe case, wallet or charger that’s right for you.", cta: { label: "Shop all", href: "#/info/magsafe-iphone-accessories" } },
-      { theme: "dark", headline: "AirPods 5", body: "Discover the magic of Active Noise Cancellation.", cta: { label: "Shop", href: "#/info/airpods-5" } },
+      { theme: "dark", headline: "AirPods 5", body: "Discover the magic of Active Noise Cancellation.", cta: { label: "Shop", href: "#/product/airpods-5?buy", productId: "airpods-5" } },
     ],
   },
   curated: {
@@ -384,8 +384,8 @@ const IPHONE_PAGE: AccessoriesCategoryPage = {
         { kind: "card", label: "mophie 3-in-1 Wireless Charge Stand", price: "S$209.00", href: "#/info/mophie-3-in-1-wireless-charge-stand" },
       ] },
       { label: "Personal Audio", cards: [
-        { kind: "card", badge: "New", label: "AirPods 5 with Wireless Charging Case", price: "S$219.00", href: "#/info/airpods-5-with-wireless-charging-case" },
-        { kind: "card", badge: "New", label: "AirPods 5", price: "S$199.00", href: "#/info/airpods-5" },
+        { kind: "card", badge: "New", label: "AirPods 5 with Wireless Charging Case", productId: "airpods-5-with-wireless-charging-case", href: "#/product/airpods-5-with-wireless-charging-case" },
+        { kind: "card", badge: "New", label: "AirPods 5", productId: "airpods-5", href: "#/product/airpods-5" },
         { kind: "promo", eyebrow: "AirPods Max 2", headline: "New intelligent features. More immersive listening.", ctaLabel: "Learn more", href: "#/info/new-intelligent-features-more-immersive-listening" },
         { kind: "card", badge: "Free engraving", label: "AirPods Pro 3", productId: "airpods-pro-3", href: "#/product/airpods-pro-3" },
         { kind: "card", label: "Powerbeats Pro 2 – High-Performance Earbuds – Hyper Purple", price: "S$329.00", href: "#/info/powerbeats-pro-2-high-performance-earbuds-hyper-purple" },
@@ -590,7 +590,7 @@ const VISION_PAGE: AccessoriesCategoryPage = {
         { kind: "card", badge: "Only at Apple", label: "Apple Vision Pro Solo Knit Band — S", price: "S$149.00", href: "#/info/apple-vision-pro-solo-knit-band-s" },
       ] },
       { label: "Work & Play", cards: [
-        { kind: "card", badge: "New", label: "AirPods 5", price: "S$199.00", href: "#/info/airpods-5" },
+        { kind: "card", badge: "New", label: "AirPods 5", productId: "airpods-5", href: "#/product/airpods-5" },
         { kind: "card", badge: "New", label: "Logitech Muse", price: "S$179.00", href: "#/info/logitech-muse" },
         { kind: "card", label: "DualSense™ Wireless Controller", price: "S$119.00", href: "#/info/dualsense-wireless-controller" },
         { kind: "card", label: "Magic Keyboard (USB–C) - US English", price: "S$129.00", href: "#/info/magic-keyboard-usb-c-us-english" },
@@ -658,7 +658,7 @@ const AIRPODS_PAGE: AccessoriesCategoryPage = {
   gallery: {
     headline: "In the spotlight.",
     cards: [
-      { theme: "dark", headline: "AirPods 5", body: "Discover the magic of Active Noise Cancellation.", cta: { label: "Shop", href: "#/info/airpods-5" } },
+      { theme: "dark", headline: "AirPods 5", body: "Discover the magic of Active Noise Cancellation.", cta: { label: "Shop", href: "#/product/airpods-5?buy", productId: "airpods-5" } },
     ],
   },
   curated: {
@@ -668,8 +668,8 @@ const AIRPODS_PAGE: AccessoriesCategoryPage = {
         { kind: "card", badge: "Free engraving", label: "AirPods Max 2 - Blue", price: "S$749.00", href: "#/info/airpods-max-2-blue" },
         { kind: "promo", eyebrow: "Free engraving", headline: "AirPods Pro 3", ctaLabel: "Learn more", href: "#/info/airpods-pro-3" },
         { kind: "card", badge: "New", label: "Wrist Strap – Black", price: "S$39.00", href: "#/info/wrist-strap-black" },
-        { kind: "card", badge: "New", label: "AirPods 5", price: "S$199.00", href: "#/info/airpods-5" },
-        { kind: "card", badge: "New", label: "AirPods 5 with Wireless Charging Case", price: "S$219.00", href: "#/info/airpods-5-with-wireless-charging-case" },
+        { kind: "card", badge: "New", label: "AirPods 5", productId: "airpods-5", href: "#/product/airpods-5" },
+        { kind: "card", badge: "New", label: "AirPods 5 with Wireless Charging Case", productId: "airpods-5-with-wireless-charging-case", href: "#/product/airpods-5-with-wireless-charging-case" },
         { kind: "card", label: "AirPods Max Ear Cushions - Purple", price: "S$95.00", href: "#/info/airpods-max-ear-cushions-purple" },
         { kind: "card", label: "Belkin AirPods Cleaning Kit", price: "S$19.95", href: "#/info/belkin-airpods-cleaning-kit" },
         { kind: "card", label: "AirPods Pro 3 Ear Tips - 2 sets (XXS)", price: "S$15.00", href: "#/info/airpods-pro-3-ear-tips-2-sets-xxs" },
@@ -858,7 +858,9 @@ const INFO_LABELS: readonly string[] = [
   "Content Creation - Mac Accessories",
   "Gaming - Mac Accessories",
   "Headphones & Speakers - Mac Accessories",
-  "AirPods 5",
+  // F-11 (session 31): "AirPods 5" left the derivation — its curated cards
+  // route to the product configurator now (the href filter keeps labels and
+  // routes in lockstep)
   "Rains 14” Utility Sleeve for MacBook and iPad",
   "Incase Edge Hardshell Case for 13” MacBook Air",
   "MOFT Carry Sleeve for 14” MacBook Pro",
@@ -977,7 +979,8 @@ const INFO_LABELS: readonly string[] = [
   "Twelve South Airfly Pro 2 Deluxe Bluetooth Transmitter",
   "Tech21 EvoClear Case for AirPods 5 – Clear",
   "MOFT Find My MagSafe Wallet Stand",
-  "AirPods 5 with Wireless Charging Case",
+  // F-11 (session 31): "AirPods 5 with Wireless Charging Case" left the
+  // derivation — its curated cards route to the product configurator now
   "New intelligent features. More immersive listening.",
   "Powerbeats Pro 2 – High-Performance Earbuds – Hyper Purple",
   "More sound. More possibilities.",

@@ -210,6 +210,59 @@ describe("lookups", () => {
     expect(homepod.options[0]?.choices.map((c) => c.label)).toEqual(["White", "Midnight"]);
     expect(homepod.options[0]?.choices.every((c) => c.deltaSgd === 0)).toBe(true);
   });
+
+  // F-11 (session 31): the airpods catalog carries the reference's full
+  // measured /sg/airpods/ line-up — 4 models in the compare module's measured
+  // order (fresh .scratch/s31 capture: AirPods 5 → AirPods 5 with Wireless
+  // Charging Case → AirPods Pro 3 → AirPods Max 2; the existing Pro 3 keeps
+  // its third position).
+  it("carries the reference's full four-model airpods line-up in its measured order (F-11)", () => {
+    expect(productsByCategory("airpods").map((p) => p.id)).toEqual([
+      "airpods-5",
+      "airpods-5-with-wireless-charging-case",
+      "airpods-pro-3",
+      "airpods-max-2",
+    ]);
+  });
+
+  // The measured hero/tagline text carries onto the new entries (the D6
+  // catalog-text convention; the reference's own hero and compare copy).
+  it("carries the reference's measured taglines on the new airpods models (F-11)", () => {
+    const byId = new Map(productsByCategory("airpods").map((p) => [p.id, p]));
+    expect(byId.get("airpods-5")?.tagline).toBe("Discover the magic of Active Noise Cancellation.");
+    expect(byId.get("airpods-5-with-wireless-charging-case")?.tagline).toBe(
+      "Active Noise Cancellation, volume swipe and longer battery life.",
+    );
+    expect(byId.get("airpods-max-2")?.tagline).toBe("Listening. Remastered.");
+  });
+
+  // The measured configurator option shapes (the s31 live captures): the
+  // Max 2 carries the reference's five flat-priced colour finishes; the two
+  // AirPods 5 models ship no option group (the reference's buy pages carry
+  // no colour choice for them, the Pro 3's own convention).
+  it("carries the reference's measured option shapes on the new airpods models (F-11)", () => {
+    const byId = new Map(productsByCategory("airpods").map((p) => [p.id, p]));
+    const airpods5 = byId.get("airpods-5");
+    const wcc = byId.get("airpods-5-with-wireless-charging-case");
+    const max2 = byId.get("airpods-max-2");
+    if (!airpods5 || !wcc || !max2) throw new Error("F-11 airpods products missing");
+    expect(airpods5.options).toEqual([]);
+    expect(wcc.options).toEqual([]);
+    expect(max2.options.map((o) => o.label)).toEqual(["Colour"]);
+    expect(max2.options[0]?.choices.map((c) => c.label)).toEqual([
+      "Purple", "Blue", "Midnight", "Starlight", "Orange",
+    ]);
+    expect(max2.options[0]?.choices.every((c) => c.deltaSgd === 0)).toBe(true);
+  });
+
+  // The D6 illustrative pricing: exactly S$100 below the reference's measured
+  // From prices (199/219/749 → 99/119/649 — the F-10 convention).
+  it("carries the clone's D6 pricing on the new airpods models (F-11)", () => {
+    const byId = new Map(productsByCategory("airpods").map((p) => [p.id, p]));
+    expect(byId.get("airpods-5")?.basePrice).toBe(99);
+    expect(byId.get("airpods-5-with-wireless-charging-case")?.basePrice).toBe(119);
+    expect(byId.get("airpods-max-2")?.basePrice).toBe(649);
+  });
 });
 
 describe("searchCatalog", () => {

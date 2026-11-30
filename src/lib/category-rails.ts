@@ -214,7 +214,12 @@ export const CATEGORY_RAILS: Readonly<Record<CategoryId, readonly CategoryRail[]
     {
       header: "iPad picks.",
       subhead: "All‑round greats.",
-      cards: [editorialCard("HOLIDAY ACCESSORIES", "Everything’s better together.", undefined, INK_51), accessoryCard("Free engraving", "Apple Pencil Pro", "S$199.00"), accessoryCard("Only at Apple", "Tech21 FlexFolio Case for 11” iPad Air", "S$79.00"), accessoryCard(undefined, "Magic Keyboard for iPad Air 13‑inch (M4) - US English - Black", "S$449.00"), accessoryCard("Only at Apple", "mophie Knit Pro Folio Case for 11‑inch iPad Pro", "S$109.00"), accessoryCard(undefined, "Bellroy Cinch Messenger Bag", "S$149.00"), accessoryCard(undefined, "40W Dynamic Power Adapter with 60W Max", "S$55.00"), accessoryCard(undefined, "MOFT Float Folio for 11” iPad Pro", "S$89.00"), accessoryCard(undefined, "Apple Pencil (USB-C)", "S$119.00"), accessoryCard("New", "Beats 360 Over‑Ear Headphones – Black with Black Performance Knit Cushions", "S$429.00"), accessoryCard("New", "AirPods 5", "S$199.00"), accessoryCard(undefined, "Tech21 iPad (A16) FlexFolio", "S$79.00"), accessoryCard(undefined, "Magic Keyboard Folio for iPad (A16) - US English", "S$379.00")],
+      cards: [editorialCard("HOLIDAY ACCESSORIES", "Everything’s better together.", undefined, INK_51), accessoryCard("Free engraving", "Apple Pencil Pro", "S$199.00"), accessoryCard("Only at Apple", "Tech21 FlexFolio Case for 11” iPad Air", "S$79.00"), accessoryCard(undefined, "Magic Keyboard for iPad Air 13‑inch (M4) - US English - Black", "S$449.00"), accessoryCard("Only at Apple", "mophie Knit Pro Folio Case for 11‑inch iPad Pro", "S$109.00"), accessoryCard(undefined, "Bellroy Cinch Messenger Bag", "S$149.00"), accessoryCard(undefined, "40W Dynamic Power Adapter with 60W Max", "S$55.00"), accessoryCard(undefined, "MOFT Float Folio for 11” iPad Pro", "S$89.00"), accessoryCard(undefined, "Apple Pencil (USB-C)", "S$119.00"), accessoryCard("New", "Beats 360 Over‑Ear Headphones – Black with Black Performance Knit Cushions", "S$429.00"),
+        // F-11 (session 31): "AirPods 5" names a catalog product now — the
+        // card converts to the productId pattern (the S11-2 D10 guard; the
+        // price derives from the catalog at render, the HomeView precedent)
+        { eyebrow: "New", label: "AirPods 5", href: railCardHref("AirPods 5"), productId: "airpods-5", variant: "accessory" },
+        accessoryCard(undefined, "Tech21 iPad (A16) FlexFolio", "S$79.00"), accessoryCard(undefined, "Magic Keyboard Folio for iPad (A16) - US English", "S$379.00")],
     },
     {
       header: "Ways to save.",

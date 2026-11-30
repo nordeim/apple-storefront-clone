@@ -314,9 +314,12 @@ export function flyoutSections(link: NavLinkSpec): FlyoutSection[] {
           ]
         : c === "airpods"
           ? [
-              infoLink("Shop AirPods 5"),
+              // F-11 (session 31): the two remaining airpods models join the
+              // catalog — their shop rows re-route to the product pages (the
+              // Pro 3 row's own convention)
+              { label: "Shop AirPods 5", href: routeHref.product("airpods-5") },
               { label: "Shop AirPods Pro 3", href: routeHref.product("airpods-pro-3") },
-              infoLink("Shop AirPods Max 2"),
+              { label: "Shop AirPods Max 2", href: routeHref.product("airpods-max-2") },
               { label: "AirPods Accessories", href: routeHref.storeAccessories("airpods") },
             ]
           : [

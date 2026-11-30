@@ -34,6 +34,9 @@ export type ArtId =
   | "studio-display"
   | "studio-display-xdr"
   | "airpods"
+  | "airpods-5"
+  | "airpods-5-case"
+  | "airpods-max-2"
   | "vision"
   | "tv"
   | "homepod-mini-2"
@@ -818,6 +821,31 @@ export const PRODUCTS: readonly Product[] = [
     highlights: ["Titanium case with Hermès straps", "Diving-inspired watch faces", "Longest battery life of any Apple Watch"],
   },
   {
+    // F-11 (session 31): the reference's /sg/airpods/ line-up — AirPods 5,
+    // the with-Wireless-Charging-Case variant, the existing Pro 3, and Max 2
+    // (the measured compare order; .scratch/s31/f-11-measurement.md)
+    id: "airpods-5",
+    name: "AirPods 5",
+    category: "airpods",
+    tagline: "Discover the magic of Active Noise Cancellation.",
+    summary: "Active Noise Cancellation with Adaptive Audio and a secure, comfortable in-ear fit.",
+    art: "airpods-5",
+    basePrice: 99,
+    options: [],
+    highlights: ["Active Noise Cancellation", "Adaptive Audio", "Up to 5 hours listening time"],
+  },
+  {
+    id: "airpods-5-with-wireless-charging-case",
+    name: "AirPods 5 with Wireless Charging Case",
+    category: "airpods",
+    tagline: "Active Noise Cancellation, volume swipe and longer battery life.",
+    summary: "The AirPods 5 with a Qi wireless charging case, force sensor volume swipe and longer battery life.",
+    art: "airpods-5-case",
+    basePrice: 119,
+    options: [],
+    highlights: ["Wireless charging case", "Force sensor volume swipe", "Longer battery life"],
+  },
+  {
     id: "airpods-pro-3",
     name: "AirPods Pro 3",
     category: "airpods",
@@ -827,6 +855,29 @@ export const PRODUCTS: readonly Product[] = [
     basePrice: 349,
     options: [],
     highlights: ["Active Noise Cancellation", "Adaptive Audio", "Up to 6 hours listening time"],
+  },
+  {
+    id: "airpods-max-2",
+    name: "AirPods Max 2",
+    category: "airpods",
+    tagline: "Listening. Remastered.",
+    summary: "The ultimate over-ear personal listening experience in five vibrant colours.",
+    art: "airpods-max-2",
+    basePrice: 649,
+    options: [
+      {
+        id: "color",
+        label: "Colour",
+        choices: [
+          { id: "purple", label: "Purple", deltaSgd: 0, hex: "#b7a5c9" },
+          { id: "blue", label: "Blue", deltaSgd: 0, hex: "#a7c4e2" },
+          { id: "midnight", label: "Midnight", deltaSgd: 0, hex: "#2c3441" },
+          { id: "starlight", label: "Starlight", deltaSgd: 0, hex: "#e8e4dc" },
+          { id: "orange", label: "Orange", deltaSgd: 0, hex: "#e8975a" },
+        ],
+      },
+    ],
+    highlights: ["Over-ear Active Noise Cancellation", "Customisable fit", "Spatial audio with dynamic head tracking"],
   },
   {
     id: "apple-vision-pro",

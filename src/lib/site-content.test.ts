@@ -297,6 +297,11 @@ describe("flyoutSections", () => {
       "AirPods Accessories",
     ]);
     expect(shop.links[1]).toEqual({ label: "Shop AirPods Pro 3", href: "#/product/airpods-pro-3" });
+    // F-11 (session 31): the two remaining airpods models join the catalog —
+    // their shop rows re-route from generated info pages to the product pages
+    // (the Pro 3 row's own convention)
+    expect(shop.links[0]).toEqual({ label: "Shop AirPods 5", href: "#/product/airpods-5" });
+    expect(shop.links[2]).toEqual({ label: "Shop AirPods Max 2", href: "#/product/airpods-max-2" });
     expect(more.links.map((l) => l.label)).toEqual(["AirPods Support", "AppleCare", "Hearing Health", "Apple Music", "Apple Fitness+"]);
     expect(explore.links.find((l) => l.label === "Compare AirPods")).toBeTruthy();
   });
@@ -353,6 +358,11 @@ describe("flyoutSections", () => {
     // F-10 (session 30): HomePod IS a clone catalog product now — its family
     // row re-routes to the product page (the familyLink exact-name rule)
     expect(flyoutSections(nav("home"))[0].links.find((l) => l.label === "HomePod")?.href).toBe("#/product/homepod");
+    // F-11 (session 31): the airpods family rows re-route the same way —
+    // AirPods 5 + AirPods Max 2 join the catalog; AirPods Pro 3 already did
+    expect(flyoutSections(nav("airpods"))[0].links.find((l) => l.label === "AirPods 5")?.href).toBe("#/product/airpods-5");
+    expect(flyoutSections(nav("airpods"))[0].links.find((l) => l.label === "AirPods Pro 3")?.href).toBe("#/product/airpods-pro-3");
+    expect(flyoutSections(nav("airpods"))[0].links.find((l) => l.label === "AirPods Max 2")?.href).toBe("#/product/airpods-max-2");
   });
 
   it("routes Shop-section rows through the store (Shop X, X Accessories) and the goto family", () => {

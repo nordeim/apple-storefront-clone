@@ -155,7 +155,10 @@ export const ACCESSORIES_GALLERY: { headline: string; cards: readonly Accessorie
       theme: "dark",
       headline: "AirPods 5",
       body: "Discover the magic of Active Noise Cancellation.",
-      cta: { label: "Shop", href: info("Shop AirPods 5") },
+      // F-11 (session 31): a clone product now — its Shop CTA deep-links the
+      // configurator (the D12 rule; the reference's own Shop CTA routes to
+      // the buy flow; the sibling mini 2 card's pattern)
+      cta: { label: "Shop", href: routeHref.productBuy("airpods-5"), productId: "airpods-5" },
     },
     {
       theme: "light",
@@ -183,7 +186,10 @@ export const ACCESSORIES_CURATED: { headline: string; tabs: readonly Accessories
     cards: [
       { kind: "card", badge: "New", label: "iPhone 18 Pro Max Silicone Case with MagSafe - Crisp Blue", price: "S$75.00", href: railCardHref("iPhone 18 Pro Max Silicone Case with MagSafe - Crisp Blue") },
       { kind: "card", badge: "New", label: "Wrist Strap – Crisp Blue", price: "S$39.00", href: railCardHref("Wrist Strap – Crisp Blue") },
-      { kind: "card", badge: undefined, label: "AirPods 5", price: "S$199", href: railCardHref("AirPods 5") },
+      // F-11 (session 31): a clone product now — the curated-grid card converts
+      // to the productId pattern via the NBSP-spelled alias (the measured
+      // price drops; it derives from the catalog at render, D10/D12)
+      { kind: "card", badge: undefined, label: "AirPods 5", href: railCardHref("AirPods 5"), productId: "airpods-5" },
       { kind: "promo", eyebrow: "Holiday Picks", headline: "Everything’s better together.", ctaLabel: "Learn more", href: railCardHref("Everything’s better together.") },
       { kind: "card", badge: "New", label: "iPhone Duo Case – Navy Blue", price: "S$109.00", href: railCardHref("iPhone Duo Case – Navy Blue") },
       { kind: "card", badge: "Only at Apple", label: "mophie Frost Case with Kickstand for iPhone 18 Pro Max", price: "S$69.00", href: railCardHref("mophie Frost Case with Kickstand for iPhone 18 Pro Max") },
@@ -347,7 +353,9 @@ const INFO_LABELS: readonly string[] = [
   "Shop Christmas Picks",
   "Shop Beats 360",
   "Made for iPhone Duo",
-  "Shop AirPods 5",
+  // F-11 (session 31): "Shop AirPods 5" left the derivation — the landing
+  // gallery promo's Shop CTA routes to the product configurator now (the
+  // href filter keeps labels and routes in lockstep)
   // the curated grid: every info-routed card label + every info-routed promo
   // headline (the three productId cards route to product pages; the F-2 s23
   // sweep re-routed the TV promo to the service page, so its headline drops

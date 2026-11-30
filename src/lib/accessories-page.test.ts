@@ -59,6 +59,12 @@ describe("ACCESSORIES_* (the reference's measured /sg/shop/accessories/all grid 
     // the Apple TV 4K IS a clone product — its Buy deep-links the configurator (D12)
     expect(appletv?.cta).toMatchObject({ label: "Buy", productId: "apple-tv-4k" });
     expect(appletv?.cta?.href).toBe("#/product/apple-tv-4k?buy");
+    // F-11 (session 31): the AirPods 5 IS a clone product now — its Shop CTA
+    // deep-links the configurator (the D12 rule; the reference's own Shop CTA
+    // routes to the buy flow)
+    const airpods5 = ACCESSORIES_GALLERY.cards.find((c) => c.headline === "AirPods 5");
+    expect(airpods5?.cta).toMatchObject({ label: "Shop", productId: "airpods-5" });
+    expect(airpods5?.cta?.href).toBe("#/product/airpods-5?buy");
     for (const card of ACCESSORIES_GALLERY.cards) {
       expect(card.headline.length).toBeGreaterThan(0);
       expect(card.cta).toBeDefined();
@@ -122,9 +128,10 @@ describe("ACCESSORIES_* (the reference's measured /sg/shop/accessories/all grid 
     }
     // the four catalog-matched cards the reference's grids actually carry
     // (F-10 session 30: HomePod mini 2 joins the catalog — its curated-grid
-    // card converts to a productId card)
+    // card converts to a productId card; F-11 session 31: the NBSP-spelled
+    // "AirPods 5" card converts too, via the alias)
     const matched = curatedCards.flatMap((c) => (c.kind === "card" && c.productId ? [c.productId] : []));
-    expect([...matched].sort()).toEqual(["airpods-pro-3", "airtag-4-pack", "homepod-mini-2", "magsafe-charger"]);
+    expect([...matched].sort()).toEqual(["airpods-5", "airpods-pro-3", "airtag-4-pack", "homepod-mini-2", "magsafe-charger"]);
   });
 
   it("models the measured value props (four items)", () => {
