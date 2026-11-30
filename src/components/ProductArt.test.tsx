@@ -7,8 +7,22 @@ import { PRODUCTS, type ArtId } from "../lib/catalog";
 // The SVG art geometry bounds contract (the session-30 audit's I-1 — two
 // consecutive increments shipped bottom-strap anchors past the Frame's
 // viewBox floor, invisible to every gate): every rendered art component's
-// geometry — path anchors, rect/circle corners, text anchors, after ancestor
-// rotate() transforms — must stay inside the 0 0 1000 700 viewBox.
+// geometry — path anchors, rect/circle corners, text anchors — after the
+// element's OWN rotate() transform and every ancestor rotate() (SVG
+// composition order: own first, then innermost-to-outermost ancestor) —
+// must stay inside the 0 0 1000 700 viewBox.
+//
+// Sampling approximations (the s31 audit's I-1, documented): arcs are
+// sampled at their endpoints only (the bulge is not sampled); text is
+// checked at its anchor point only (no glyph metrics); circles and ellipses
+// are sampled at their four cardinal extremes. None can hide a violation
+// the anchor/corner sampling already sees; a future art that hinges its
+// bounds on an unsampled extreme should extend ownPoints, not weaken this.
+//
+// Transform grammar (the s31 audit's M-1/L-1): only rotate(a px py) (and its
+// pivot-less degenerate rotate(a)) is modeled — a transform string in any
+// other grammar FAILS the spec instead of being silently skipped (a silent
+// skip would be a false pass).
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -148,26 +162,52 @@ function ownPoints(el: Element): Pt[] {
   return [];
 }
 
-/** Applies every ancestor rotate(a px py) transform, innermost first. */
-function applyAncestorTransforms(pt: Pt, el: Element): Pt {
-  let { x, y } = pt;
-  const rotates: Array<{ a: number; px: number; py: number }> = [];
-  let cur: Element | null = el.parentElement;
+/** The only transform grammar this spec models. */
+const ROTATE_GRAMMAR = /^rotate\(\s*(-?[\d.]+)(?:\s+(-?[\d.]+)\s+(-?[\d.]+))?\s*\)$/;
+
+interface Rotate {
+  a: number;
+  px: number;
+  py: number;
+}
+
+/** Collects the element's OWN rotate transform plus every ancestor's,
+ * innermost-first (the walk starts at the element itself — the s31 audit's
+ * M-1: an element carrying its own rotate() is bounds-checked unrotated
+ * otherwise). Transform strings outside the modeled grammar are reported
+ * as `unsupported` so the caller fails instead of silently skipping them. */
+function transformChain(el: Element): { rotates: Rotate[]; unsupported: string[] } {
+  const rotates: Rotate[] = [];
+  const unsupported: string[] = [];
+  let cur: Element | null = el;
   while (cur !== null && cur.tagName.toLowerCase() !== "svg") {
     const t = cur.getAttribute("transform");
     if (t !== null) {
-      const m = /rotate\(\s*(-?[\d.]+)(?:\s+(-?[\d.]+)\s+(-?[\d.]+))?\s*\)/.exec(t);
-      if (m !== null) {
+      const m = ROTATE_GRAMMAR.exec(t);
+      if (m === null) {
+        unsupported.push(t);
+      } else {
         // rotate(a) with no pivot rotates around the origin; this art always
         // carries the pivot form.
-        const px = m[2] !== undefined ? parseFloat(m[2]) : 0;
-        const py = m[3] !== undefined ? parseFloat(m[3]) : 0;
-        rotates.push({ a: parseFloat(m[1]!), px, py });
+        rotates.push({
+          a: parseFloat(m[1]!),
+          px: m[2] !== undefined ? parseFloat(m[2]!) : 0,
+          py: m[3] !== undefined ? parseFloat(m[3]!) : 0,
+        });
       }
     }
     cur = cur.parentElement;
   }
-  for (const r of [...rotates].reverse()) {
+  return { rotates, unsupported };
+}
+
+/** Applies the rotate chain in composition order — own first, then
+ * innermost-to-outermost ancestor (the s31 audit's L-1: iterating the
+ * collected order applies the innermost first; `.reverse()` applied the
+ * outermost first, wrong for nested rotates). */
+function applyRotates(pt: Pt, rotates: readonly Rotate[]): Pt {
+  let { x, y } = pt;
+  for (const r of rotates) {
     const rad = (r.a * Math.PI) / 180;
     const dx = x - r.px;
     const dy = y - r.py;
@@ -185,8 +225,14 @@ function artViolations(container: HTMLElement): string[] {
   if (svg === null) return ["no <svg> rendered"];
   for (const tag of GEO_TAGS) {
     for (const el of svg.querySelectorAll(tag)) {
+      const { rotates, unsupported } = transformChain(el);
+      for (const t of unsupported) {
+        violations.push(
+          `<${tag} transform="${t}"> — a transform grammar this spec does not model (rotate(a px py) only); extend the spec before using it`,
+        );
+      }
       for (const pt of ownPoints(el)) {
-        const t = applyAncestorTransforms(pt, el);
+        const t = applyRotates(pt, rotates);
         if (t.x < 0 || t.x > 1000 || t.y < 0 || t.y > 700) {
           violations.push(
             `<${tag} d=${el.getAttribute("d") ?? ""} x=${el.getAttribute("x") ?? ""} y=${el.getAttribute("y") ?? ""}> point (${t.x.toFixed(1)}, ${t.y.toFixed(1)}) outside the 0 0 1000 700 viewBox`,

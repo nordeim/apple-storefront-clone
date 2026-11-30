@@ -241,6 +241,23 @@ describe("STORE_RAILS (the reference's measured store editorial rails)", () => {
     expect(iphone17?.productId).toBe("iphone-17");
     expect(iphone17?.desc).toBeUndefined();
     expect(iphone17?.href).toBe("#/product/iphone-17");
+    // s31 (the s30 audit L-1 dead-arg sweep): the three aliased accessory
+    // cards carry no measured price string — the helper's productId branch
+    // discards it, so the call sites stopped passing it; the render price
+    // derives from the catalog (D12), pinned here like the iPhone 17 card
+    for (const [label, id] of [
+      ["Apple HomeView - New", "apple-homeview"],
+      ["AirPods Pro 3 - Free engraving", "airpods-pro-3"],
+      ["Apple TV 4K - New", "apple-tv-4k"],
+    ] as const) {
+      const card = byHeader("Home essentials.")?.cards.find((c) => c.label === label)
+        ?? byHeader("Holiday picks.")?.cards.find((c) => c.label === label)
+        ?? byHeader("Personalisation.")?.cards.find((c) => c.label === label);
+      expect(card, label).toBeDefined();
+      expect(card?.productId, label).toBe(id);
+      expect(card?.desc, label).toBeUndefined();
+      expect(card?.href, label).toBe(`#/product/${id}`);
+    }
     // Home essentials. — the four service-editorial cards interleave with
     // the accessory cards instead of following the HOME APP card as a block
     expect(byHeader("Home essentials.")?.cards.map((c) => c.label)).toEqual([

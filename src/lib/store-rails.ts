@@ -191,7 +191,7 @@ export const STORE_RAILS: readonly StoreRail[] = [
       // interleave with the accessory cards (fresh capture, DOM order =
       // visual order verified monotonic)
       editorialCard("FREE ENGRAVING", "It’s your thought that counts.", undefined, INK_ON_DARK),
-      accessoryCard("AirPods Pro 3 - Free engraving", "S$349.00"),
+      accessoryCard("AirPods Pro 3 - Free engraving"),
       accessoryCard("iPad", "From S$649"),
       accessoryCard("AirTag 4 pack - Free engraving", "S$149.00"),
       editorialCard(undefined, "Style an Apple Watch just for them.", "Select a case. Pick a strap. Make their Apple Watch unique.", INK),
@@ -247,7 +247,10 @@ export const STORE_RAILS: readonly StoreRail[] = [
       // F-4 (s24): the four service-editorial cards interleave with the
       // accessory cards instead of following the HOME APP card as a block
       editorialCard("APPLE HOME APP", "See how one app can control your entire home.", undefined, WHITE_ON_BLACK),
-      accessoryCard("Apple HomeView - New", "From S$399"),
+      // the three aliased cards' measured price strings dropped (the helper's
+      // productId branch discards `desc` — the s31 sweep of the s30 audit L-1
+      // dead-arg class; the render price derives from the catalog, D12)
+      accessoryCard("Apple HomeView - New"),
       accessoryCard("HomePod mini 2 - Green - New", "S$199.00"),
       accessoryCard("HomePod - White", "S$499.00"),
       editorialCard("APPLE MUSIC", "Get 3 months of Apple Music free.", "Included with the purchase of selected Apple devices.", INK_ON_DARK, MUSIC_OFFER_HREF),
@@ -255,7 +258,7 @@ export const STORE_RAILS: readonly StoreRail[] = [
       accessoryCard("AirPods Pro 3 - Free engraving", "S$349.00"),
       accessoryCard("AirPods Max 2 - Orange - Free engraving", "S$749.00"),
       editorialCard("APPLE TV", "Get 3 months of Apple TV free when you buy an eligible Apple device.", undefined, WHITE_ON_BLACK, TV_OFFER_HREF),
-      accessoryCard("Apple TV 4K - New", "S$399.00"),
+      accessoryCard("Apple TV 4K - New"),
       editorialCard("APPLE ARCADE", "Get 3 months of Apple Arcade free.", "Play Sneaky Sasquatch and over 200 fun games with no ads. Included with the purchase of selected Apple devices.", INK, ARCADE_OFFER_HREF),
       accessoryCard("Backbone One Mobile Gaming Controller (USB-C) - 2nd Generation", "S$190.75"),
     ],
