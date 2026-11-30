@@ -40,15 +40,28 @@ import { ACCESSORIES_VALUE_PROPS, ACCESSORIES_INDEX_NAV, ACCESSORIES_INFO_LABELS
 // S34 (the s34 audit's M-1): the store-rails seam — the alias map's HOME
 // seam — joined the walk (its labels were invisible to the s33 walk;
 // "AirPods 5 - New" pins its reach). The F-14 re-model split the old strip
-// into STORE_TOP_BAND + STORE_PAGE_QUICK_LINKS — both joined the walk, with
-// "Connect with a Specialist" and "Your Saves" pinning their reach.
+// into STORE_TOP_BAND + STORE_PAGE_QUICK_LINKS — both joined the walk.
+//
+// S35 (the s35 audit's M-1): the s34 sentinel pair was VACUOUS — "Connect
+// with a Specialist" and "Your Saves" are info-routed, so RAIL_INFO_LABELS
+// derives them into INFO_TITLES and the pool receives them even with the
+// seams' own walk calls deleted (the "unique to it" claim was false). No
+// full-power label sentinel exists for either seam: every non-info label
+// of STORE_PAGE_QUICK_LINKS is duplicated in the walk ("Order Status" in
+// the Store flyout + the footer, "Shopping Help" in the footer), and ALL
+// STORE_TOP_BAND labels are info-routed. Those two seams are therefore
+// pinned by SHAPE (their exact measured labels below), not by label
+// sentinels; their walk calls stay as the alias map's home-seam
+// future-proofing — a future product-matched or variant-byte label in
+// either seam joins the pool only through them.
 //
 // Deliberate exclusions (documented, s34 — the s34 audit's I-4): NAV_LINKS'
 // own `label` fields (they carry explicit hrefs — the label-derived-misroute
 // bug class does not apply; only flyoutSections(nav) is walked),
 // PRODUCT_EYEBROWS (a non-routing display field) and HOME_FOOTNOTES (prose)
 // are not walked. RAIL_INFO_LABELS is derived from STORE_RAILS +
-// STORE_QUICK_LINKS (walking it would only duplicate labels).
+// STORE_TOP_BAND.ctas + STORE_PAGE_QUICK_LINKS (walking it would only
+// duplicate labels).
 
 const NBSP_OR_WJ = /[\u00A0\u2060\u2011]/;
 const NORMALIZE = (label: string): string =>
@@ -170,17 +183,27 @@ describe("the NBSP/WJ/U+2011 product-spelling tripwire (the s32 audit's I-4, har
     collectLabels(ACCESSORIES_INFO_LABELS, labels);
     collectLabels(AIRPODS_CONSIDER, labels);
     collectLabels(AIRPODS_INFO_LABELS, labels);
-    // S34 (the s34 audit's M-1 + the F-14 re-model): the store-rails seam
-    // family — the alias map's home seam — joined the walk (STORE_RAILS +
-    // the two exports that replaced the old strip). Its reach is pinned by
-    // sentinels unique to it: the aliased product-card label "AirPods 5 -
-    // New" (only STORE_RAILS cards carry it), "Connect with a Specialist"
-    // (only STORE_TOP_BAND carries it) and "Your Saves" (only
-    // STORE_PAGE_QUICK_LINKS carries it).
+    // S34 + S35 (the s34/s35 audits' M-1): the store-rails seam family — the
+    // alias map's home seam. "AirPods 5 - New" is the one full-power walk-
+    // reach sentinel (only STORE_RAILS cards carry it — verified: the label
+    // leaves the pool entirely with the store-family walk calls deleted).
+    // The other two seams are pinned by SHAPE below (their labels all reach
+    // the pool via other sources — the s35 M-1 finding), so a deleted walk
+    // call cannot fail a label pin; the shape pins at least fail a refactor
+    // that drops or renames the exports themselves.
     expect(labels).toContain("AirPods 5 - New");
-    expect(labels).toContain("Connect with a Specialist");
-    expect(labels).toContain("Your Saves");
-    expect(labels.length).toBeGreaterThan(3000); // the walk reached every seam incl. the s33/s34 extensions (measured 3139)
+    expect(STORE_TOP_BAND.ctas.map((cta) => cta.label)).toEqual([
+      "Connect with a Specialist",
+      "Find an Apple Store",
+    ]);
+    expect(STORE_PAGE_QUICK_LINKS.map((link) => link.label)).toEqual([
+      "Find a Store",
+      "Order Status",
+      "Shopping Help",
+      "Returns",
+      "Your Saves",
+    ]);
+    expect(labels.length).toBeGreaterThan(3000); // the walk reached every seam incl. the s33/s34 extensions (re-measured per cycle)
     // S33 (the s33 audit's L-1): the walk's reach is pinned by sentinels that
     // only the extended collector + the missing seam walks can contribute —
     // the marketing line-up's WJ `name` (name-collection), the TV gallery

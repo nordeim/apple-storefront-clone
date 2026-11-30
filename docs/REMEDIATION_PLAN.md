@@ -2794,3 +2794,225 @@ and renders a bottom "Quick Links" section the clone does not model.
   Task 146; `docs/session_55.md`; `.env.example` re-verified.
 - Atomic commits (fix tree → feat tree → docs → session log), all on
   `main`; the SSH-wrapper push with the dry-run first; the key shred.
+
+---
+
+# Session 35 (S35) — the (RED) seasonal drift cycle + the s34 audit findings
+
+The nineteenth renewal: fresh workspace (HEAD 3b9aab4 = the pushed session-34
+tree + the operator's session-34 chat-log paste as docs/session_56.md —
+docs/session_55.md is the s34 session log). Baseline gates re-verified first,
+all byte-matching the docs: lint 0 (+3 accepted) · typecheck ×2 · unit 22/414 ·
+build 777.63/195.42 kB · e2e 134/134 · smoke 160/160 · sitemap 597/524
+(idempotent). PostgreSQL 17.12 verified via the idempotent `docs/setup_pg_z.sh`
+(postgres@app_db @ 127.0.0.1:5432). The dev server boots clean on 5173.
+
+## The s34 increment audit (read-only subagent, range 2c73c1b..ec925d1)
+
+**0C / 0H / 1M / 3L / 6I** — the F-14 model is substantively clean: every href
+round-trips `parseHash`, the sibling-links anatomy is real (no nested `<a>`),
+the sitemap math is exact, traps #4/#5 respected, zero new security surface.
+All machine-claims Verified with one exception: the "measured 3139" walk
+count reproduces as **3146**.
+
+- **M-1** — two of the three new tripwire sentinels are vacuous as walk-reach
+  pins: "Connect with a Specialist" (STORE_TOP_BAND) and "Your Saves"
+  (STORE_PAGE_QUICK_LINKS) are BOTH also delivered by the `INFO_TITLES`
+  derivation (via RAIL_INFO_LABELS), so deleting either seam's walk call
+  leaves every pin green while the "unique to it" comment claims otherwise.
+  No full-power label sentinel exists for either seam: every
+  STORE_PAGE_QUICK_LINKS label that is non-info-routed is duplicated
+  elsewhere in the walk ("Order Status" in the Store flyout + the footer,
+  "Shopping Help" in the footer), and ALL STORE_TOP_BAND labels are
+  info-routed (duplicated via INFO_TITLES). Fix: pin the seam objects
+  DIRECTLY (shape assertions) + rewrite the comment to state the true
+  mechanism.
+- **L-1** — `.store-top-band-ctas { align-items: flex-end; }` is dead CSS:
+  the ul also carries the `items-start` utility, which wins the cascade per
+  the repo's own trap-#5 contract, so the shipped CTAs are left-packed while
+  the reference's measured model is right-aligned CTAs (render-measured:
+  second CTA 31px short of the subhead's right edge). Fix: drop `items-start`
+  (the component rule encodes the reference's measured alignment).
+- **L-2** — the "measured 3139" comment is wrong (replay: 3146). Fix: correct
+  the comment to the re-measured value at gate time.
+- **L-3** — the walk's exclusion rationale names the removed
+  `STORE_QUICK_LINKS`; the actual derivation is `STORE_RAILS +
+  STORE_TOP_BAND.ctas + STORE_PAGE_QUICK_LINKS`. Fix: update the comment.
+- **I-1** — `.rail-card-two-link { position: relative; }` is redundant (the
+  element also carries `rail-card`, which already sets it). Fix: remove.
+- **I-2** — `StoreTopBandCta` duplicates `StoreQuickLink`'s shape exactly
+  (semantic naming is defensible — keep, recorded here as deliberate).
+- **I-3** — `sublink` is not variant-scoped on the shared `StoreRailCard`
+  (only `editorialCard` can produce it today; the render branch assumes the
+  editorial anatomy) and `editorialCard` grew to six positional args.
+  Recorded as deliberate (the optional-field convention matches
+  `productId`/`eyebrow`; a discriminated union is speculative refactoring —
+  the render already guards via the `sublink` branch).
+- **I-4** — missing pins: the top-band "beside the h1" test asserts no
+  geometry (nothing pins the band's right alignment — exactly the gap that
+  let L-1 ship green); no unit pin that exactly two rail cards carry
+  `sublink`; the returns card's MAIN href has no exact pin. Fix: add the
+  three pins.
+- **I-5** — the bottom Quick Links rides the same StorePage else-branch as
+  StoreRails, so it also renders on the 7 per-category accessories views.
+  Live-verified this cycle: the reference's per-category accessories pages
+  carry NEITHER the editorial rails NOR the Quick Links — the clone's whole
+  store-family layer there is the documented superset play (session-12).
+  Fix: a documentation fix (the model comment states the render reach);
+  no behavior change (scoping the Quick Links away while keeping the rails
+  would be internally inconsistent).
+- **I-6** — `const OrderStatusOrShoppingHelp` is declared after the describe
+  that uses it (works; reads oddly). Fix: hoist above the describe.
+
+## The F-15 drift re-measurement (live, 2026-11-30, as_loc=SG)
+
+**Zero drift** on every standing surface: the five buy shelves (mac 9-card
+S$999→4,499 · ipad 1,799/1,149/649/999 · iphone 3,099/1,899/1,749/1,449/
+1,099/1,249 · watch 599/1,049/1,199/349/1,999/2,149 · home 399/399/199/499),
+the airpods family (199/219/349/749), the store top band (F-14 landed state:
+subhead 28px/600 rgb(129,8,49) + both CTAs), the store chip row (9 chips),
+the 6-promo grid, all seven rails' text EXCEPT the (RED) swap below, the
+bottom Quick Links, and **all eleven flyouts** re-diffed programmatically
+against `flyoutSections()` via `scripts/flyout-diff.mjs` — MATCH.
+
+**Real drift (F-15) — the (RED) seasonal cycle (World AIDS Day, 1 December):**
+
+1. **The home hero row**: tile 2 is a NEW **(RED) Collection** tile — h2
+   "(RED) Collection", subhead "Join us in the fight to end\u00A0AIDS." with a
+   footnote-number sup "1" (the reference's own NBSP typography), CTAs
+   "Learn more" → /sg/red/ and "Shop" → /sg/shop/goto/store; light theme,
+   background rgb(245,245,247). Tiles 3+4 (the iPhone Duo "Hello, hello."
+   and iPhone 18 Pro "Pro further." tiles) MERGED into ONE **iPhone** tile —
+   h2 "iPhone", subhead "Meet the most powerful iPhone line⁠-⁠up ever."
+   (2× U+2060 word joiners around the hyphen — the reference's own
+   typography), CTAs "Learn more" → /sg/iphone/ and "Shop iPhone" →
+   /sg/shop/goto/buy_iphone; light theme, background rgb(245,245,247).
+2. **The store rails**: a NEW **"(RED)."** rail renders in slot 2 (subhead
+   "Make a purchase with purpose.") with five rf-recommcard product cards —
+   badge "New": "HomePod mini 2 (RED) - Red - New" (S$199.00+), "Apple Watch
+   Series 12 with Sport Band (RED) - New" (From S$1,049), "AirPods Max 2 -
+   Silver (RED) - New" (S$749.00), "AirTag with AirTag FineWoven Key Ring
+   (RED) - New" (S$89.00), "AirPods Pro 3 with Wrist Strap (RED) - New"
+   (S$379.00) — plus the editorial promo "Join us in the fight to end AIDS."
+   → /sg/red; the **"Colourful finds." rail is GONE** (all seven rails'
+   other text byte-stable).
+3. **The home footnotes**: the set is now "* Until 4 December 2026, Apple
+   will donate US$5 for every purchase made with Apple Pay at an Apple Store,
+   in the Apple Store app or on apple.com. Donations are limited to a
+   maximum of three million US dollars (US$3,000,000). The donation goes to
+   the Fund for the Global Fund, a US charity, to fight AIDS and help fund
+   critical health programmes." + (1) "A portion of the proceeds from every
+   (RED) purchase goes to the Fund for the Global Fund, a US charity, to
+   fight AIDS and help fund critical health programmes." + (2) "Based on data
+   from an Apple-conducted study of heart rate accuracy, during July and
+   August 2026, utilising commercially available best-selling wearables
+   available as of June 2026. For more information, visit
+   apple.com/HRAccuracy." + the TV pair; the Watch tile subhead's marker is
+   now the literal "2" (plain text, not a sup).
+
+The mobile-nav standing verification (390×844, before the changes): ALL PASS —
+bar geometry byte-equal (logo x=0 w=48, Search@246, Bag@294, Menu@342, all
+48×48 flush right), 11 rows + 11 expanders, the Mac expansion's 3 sections,
+sub-link navigation + unmount, the re-open trap check clear (React-state
+mounting — no Tailwind v4 display-toggling defect), zero horizontal overflow
+on 22 routes, zero console errors/warnings.
+
+### The clone-side routing decisions (D-rules applied)
+
+- The (RED) tile's "Learn more" AND the (RED) rail's editorial card route to
+  ONE generated info page — the rail card's label-derived default
+  (`#/info/join-us-in-the-fight-to-end-aids`) — mirroring the reference's one
+  /sg/red/ destination for both surfaces; the info route seeds via
+  RAIL_INFO_LABELS (the editorial card's default derivation), so the sitemap
+  and the rails cannot drift apart.
+- The (RED) tile's "Shop" routes to the clone's store index (`#/store` — the
+  reference's /sg/shop/goto/store); the merged iPhone tile's "Learn more"
+  routes to the clone's iPhone marketing page (`#/iphone` — the reference's
+  /sg/iphone/), "Shop iPhone" to the working store category
+  (`#/store/iphone`).
+- The (RED) rail's four product-naming cards join PRODUCT_ALIASES (the
+  "(RED)" variant spellings of four catalog products → their product routes,
+  prices deriving from this clone's catalog per D10 — a card never quotes a
+  number its product page contradicts); "AirTag with AirTag FineWoven Key
+  Ring (RED)" names no catalog product → info-routed with the measured
+  S$89.00 as editorial content.
+
+## S35-1 (the fix tree — TDD, RED first, test-only except L-1/I-1)
+
+- **M-1**: replace the two vacuous sentinel pins with direct seam-shape pins
+  (`STORE_TOP_BAND.ctas` labels exactly the two measured CTAs;
+  `STORE_PAGE_QUICK_LINKS` labels exactly the five measured buttons) + the
+  comment states the true mechanism (only "AirPods 5 - New" is a full-power
+  walk-reach sentinel; the other two seams' labels all reach the pool via
+  other sources, so their walk calls are the alias map's home-seam
+  future-proofing, pinned by shape, not by label).
+- **L-1**: remove `items-start` from the StoreTopBand ul so the measured
+  right-aligned CTAs apply; add the render/e2e geometry pin (both CTA right
+  edges align with the subhead's right edge at desktop — paying I-4's
+  geometry gap).
+- **L-2**: the walk-count comment re-measured at gate time (the F-15 tree
+  changes the count).
+- **L-3**: the exclusion rationale names STORE_TOP_BAND.ctas +
+  STORE_PAGE_QUICK_LINKS.
+- **I-1**: delete the redundant `.rail-card-two-link` position rule.
+- **I-4**: the two-link card count pin (exactly two cards carry `sublink`) +
+  the returns card's main href exact pin + the L-1 geometry pin.
+- **I-5**: the STORE_PAGE_QUICK_LINKS comment documents the render reach
+  (the store family's else-branch — the index AND the per-category
+  accessories views' superset layer; the reference's own per-category pages
+  carry neither).
+- **I-6**: hoist the const above the describe.
+
+## S35-2 (the feature tree — the F-15 re-model, RED first)
+
+- `src/lib/home-content.ts`: HERO_TILES ids → ["holiday-2026",
+  "red-collection", "iphone"]; the (RED) tile (light, subhead with the
+  reference's NBSP + the literal "1" marker, Learn more → the (RED) info
+  route, Shop → `#/store`); the iPhone tile (light, subhead with 2× U+2060,
+  Learn more → `#/iphone`, Shop iPhone → `#/store/iphone`); the Watch tile
+  subhead marker "*" → "2"; HOME_FOOTNOTES → the measured five-entry set.
+- `src/lib/catalog.ts` + `src/components/ProductArt.tsx`: two new ArtIds
+  ("red-collection", "iphone-lineup") with original SVG art (D1 — no
+  reference imagery copied).
+- `src/components/Tile.tsx`: the iphone-duo special-case Subhead (the reveal)
+  goes with the removed tile; the `.duo-*` CSS rules drop (dead); the
+  remaining tiles render plain subheads.
+- `src/lib/store-rails.ts`: the "(RED)." rail replaces "Colourful finds." in
+  slot 2 — a `redCard` helper (badge "New", the accessory recomm anatomy,
+  alias-routed, catalog-priced per D10) for the five product cards + the
+  editorial promo (default info derivation); PRODUCT_ALIASES gains the four
+  (RED) variant spellings; the model header comment re-measured.
+- Sitemap delta predicted: −10 "Colourful finds." info labels + 2 (RED)
+  info labels = **589 routes / 516 info** (measured at gate time; the
+  count-lockstep sentinel fires on the re-run).
+- Unit pins RED-first: home-content.test.ts (the hero ids, the two new tiles'
+  measured models, the marketing grammar in CTA_ROUTE_RE), store-rails.test.ts
+  (the rail sequence, the (RED) card set, the alias routing, the de-listed
+  rail), sitemap.test.ts (the route/info counts), the route-title pins for the
+  new info page.
+- E2E/smoke re-pins: home.spec.ts (the hero trio, the (RED) tile's CTAs, the
+  iPhone tile's CTAs — the duo-reveal test goes with the removed tile),
+  store-flow.spec.ts (the seven rails with "(RED)." at nth(1), the (RED)
+  card family), smoke.mjs (the tile probes + the rail probes + the duo
+  reveal probe removed), the a11y route scan unchanged (no new route
+  families).
+
+## S35-3..S35-6 (gate, screenshots, docs, commit, push)
+
+- The full clean gate on the final tree (lint → typecheck ×2 → unit → build →
+  e2e → smoke → sitemap — the sitemap delta measured, not predicted; the
+  walk-count comment re-measured).
+- The mobile-nav standing verification re-run AFTER the changes (the
+  re-open trap check + the 22-route overflow scan + the console check).
+- Screenshots: the standing 99 re-captured over the final tree (the home
+  hero shots + the store rails shots change with the re-model).
+- Docs lockstep: README (the home hero-row narrative + the store rails
+  narrative + the counts), AGENTS + CLAUDE + DEPLOYMENT (the counts + build
+  figures), PAD → v2.24 (the revision block + §7.1/§8.1), SKILL → v2.24.0
+  (the figures + the §12 s35 lesson), reference-investigation D39 (the F-15
+  drift record), worklog Task 147, docs/session_57.md, `.env.example`
+  re-verified.
+- Atomic commits on main (fix tree → feat tree → docs → session log), pushed
+  via `docs/ssh_git_wrapper_v3.py --remote
+  git@github.com:nordeim/apple-storefront-clone.git` (dry-run first, the key
+  shredded after).

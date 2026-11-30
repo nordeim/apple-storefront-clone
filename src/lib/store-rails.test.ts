@@ -65,6 +65,8 @@ describe("STORE_TOP_BAND (the reference's measured seasonal top band, F-14)", ()
   });
 });
 
+const OrderStatusOrShoppingHelp = ["Order Status", "Shopping Help"];
+
 describe("STORE_PAGE_QUICK_LINKS (the reference's measured bottom Quick Links section, F-14)", () => {
   it("routes the five buttons to the clone's measured destinations", () => {
     // F-14 (s34): after "Savings and offers.", before the footer — the
@@ -89,8 +91,6 @@ describe("STORE_PAGE_QUICK_LINKS (the reference's measured bottom Quick Links se
   });
 });
 
-const OrderStatusOrShoppingHelp = ["Order Status", "Shopping Help"];
-
 describe("STORE_RAILS (the reference's measured store editorial rails)", () => {
   it("carries the F-14 measured second headline links on the Only at Apple. two-link cards", () => {
     // F-14 (s34): the live reference added a second 24px/600 headline link to
@@ -98,6 +98,10 @@ describe("STORE_RAILS (the reference's measured store editorial rails)", () => {
     // card; the s24 model carried the main labels only, and the absence was
     // pinned). The clone routes the sub-links to its OWN working goto pages.
     const only = STORE_RAILS.find((r) => r.header === "Only at Apple.");
+    // S35-1 I-4 (the s34 audit): exactly TWO cards carry the two-link
+    // anatomy — a third card silently flipping to it (a copy/paste of the
+    // sublink branch) must fail here, not ship.
+    expect(only?.cards.filter((c) => c.sublink !== undefined)).toHaveLength(2);
     const tradeIn = only?.cards.find(
       (c) => c.label === "Trade in your device, get credit towards a new one.",
     );
@@ -112,8 +116,11 @@ describe("STORE_RAILS (the reference's measured store editorial rails)", () => {
       label: "Set up your new device with help from a Specialist.",
       href: "#/personal-setup",
     });
-    // the main trade-in label routes to the clone's working trade-in page
+    // the main labels route to the clone's working goto pages (S35-1 I-4:
+    // the trade-in main was pinned at s34; the returns main joins it — a
+    // slugify change would otherwise drift the href silently)
     expect(tradeIn?.href).toBe("#/trade-in");
+    expect(returns?.href).toBe("#/info/free-extended-returns-between-now-and-8-1-2027");
   });
 
   it("routes the Home essentials. service cards to the reference's measured destinations (F-2, s23)", () => {

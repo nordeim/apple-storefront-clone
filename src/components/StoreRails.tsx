@@ -116,7 +116,12 @@ export function StoreTopBand() {
   return (
     <div className="store-top-band">
       <p className="store-top-band-subhead m-0">{STORE_TOP_BAND.subhead}</p>
-      <ul role="list" className="store-top-band-ctas m-0 flex list-none flex-col items-start gap-2 p-0">
+      {/* S35-1 L-1 (the s34 audit): no `items-start` here — the component
+          rule's align-items: flex-end right-aligns the stacked CTAs under the
+          right-aligned subhead (the reference's measured model). A utility
+          here would beat the component layer per the trap-#5 cascade — the
+          s34 tree shipped exactly that defect. */}
+      <ul role="list" className="store-top-band-ctas m-0 flex list-none flex-col gap-2 p-0">
         {STORE_TOP_BAND.ctas.map((cta) => (
           <li key={cta.label} className="m-0 list-none">
             <a href={cta.href} className="text-[14px] text-[#0066cc] no-underline hover:underline">

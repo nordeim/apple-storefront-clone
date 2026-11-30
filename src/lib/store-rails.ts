@@ -346,7 +346,14 @@ export const STORE_TOP_BAND: { subhead: string; ctas: readonly StoreTopBandCta[]
  * 28px/600 head over five 14px secondary buttons in a 980px wrap row.
  * "Order Status" routes to the Support page's working order lookup (the
  * F-2/s23 precedent) and "Shopping Help" to the goto page; the rest to
- * generated info pages. */
+ * generated info pages.
+ *
+ * Render reach (S35-1 I-5, measured live): rendered with the whole store
+ * family on the StorePage else-branch — the store index AND the seven
+ * per-category accessories views' superset store layer (riding StoreRails'
+ * pre-existing session-12 reach). The reference's own per-category
+ * accessories pages carry NEITHER the editorial rails NOR this section —
+ * the clone's full store layer there is the documented superset play. */
 export const STORE_PAGE_QUICK_LINKS: readonly StoreQuickLink[] = [
   { label: "Find a Store", href: routeHref.info(slugify("Find a Store")) },
   { label: "Order Status", href: routeHref.support },

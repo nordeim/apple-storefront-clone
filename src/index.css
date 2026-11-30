@@ -404,8 +404,9 @@ body {
 .rail-card-desc { font: 400 17px/1.24 var(--font-text); color: inherit; margin: 0; }
 /* F-14 (s34): the reference's two-link card anatomy — the "Only at Apple."
    trade-in/returns cards carry TWO stacked sibling links, both measured
-   24px/600 (the two-link cards are denser than the 28px single-link cards). */
-.rail-card-two-link { position: relative; }
+   24px/600 (the two-link cards are denser than the 28px single-link cards).
+   S35-1 I-1: no position: relative here — the element also carries the
+   `rail-card` class, whose rule already sets it. */
 .rail-card-main-link { font: 600 24px/1.1 var(--font-display); letter-spacing: -0.012em; color: inherit; }
 .rail-card-sublink { font: 600 24px/1.1 var(--font-display); letter-spacing: -0.012em; color: inherit; margin-top: 18px; }
 .rail-card-chevron { position: absolute; right: 16px; bottom: 16px; z-index: 2; color: var(--color-ink); }

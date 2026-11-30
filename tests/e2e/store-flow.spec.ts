@@ -191,6 +191,22 @@ test.describe("store flow (desktop)", () => {
     await expect(band.getByRole("link")).toHaveCount(2);
     await expect(band.getByRole("link", { name: "Connect with a Specialist" })).toHaveAttribute("href", "#/info/connect-with-a-specialist");
     await expect(band.getByRole("link", { name: "Find an Apple Store" })).toHaveAttribute("href", "#/info/find-an-apple-store");
+    // S35-1 L-1 (the s34 audit): the reference's CTAs are RIGHT-ALIGNED under
+    // the right-aligned subhead — both CTA right edges align with the
+    // subhead's right edge at desktop. The s34 tree shipped them left-packed
+    // (the `items-start` utility silently beat the component rule's
+    // align-items: flex-end — the trap-#5 cascade, invisible to every gate
+    // because no pin asserted the geometry). Bounding-box pins close that gap.
+    const box = async (sel: string) => {
+      const b = await band.locator(sel).boundingBox();
+      if (!b) throw new Error(`missing ${sel}`);
+      return b;
+    };
+    const subheadBox = await box(".store-top-band-subhead");
+    const cta1 = await box("a[href='#/info/connect-with-a-specialist']");
+    const cta2 = await box("a[href='#/info/find-an-apple-store']");
+    expect(Math.round(cta1.x + cta1.width)).toBe(Math.round(subheadBox.x + subheadBox.width));
+    expect(Math.round(cta2.x + cta2.width)).toBe(Math.round(subheadBox.x + subheadBox.width));
     // the old strip is gone
     await expect(page.locator(".store-quick-links")).toHaveCount(0);
     // the chip row still follows the h1/band row
