@@ -161,25 +161,61 @@ test.describe("store flow (desktop)", () => {
     await expect(personalisation.nth(4).locator("a")).toHaveText(/Style an Apple Watch just for them\./);
     const onlyAtApple = page.locator(".rail-scroller").nth(5).locator("li");
     await expect(onlyAtApple).toHaveCount(7);
-    await expect(onlyAtApple.filter({ hasText: "Pay in full or pay over time" })).toHaveCount(0);
-    await expect(onlyAtApple.filter({ hasText: "Set up your new device with help from a Specialist" })).toHaveCount(0);
+    // F-14 (s34): the reference re-added the pay-over-time and
+    // specialist-setup destinations as SECOND headline links on the
+    // trade-in/returns cards — the s24 absence pins flipped to presence
+    // pins, routing to the clone's working goto pages.
+    const tradeInCard = onlyAtApple.filter({ hasText: "Trade in your device, get credit towards a new one." });
+    await expect(tradeInCard).toHaveCount(1);
+    await expect(tradeInCard.locator("a", { hasText: "Pay in full or pay over time. Your choice." })).toHaveAttribute("href", "#/financing");
+    const returnsCard = onlyAtApple.filter({ hasText: "Free extended returns between now and 8/1/2027." });
+    await expect(returnsCard).toHaveCount(1);
+    await expect(returnsCard.locator("a", { hasText: "Set up your new device with help from a Specialist." })).toHaveAttribute("href", "#/personal-setup");
     await expect(onlyAtApple.locator("a").first()).toHaveText(/Put your bow on it\./);
   });
 
-  test("store quick-links strip renders between the h1 and the chip row", async ({ page }) => {
-    // The reference's measured store-page order: h1 → quick links → chips.
+  test("store top band renders the seasonal subhead and CTAs beside the h1 (F-14)", async ({ page }) => {
+    // The reference's measured store-page order (F-14, s34): h1 with the
+    // seasonal top band beside it → the chip row. The old five-label
+    // quick-links strip de-lists (Shop Gifts · Find a Store · AirPods ·
+    // Apple Intelligence · Apple Trade In — replaced by the reference's
+    // seasonal band).
     await page.goto("/#/store");
-    const strip = page.locator(".store-quick-links");
-    await expect(strip).toBeVisible();
-    await expect(strip.getByRole("link")).toHaveCount(5);
-    for (const label of ["Shop Gifts", "Find a Store", "AirPods", "Apple Intelligence", "Apple Trade In"]) {
-      await expect(strip.getByRole("link", { name: label })).toBeVisible();
-    }
-    // The AirPods quick link routes to the clone's category page.
-    await expect(strip.getByRole("link", { name: "AirPods" })).toHaveAttribute("href", "#/store/airpods");
-    // The superset grid section follows the rails (the working store below
-    // the parity surface).
-    await expect(page.getByRole("heading", { name: "All products." })).toBeVisible();
+    const band = page.locator(".store-top-band");
+    await expect(band).toBeVisible();
+    // the subhead carries the reference's own NBSP typography — pinned via
+    // raw textContent (toHaveText's whitespace normalization would collapse
+    // the NBSP before the match)
+    const subhead = await band.locator(".store-top-band-subhead").textContent();
+    expect(subhead).toBe("Find gifts they\u2019ll love this\u00A0holiday.");
+    await expect(band.getByRole("link")).toHaveCount(2);
+    await expect(band.getByRole("link", { name: "Connect with a Specialist" })).toHaveAttribute("href", "#/info/connect-with-a-specialist");
+    await expect(band.getByRole("link", { name: "Find an Apple Store" })).toHaveAttribute("href", "#/info/find-an-apple-store");
+    // the old strip is gone
+    await expect(page.locator(".store-quick-links")).toHaveCount(0);
+    // the chip row still follows the h1/band row
+    await expect(page.locator("nav[aria-label='Product categories']")).toBeVisible();
+  });
+
+  test("store bottom Quick Links section renders after the rails with the measured destinations (F-14)", async ({ page }) => {
+    // F-14 (s34): after "Savings and offers.", the reference renders its
+    // Quick Links section — five secondary buttons. Order Status routes to
+    // the clone's working Support lookup; Shopping Help to the goto page.
+    await page.goto("/#/store");
+    const ql = page.locator(".store-page-quick-links");
+    await expect(ql).toBeVisible();
+    await expect(ql.getByRole("heading", { name: "Quick Links" })).toBeVisible();
+    await expect(ql.getByRole("link")).toHaveCount(5);
+    await expect(ql.getByRole("link", { name: "Find a Store" })).toHaveAttribute("href", "#/info/find-a-store");
+    await expect(ql.getByRole("link", { name: "Order Status" })).toHaveAttribute("href", "#/support");
+    await expect(ql.getByRole("link", { name: "Shopping Help" })).toHaveAttribute("href", "#/shopping-help");
+    await expect(ql.getByRole("link", { name: "Returns" })).toHaveAttribute("href", "#/info/returns");
+    await expect(ql.getByRole("link", { name: "Your Saves" })).toHaveAttribute("href", "#/info/your-saves");
+    // the section follows the rails and precedes the superset grid
+    const qlBox = await ql.boundingBox();
+    const gridHead = page.getByRole("heading", { name: "All products." });
+    const gridBox = await gridHead.boundingBox();
+    expect(qlBox && gridBox && qlBox.y < gridBox.y).toBe(true);
   });
 
   test("category page renders its measured shelf model with working buy deep links", async ({ page }) => {

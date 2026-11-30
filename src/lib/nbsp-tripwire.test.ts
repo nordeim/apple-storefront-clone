@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { PRODUCTS } from "./catalog";
-import { PRODUCT_ALIASES, findProductId } from "./store-rails";
+import { PRODUCT_ALIASES, STORE_PAGE_QUICK_LINKS, STORE_RAILS, STORE_TOP_BAND, findProductId } from "./store-rails";
 import { NAV_LINKS, flyoutSections, STORE_CHIPS } from "./site-content";
 import { CATEGORY_RAILS, CATEGORY_RAIL_INFO_LABELS } from "./category-rails";
 import { ACCESSORIES_CHAPTERNAV, ACCESSORIES_GALLERY, ACCESSORIES_CURATED } from "./accessories-page";
@@ -36,6 +36,19 @@ import { ACCESSORIES_VALUE_PROPS, ACCESSORIES_INDEX_NAV, ACCESSORIES_INFO_LABELS
 // The walk's reach is pinned by sentinels (the marketing WJ name, the TV
 // gallery title, the goto cta) so the coverage claim is a tested spec,
 // not a comment.
+//
+// S34 (the s34 audit's M-1): the store-rails seam — the alias map's HOME
+// seam — joined the walk (its labels were invisible to the s33 walk;
+// "AirPods 5 - New" pins its reach). The F-14 re-model split the old strip
+// into STORE_TOP_BAND + STORE_PAGE_QUICK_LINKS — both joined the walk, with
+// "Connect with a Specialist" and "Your Saves" pinning their reach.
+//
+// Deliberate exclusions (documented, s34 — the s34 audit's I-4): NAV_LINKS'
+// own `label` fields (they carry explicit hrefs — the label-derived-misroute
+// bug class does not apply; only flyoutSections(nav) is walked),
+// PRODUCT_EYEBROWS (a non-routing display field) and HOME_FOOTNOTES (prose)
+// are not walked. RAIL_INFO_LABELS is derived from STORE_RAILS +
+// STORE_QUICK_LINKS (walking it would only duplicate labels).
 
 const NBSP_OR_WJ = /[\u00A0\u2060\u2011]/;
 const NORMALIZE = (label: string): string =>
@@ -106,8 +119,13 @@ describe("the NBSP/WJ/U+2011 product-spelling tripwire (the s32 audit's I-4, har
     expect(bad).toEqual(["AirTag 4 pack \u2011 Free engraving"]);
   });
 
-  it("detector self-check: an ALIASED U+2011 spelling does not fire it", () => {
-    // The alias key itself, raw — resolves through findProductId.
+  it("detector self-check: a raw ASCII alias key does not fire it", () => {
+    // A full-power ALIASED U+2011 pin is not writable with real data — the
+    // alias map carries no U+2011-spelled key (its only variant-byte key is
+    // the NBSP "AirPods\u00A05", pinned above). This pin documents the raw
+    // ASCII alias key's non-firing (no variant bytes → the first filter
+    // drops it; findProductId also resolves it). Add the U+2011-aliased pin
+    // when a measured alias key carries the hyphen variant.
     const ok = unAliasedProductSpellings(["AirTag 4 pack - Free engraving"]);
     expect(ok).toEqual([]);
   });
@@ -136,6 +154,9 @@ describe("the NBSP/WJ/U+2011 product-spelling tripwire (the s32 audit's I-4, har
     collectLabels(HERO_TILES, labels);
     collectLabels(PROMO_TILES, labels);
     collectLabels(TV_GALLERY, labels);
+    collectLabels(STORE_RAILS, labels);
+    collectLabels(STORE_TOP_BAND, labels);
+    collectLabels(STORE_PAGE_QUICK_LINKS, labels);
     collectLabels(ENTERTAINMENT_PAGE, labels);
     collectLabels(ENTERTAINMENT_INFO_LABELS, labels);
     collectLabels(GOTO_PAGES, labels);
@@ -149,7 +170,17 @@ describe("the NBSP/WJ/U+2011 product-spelling tripwire (the s32 audit's I-4, har
     collectLabels(ACCESSORIES_INFO_LABELS, labels);
     collectLabels(AIRPODS_CONSIDER, labels);
     collectLabels(AIRPODS_INFO_LABELS, labels);
-    expect(labels.length).toBeGreaterThan(3000); // the walk reached every seam incl. the s33 extensions (measured 3068)
+    // S34 (the s34 audit's M-1 + the F-14 re-model): the store-rails seam
+    // family — the alias map's home seam — joined the walk (STORE_RAILS +
+    // the two exports that replaced the old strip). Its reach is pinned by
+    // sentinels unique to it: the aliased product-card label "AirPods 5 -
+    // New" (only STORE_RAILS cards carry it), "Connect with a Specialist"
+    // (only STORE_TOP_BAND carries it) and "Your Saves" (only
+    // STORE_PAGE_QUICK_LINKS carries it).
+    expect(labels).toContain("AirPods 5 - New");
+    expect(labels).toContain("Connect with a Specialist");
+    expect(labels).toContain("Your Saves");
+    expect(labels.length).toBeGreaterThan(3000); // the walk reached every seam incl. the s33/s34 extensions (measured 3139)
     // S33 (the s33 audit's L-1): the walk's reach is pinned by sentinels that
     // only the extended collector + the missing seam walks can contribute —
     // the marketing line-up's WJ `name` (name-collection), the TV gallery

@@ -402,9 +402,25 @@ body {
 .rail-card-name { font: 600 28px/1.07 var(--font-display); letter-spacing: -0.012em; color: inherit; margin: 0 0 8px; }
 .rail-card-name-accessory { font-size: 17px; line-height: 1.2; font-family: var(--font-text); }
 .rail-card-desc { font: 400 17px/1.24 var(--font-text); color: inherit; margin: 0; }
+/* F-14 (s34): the reference's two-link card anatomy — the "Only at Apple."
+   trade-in/returns cards carry TWO stacked sibling links, both measured
+   24px/600 (the two-link cards are denser than the 28px single-link cards). */
+.rail-card-two-link { position: relative; }
+.rail-card-main-link { font: 600 24px/1.1 var(--font-display); letter-spacing: -0.012em; color: inherit; }
+.rail-card-sublink { font: 600 24px/1.1 var(--font-display); letter-spacing: -0.012em; color: inherit; margin-top: 18px; }
 .rail-card-chevron { position: absolute; right: 16px; bottom: 16px; z-index: 2; color: var(--color-ink); }
 .rail-card a { color: inherit; }
-.store-quick-links { padding: 20px 0 0; }
+/* F-14 (s34): the reference's seasonal top band beside the store h1 — a
+   burgundy 28px/600 subhead over two 14px links, right-aligned at >=nav
+   width (the h1 row becomes a flex row); stacked on narrow viewports. */
+.store-top-band { display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
+.store-top-band-subhead { font: 600 28px/1.1 var(--font-display); letter-spacing: -0.012em; color: #810831; }
+.store-top-band-ctas { align-items: flex-end; }
+/* F-14 (s34): the reference's bottom Quick Links section — a 28px/600 head
+   over five 14px secondary buttons in a wrap row. */
+.store-page-quick-links { padding: 0 0 36px; }
+.store-page-quick-links-head { font: 600 28px/1.1 var(--font-display); letter-spacing: -0.012em; color: var(--color-ink); margin: 0 0 16px; }
+.store-page-quick-links-button { display: inline-block; padding: 12px 24px; border-radius: 980px; background: #fff; box-shadow: inset 0 0 0 1px var(--color-hairline); }
 
 /* ---------- The category pages' shelf cards (session-10; measured off apple.com/sg/shop/buy-*) ---------- */
 /* The "All models." product card: 400x500 white; name/tag at top, art mid,

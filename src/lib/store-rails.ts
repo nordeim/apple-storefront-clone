@@ -50,6 +50,10 @@ export interface StoreRailCard {
   variant: "product" | "editorial" | "accessory";
   /** Measured theme for editorial cards (product cards are white; accessory cards are white). */
   theme?: StoreRailTheme;
+  /** F-14 (s34): the reference's two-link card anatomy — the "Only at Apple."
+   * trade-in and returns cards carry a SECOND 24px/600 headline link stacked
+   * under the main label inside the same card. */
+  sublink?: { label: string; href: string };
 }
 
 export interface StoreRail {
@@ -125,7 +129,14 @@ const accessoryCard = (label: string, price?: string): StoreRailCard => {
   return productId ? { label, href, productId, variant: "accessory" } : { label, desc: price, href, variant: "accessory" };
 };
 
-const editorialCard = (eyebrow: string | undefined, label: string, desc: string | undefined, theme: StoreRailTheme, href?: string): StoreRailCard => ({
+const editorialCard = (
+  eyebrow: string | undefined,
+  label: string,
+  desc: string | undefined,
+  theme: StoreRailTheme,
+  href?: string,
+  sublink?: { label: string; href: string },
+): StoreRailCard => ({
   eyebrow,
   label,
   desc,
@@ -135,6 +146,7 @@ const editorialCard = (eyebrow: string | undefined, label: string, desc: string 
   href: href ?? routeHref.info(slugify(label)),
   variant: "editorial",
   theme,
+  ...(sublink ? { sublink } : {}),
 });
 
 /** The rail header colour the reference ships on its store rails this season
@@ -278,10 +290,20 @@ export const STORE_RAILS: readonly StoreRail[] = [
     cards: [
       // F-4 (s24): 9 → 7 — the reference dropped the pay-over-time and
       // specialist-setup cards this season (the surviving seven's themes are
-      // byte-stable vs the s9 measurement)
+      // byte-stable vs the s9 measurement).
+      // F-14 (s34): the reference re-added the pay-over-time and
+      // specialist-setup DESTINATIONS as second headline links ON the
+      // trade-in/returns cards (the two-link card anatomy) — the clone
+      // routes them to its own working goto pages.
       editorialCard("APPLE STORE APP", "Put your bow on it.", "Make the gift unmistakably theirs with a personalised message created especially for them.", { bg: "#fae492", fg: "#57161a" }),
-      editorialCard(undefined, "Trade in your device, get credit towards a new one.", undefined, { bg: "#420052", fg: "#c4b8eb" }),
-      editorialCard(undefined, "Free extended returns between now and 8/1/2027.", undefined, { bg: "#9bceaa", fg: "#1a4c44" }),
+      editorialCard(undefined, "Trade in your device, get credit towards a new one.", undefined, { bg: "#420052", fg: "#c4b8eb" }, routeHref.goto("trade-in"), {
+        label: "Pay in full or pay over time. Your choice.",
+        href: routeHref.goto("financing"),
+      }),
+      editorialCard(undefined, "Free extended returns between now and 8/1/2027.", undefined, { bg: "#9bceaa", fg: "#1a4c44" }, undefined, {
+        label: "Set up your new device with help from a Specialist.",
+        href: routeHref.goto("personal-setup"),
+      }),
       editorialCard("TODAY AT APPLE", "Join the fun at Apple Camp", "Create a helpful superhero in a free session on iPad. For kids 6–10.", INK),
       editorialCard(undefined, "Get gifts in time for the holidays with free delivery or easy pickup.", undefined, { bg: "#71cfff", fg: "#00224d" }),
       editorialCard("APPLE SPECIALIST", "Find gifts with an Apple Specialist in a store or online.", undefined, { bg: "#ffc1db", fg: "#5a122c" }),
@@ -299,22 +321,46 @@ export const STORE_RAILS: readonly StoreRail[] = [
   },
 ];
 
-/** The reference's measured quick-links strip under the store h1 (live
- * capture: Shop Gifts · Find a Store · AirPods · Apple Intelligence ·
- * Apple Trade In). The AirPods quick link routes to the clone's AirPods
- * category page — the clone HAS that destination (the reference's own
- * quick link goes to /sg/airpods/); every other label is info-routed. */
-export const STORE_QUICK_LINKS: readonly StoreQuickLink[] = [
-  { label: "Shop Gifts", href: routeHref.info(slugify("Shop Gifts")) },
+/** The reference's measured seasonal top band beside the store h1 (F-14,
+ * live capture 2026-11-30): the s9-measured five-label quick-links strip was
+ * replaced by a right-aligned burgundy subhead (the reference's own NBSP
+ * typography) over two 14px external-link CTAs. The reference's chat widget
+ * (href="#") and /sg/retail destinations have no clone equivalents — both
+ * CTAs route to generated info pages (the placeholder convention).
+ * Seasonal snapshots — re-measured per cycle. */
+export interface StoreTopBandCta {
+  label: string;
+  href: string;
+}
+
+export const STORE_TOP_BAND: { subhead: string; ctas: readonly StoreTopBandCta[] } = {
+  subhead: "Find gifts they\u2019ll love this\u00A0holiday.",
+  ctas: [
+    { label: "Connect with a Specialist", href: routeHref.info(slugify("Connect with a Specialist")) },
+    { label: "Find an Apple Store", href: routeHref.info(slugify("Find an Apple Store")) },
+  ],
+};
+
+/** The reference's measured bottom Quick Links section (F-14, live capture
+ * 2026-11-30): after the "Savings and offers." rail, before the footer — a
+ * 28px/600 head over five 14px secondary buttons in a 980px wrap row.
+ * "Order Status" routes to the Support page's working order lookup (the
+ * F-2/s23 precedent) and "Shopping Help" to the goto page; the rest to
+ * generated info pages. */
+export const STORE_PAGE_QUICK_LINKS: readonly StoreQuickLink[] = [
   { label: "Find a Store", href: routeHref.info(slugify("Find a Store")) },
-  { label: "AirPods", href: routeHref.store("airpods") },
-  { label: "Apple Intelligence", href: routeHref.info(slugify("Apple Intelligence")) },
-  { label: "Apple Trade In", href: routeHref.goto("trade-in") },
+  { label: "Order Status", href: routeHref.support },
+  { label: "Shopping Help", href: routeHref.goto("shopping-help") },
+  { label: "Returns", href: routeHref.info(slugify("Returns")) },
+  { label: "Your Saves", href: routeHref.info(slugify("Your Saves")) },
 ];
 
-/** Every info-routed rail label — feeds the INFO_TITLES derivation so the
- * sitemap's info routes and the rail content can never drift apart. */
+/** Every info-routed rail/section label — feeds the INFO_TITLES derivation so
+ * the sitemap's info routes and the rail content can never drift apart.
+ * F-14 (s34): the top band's CTAs and the bottom Quick Links' info-routed
+ * labels join the derivation (the old strip's labels left it with the strip). */
 export const RAIL_INFO_LABELS: readonly { label: string; href: string }[] = [
   ...STORE_RAILS.flatMap((rail) => rail.cards),
-  ...STORE_QUICK_LINKS,
+  ...STORE_TOP_BAND.ctas,
+  ...STORE_PAGE_QUICK_LINKS,
 ].filter((card) => card.href.startsWith(routeHref.info("")));

@@ -291,9 +291,17 @@ describe("siteRoutes", () => {
     // new "- New" alias). The colour-suffixed Max 2 variant slugs stay seeded
     // (the colour-suffix convention). The info split drops 528 → 521; the
     // product split grows 32 → 35.
-    expect(siteRoutes()).toHaveLength(594);
+    // s34 F-14: 594 → 597 — the store index re-model: the old five-label
+    // quick-links strip de-lists its unique info slug (apple-intelligence —
+    // Shop Gifts and Find a Store stay seeded via the flyout/goto seams)
+    // while the new surfaces seed four (connect-with-a-specialist,
+    // find-an-apple-store, returns, your-saves — the top band's two CTAs +
+    // the bottom Quick Links' two info-routed buttons; Order Status routes
+    // to the Support lookup and Shopping Help to the goto page, no new
+    // routes). The info split grows 521 → 524.
+    expect(siteRoutes()).toHaveLength(597);
     const info = siteRoutes().filter((r) => r.path.startsWith("/info/"));
-    expect(info).toHaveLength(521);
+    expect(info).toHaveLength(524);
   });
 
   it("routes carry a priority in (0, 1] and a changefreq", () => {

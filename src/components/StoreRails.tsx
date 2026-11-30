@@ -1,7 +1,7 @@
 import { memo } from "react";
 import { CATEGORY_RAILS, type CategoryRail, type CategoryRailCard } from "@/lib/category-rails";
 import { getProduct, type CategoryId, type Product } from "@/lib/catalog";
-import { RAIL_HEADER_COLOR, STORE_QUICK_LINKS, STORE_RAILS, productPriceLabel, type StoreRail, type StoreRailCard } from "@/lib/store-rails";
+import { RAIL_HEADER_COLOR, STORE_PAGE_QUICK_LINKS, STORE_RAILS, STORE_TOP_BAND, productPriceLabel, type StoreRail, type StoreRailCard } from "@/lib/store-rails";
 import { ProductArt } from "./ProductArt";
 import { ChevronRightIcon } from "./Icons";
 
@@ -28,6 +28,32 @@ const RailCard = memo(function RailCard({ card }: { card: StoreRailCard }) {
   const price = product ? productPriceLabel(product) : card.desc;
   const accessory = card.variant === "accessory";
   const theme = card.theme ?? { bg: "#ffffff", fg: "#1d1d1f" };
+  // F-14 (s34): the two-link card anatomy — the reference's "Only at Apple."
+  // trade-in/returns cards carry TWO stacked SIBLING links (never nested — a
+  // nested <a> is invalid HTML and a WCAG nested-interactive violation):
+  // the main label link + the second headline link below it (measured
+  // 24px/600 both).
+  if (card.sublink) {
+    return (
+      <li
+        className="m-0 list-none rail-card rail-card-editorial rail-card-two-link"
+        style={{ background: theme.bg, color: theme.fg }}
+      >
+        <div className="rail-card-info">
+          {card.eyebrow && <p className="rail-card-eyebrow m-0">{card.eyebrow}</p>}
+          <a href={card.href} className="rail-card-main-link block no-underline">
+            {card.label}
+          </a>
+          <a href={card.sublink.href} className="rail-card-sublink block no-underline hover:underline">
+            {card.sublink.label}
+          </a>
+        </div>
+        <span className="rail-card-chevron" aria-hidden="true">
+          <ChevronRightIcon />
+        </span>
+      </li>
+    );
+  }
   return (
     <li className={`m-0 list-none ${accessory ? "rail-card-accessory" : "rail-card"}`}>
       <a
@@ -81,20 +107,48 @@ export function StoreRails() {
   );
 }
 
-/** The reference's measured quick-links strip under the store h1. */
-export function StoreQuickLinks() {
+/** The reference's measured seasonal top band (F-14, live capture
+ * 2026-11-30): a burgundy 28px/600 subhead over two 14px links, right-aligned
+ * beside the store h1 at ≥nav width; stacked under it on narrow viewports
+ * (the reference's own mobile band overflows horizontally — the clone's
+ * no-overflow contract stays authoritative, a documented improvement). */
+export function StoreTopBand() {
   return (
-    <nav aria-label="Store quick links" className="store-quick-links">
-      <ul role="list" className="m-0 flex list-none flex-wrap items-center gap-x-6 gap-y-2 p-0">
-        {STORE_QUICK_LINKS.map((link) => (
+    <div className="store-top-band">
+      <p className="store-top-band-subhead m-0">{STORE_TOP_BAND.subhead}</p>
+      <ul role="list" className="store-top-band-ctas m-0 flex list-none flex-col items-start gap-2 p-0">
+        {STORE_TOP_BAND.ctas.map((cta) => (
+          <li key={cta.label} className="m-0 list-none">
+            <a href={cta.href} className="text-[14px] text-[#0066cc] no-underline hover:underline">
+              {cta.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/** The reference's measured bottom Quick Links section (F-14): a 28px/600
+ * "Quick Links" head over the five measured secondary buttons in a wrap row —
+ * rendered after the rails, before the superset grid. */
+export function StorePageQuickLinks() {
+  return (
+    <section aria-label="Quick Links" className="store-page-quick-links">
+      <h2 className="store-page-quick-links-head m-0">Quick Links</h2>
+      <ul role="list" className="m-0 flex list-none flex-wrap items-center gap-2 p-0">
+        {STORE_PAGE_QUICK_LINKS.map((link) => (
           <li key={link.label} className="m-0 list-none">
-            <a href={link.href} className="text-[14px] text-[#0066cc] no-underline hover:underline">
+            <a
+              href={link.href}
+              className="store-page-quick-links-button text-[14px] text-[#1d1d1f] no-underline hover:underline"
+            >
               {link.label}
             </a>
           </li>
         ))}
       </ul>
-    </nav>
+    </section>
   );
 }
 

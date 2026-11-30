@@ -85,7 +85,19 @@ ok('store rail service cards (F-2)', (await p.locator('.rail-scroller').nth(4).l
 // session-24 F-4: the seasonal rail placement re-measured — the
 // Personalisation. editorial cards interleave and Only at Apple. carries
 // the reference's current seven cards
-ok('store rail seasonal placement (F-4)', (await p.locator('.rail-scroller').nth(1).locator('li').count())===10 && ((await p.locator('.rail-scroller').nth(1).locator('li').nth(1).textContent()) ?? '').includes('AirPods Pro 3') && (await p.locator('.rail-scroller').nth(5).locator('li').count())===7 && !(await p.locator('.rail-scroller').nth(5).locator('li').filter({hasText:'Pay in full or pay over time'}).count()));
+// s34 F-14: the reference re-added the pay-over-time/specialist-setup
+// destinations as second headline links on the trade-in/returns cards —
+// the absence check flipped to the presence + goto-href checks
+ok('store rail seasonal placement (F-4)', (await p.locator('.rail-scroller').nth(1).locator('li').count())===10 && ((await p.locator('.rail-scroller').nth(1).locator('li').nth(1).textContent()) ?? '').includes('AirPods Pro 3') && (await p.locator('.rail-scroller').nth(5).locator('li').count())===7);
+ok('store rail two-link cards (F-14)', (await p.locator('.rail-scroller').nth(5).locator('a', {hasText:'Pay in full or pay over time. Your choice.'}).getAttribute('href'))==='#/financing' && (await p.locator('.rail-scroller').nth(5).locator('a', {hasText:'Set up your new device with help from a Specialist.'}).getAttribute('href'))==='#/personal-setup' && (await p.locator('.rail-scroller').nth(5).locator('a', {hasText:'Trade in your device, get credit towards a new one.'}).getAttribute('href'))==='#/trade-in');
+// s34 F-14: the seasonal top band (the old five-label quick-links strip
+// replaced by the reference's right-aligned subhead + two CTAs) and the
+// bottom Quick Links section — NBSP pinned via raw textContent
+{
+  const subhead = await p.locator('.store-top-band-subhead').textContent();
+  ok('store top band (F-14)', subhead==='Find gifts they\u2019ll love this\u00A0holiday.' && (await p.locator('.store-top-band a').count())===2 && (await p.locator('.store-top-band a', {hasText:'Connect with a Specialist'}).getAttribute('href'))==='#/info/connect-with-a-specialist' && (await p.locator('.store-top-band a', {hasText:'Find an Apple Store'}).getAttribute('href'))==='#/info/find-an-apple-store' && (await p.locator('.store-quick-links').count())===0);
+  ok('store bottom quick links (F-14)', (await p.locator('.store-page-quick-links a').count())===5 && (await p.locator('.store-page-quick-links a', {hasText:'Order Status'}).getAttribute('href'))==='#/support' && (await p.locator('.store-page-quick-links a', {hasText:'Shopping Help'}).getAttribute('href'))==='#/shopping-help' && (await p.locator('.store-page-quick-links a', {hasText:'Your Saves'}).getAttribute('href'))==='#/info/your-saves');
+}
 await p.goto(url+'#/store/mac'); await p.reload(); await p.waitForTimeout(400);
 ok('mac shelf service cards (F-2)', (await p.locator('.rail-scroller').nth(5).locator('a', {hasText:'All the storage you need.'}).getAttribute('href'))==='#/icloud' && (await p.locator('.rail-scroller').nth(5).locator('a', {hasText:'Get 3 months free when you buy a Mac.'}).getAttribute('href'))==='https://www.apple.com/sg/apple-creator-studio/');
 // session-25 F-5: the category shelves' seasonal card sets re-measured — the

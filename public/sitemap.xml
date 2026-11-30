@@ -391,11 +391,6 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
-    <loc>http://localhost:5173/#/info/apple-intelligence</loc>
-    <priority>0.3</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
     <loc>http://localhost:5173/#/info/apple-intelligence-and-siri</loc>
     <priority>0.3</priority>
     <changefreq>monthly</changefreq>
@@ -871,6 +866,11 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>http://localhost:5173/#/info/connect-with-a-specialist</loc>
+    <priority>0.3</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>http://localhost:5173/#/info/contact-apple</loc>
     <priority>0.3</priority>
     <changefreq>monthly</changefreq>
@@ -1097,6 +1097,11 @@
   </url>
   <url>
     <loc>http://localhost:5173/#/info/find-a-store</loc>
+    <priority>0.3</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>http://localhost:5173/#/info/find-an-apple-store</loc>
     <priority>0.3</priority>
     <changefreq>monthly</changefreq>
   </url>
@@ -2066,6 +2071,11 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>http://localhost:5173/#/info/returns</loc>
+    <priority>0.3</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>http://localhost:5173/#/info/returns-refunds</loc>
     <priority>0.3</priority>
     <changefreq>monthly</changefreq>
@@ -2657,6 +2667,11 @@
   </url>
   <url>
     <loc>http://localhost:5173/#/info/your-account</loc>
+    <priority>0.3</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>http://localhost:5173/#/info/your-saves</loc>
     <priority>0.3</priority>
     <changefreq>monthly</changefreq>
   </url>

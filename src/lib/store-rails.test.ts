@@ -1,15 +1,18 @@
 import { describe, expect, it } from "vitest";
 import {
-  STORE_QUICK_LINKS,
+  STORE_PAGE_QUICK_LINKS,
   STORE_RAILS,
+  STORE_TOP_BAND,
   productPriceLabel,
   railCardHref,
 } from "./store-rails";
 import { PRODUCTS, getProduct } from "./catalog";
 import { parseHash } from "./router";
 
-/** The hash-route grammar every rail card href must satisfy — routeHref factories only. */
-const ROUTE_RE = /^#\/(product\/[a-z0-9-]+|info\/[a-z0-9-]+|store(\/[a-z0-9-]+)?|entertainment|support)$/;
+/** The hash-route grammar every rail card href must satisfy — routeHref factories only.
+ * F-14 (s34): the goto pages joined the grammar (the Only at Apple. two-link
+ * cards route to the clone's working trade-in/financing/personal-setup pages). */
+const ROUTE_RE = /^#\/(product\/[a-z0-9-]+|info\/[a-z0-9-]+|store(\/[a-z0-9-]+)?|entertainment|support|trade-in|financing|personal-setup|shopping-help|refurbished)$/;
 
 describe("generated hrefs round-trip the router (the S10-1 drift guard)", () => {
   it("parses every rail and quick-link href to a real route — never not-found", () => {
@@ -20,8 +23,16 @@ describe("generated hrefs round-trip the router (the S10-1 drift guard)", () => 
     // measured external destinations — they join the tracking-strip tier
     // instead of the parseHash walk (the service-pages convention).
     const hrefs = [
-      ...STORE_RAILS.flatMap((rail) => rail.cards.map((card) => card.href)),
-      ...STORE_QUICK_LINKS.map((l) => l.href),
+      ...STORE_RAILS.flatMap((rail) =>
+        rail.cards.flatMap((card) => [
+          card.href,
+          // F-14: the two-link card anatomy — the second headline link joins
+          // the round-trip walk
+          ...(card.sublink ? [card.sublink.href] : []),
+        ]),
+      ),
+      ...STORE_TOP_BAND.ctas.map((c) => c.href),
+      ...STORE_PAGE_QUICK_LINKS.map((l) => l.href),
     ];
     expect(hrefs.length).toBeGreaterThan(60);
     for (const href of hrefs) {
@@ -34,7 +45,77 @@ describe("generated hrefs round-trip the router (the S10-1 drift guard)", () => 
   });
 });
 
+describe("STORE_TOP_BAND (the reference's measured seasonal top band, F-14)", () => {
+  it("carries the measured NBSP subhead and the two info-routed CTAs", () => {
+    // F-14 (s34): the live reference replaced the s9-measured five-label
+    // quick-links strip with a right-aligned seasonal band beside the h1 —
+    // a burgundy 28px/600 subhead (the reference's own NBSP typography) over
+    // two 14px external-link CTAs. The reference's chat widget (href="#")
+    // and /sg/retail destinations have no clone equivalents — both CTAs
+    // route to generated info pages (the placeholder convention).
+    expect(STORE_TOP_BAND.subhead).toBe("Find gifts they\u2019ll love this\u00A0holiday.");
+    expect(STORE_TOP_BAND.ctas.map((c) => c.label)).toEqual([
+      "Connect with a Specialist",
+      "Find an Apple Store",
+    ]);
+    for (const cta of STORE_TOP_BAND.ctas) {
+      expect(cta.href).toMatch(/^#\/info\//);
+      expect(parseHash(cta.href).name).not.toBe("not-found");
+    }
+  });
+});
+
+describe("STORE_PAGE_QUICK_LINKS (the reference's measured bottom Quick Links section, F-14)", () => {
+  it("routes the five buttons to the clone's measured destinations", () => {
+    // F-14 (s34): after "Savings and offers.", before the footer — the
+    // reference's own quick-links section. Order Status routes to the
+    // Support page's working lookup (the F-2/s23 precedent); Shopping Help
+    // to the goto page; the rest to generated info pages.
+    expect(STORE_PAGE_QUICK_LINKS.map((l) => l.label)).toEqual([
+      "Find a Store",
+      "Order Status",
+      "Shopping Help",
+      "Returns",
+      "Your Saves",
+    ]);
+    expect(STORE_PAGE_QUICK_LINKS.find((l) => l.label === "Find a Store")?.href).toBe("#/info/find-a-store");
+    expect(STORE_PAGE_QUICK_LINKS.find((l) => l.label === "Order Status")?.href).toBe("#/support");
+    expect(STORE_PAGE_QUICK_LINKS.find((l) => l.label === "Shopping Help")?.href).toBe("#/shopping-help");
+    for (const link of STORE_PAGE_QUICK_LINKS.filter(
+      (l) => !OrderStatusOrShoppingHelp.includes(l.label),
+    )) {
+      expect(link.href).toMatch(/^#\/info\//);
+    }
+  });
+});
+
+const OrderStatusOrShoppingHelp = ["Order Status", "Shopping Help"];
+
 describe("STORE_RAILS (the reference's measured store editorial rails)", () => {
+  it("carries the F-14 measured second headline links on the Only at Apple. two-link cards", () => {
+    // F-14 (s34): the live reference added a second 24px/600 headline link to
+    // the trade-in and returns cards (both links stack inside the same
+    // card; the s24 model carried the main labels only, and the absence was
+    // pinned). The clone routes the sub-links to its OWN working goto pages.
+    const only = STORE_RAILS.find((r) => r.header === "Only at Apple.");
+    const tradeIn = only?.cards.find(
+      (c) => c.label === "Trade in your device, get credit towards a new one.",
+    );
+    expect(tradeIn?.sublink).toEqual({
+      label: "Pay in full or pay over time. Your choice.",
+      href: "#/financing",
+    });
+    const returns = only?.cards.find(
+      (c) => c.label === "Free extended returns between now and 8/1/2027.",
+    );
+    expect(returns?.sublink).toEqual({
+      label: "Set up your new device with help from a Specialist.",
+      href: "#/personal-setup",
+    });
+    // the main trade-in label routes to the clone's working trade-in page
+    expect(tradeIn?.href).toBe("#/trade-in");
+  });
+
   it("routes the Home essentials. service cards to the reference's measured destinations (F-2, s23)", () => {
     // Fresh as_loc=SG captures (.scratch/s23/rail-tiles.json): the reference
     // routes the MUSIC/TV/ARCADE trio to deep content (the seasonal playlist/
@@ -350,16 +431,7 @@ describe("productPriceLabel", () => {
   });
 });
 
-describe("STORE_QUICK_LINKS (the reference's measured store quick-links strip)", () => {
-  it("routes AirPods to the clone's category page and the rest to real destinations", () => {
-    // The clone HAS the AirPods destination (the reference's quick link goes
-    // to /sg/airpods/) and the goto destinations for Trade In (S16-2); the
-    // other three labels are informational.
-    const airpods = STORE_QUICK_LINKS.find((l) => l.label === "AirPods");
-    expect(airpods?.href).toBe("#/store/airpods");
-    expect(STORE_QUICK_LINKS.find((l) => l.label === "Apple Trade In")?.href).toBe("#/trade-in");
-    for (const link of STORE_QUICK_LINKS.filter((l) => !["AirPods", "Apple Trade In"].includes(l.label))) {
-      expect(link.href).toMatch(/^#\/info\//);
-    }
-  });
-});
+// The s9-measured five-label quick-links strip was replaced by the
+// reference's seasonal top band (F-14, s34) — the strip's pins retired with
+// it. STORE_TOP_BAND and STORE_PAGE_QUICK_LINKS carry the new model's pins
+// (see the describes above).

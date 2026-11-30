@@ -3,7 +3,7 @@ import { AccessoriesCategoryPageSections, AccessoriesPageSections } from "@/comp
 import { AirPodsPageSections } from "@/components/AirPodsSections";
 import { PageShell, PageTitle } from "@/components/PageShell";
 import { ProductCard } from "@/components/ProductCard";
-import { CategoryShelves, StoreQuickLinks, StoreRails } from "@/components/StoreRails";
+import { CategoryShelves, StorePageQuickLinks, StoreRails, StoreTopBand } from "@/components/StoreRails";
 import { PRODUCTS, getCategory, productsByCategory, type CategoryId, type Product } from "@/lib/catalog";
 import { ACCESSORIES_CATEGORY_PAGES } from "@/lib/accessories-category-pages";
 import { STORE_CATEGORY_LABELS, STORE_CHIPS } from "@/lib/site-content";
@@ -89,25 +89,32 @@ export function StorePage({ category, view }: { category?: CategoryId; view?: "a
           the reference's exact "Accessories" (not "Shop Accessories") (D15).
           The per-category accessories views carry their measured h1s
           ("Mac Accessories", D16). */}
-      {!airpods && (
-        <PageTitle sub={current?.blurb ?? "The best way to buy the products you love."}>
-          {accessoriesView && categoryAccessories
-            ? categoryAccessories.h1
-            : accessories
-              ? "Accessories"
-              : current
-                ? `Shop ${STORE_CATEGORY_LABELS[current.id]}`
-                : "Store"}
-        </PageTitle>
-      )}
-
-      {/* The store index follows the reference's measured order: h1 → the
-          quick-links strip → the chip row → the editorial rails; the clone's
-          superset product grid follows below (session-9). The six device
-          category pages carry their measured shelves (session-10); the
-          airpods/accessories pages carry their own measured page families
+      {/* The store index follows the reference's measured order (F-14, s34):
+          the h1 with the seasonal top band right-aligned beside it → the
+          chip row → the editorial rails → the bottom Quick Links section;
+          the clone's superset product grid follows below (session-9). The six
+          device category pages carry their measured shelves (session-10);
+          the airpods/accessories pages carry their own measured page families
           (session-11). */}
-      {!current && <StoreQuickLinks />}
+      {!airpods && (
+        <div className={current || accessories ? "" : "flex flex-wrap items-start justify-between gap-4"}>
+          <PageTitle sub={current?.blurb ?? "The best way to buy the products you love."}>
+            {accessoriesView && categoryAccessories
+              ? categoryAccessories.h1
+              : accessories
+                ? "Accessories"
+                : current
+                  ? `Shop ${STORE_CATEGORY_LABELS[current.id]}`
+                  : "Store"}
+          </PageTitle>
+          {/* F-14 (s34): the seasonal top band sits right-aligned beside the
+              h1 on the store index (the reference's measured layout); the
+              flex-wrap stacks it under the h1 on narrow viewports (the
+              reference's own mobile band overflows — the clone's no-overflow
+              contract stays authoritative). */}
+          {!current && !accessories && <StoreTopBand />}
+        </div>
+      )}
 
       {airpods && <AirPodsPageSections />}
       {accessories && <AccessoriesPageSections />}
@@ -156,6 +163,10 @@ export function StorePage({ category, view }: { category?: CategoryId; view?: "a
       ) : (
         <>
           <StoreRails />
+          {/* F-14 (s34): the reference's bottom Quick Links section — after
+              the rails, before the superset grid (the standing "superset
+              below" convention). */}
+          <StorePageQuickLinks />
           <section aria-labelledby="store-all-products" className="mt-16">
             <h2 id="store-all-products" className="m-0 mb-8 font-display text-[28px] leading-tight font-semibold tracking-[-0.012em]">
               All products.
