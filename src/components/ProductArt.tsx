@@ -146,9 +146,11 @@ function Iphone18ProArt({ label }: { label?: string }) {
       {/* the leaning body — geometry shifted 47 units up from the original
           draft so every rotated corner clears the 0-700 floor (the rotated
           bottom-left corner of the unshifted rect reached y=746, clipped flat
-          by the viewBox — the session-30 bounds-test catch) */}
+          by the viewBox — the session-30 bounds-test catch; height trimmed a
+          further 2 units for the stroke extent — the s32 spec: rotated corner
+          699.1 + sw/2 exceeded the floor by 0.6) */}
       <g transform="rotate(-7 500 653)">
-        <rect x={382} y={215} width={236} height={470} rx={48} fill={`url(#${uid}-body)`} stroke="#5b5b63" strokeWidth={3} />
+        <rect x={382} y={215} width={236} height={468} rx={48} fill={`url(#${uid}-body)`} stroke="#5b5b63" strokeWidth={3} />
         <rect x={402} y={235} width={124} height={124} rx={32} fill="#17171a" stroke="#4a4a52" strokeWidth={2} />
         <Lens cx={436} cy={271} />
         <Lens cx={436} cy={325} />
@@ -396,7 +398,7 @@ function IpadProArt({ label }: { label?: string }) {
           <stop offset="1" stopColor="#34343c" />
         </linearGradient>
       </defs>
-      <rect x={250} y={310} width={500} height={390} rx={26} fill="#2e2e32" stroke="#232327" strokeWidth={3} />
+      <rect x={250} y={310} width={500} height={387} rx={26} fill="#2e2e32" stroke="#232327" strokeWidth={3} />
       <rect x={262} y={322} width={476} height={366} rx={16} fill={`url(#${uid}-xdr)`} />
       {/* the floating pro-stage layers */}
       <rect x={300} y={360} width={180} height={130} rx={10} fill="#5e5e6a" opacity={0.85} />
@@ -424,7 +426,7 @@ function IpadAirArt({ label }: { label?: string }) {
           <stop offset="1" stopColor="#f2f1ee" />
         </linearGradient>
       </defs>
-      <rect x={250} y={310} width={500} height={390} rx={30} fill="#e9edf3" stroke="#c5ccd8" strokeWidth={2} />
+      <rect x={250} y={310} width={500} height={388} rx={30} fill="#e9edf3" stroke="#c5ccd8" strokeWidth={2} />
       <rect x={266} y={326} width={468} height={358} rx={18} fill="#0b0b0d" />
       <rect x={276} y={336} width={448} height={338} rx={10} fill={`url(#${uid}-air)`} />
       {/* the thin-and-light motion streaks */}
@@ -454,8 +456,9 @@ function IpadMiniArt({ label }: { label?: string }) {
         </radialGradient>
       </defs>
       {/* the compact one-hand frame — deliberately smaller than the others,
-          on the family baseline (bottom = 700 — the s28 audit L-1 fix) */}
-      <rect x={330} y={280} width={340} height={420} rx={24} fill={`url(#${uid}-mini)`} stroke="#232327" strokeWidth={3} />
+          on the family baseline (bottom = 698 for the stroke extent — the
+          s28 audit L-1 fix, re-trimmed by the s32 stroke-extent spec) */}
+      <rect x={330} y={280} width={340} height={418} rx={24} fill={`url(#${uid}-mini)`} stroke="#232327" strokeWidth={3} />
       <rect x={344} y={294} width={312} height={392} rx={14} fill="#0b0b0d" />
       <rect x={354} y={304} width={292} height={372} rx={8} fill={`url(#${uid}-glow)`} />
       {/* the pocketable stack — two minis offset */}

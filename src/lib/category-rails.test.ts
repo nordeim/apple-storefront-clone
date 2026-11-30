@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { PRODUCTS, productsByCategory } from "./catalog";
 import { parseHash } from "./router";
 import { railCardHref } from "./store-rails";
-import { CATEGORY_RAIL_INFO_LABELS, CATEGORY_RAILS, PRODUCT_EYEBROWS, type CategoryRail, type CategoryRailCard } from "./category-rails";
+import { CATEGORY_RAIL_INFO_LABELS, CATEGORY_RAILS, PRODUCT_EYEBROWS, categoryAccessoryCard, type CategoryRail, type CategoryRailCard } from "./category-rails";
 
 /** Every card href must survive the router — the session-10 drift guard. */
 const routeable = (href: string): boolean => parseHash(href).name !== "not-found";
@@ -459,5 +459,29 @@ describe("CATEGORY_RAILS (the reference's measured category-page shelves)", () =
         expect(card.desc, `"${card.label}" carries a measured price beside a catalog-matched route`).toBeUndefined();
       }
     }
+  });
+});
+
+describe("categoryAccessoryCard (the store-rails accessoryCard rule mirrored — the s32 audit's I-2)", () => {
+  it("drops the measured price when the label names a catalog product", () => {
+    const card = categoryAccessoryCard("New", "AirPods 5", "S$199");
+    expect(card).toEqual({
+      eyebrow: "New",
+      label: "AirPods 5",
+      href: "#/product/airpods-5",
+      productId: "airpods-5",
+      variant: "accessory",
+    });
+  });
+
+  it("keeps the measured price for an info-routed accessory label", () => {
+    const card = categoryAccessoryCard(undefined, "AirPods Max 2 - Blue", "S$749.00");
+    expect(card).toEqual({
+      eyebrow: undefined,
+      label: "AirPods Max 2 - Blue",
+      desc: "S$749.00",
+      href: "#/info/airpods-max-2-blue",
+      variant: "accessory",
+    });
   });
 });

@@ -141,14 +141,21 @@ const editorialShortWideCard = (eyebrow: string | undefined, label: string, desc
   editorialVariantCard("editorial-short-wide", eyebrow, label, desc, theme, href);
 
 /** The reference's accessory recommendation cards: measured badge + label +
- * price, routed by the established rule (D11: measured text as content). */
-const accessoryCard = (eyebrow: string | undefined, label: string, price: string): CategoryRailCard => ({
-  eyebrow,
-  label,
-  desc: price,
-  href: railCardHref(label),
-  variant: "accessory",
-});
+ * price, routed by the established rule (D11: measured text as content).
+ * Exported (the s13-4 shared-seam precedent) so its spec pins the routing
+ * rule directly — the store-rails `accessoryCard` branch mirrored (the s32
+ * audit's I-2): a label that resolves to a catalog product drops the
+ * measured price and routes `productId`; the clone quotes its own prices. */
+export const categoryAccessoryCard = (eyebrow: string | undefined, label: string, price: string): CategoryRailCard => {
+  const href = railCardHref(label);
+  const productId = href.startsWith("#/product/") ? href.slice("#/product/".length) : undefined;
+  return productId
+    ? { eyebrow, label, href, productId, variant: "accessory" }
+    : { eyebrow, label, desc: price, href, variant: "accessory" };
+};
+
+/** The internal call sites keep their historical name (zero-diff callers). */
+const accessoryCard = categoryAccessoryCard;
 
 /** D12: the first shelf's product cards derive from THIS clone's catalog —
  * clone-honest prices (rendered from `productPriceLabel`), the card links to

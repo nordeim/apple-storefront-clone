@@ -19,6 +19,14 @@ import { PRODUCTS, type ArtId } from "../lib/catalog";
 // the anchor/corner sampling already sees; a future art that hinges its
 // bounds on an unsampled extreme should extend ownPoints, not weaken this.
 //
+// Stroke extents (the s32 audit's L-1, modeled): every sampled point is
+// padded by half the element's EFFECTIVE stroke-width — the nearest
+// ancestor (or the element itself) that sets one, per SVG inheritance —
+// on both axes. This is conservative (the true stroke extent around a
+// point is a circle of radius sw/2, and axis padding covers its bounding
+// square) and sound: no painted stroke can cross the viewBox without a
+// padded point crossing it first.
+//
 // Transform grammar (the s31 audit's M-1/L-1): only rotate(a px py) (and its
 // pivot-less degenerate rotate(a)) is modeled — a transform string in any
 // other grammar FAILS the spec instead of being silently skipped (a silent
@@ -219,6 +227,20 @@ function applyRotates(pt: Pt, rotates: readonly Rotate[]): Pt {
 
 const GEO_TAGS = ["path", "rect", "circle", "ellipse", "line", "text", "polyline", "polygon"];
 
+/** The element's effective stroke-width: the nearest ancestor (or the
+ * element itself) that sets one, per SVG presentation-attribute inheritance.
+ * jsdom's getComputedStyle does not inherit SVG presentation attributes,
+ * so the walk is explicit. */
+function effectiveStrokeWidth(el: Element, root: Element): number {
+  let node: Element | null = el;
+  while (node !== null && node !== root.parentElement) {
+    const sw = node.getAttribute("stroke-width");
+    if (sw !== null) return parseFloat(sw) || 0;
+    node = node.parentElement;
+  }
+  return 0;
+}
+
 function artViolations(container: HTMLElement): string[] {
   const violations: string[] = [];
   const svg = container.querySelector("svg");
@@ -231,11 +253,12 @@ function artViolations(container: HTMLElement): string[] {
           `<${tag} transform="${t}"> — a transform grammar this spec does not model (rotate(a px py) only); extend the spec before using it`,
         );
       }
+      const pad = effectiveStrokeWidth(el, svg) / 2;
       for (const pt of ownPoints(el)) {
         const t = applyRotates(pt, rotates);
-        if (t.x < 0 || t.x > 1000 || t.y < 0 || t.y > 700) {
+        if (t.x - pad < 0 || t.x + pad > 1000 || t.y - pad < 0 || t.y + pad > 700) {
           violations.push(
-            `<${tag} d=${el.getAttribute("d") ?? ""} x=${el.getAttribute("x") ?? ""} y=${el.getAttribute("y") ?? ""}> point (${t.x.toFixed(1)}, ${t.y.toFixed(1)}) outside the 0 0 1000 700 viewBox`,
+            `<${tag} d=${el.getAttribute("d") ?? ""} x=${el.getAttribute("x") ?? ""} y=${el.getAttribute("y") ?? ""}> point (${t.x.toFixed(1)}, ${t.y.toFixed(1)})${pad > 0 ? ` + stroke extent ±${pad.toFixed(1)}` : ""} outside the 0 0 1000 700 viewBox`,
           );
         }
       }
@@ -263,4 +286,47 @@ describe("ProductArt geometry bounds (the viewBox floor contract)", () => {
       expect(violations, violations.join("\n")).toEqual([]);
     });
   }
+});
+
+describe("ProductArt geometry bounds — stroke extents (the s32 audit's L-1)", () => {
+  afterEach(() => {
+    while (cleanups.length > 0) cleanups.pop?.();
+  });
+
+  const rawSvg = (inner: string): HTMLElement => {
+    const container = document.createElement("div");
+    document.body.appendChild(container);
+    container.innerHTML = `<svg viewBox="0 0 1000 700">${inner}</svg>`;
+    cleanups.push(() => container.remove());
+    return container;
+  };
+
+  it("flags a stroked path whose anchor is in-bounds but whose stroke extent crosses the floor", () => {
+    // anchor y=699 is inside; strokeWidth=30 extends the painted geometry to 699+15=714 > 700.
+    const container = rawSvg(`<path d="M500 699 L600 699" stroke="#000" stroke-width="30" fill="none" />`);
+    const violations = artViolations(container);
+    expect(violations.some((v) => /outside the 0 0 1000 700 viewBox/.test(v))).toBe(true);
+  });
+
+  it("flags a stroked element whose stroke extent crosses the ceiling via an inherited stroke-width", () => {
+    // the child rect sits at y=8 (in-bounds); the parent group's stroke-width=24 extends it to 8-12=-4 < 0.
+    const container = rawSvg(
+      `<g stroke="#000" stroke-width="24"><rect x="100" y="8" width="50" height="40" fill="none" /></g>`,
+    );
+    const violations = artViolations(container);
+    expect(violations.some((v) => /outside the 0 0 1000 700 viewBox/.test(v))).toBe(true);
+  });
+
+  it("keeps a stroked path whose stroke extent stays in-bounds un-flagged", () => {
+    // anchor y=680, strokeWidth=30 -> extent 695 <= 700: legal.
+    const container = rawSvg(`<path d="M500 680 L600 680" stroke="#000" stroke-width="30" fill="none" />`);
+    const violations = artViolations(container);
+    expect(violations).toEqual([]);
+  });
+
+  it("ignores stroke-width=0 elements exactly (no zero-padding artifacts)", () => {
+    const container = rawSvg(`<path d="M500 699 L600 699" stroke-width="0" fill="none" />`);
+    const violations = artViolations(container);
+    expect(violations).toEqual([]);
+  });
 });
