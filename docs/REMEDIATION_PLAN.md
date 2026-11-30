@@ -2482,3 +2482,65 @@ shred.
   (the F-11 probes), sitemap 598 → 594/528 → 521 (measured at gate time), build grows
   by the 3 products' strings + art (measured at gate time; PAD §8.1 re-swept with the
   final figure in S31-7).
+
+## Session 32 (S32) — the drift-sweep cycle: zero reference drift + the s31 audit findings paid
+
+The cycle's context (live parity measurement, F-12): D35 records "No recorded
+next-cycle candidate remains" — every category line-up and the services family
+are landed. The standing cycle pivots to the reference drift re-measurement:
+the live reference's home page (seasonal hero + tiles + footer), the airpods
+family (heroes/compare/buy pages — the freshest, s31-landed surface), the five
+buy shelves (mac/ipad/iphone/watch/home card orders + From prices), the store
+index chip row, and ALL ELEVEN flyouts re-extracted from the live DOM and
+diffed programmatically against `flyoutSections()`.
+
+**Measured result: ZERO reference drift on every surface.** The buy shelves
+byte-match D30–D34's recorded line-ups (mac 9-card / ipad 4 / iphone 6 /
+watch 5 / home 4 with identical From prices); the flyouts match 10/10
+categories + the store mega-menu (17 = 17); the store chip row matches 11/11.
+The reference's seasonal state ("Gifts they'll love.") matches the clone's
+already-landed state. No feature tree this cycle — the remediation is the
+s31 audit's findings.
+
+### S32-1 (the fix tree — TDD, the s31 audit findings)
+
+- **L-1 (the bounds spec's stroke-extent blind spot):** the spec samples
+  anchors/corners/cardinals but never inflates by `stroke-width/2`; the new
+  airpods art carries strokes up to 34 units. Fix: walk the element's
+  ancestor chain for the effective `stroke-width` (SVG inheritance — nearest
+  ancestor that sets it), pad every sampled point by ±sw/2 on both axes in
+  `artViolations`, and document the sampling approximation honestly.
+  RED-first: a synthetic stroked path whose ANCHOR is in-bounds but whose
+  stroke extent crosses the floor must be flagged (currently a false pass);
+  the 36 existing bounds tests must stay green (the audit's hand math: worst
+  current cases stay in-bounds — smart-case shell 669, canopy top ≈215.5).
+- **I-2 (the category-rails `accessoryCard` helper's missing productId
+  branch):** mirror the store-rails rule — when the label resolves to a
+  catalog product, drop the measured price `desc` and route `productId`.
+  Export the helper as `categoryAccessoryCard` (the s13-4 shared-seam
+  precedent) with pins: a product-named label drops the price; an
+  info-routed label keeps it.
+- **I-4 (the NBSP/WJ cross-seam tripwire):** the s31 lesson ("reference
+  typography hides in the bytes") is guarded only at the store-rails alias
+  map. New guard spec walking EVERY label-bearing seam (site-content
+  flyouts, store rails, category rails, accessories landing + category
+  pages, marketing pages, airpods page, service pages, home tiles):
+  any label that names a catalog product modulo whitespace but carries
+  NBSP/U+2060 MUST resolve through `findProductId` (aliased) — else the
+  label would silently info-route. Fixture-proven detector (a synthetic
+  `iPhone\u00A0Duo` spelling fires it).
+
+### S32-2..S32-6 (gate, screenshots, docs, commit, push)
+
+- The full gate on the final tree (lint/typecheck ×2/unit/build/e2e/smoke/
+  sitemap — the sitemap stays 594/521: this cycle adds NO routes).
+- Screenshots: the standing capture script re-run over the final tree
+  (99 shots, all valid PNGs).
+- Docs lockstep: README/AGENTS/CLAUDE test-count updates; PAD → v2.21
+  (the revision block + §7.1 rows + the s32 entry); SKILL → v2.21.0 (the
+  §12 s32 lesson — "audit the auditor's own approximations; a spec's
+  documented-approximation ledger must be complete or it is false");
+  reference-investigation D36 (the zero-drift parity sweep record);
+  worklog Task 144; `docs/session_51.md`; `.env.example` re-verified.
+- Atomic commits (fix tree → docs), all on `main`; the SSH-wrapper push with
+  the dry-run first; the key shred.

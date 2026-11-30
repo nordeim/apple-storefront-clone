@@ -19,7 +19,7 @@ Apple's proprietary assets were deliberately not copied or hot-linked.
 | Lint | `npm run lint` (ESLint 10 flat config — must exit 0) |
 | Typecheck (app) | `npm run typecheck` |
 | Typecheck (tests + configs) | `npm run typecheck:tests` |
-| Unit tests | `npm run test` (Vitest, jsdom — 21 files / 398 tests) |
+| Unit tests | `npm run test` (Vitest, jsdom — 22 files / 407 tests) |
 | Production build (single file → `dist/index.html`) | `npm run build` |
 | E2E suite (builds + serves `dist/` via `vite preview`) | `npm run test:e2e` (Playwright — 133 tests: 95 pins + 38 axe-core a11y scans) |
 | File-protocol smoke battery | `npm run test:smoke` (157 assertions over `dist/index.html`) |
@@ -43,8 +43,8 @@ npm run dev          # → http://localhost:5173
 
 ```bash
 npm run typecheck    # clean, no output
-npm run test         # 21 files / 398 tests passed
-npm run build        # dist/index.html (~775.07 kB single file)
+npm run test         # 22 files / 407 tests passed
+npm run build        # dist/index.html (~775.20 kB single file)
 npm run test:e2e     # 133 passed (95 pins + 38 axe a11y scans)
 ```
 

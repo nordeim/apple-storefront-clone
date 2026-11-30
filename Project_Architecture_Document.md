@@ -1,4 +1,4 @@
-# apple-storefront-clone — Master Project Architecture Document (PAD) v2.20
+# apple-storefront-clone — Master Project Architecture Document (PAD) v2.21
 
 **Classification:** Internal Engineering Reference
 **Status:** DEFINITIVE, PRODUCTION-LOCKED BLUEPRINT
@@ -8,6 +8,50 @@
 **Rule:** Every architectural decision in this document traces to a specific rationale.
 Nothing is here "because it's popular."
 
+#### Revision Block — v2.21 (the session-32 cycle — the drift-sweep cycle: zero reference drift + the s31 audit findings paid)
+
+- `[MEASURE]` **The F-12 live drift re-measurement: ZERO reference drift on
+  every standing surface.** D35 records "No recorded next-cycle candidate
+  remains" — the cycle re-measured the live reference against every
+  recorded baseline: the five buy shelves byte-match D30-D34's recorded
+  line-ups (mac 9-card Neo → Air → Pro M6 → Pro PROLED → iMac → mini →
+  Studio → SD → SD XDR; ipad Pro → Air → iPad → mini NEW; iphone Duo NEW →
+  18 Pro NEW → Air → 17 → 17e → 16; watch Series 12 NEW → Ultra 4 NEW →
+  SE 3 → Hermès Series 12 NEW → Hermès Ultra 4 NEW; home HomeView NEW →
+  TV 4K NEW → mini 2 NEW → HomePod — identical From prices throughout),
+  the airpods family (heroes/taglines/compare/buy pages) byte-stable vs
+  the s31 capture, the seasonal home page matches the clone's landed
+  state ("Gifts they'll love."), the store index chip row matches 11/11,
+  and ALL ELEVEN flyouts re-extracted from the live DOM and diffed
+  programmatically against `flyoutSections()` — MATCH (10/10 categories +
+  the store mega-menu 17 = 17). No feature tree this cycle.
+- `[FIX]` **The session-31 audit findings paid (0C/0H/0M/1L/4I):** the L-1
+  stroke-extent blind spot closed in the bounds spec — every sampled point
+  is padded by half the element's EFFECTIVE stroke-width (the nearest
+  ancestor that sets one, per SVG inheritance — jsdom does not inherit SVG
+  presentation attributes, so the walk is explicit); the header's
+  approximation ledger updated honestly (strokes modeled). The
+  strengthened spec immediately caught FOUR real sub-unit stroke-extent
+  overshoots the anchor-sampling could never see (iphone-18-pro's rotated
+  body corner 699.1 + sw/2 = 700.6; the ipad-pro/air bodies and the
+  ipad-mini body sitting exactly at y=700 with sw 2-3) — the four bodies
+  trimmed 2-3 units (470→468, 390→387, 390→388, 420→418), visually
+  imperceptible (<0.8%), pinned by the spec's new stroke-extent describe
+  block (a synthetic anchor-in-bounds-but-stroke-out floor-crosser must
+  FAIL; an inherited-stroke ceiling crosser must FAIL; a legal extent
+  stays green). The I-2 category-rails `accessoryCard` productId branch
+  mirrored from store-rails and exported as `categoryAccessoryCard` (the
+  s13-4 shared-seam precedent) with pins; the I-4 NBSP/WJ cross-seam
+  tripwire guard landed (`nbsp-tripwire.test.ts`) — every label-bearing
+  seam (19 exports walked) is guarded against un-aliased NBSP/U+2060
+  product spellings, the s31 "reference typography hides in the bytes"
+  lesson now enforced at every seam, fixture-proven.
+- Gates: lint 0 (+3 accepted) · typecheck ×2 · unit **22 files / 407
+  tests** (21/398 + the 4 stroke-extent pins + the 2 helper pins + the 3
+  tripwire tests) · build **775.20 kB / 195.00 kB gzip** (CSS unchanged
+  85,796 bytes / 1,194 rules) · e2e **133/133** · smoke **157/157** ·
+  sitemap **594 routes / 521 info** idempotent. 99 screenshots re-captured
+  over the final tree, all valid.
 #### Revision Block — v2.20 (the session-31 cycle — the s30 audit findings + the F-11 airpods catalog line-up expansion)
 
 - `[FIX]` **The session-31 audit: 0C/0H/1M/1L/4I** — the increment shipped
@@ -1829,8 +1873,8 @@ credentials.
 
 | Category | Files | Tests | Location | Framework |
 |---|---|---|---|---|
-| Unit (seam) | 18 | 343 | `src/lib/*.test.ts` | Vitest 4 + jsdom |
-| Unit (component) | 3 | 55 | `src/components/{ErrorBoundary,ServiceSections,ProductArt}.test.tsx` | Vitest 4 + jsdom (React `act`; the art bounds spec — 36 cases incl. the F-11 arts) |
+| Unit (seam) | 19 | 348 | `src/lib/*.test.ts` | Vitest 4 + jsdom |
+| Unit (component) | 3 | 59 | `src/components/{ErrorBoundary,ServiceSections,ProductArt}.test.tsx` | Vitest 4 + jsdom (React `act`; the art bounds spec — 36 cases incl. the F-11 arts + the 4 stroke-extent cases) |
 | E2E — desktop | 1 | 9 | `tests/e2e/home.spec.ts` | Playwright (1440×900) |
 | E2E — mobile nav | 1 | 11 | `tests/e2e/mobile-navigation.spec.ts` | Playwright (iPhone 13 viewport, touch) |
 | E2E — store flow | 1 | 26 | `tests/e2e/store-flow.spec.ts` | Playwright (1440×900) |
@@ -1856,8 +1900,8 @@ credentials.
 
 - [ ] `npm run lint` exit 0
 - [ ] `npm run typecheck` && `npm run typecheck:tests` clean
-- [ ] `npm run test` — 21 files / 398 tests
-- [ ] `npm run build` — single-file `dist/index.html` (775.07 kB / 194.94 kB gzip)
+- [ ] `npm run test` — 22 files / 407 tests
+- [ ] `npm run build` — single-file `dist/index.html` (775.20 kB / 195.00 kB gzip)
 - [ ] `npm run test:e2e` — 133 passed (95 pins + 38 axe scans)
 - [ ] `npm run test:smoke` — 157 assertions, zero FAIL lines, zero console errors
 - [ ] Docs touched in the same commit; counts in lockstep
@@ -1869,8 +1913,8 @@ credentials.
 ### 8.1 Production Build
 
 `npm run build` → `vite build` with `react()`, `@tailwindcss/vite`, and
-`viteSingleFile()` → **one artifact: `dist/index.html`** (measured 775.07 kB /
-194.94 kB gzip this cycle; CSS 85,796 bytes / 1,194 rules). No server bundle, no image
+`viteSingleFile()` → **one artifact: `dist/index.html`** (measured 775.20 kB /
+195.00 kB gzip this cycle; CSS 85,796 bytes / 1,194 rules). No server bundle, no image
 pipeline, no external requests.
 
 ### 8.2 Environment Variables

@@ -8,12 +8,12 @@ description: >
   to it. Covers the architecture, design tokens, the Tailwind v4 trap log, the
   three-tier test suite, the build/SEO posture, and the hard lessons of the 2026-11
   remediation cycle.
-version: 2.20.0
+version: 2.21.0
 last_updated: 2026-11-30
 tags: [react, vite, tailwindcss-v4, typescript, spa, e-commerce-clone, e2e-testing, accessibility]
 ---
 
-# apple-storefront-clone — Engineering Skill (v2.20.0)
+# apple-storefront-clone — Engineering Skill (v2.21.0)
 
 > **What this is:** the distilled, codebase-verified engineering reference for
 > the remediated `apple-storefront-clone`. Every number below was measured in
@@ -48,7 +48,7 @@ entertainment/support pages. Philosophy:
 | TypeScript | 5.9.3 | `strict`, `noUnusedLocals/Parameters`, bundler resolution, `@/*` → `src/*` |
 | Vite | 7.3.7 | `react()` + `@tailwindcss/vite` + `viteSingleFile()`; dep scan pinned to `index.html` |
 | Tailwind CSS | 4.1.17 | CSS-first: `@theme` tokens in `src/index.css`; NO JS config; NO PostCSS config |
-| Vitest | 4.1.12 (jsdom 29.1.1) | 21 files / 398 tests (18 seam, 343 cases — incl. the goto-pages spec with its session-15 text-fidelity guard, the entertainment-page spec with its session-16 guard tier, the service-pages spec with its session-17..21 measured models + href round-trips + no-new-slugs guard + the D22-fidelity restoration tier, the store-rails, category-rails, airpods-page, accessories-page, accessories-category-pages and marketing-pages specs with their session-14 text-fidelity guards — + 3 render-level component specs, 55 cases: the ErrorBoundary + the service sections render family incl. the localnav pills + the scroll interception + the session-30 ProductArt geometry-bounds spec (36 cases, one per ArtId — the SVG viewBox floor contract, the s31 own-transform strengthening)) |
+| Vitest | 4.1.12 (jsdom 29.1.1) | 22 files / 407 tests (19 seam, 348 cases — incl. the goto-pages spec with its session-15 text-fidelity guard, the entertainment-page spec with its session-16 guard tier, the service-pages spec with its session-17..21 measured models + href round-trips + no-new-slugs guard + the D22-fidelity restoration tier, the store-rails, category-rails, airpods-page, accessories-page, accessories-category-pages and marketing-pages specs with their session-14 text-fidelity guards — + 3 render-level component specs, 59 cases: the ErrorBoundary + the service sections render family incl. the localnav pills + the scroll interception + the session-30 ProductArt geometry-bounds spec (36 cases, one per ArtId — the SVG viewBox floor contract, the s31 own-transform strengthening)) |
 | Playwright | 1.65.1 | 133 e2e over the production build (95 pins + 38 axe-core a11y scans); Chromium only (WebKit unavailable in the sandbox) |
 | axe-core | @axe-core/playwright ^4.14.1 (devDep) | WCAG 2 A+AA scan tier (`tests/e2e/a11y.spec.ts`); nothing ships in the single-file artifact |
 | ESLint | 10.15.0 (typescript-eslint 8.74.0) | Flat config; `skills/**` and `docs/**` ignored |
@@ -246,8 +246,8 @@ real screen readers (documented Unknown).
 
 ```bash
 npm run lint && npm run typecheck && npm run typecheck:tests   # 0 / clean / clean
-npm run test                       # 21 files / 398 tests
-npm run build                      # dist/index.html ~775.07 kB (CSS 85.8 kB)
+npm run test                       # 22 files / 407 tests
+npm run build                      # dist/index.html ~775.20 kB (CSS 85.8 kB)
 npm run test:e2e                   # 133/133 (95 pins + 38 axe scans)
 npm run test:smoke                 # 157 assertions, 0 console errors
 npm run sitemap                    # if routes changed: regenerate + re-check the
@@ -675,6 +675,30 @@ The session-31 additions (encoded this cycle):
   predicted, dump the bytes (`cat -A`) before assuming the seam logic —
   and keep the alias map as the one place where reference typography
   variants are normalized.
+- **Stroke extents are geometry too — the anchor-sampling false pass.** The
+  s32 audit found the bounds spec sampled anchors/corners/cardinals but
+  never inflated by `stroke-width/2` — while the art carried strokes up to
+  34 units. The fix walks the element's ancestor chain for the effective
+  stroke-width (jsdom does not inherit SVG presentation attributes) and
+  pads every sampled point by half of it, axis-aligned — conservative and
+  sound (a painted stroke cannot cross the viewBox without a padded point
+  crossing first). The strengthened spec immediately caught FOUR real
+  sub-unit overshoots invisible to anchor sampling (the iphone-18-pro
+  rotated body corner at 699.1 + sw/2, three ipad bodies sitting exactly
+  at y=700). Lesson: audit the auditor's own approximations — and a spec's
+  documented-approximation ledger must be complete or it is false-by-
+  omission; when the spec is finally honest, expect it to catch the very
+  things its ledger glossed over.
+- **A cross-seam tripwire beats a one-seam fix — the NBSP guard class.** The
+  s31 NBSP lesson was fixed at ONE seam (the store-rails alias map); the s32
+  audit flagged the same class as latent at every OTHER seam. The
+  nbsp-tripwire guard walks all 19 label-bearing exports and fails on any
+  un-aliased NBSP/U+2060 spelling that names a product modulo whitespace —
+  turning a debugging detective story into a permanent gate. Lesson: when
+  a lesson costs a debugging detour, encode it as a standing tripwire the
+  same cycle, not a comment — the next seam to copy reference typography
+  trips the wire before it ships.
+
 ## §13 Pitfalls to Avoid
 
 - Renaming `tests/e2e/smoke.mjs` away from `file://` (its whole point).
@@ -800,9 +824,9 @@ lockfiles, running app) → IMPLEMENT (small typed test-backed increments) →
 VERIFY (the full gate, browser-verified UI) → DELIVER (atomic conventional
 commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
 
-## Appendix B — project_state (measured 2026-11-30, session 31)
+## Appendix B — project_state (measured 2026-11-30, session 32)
 
-- Unit: **21 files / 398 tests** (18 seam files, 343 cases — cart (+ `bagLineSummary`),
+- Unit: **22 files / 407 tests** (19 seam files, 348 cases — cart (+ `bagLineSummary`),
   catalog, checkout, the per-category flyout content model, home tiles,
   money, router (+ `hasBuyParam` + the per-category accessories view + the six
   D17 marketing routes + the five D18 goto routes), route-title (+ the seven D16
@@ -949,7 +973,7 @@ commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
   promo) — 564 info pages, 612 unchanged again: +1 service −1 info);
   robots.txt rendered by the same seam + generator (one `VITE_SITE_URL` stamps
   both; the value resolves from the shell or a `.env` file via Vite `loadEnv`)
-- Build: `dist/index.html` **775.07 kB / 194.94 kB gzip**; CSS **85,796 bytes /
+- Build: `dist/index.html` **775.20 kB / 195.00 kB gzip**; CSS **85,796 bytes /
   1,192 rules** (the session-17 `service-*` family added ~7.5 kB / 100 rules,
   the session-18 D22 block ~4 kB / 52 rules, the session-19 D23 families
   ~1.3 kB / 15 rules + the session-21 S21-1/D25 families ~6.3 kB / 84 rules,
