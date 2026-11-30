@@ -165,6 +165,9 @@ export const PRODUCTS: readonly Product[] = [
           { id: "light-gold", label: "Light Gold", deltaSgd: 0, hex: "#d9c7a4" },
         ],
       },
+      // the 1TB delta (+900) intentionally deviates from the duo/18-pro
+      // family ladder (+600): it mirrors the reference's own measured Air
+      // deltas (0/+300/+900) — each model keeps its measured ladder
       storage([
         ["256", "256GB", 0],
         ["512", "512GB", 300],

@@ -379,7 +379,7 @@ test.describe("store flow (desktop)", () => {
     await page.goto("/#/iphone");
     await page.locator("a.globalnav-link", { hasText: "iPhone" }).hover();
     const flyout = page.locator("#flyout-iphone");
-    await expect(flyout.getByRole("link", { name: "iPhone Air" })).toHaveAttribute("href", "#/product/iphone-air");
+    await expect(flyout.getByRole("link", { name: "iPhone Air", exact: true })).toHaveAttribute("href", "#/product/iphone-air");
     await expect(flyout.getByRole("link", { name: "iPhone 17", exact: true })).toHaveAttribute("href", "#/product/iphone-17");
     await expect(flyout.getByRole("link", { name: "iPhone 17e", exact: true })).toHaveAttribute("href", "#/product/iphone-17e");
     await expect(flyout.getByRole("link", { name: "iPhone 16", exact: true })).toHaveAttribute("href", "#/product/iphone-16");
