@@ -207,6 +207,25 @@ body {
 .ribbon-inner { box-sizing: border-box; max-width: 83.33333%; margin: 0 auto; min-width: 280px; }
 .ribbon a { color: var(--color-link-dark); text-decoration: none; }
 .ribbon a:hover { text-decoration: underline; }
+/* F-16c (s36): the (RED) ribbon's footnote marker + Shop chevron. The marker
+   is a button (the hash router owns the URL — an in-page anchor link would
+   404), styled as the reference's footnote-supglyph asterisk; the Shop link
+   carries the reference's "more" chevron (the SF Pro Icons glyph is
+   proprietary — D1 — so an inline SVG chevron carries it). */
+.ribbon-footnote { padding: 0 0.1em; }
+.ribbon-footnote button {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  /* explicit: the reset font shorthand inherits a 0px line-height through
+     the button default on this stack — the marker measured 10.5px tall */
+  line-height: 1;
+  cursor: pointer;
+}
+.ribbon-footnote button:hover { text-decoration: underline; }
+.ribbon-link { display: inline-flex; align-items: center; gap: 0.25em; }
 @keyframes ribbon-bg {
   from { background-color: #0071e3; }
   to { background-color: #1d1d1f; }

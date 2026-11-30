@@ -381,6 +381,11 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>http://localhost:5173/#/info/apple-intelligence</loc>
+    <priority>0.3</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>http://localhost:5173/#/info/apple-intelligence-and-siri</loc>
     <priority>0.3</priority>
     <changefreq>monthly</changefreq>

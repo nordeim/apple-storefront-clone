@@ -53,7 +53,11 @@ export function Footer({ notes = [] }: { notes?: readonly string[] }) {
     <footer className="footer" aria-label="Apple footer">
       <div className="footer-inner">
         {notes.length > 0 ? (
-          <div className="footer-legal-notes">
+          // id="home-footnotes": the target of the (RED) ribbon's "*"
+          // footnote marker (F-16c — the marker scrolls here, mirroring the
+          // reference's #footnote-asterisk-1 in-page anchor without touching
+          // the hash router).
+          <div className="footer-legal-notes" id="home-footnotes">
             {notes.map((n) => (
               <p key={n}>{n}</p>
             ))}

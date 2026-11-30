@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { NAV_LINKS } from "./site-content";
-import { FOOTER_GROUPS, flyoutSections, INFO_TITLES, LEGAL_LINKS, STORE_CHIPS, type FlyoutSection } from "./site-content";
+import { FOOTER_GROUPS, flyoutSections, INFO_TITLES, LEGAL_LINKS, SEARCH_QUICK_LINKS, STORE_CHIPS, type FlyoutSection } from "./site-content";
 import { parseHash, routeHref } from "./router";
 
 const nav = (id: string) => {
@@ -505,6 +505,42 @@ describe("router round-trip (the S10-1 dead-route guard, seam-wide)", () => {
         continue;
       }
       expect(route.slug, `slug mangled: ${slug}`).toBe(slug);
+    }
+  });
+});
+
+describe("SEARCH_QUICK_LINKS (the search overlay's measured Quick Links, F-16d)", () => {
+  it("carries the reference's five measured labels in the measured order", () => {
+    // F-16d (s36, live capture 2026-12-01): the reference's search overlay
+    // (empty query) carries the measured five-label set — Shop Gifts / Find a
+    // Store / AirPods / Apple Intelligence / Apple Trade In. The clone's
+    // initial-build set (Shop iPhone / Shop Mac / Shop AirPods /
+    // Entertainment / Support) was never measured; this pin replaces it.
+    expect(SEARCH_QUICK_LINKS.map((l) => l.label)).toEqual([
+      "Shop Gifts",
+      "Find a Store",
+      "AirPods",
+      "Apple Intelligence",
+      "Apple Trade In",
+    ]);
+  });
+
+  it("routes the labels per the standing D-rules", () => {
+    // Shop Gifts -> the store index (the reference's /sg/shop/goto/store);
+    // Find a Store -> a generated info page (no clone equivalent — the F-14
+    // STORE_TOP_BAND precedent); AirPods -> the airpods marketing family
+    // (session-11 D14: the reference's /sg/airpods/); Apple Intelligence ->
+    // a generated info page (no clone equivalent); Apple Trade In -> the
+    // working goto page (the reference's /sg/shop/goto/trade_in).
+    expect(SEARCH_QUICK_LINKS.map((l) => l.href)).toEqual([
+      "#/store",
+      "#/info/find-a-store",
+      "#/store/airpods",
+      "#/info/apple-intelligence",
+      "#/trade-in",
+    ]);
+    for (const link of SEARCH_QUICK_LINKS) {
+      expect(parseHash(link.href).name, `dead search quick link: ${link.href}`).not.toBe("not-found");
     }
   });
 });

@@ -312,9 +312,15 @@ describe("siteRoutes", () => {
     // via the Accessories page's promo card (accessories-page) and the Beats
     // 360 Pink-with-Pink card via the per-category accessories grids
     // (accessories-category-pages). The info split drops 524 → 518.
-    expect(siteRoutes()).toHaveLength(591);
+    // s36 F-16d: 591 → 592 — the search overlay's measured Quick Links join
+    // the INFO_TITLES derivation: "Apple Intelligence" is the one label not
+    // already seeded by another seam (Shop Gifts via the flyout/goto seams,
+    // Find a Store via the flyouts, AirPods is a category route, Apple Trade
+    // In via the goto page) — PREDICTED +1 info route, MEASURED at gate time
+    // (the s34/s35 lesson: measure, don't predict).
+    expect(siteRoutes()).toHaveLength(592);
     const info = siteRoutes().filter((r) => r.path.startsWith("/info/"));
-    expect(info).toHaveLength(518);
+    expect(info).toHaveLength(519);
   });
 
   it("routes carry a priority in (0, 1] and a changefreq", () => {

@@ -184,11 +184,32 @@ await p.getByRole('button',{name:'Pause Holiday 2026 animation'}).click();
 ok('holiday paused', (await p.locator('[data-tile-id=holiday-2026]').getAttribute('data-playing'))==='false');
 // s35 F-15: the (RED) Collection hero tile + the merged iPhone tile (the
 // iPhone Duo reveal went with the removed tile — its subhead is plain now;
-// the NBSP/U+2060 subheads pinned via raw textContent)
+// the NBSP/U+2060 subheads pinned via raw textContent).
+// s36 F-16a/b: all three hero subheads carry the reference's own NBSP
+// typography ("holiday\u00A0season", "up\u00A0ever" — the clone had shipped
+// regular spaces there).
 {
+  const holSub = await p.locator('[data-tile-id=holiday-2026] .tile-subhead').textContent();
   const redSub = await p.locator('[data-tile-id=red-collection] .tile-subhead').textContent();
   const ipSub = await p.locator('[data-tile-id=iphone] .tile-subhead').textContent();
-  ok('home hero (RED) + merged iPhone tiles (F-15)', redSub==='Join us in the fight to end\u00A0AIDS.1' && (await p.locator('[data-tile-id=red-collection] a', {hasText:'Learn more'}).getAttribute('href'))==='#/info/join-us-in-the-fight-to-end-aids' && (await p.locator('[data-tile-id=red-collection] a', {hasText:'Shop'}).getAttribute('href'))==='#/store' && ipSub==='Meet the most powerful iPhone line\u2060-\u2060up ever.' && (await p.locator('[data-tile-id=iphone] a', {hasText:'Learn more'}).getAttribute('href'))==='#/iphone' && (await p.locator('[data-tile-id=iphone] a', {hasText:'Shop iPhone'}).getAttribute('href'))==='#/store/iphone' && (await p.locator('[data-tile-id=iphone-duo]').count())===0 && (await p.locator('[data-tile-id=iphone-18-pro]').count())===0);
+  ok('home hero (RED) + merged iPhone tiles (F-15)', redSub==='Join us in the fight to end\u00A0AIDS.1' && (await p.locator('[data-tile-id=red-collection] a', {hasText:'Learn more'}).getAttribute('href'))==='#/info/join-us-in-the-fight-to-end-aids' && (await p.locator('[data-tile-id=red-collection] a', {hasText:'Shop'}).getAttribute('href'))==='#/store' && ipSub==='Meet the most powerful iPhone line\u2060-\u2060up\u00A0ever.' && holSub==='Find their perfect match this holiday\u00A0season.' && (await p.locator('[data-tile-id=iphone] a', {hasText:'Learn more'}).getAttribute('href'))==='#/iphone' && (await p.locator('[data-tile-id=iphone] a', {hasText:'Shop iPhone'}).getAttribute('href'))==='#/store/iphone' && (await p.locator('[data-tile-id=iphone-duo]').count())===0 && (await p.locator('[data-tile-id=iphone-18-pro]').count())===0);
+}
+// s36 F-16c: the (RED) Apple Pay donation ribbon — the measured sentence
+// (the reference's own NBSPs/U+2019s, raw textContent), the "*" footnote
+// marker and the Shop CTA
+{
+  const rib = (await p.locator('.ribbon-inner').textContent()) ?? '';
+  ok('(RED) Apple Pay donation ribbon (F-16c)', rib.includes('For every purchase made with Apple\u00A0Pay at\u00A0Apple, we\u2019re making a donation to the Global Fund\u2019s fight to end\u00A0AIDS. Until\u00A04\u00A0December.*') && (await p.locator('.ribbon a.ribbon-link').getAttribute('href'))==='#/store' && (await p.getByRole('button', {name:'Footnote * symbol'}).count())===1 && (await p.locator('#home-footnotes').count())===1);
+}
+// s36 F-16d: the search overlay's measured Quick Links (the initial build's
+// set was never measured — the five measured labels + the D-rule routings)
+{
+  await p.getByRole('button', {name:'Search apple.com'}).click();
+  const ql = await p.locator('#search-panel ul a').allTextContents();
+  const apH = await p.locator('#search-panel ul a', {hasText:'AirPods'}).getAttribute('href');
+  const tiH = await p.locator('#search-panel ul a', {hasText:'Apple Trade In'}).getAttribute('href');
+  await p.keyboard.press('Escape');
+  ok('search overlay Quick Links (F-16d)', JSON.stringify(ql)===JSON.stringify(['Shop Gifts','Find a Store','AirPods','Apple Intelligence','Apple Trade In']) && apH==='#/store/airpods' && tiH==='#/trade-in');
 }
 // computed styles vs reference tokens
 const css = await p.evaluate(()=>{ const g=(/** @type {string} */ s,/** @type {string} */ pr)=>{ const el=document.querySelector(s); return el ? getComputedStyle(el)[/** @type {keyof CSSStyleDeclaration} */ (pr)] : ''; };

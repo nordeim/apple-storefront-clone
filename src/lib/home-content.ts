@@ -33,7 +33,9 @@ export const HERO_TILES: readonly TileSpec[] = [
     id: "holiday-2026",
     theme: "dark",
     headline: "Gifts they’ll love.",
-    subhead: "Find their perfect match this holiday season.",
+    // F-16a (s36, live capture 2026-12-01): the reference's own NBSP —
+    // "holiday\u00A0season" (the clone had shipped a regular space).
+    subhead: "Find their perfect match this holiday\u00A0season.",
     art: "holiday",
     artLabel: "Montage of Apple products, centred Apple logo gift wrapped in a white bow",
     background: "#3b0a1c",
@@ -79,7 +81,10 @@ export const HERO_TILES: readonly TileSpec[] = [
     id: "iphone",
     theme: "light",
     headline: "iPhone",
-    subhead: "Meet the most powerful iPhone line\u2060-\u2060up ever.",
+    // F-16b (s36, live capture 2026-12-01): the reference also joins "up" to
+    // "ever" with an NBSP — "up\u00A0ever" (the clone had shipped a regular
+    // space there; the 2x U+2060 word joiners around the hyphen stay).
+    subhead: "Meet the most powerful iPhone line\u2060-\u2060up\u00A0ever.",
     art: "iphone-lineup",
     artLabel: "iPhone 18 Pro Max in burgundy beside iPhone Duo in star white, open to the Home Screen.",
     background: "#f5f5f7",
@@ -162,6 +167,29 @@ export const PROMO_TILES: readonly TileSpec[] = [
     ctas: learnBuy("AirPods Pro 3", "airpods-pro-3"),
   },
 ];
+
+/** F-16c (s36, live capture 2026-12-01): the home ribbon is the (RED) Apple
+ * Pay donation ribbon — the reference's own NBSP typography
+ * ("Apple\u00A0Pay at\u00A0Apple", "end\u00A0AIDS.", "Until\u00A04\u00A0December.")
+ * and U+2019s, closed by the "*" footnote marker (HOME_FOOTNOTES[0] — the
+ * marker's anchor lives on the ribbon; the s35 audit's L-2 paid) and the
+ * "Shop" CTA. The dark-canvas styling stays the clone's existing ribbon CSS
+ * (the settled reference measures rgb(29,29,31) canvas, #f5f5f7 text,
+ * 14px/20px — byte-equal to the clone's). */
+export interface RibbonSpec {
+  sentence: string;
+  footnoteMarker: string;
+  shopLabel: string;
+  shopHref: string;
+}
+
+export const RIBBON: RibbonSpec = {
+  sentence:
+    "For every purchase made with Apple\u00A0Pay at\u00A0Apple, we\u2019re making a donation to the Global Fund\u2019s fight to end\u00A0AIDS. Until\u00A04\u00A0December.",
+  footnoteMarker: "*",
+  shopLabel: "Shop",
+  shopHref: routeHref.store(),
+};
 
 export interface GalleryItem {
   id: string;

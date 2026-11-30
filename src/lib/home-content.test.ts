@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { HERO_TILES, HOME_FOOTNOTES, PROMO_TILES, TV_GALLERY, type TileSpec } from "./home-content";
+import { HERO_TILES, HOME_FOOTNOTES, PROMO_TILES, RIBBON, TV_GALLERY, type TileSpec } from "./home-content";
 import { getProduct } from "./catalog";
 import { parseHash } from "./router";
 
@@ -45,6 +45,15 @@ describe("home tiles", () => {
     expect(PROMO_TILES.length).toBe(6);
   });
 
+  it("models the holiday hero tile's subhead on the measured capture (F-16a)", () => {
+    // F-16a (s36, live capture 2026-12-01): the reference's own NBSP
+    // typography — "holiday\u00A0season" (the clone had shipped a regular
+    // space; every other byte of the sentence is unchanged).
+    const holiday = HERO_TILES.find((t) => t.id === "holiday-2026");
+    expect(holiday?.headline).toBe("Gifts they\u2019ll love.");
+    expect(holiday?.subhead).toBe("Find their perfect match this holiday\u00A0season.");
+  });
+
   it("models the (RED) Collection hero tile on the measured capture (F-15)", () => {
     // F-15 (s35, live capture 2026-11-30): tile 2 is the reference's (RED)
     // Collection tile — light theme, the reference's own NBSP typography in
@@ -73,7 +82,10 @@ describe("home tiles", () => {
     const iphone = HERO_TILES.find((t) => t.id === "iphone");
     expect(iphone?.theme).toBe("light");
     expect(iphone?.headline).toBe("iPhone");
-    expect(iphone?.subhead).toBe("Meet the most powerful iPhone line\u2060-\u2060up ever.");
+    // F-16b (s36, live capture 2026-12-01): the reference also joins "up" to
+    // "ever" with an NBSP — "up\u00A0ever" (the clone had shipped a regular
+    // space there; the 2x U+2060 word joiners around the hyphen stay).
+    expect(iphone?.subhead).toBe("Meet the most powerful iPhone line\u2060-\u2060up\u00A0ever.");
     expect(iphone?.ctas.map((c) => [c.label, c.href])).toEqual([
       ["Learn more", "#/iphone"],
       ["Shop iPhone", "#/store/iphone"],
@@ -113,5 +125,25 @@ describe("TV gallery", () => {
       expect(item.href, item.title).toMatch(/^https:\/\/tv\.apple\.com\/sg$/);
       expect(item.title.length).toBeGreaterThan(0);
     }
+  });
+});
+
+describe("home ribbon (F-16c — the (RED) Apple Pay donation ribbon)", () => {
+  it("carries the measured (RED) sentence with the reference's own NBSP typography", () => {
+    // F-16c (s36, live capture 2026-12-01): the reference's ribbon is the
+    // (RED) Apple Pay donation ribbon — "Apple\u00A0Pay at\u00A0Apple",
+    // "end\u00A0AIDS.", "Until\u00A04\u00A0December." with the reference's own
+    // NBSPs/U+2019s, closed by the "*" footnote marker (HOME_FOOTNOTES[0]
+    // — the marker's anchor lives on the ribbon; the s35 audit's L-2 paid).
+    expect(RIBBON.sentence).toBe(
+      "For every purchase made with Apple\u00A0Pay at\u00A0Apple, we\u2019re making a donation to the Global Fund\u2019s fight to end\u00A0AIDS. Until\u00A04\u00A0December.",
+    );
+    expect(RIBBON.footnoteMarker).toBe("*");
+  });
+
+  it("routes the Shop CTA to the store index (the reference's /sg/shop/goto/store)", () => {
+    expect(RIBBON.shopLabel).toBe("Shop");
+    expect(RIBBON.shopHref).toBe("#/store");
+    expect(parseHash(RIBBON.shopHref).name).not.toBe("not-found");
   });
 });

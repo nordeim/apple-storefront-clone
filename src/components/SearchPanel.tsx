@@ -3,14 +3,7 @@ import { searchCatalog } from "@/lib/catalog";
 import { formatSgd } from "@/lib/money";
 import { routeHref } from "@/lib/router";
 import { SearchIcon } from "./Icons";
-
-const QUICK_LINKS = [
-  { label: "Shop iPhone", href: routeHref.store("iphone") },
-  { label: "Shop Mac", href: routeHref.store("mac") },
-  { label: "Shop AirPods", href: routeHref.store("airpods") },
-  { label: "Entertainment", href: routeHref.entertainment },
-  { label: "Support", href: routeHref.support },
-];
+import { SEARCH_QUICK_LINKS } from "@/lib/site-content";
 
 export function SearchPanel({ onClose }: { onClose: () => void }) {
   const [query, setQuery] = useState("");
@@ -84,7 +77,7 @@ export function SearchPanel({ onClose }: { onClose: () => void }) {
           <div className="mt-6">
             <p className="mb-2 text-xs text-[#86868b]">Quick Links</p>
             <ul className="m-0 grid list-none gap-1 p-0">
-              {QUICK_LINKS.map((l) => (
+              {SEARCH_QUICK_LINKS.map((l) => (
                 <li key={l.href}>
                   <a href={l.href} className="block px-2 py-1.5 text-sm text-[#f5f5f7] no-underline hover:underline">
                     {l.label}

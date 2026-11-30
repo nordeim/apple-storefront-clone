@@ -123,6 +123,29 @@ export const NAV_LINKS: readonly NavLinkSpec[] = [
   { id: "support", label: "Support", href: routeHref.support },
 ];
 
+/** The search overlay's Quick Links, measured live (F-16d, s36 capture
+ * 2026-12-01): the empty-query panel carries the reference's five-label set.
+ * Routing per the standing D-rules: Shop Gifts -> the store index (the
+ * reference's /sg/shop/goto/store); Find a Store -> a generated info page
+ * (no clone equivalent — the F-14 STORE_TOP_BAND precedent); AirPods -> the
+ * airpods marketing family (session-11 D14: the reference's /sg/airpods/);
+ * Apple Intelligence -> a generated info page (no clone equivalent); Apple
+ * Trade In -> the working goto page (the reference's /sg/shop/goto/trade_in).
+ * The initial build's set (Shop iPhone / Shop Mac / Shop AirPods /
+ * Entertainment / Support) was never measured — this seam replaces it. */
+export interface SearchQuickLink {
+  label: string;
+  href: string;
+}
+
+export const SEARCH_QUICK_LINKS: readonly SearchQuickLink[] = [
+  { label: "Shop Gifts", href: routeHref.store() },
+  { label: "Find a Store", href: routeHref.info(slugify("Find a Store")) },
+  { label: "AirPods", href: routeHref.store("airpods") },
+  { label: "Apple Intelligence", href: routeHref.info(slugify("Apple Intelligence")) },
+  { label: "Apple Trade In", href: routeHref.goto("trade-in") },
+];
+
 
 /**
  * The flyout content model, measured off the live reference's eleven flyouts
@@ -510,6 +533,7 @@ export const INFO_TITLES: ReadonlyMap<string, string> = new Map([
     ...GOTO_INFO_LABELS.map((label) => ({ label, href: routeHref.info(slugify(label)) })),
     ...ENTERTAINMENT_INFO_LABELS,
     ...SERVICE_INFO_LABELS,
+    ...SEARCH_QUICK_LINKS,
   ]
     .filter(isInfoRouted)
     .map((l) => [slugify(l.label), l.label] as const),

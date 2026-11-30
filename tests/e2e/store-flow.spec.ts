@@ -8,6 +8,21 @@ test.describe("store flow (desktop)", () => {
   test("live search and results page", async ({ page }) => {
     await page.goto("/");
     await page.getByRole("button", { name: "Search apple.com" }).click();
+    // F-16d (s36, live capture 2026-12-01): the empty-query panel carries the
+    // reference's measured five-label Quick Links set (the initial build's
+    // set was never measured). AirPods routes to the marketing family
+    // (session-11 D14); Apple Trade In to the working goto page; the info
+    // links round-trip the router.
+    const quick = page.locator("#search-panel ul a");
+    expect(await quick.allTextContents()).toEqual([
+      "Shop Gifts",
+      "Find a Store",
+      "AirPods",
+      "Apple Intelligence",
+      "Apple Trade In",
+    ]);
+    await expect(quick.nth(2)).toHaveAttribute("href", "#/store/airpods");
+    await expect(quick.nth(4)).toHaveAttribute("href", "#/trade-in");
     await page.locator("#site-search").fill("macbook");
     const hits = page.locator("#search-panel a", { hasText: "MacBook Pro" });
     expect(await hits.count()).toBeGreaterThanOrEqual(2);

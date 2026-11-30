@@ -128,7 +128,13 @@ test.describe("home (desktop)", () => {
     // (RED) seasonal state — the (RED) Collection tile (tile 2) and the MERGED
     // iPhone tile (tile 3; the iPhone Duo and iPhone 18 Pro tiles became
     // one). The old duo-subhead reveal went with the iPhone Duo tile.
+    // F-16a/b (s36, live capture 2026-12-01): the reference's own NBSP
+    // typography in all three hero subheads ("holiday\u00A0season",
+    // "up\u00A0ever" — the clone had shipped regular spaces there).
     await page.goto("/");
+    const holiday = page.locator("[data-tile-id=holiday-2026]");
+    const holidaySubhead = await holiday.locator(".tile-subhead").textContent();
+    expect(holidaySubhead).toBe("Find their perfect match this holiday\u00A0season.");
     const red = page.locator("[data-tile-id=red-collection]");
     await expect(red).toBeVisible();
     // the subhead carries the reference's own NBSP typography plus the
@@ -144,12 +150,32 @@ test.describe("home (desktop)", () => {
     const iphone = page.locator("[data-tile-id=iphone]");
     await expect(iphone).toBeVisible();
     const iphoneSubhead = await iphone.locator(".tile-subhead").textContent();
-    expect(iphoneSubhead).toBe("Meet the most powerful iPhone line\u2060-\u2060up ever.");
+    expect(iphoneSubhead).toBe("Meet the most powerful iPhone line\u2060-\u2060up\u00A0ever.");
     await expect(iphone.getByRole("link", { name: "Learn more, iPhone" })).toHaveAttribute("href", "#/iphone");
     await expect(iphone.getByRole("link", { name: "Shop iPhone" })).toHaveAttribute("href", "#/store/iphone");
     // the two removed tiles are gone (the merged tile replaced them)
     await expect(page.locator("[data-tile-id=iphone-duo]")).toHaveCount(0);
     await expect(page.locator("[data-tile-id=iphone-18-pro]")).toHaveCount(0);
+  });
+
+  test("the (RED) Apple Pay donation ribbon renders with the measured sentence and Shop CTA (F-16c)", async ({ page }) => {
+    // F-16c (s36, live capture 2026-12-01): the reference's ribbon is the
+    // (RED) Apple Pay donation ribbon — the measured sentence with the
+    // reference's own NBSPs/U+2019s, the "*" footnote marker (HOME_FOOTNOTES[0]'s
+    // anchor lives on the ribbon) and the Shop CTA routing to the store index
+    // (the reference's /sg/shop/goto/store). Pinned via raw textContent for
+    // the NBSPs.
+    await page.goto("/");
+    const ribbon = page.locator(".ribbon");
+    const sentence = await ribbon.locator(".ribbon-inner").textContent();
+    expect(sentence).toContain(
+      "For every purchase made with Apple\u00A0Pay at\u00A0Apple, we\u2019re making a donation to the Global Fund\u2019s fight to end\u00A0AIDS. Until\u00A04\u00A0December.*",
+    );
+    await expect(ribbon.getByRole("link", { name: "Shop, Red" })).toHaveAttribute("href", "#/store");
+    // the "*" footnote marker scrolls to the home footnotes (the reference's
+    // in-page #footnote-asterisk-1 anchor, mirrored without a hash-href)
+    await expect(ribbon.getByRole("button", { name: "Footnote * symbol" })).toBeVisible();
+    await expect(page.locator("#home-footnotes")).toBeAttached();
   });
 
   test("zero console errors or warnings on load", async ({ page }) => {
