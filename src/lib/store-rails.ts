@@ -170,7 +170,10 @@ export const STORE_RAILS: readonly StoreRail[] = [
       // price string drops (the helper routes to the product page and the
       // render price derives from this clone's catalog; the s27 landing lesson)
       productCard("Apple Watch Ultra 4", "NEW"),
-      productCard("MacBook Pro PROLED XDR Display", "NEW", "From S$3,999"),
+      // the measured "From S$3,999" price string dropped (the alias resolves
+      // to the product route and the render price derives from this clone's
+      // catalog — the s29 audit L-1, the same dead-arg lesson as Ultra 4)
+      productCard("MacBook Pro PROLED XDR Display", "NEW"),
       productCard("Apple TV 4K", "NEW"),
       productCard("AirPods 5", "NEW", "From S$199"),
       productCard("HomePod mini 2", "NEW", "S$199"),

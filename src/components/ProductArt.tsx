@@ -143,16 +143,20 @@ function Iphone18ProArt({ label }: { label?: string }) {
       <text x={500} y={640} textAnchor="middle" fontSize={430} fontWeight={800} fill={`url(#${uid}-pro)`} opacity={0.35} fontFamily="'SF Pro Display', Helvetica, Arial, sans-serif" letterSpacing={-8}>
         PRO
       </text>
-      <g transform="rotate(-7 500 700)">
-        <rect x={382} y={262} width={236} height={470} rx={48} fill={`url(#${uid}-body)`} stroke="#5b5b63" strokeWidth={3} />
-        <rect x={402} y={282} width={124} height={124} rx={32} fill="#17171a" stroke="#4a4a52" strokeWidth={2} />
-        <Lens cx={436} cy={318} />
-        <Lens cx={436} cy={372} />
-        <Lens cx={492} cy={345} />
-        <circle cx={560} cy={300} r={9} fill="#e8e0c8" />
-        <circle cx={560} cy={338} r={6} fill="#0b0b0d" />
-        <circle cx={500} cy={540} r={26} fill="none" stroke="#9a9aa4" strokeOpacity={0.55} strokeWidth={4} />
-        <path d="M392 330c0-40 20-60 20-60" stroke="#fff" strokeOpacity={0.25} strokeWidth={3} fill="none" />
+      {/* the leaning body — geometry shifted 47 units up from the original
+          draft so every rotated corner clears the 0-700 floor (the rotated
+          bottom-left corner of the unshifted rect reached y=746, clipped flat
+          by the viewBox — the session-30 bounds-test catch) */}
+      <g transform="rotate(-7 500 653)">
+        <rect x={382} y={215} width={236} height={470} rx={48} fill={`url(#${uid}-body)`} stroke="#5b5b63" strokeWidth={3} />
+        <rect x={402} y={235} width={124} height={124} rx={32} fill="#17171a" stroke="#4a4a52" strokeWidth={2} />
+        <Lens cx={436} cy={271} />
+        <Lens cx={436} cy={325} />
+        <Lens cx={492} cy={298} />
+        <circle cx={560} cy={253} r={9} fill="#e8e0c8" />
+        <circle cx={560} cy={291} r={6} fill="#0b0b0d" />
+        <circle cx={500} cy={493} r={26} fill="none" stroke="#9a9aa4" strokeOpacity={0.55} strokeWidth={4} />
+        <path d="M392 283c0-40 20-60 20-60" stroke="#fff" strokeOpacity={0.25} strokeWidth={3} fill="none" />
       </g>
     </Frame>
   );
@@ -481,7 +485,7 @@ function WatchArt({ label }: { label?: string }) {
         </linearGradient>
       </defs>
       <path d="M418 300l16-86c3-14 14-22 28-22h76c14 0 25 8 28 22l16 86z" fill={`url(#${uid}-band)`} />
-      <path d="M418 600l16 86c3 14 14 22 28 22h76c14 0 25-8 28-22l16-86z" fill={`url(#${uid}-band)`} />
+      <path d="M418 600l16 78c3 12 14 20 28 20h76c14 0 25-8 28-20l16-78z" fill={`url(#${uid}-band)`} />
       <rect x={385} y={290} width={230} height={320} rx={70} fill={`url(#${uid}-case)`} />
       <rect x={398} y={303} width={204} height={294} rx={58} fill="#000" />
       <rect x={612} y={380} width={14} height={60} rx={7} fill="#c99f90" />
@@ -501,7 +505,11 @@ function WatchArt({ label }: { label?: string }) {
 }
 
 // F-9 (session 29): the four new watch models' art — all geometry inside the
-// 0-700 viewBox floor (the s28 L-1 lesson), uid-scoped gradient ids.
+// 0-700 viewBox floor, now pinned by ProductArt.test.tsx (the s29 audit M-1
+// found the two Ultra straps' bottom anchors at y=716; the session-30 bounds
+// test also caught the pre-existing Series-12 strap at y=708 and the rotated
+// Iphone18Pro body corner at y=746 — all four fixed with the test landing).
+// uid-scoped gradient ids.
 function WatchUltra4Art({ label }: { label?: string }) {
   const uid = useId().replace(/:/g, "");
   return (
@@ -520,7 +528,7 @@ function WatchUltra4Art({ label }: { label?: string }) {
       </defs>
       {/* the chunky alpine-style top and bottom loop sections */}
       <path d="M420 296l14-88c4-16 16-24 32-24h88c16 0 28 8 32 24l14 88z" fill={`url(#${uid}-band)`} />
-      <path d="M420 604l14 88c4 16 16 24 32 24h88c16 0 28-8 32-24l14-88z" fill={`url(#${uid}-band)`} />
+      <path d="M420 604l14 74c4 14 16 22 32 22h88c16 0 28-8 32-22l14-74z" fill={`url(#${uid}-band)`} />
       {/* the rugged flat-sided titanium case */}
       <rect x={372} y={284} width={256} height={332} rx={44} fill={`url(#${uid}-case)`} />
       <rect x={386} y={298} width={228} height={304} rx={34} fill="#060607" />
@@ -638,7 +646,7 @@ function WatchHermesUltra4Art({ label }: { label?: string }) {
       </defs>
       {/* the Grand H link strap — the H-shaped steel links drawn as cells */}
       <path d="M420 300l12-92c3-16 14-24 30-24h76c16 0 27 8 30 24l12 92z" fill={`url(#${uid}-links)`} />
-      <path d="M420 600l12 92c3 16 14 24 30 24h76c16 0 27-8 30-24l12-92z" fill={`url(#${uid}-links)`} />
+      <path d="M420 600l12 78c3 14 14 22 30 22h76c16 0 27-8 30-22l12-78z" fill={`url(#${uid}-links)`} />
       {[0, 1, 2, 3].map((i) => (
         <rect key={`t${i}`} x={424 + i * 38} y={218} width={30} height={54} rx={8} fill="none" stroke="#c8cdd1" strokeWidth={3} opacity={0.65} />
       ))}
