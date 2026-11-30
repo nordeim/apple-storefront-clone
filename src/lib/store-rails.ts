@@ -7,8 +7,12 @@ import { slugify } from "./slug";
  * The store index page's editorial rails — the reference's measured content
  * model (live capture 2026-11-28, apple.com/sg/store; the session-9 parity
  * surface named by the session-8 log). Seven rails: "The latest." /
- * "Personalisation." / "Holiday picks." / "Colourful finds." /
- * "Home essentials." / "Only at Apple." / "Savings and offers."
+ * "(RED)." / "Personalisation." / "Holiday picks." / "Home essentials." /
+ * "Only at Apple." / "Savings and offers."
+ *
+ * F-15 (s35, live capture 2026-11-30): the (RED) seasonal state — the
+ * "(RED)." rail renders in slot 2 (the World AIDS Day seasonal) and
+ * "Colourful finds." is gone; the other six rails' text is byte-stable.
  *
  * F-4 (s24): the seasonal card placement re-measured live 2026-11-30 —
  * the headers/subheads and the RAIL_HEADER_COLOR were byte-stable, but the
@@ -89,6 +93,13 @@ export const PRODUCT_ALIASES: Readonly<Record<string, string>> = {
   "AirPods 5 - New": "airpods-5",
   // the accessories grid quotes the charger with its cable length (session-11)
   "MagSafe Charger (1m)": "magsafe-charger",
+  // F-15 (s35): the (RED) rail's variant spellings — the (RED) editions name
+  // four catalog products under "(RED)" annotations (the "- New" alias
+  // pattern, the reference's own label spellings, no variant bytes).
+  "HomePod mini 2 (RED) - Red - New": "homepod-mini-2",
+  "Apple Watch Series 12 with Sport Band (RED) - New": "apple-watch-series-12",
+  "AirPods Max 2 - Silver (RED) - New": "airpods-max-2",
+  "AirPods Pro 3 with Wrist Strap (RED) - New": "airpods-pro-3",
   // the marketing line-up quotes the two MacBook Pros with their display sizes
   // (session-13 D17) — the M6 card carries double primes U+2033, the PROLED
   // card right double quotes U+201D (the reference's own distinction), both
@@ -127,6 +138,18 @@ const accessoryCard = (label: string, price?: string): StoreRailCard => {
   const href = railCardHref(label);
   const productId = href.startsWith("#/product/") ? href.slice("#/product/".length) : undefined;
   return productId ? { label, href, productId, variant: "accessory" } : { label, desc: price, href, variant: "accessory" };
+};
+
+/** F-15 (s35): the (RED) rail's product cards — the reference's rf-recommcard
+ * anatomy with the measured "New" badge. Product-matched labels route via the
+ * (RED) alias spellings and their prices derive from this clone's catalog at
+ * render (D10); the rest carry the measured price as editorial content. */
+const redCard = (label: string, price: string): StoreRailCard => {
+  const href = railCardHref(label);
+  const productId = href.startsWith("#/product/") ? href.slice("#/product/".length) : undefined;
+  return productId
+    ? { label, eyebrow: "New", href, productId, variant: "accessory" }
+    : { label, eyebrow: "New", desc: price, href, variant: "accessory" };
 };
 
 const editorialCard = (
@@ -205,6 +228,28 @@ export const STORE_RAILS: readonly StoreRail[] = [
     ],
   },
   {
+    // F-15 (s35, live capture 2026-11-30): the reference's World AIDS Day
+    // seasonal rail (the s34 "Colourful finds." rail it replaced). Five
+    // rf-recommcard product cards (badge "New") + the editorial promo, in
+    // the measured order. Product-naming cards route to the clone's product
+    // pages via the (RED) aliases (prices derive from this clone's catalog,
+    // D10 — the clone's illustrative prices differ from the reference's by
+    // design); the AirTag-with-key-ring card names no catalog product and
+    // carries the measured S$89.00; the editorial promo routes to the (RED)
+    // info page — the SAME destination as the home (RED) tile's Learn more
+    // (the reference routes both to one /sg/red/ page).
+    header: "(RED).",
+    subhead: "Make a purchase with purpose.",
+    cards: [
+      redCard("HomePod mini 2 (RED) - Red - New", "S$199.00+"),
+      redCard("Apple Watch Series 12 with Sport Band (RED) - New", "From S$1,049"),
+      redCard("AirPods Max 2 - Silver (RED) - New", "S$749.00"),
+      redCard("AirTag with AirTag FineWoven Key Ring (RED) - New", "S$89.00"),
+      redCard("AirPods Pro 3 with Wrist Strap (RED) - New", "S$379.00"),
+      editorialCard(undefined, "Join us in the fight to end AIDS.", undefined, INK),
+    ],
+  },
+  {
     header: "Personalisation.",
     subhead: "Leave a lasting impression.",
     cards: [
@@ -243,22 +288,6 @@ export const STORE_RAILS: readonly StoreRail[] = [
       accessoryCard("Smart Folio for iPad mini (A20 Pro) - Taupe - New", "S$119.00"),
       accessoryCard("Rains 14” Utility Sleeve for MacBook and iPad - Only at Apple", "S$139.00"),
       editorialCard("ALL ACCESSORIES", "Make their joy full.", undefined, INK),
-    ],
-  },
-  {
-    header: "Colourful finds.",
-    subhead: "Delight up the holiday season.",
-    cards: [
-      editorialCard("COLOUR ACCESSORIES", "Lots of bright ideas.", undefined, INK),
-      accessoryCard("iPhone 18 Pro TechWoven Case with MagSafe – Burgundy - New", "S$89.00"),
-      accessoryCard("mophie Frost Case with Kickstand for iPhone 18 Pro - Only at Apple", "S$69.00"),
-      accessoryCard("iPhone 18 Pro Max Silicone Case with MagSafe – Magenta - New", "S$75.00"),
-      accessoryCard("42mm Chambray Blue Sport Loop - New", "S$69.00"),
-      accessoryCard("Tech21 FlexFolio Case for 11” iPad Pro - Only at Apple", "S$79.00"),
-      accessoryCard("40mm Burgundy Sport Band - M/L - New", "S$69.00"),
-      accessoryCard("Beats 360 Over‑Ear Headphones – Pink with Pink Performance Knit Cushions", "S$429.00"),
-      accessoryCard("49mm Burgundy Trail Loop - M/L - Black Titanium Finish - New", "S$139.00"),
-      accessoryCard("Herschel Cloudform Sleeve for 14” MacBook - Online only", "S$79.00"),
     ],
   },
   {

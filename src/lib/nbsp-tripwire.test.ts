@@ -203,7 +203,7 @@ describe("the NBSP/WJ/U+2011 product-spelling tripwire (the s32 audit's I-4, har
       "Returns",
       "Your Saves",
     ]);
-    expect(labels.length).toBeGreaterThan(3000); // the walk reached every seam incl. the s33/s34 extensions (re-measured per cycle)
+    expect(labels.length).toBeGreaterThan(3000); // the walk reached every seam incl. the s33/s34/s35 extensions (measured 3136 on the s35 tree; the s34 comment's 3139 never reproduced — the s35 audit's L-2)
     // S33 (the s33 audit's L-1): the walk's reach is pinned by sentinels that
     // only the extended collector + the missing seam walks can contribute —
     // the marketing line-up's WJ `name` (name-collection), the TV gallery

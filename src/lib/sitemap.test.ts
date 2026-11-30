@@ -299,9 +299,22 @@ describe("siteRoutes", () => {
     // the bottom Quick Links' two info-routed buttons; Order Status routes
     // to the Support lookup and Shopping Help to the goto page, no new
     // routes). The info split grows 521 → 524.
-    expect(siteRoutes()).toHaveLength(597);
+    // s35 F-15: 597 → 591 — the (RED) seasonal re-model: the "Colourful
+    // finds." rail de-lists its info slugs while the "(RED)." rail seeds
+    // two (join-us-in-the-fight-to-end-aids — the editorial promo, the same
+    // destination as the home (RED) tile's Learn more — and
+    // airtag-with-airtag-finewoven-key-ring-red-new — the AirTag-with-key-
+    // ring card that names no catalog product; the four product-naming
+    // (RED) cards route to product pages via the new alias spellings, no
+    // new routes). MEASURED delta (the sentinel fired on the predicted 589 —
+    // the s34 lesson again: measure, don't predict): only 8 of the old
+    // rail's 10 info labels de-list — "Lots of bright ideas." stays seeded
+    // via the Accessories page's promo card (accessories-page) and the Beats
+    // 360 Pink-with-Pink card via the per-category accessories grids
+    // (accessories-category-pages). The info split drops 524 → 518.
+    expect(siteRoutes()).toHaveLength(591);
     const info = siteRoutes().filter((r) => r.path.startsWith("/info/"));
-    expect(info).toHaveLength(524);
+    expect(info).toHaveLength(518);
   });
 
   it("routes carry a priority in (0, 1] and a changefreq", () => {

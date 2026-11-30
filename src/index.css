@@ -294,18 +294,10 @@ body {
 }
 .tile-play:hover { color: #fff; background: rgba(72, 72, 76, 0.8); }
 
-/* iPhone Duo "Hello, hello." subhead reveal (mirrors the reference's left/right split) */
-.duo-subhead { position: relative; display: inline-block; white-space: pre; }
-.duo-left { position: relative; display: inline-block; transform: translateX(33px); transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1) 0.3s; }
-.duo-right { display: inline-block; opacity: 0; transform: translateX(16px); transition: opacity 0.7s ease 0.7s, transform 0.9s cubic-bezier(0.4, 0, 0.2, 1) 0.3s; }
-.duo-start { position: absolute; top: 0; left: 0; transition: opacity 0.4s ease 0.3s; }
-.duo-end { opacity: 0; transition: opacity 0.5s ease 0.6s; }
-.duo-subhead.is-revealed .duo-left { transform: none; }
-.duo-subhead.is-revealed .duo-right { opacity: 1; transform: none; }
-.duo-subhead.is-revealed .duo-start { opacity: 0; }
-.duo-subhead.is-revealed .duo-end { opacity: 1; }
-@media (max-width: 1068px) { .duo-left { transform: translateX(30px); } .duo-right { transform: translateX(14px); } }
-@media (max-width: 734px) { .duo-left { transform: translateX(23px); } .duo-right { transform: translateX(12px); } }
+/* F-15 (s35): the iPhone Duo "Hello, hello." subhead reveal CSS went with
+   the tile — the reference merged the two iPhone hero tiles into one plain-
+   subhead "iPhone" tile. No replacement styling needed (the merged tile's
+   subhead is plain text, like the other tiles). */
 
 /* MacBook Pro PROLED subhead light sweep */
 .sweep-text {

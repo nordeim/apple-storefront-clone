@@ -110,14 +110,49 @@ test.describe("store flow (desktop)", () => {
     // editorial rails; the clone's superset product grid follows below.
     await page.goto("/#/store");
     const headers = page.locator(".store-rail-header");
+    // F-15 (s35, live capture 2026-11-30): the (RED) seasonal state — the
+    // "(RED)." rail renders in slot 2 (World AIDS Day) and "Colourful
+    // finds." is gone. The other six rails' text is byte-stable.
     await expect(headers).toHaveCount(7);
     await expect(headers.first()).toHaveText(/The latest\. Wonderful and colourful choices\./);
-    await expect(headers.nth(1)).toHaveText(/Personalisation\. Leave a lasting impression\./);
-    await expect(headers.nth(2)).toHaveText(/Holiday picks\. Get them all decked out\./);
-    await expect(headers.nth(3)).toHaveText(/Colourful finds\. Delight up the holiday season\./);
+    await expect(headers.nth(1)).toHaveText(/\(RED\)\. Make a purchase with purpose\./);
+    await expect(headers.nth(2)).toHaveText(/Personalisation\. Leave a lasting impression\./);
+    await expect(headers.nth(3)).toHaveText(/Holiday picks\. Get them all decked out\./);
     await expect(headers.nth(4)).toHaveText(/Home essentials\. More room to amaze\./);
     await expect(headers.nth(5)).toHaveText(/Only at Apple\. The total package\./);
     await expect(headers.nth(6)).toHaveText(/Savings and offers\. Exclusive deals, special stores and more\./);
+    // the (RED). rail's measured card set: five "New"-badged product cards
+    // + the editorial promo (the four product-naming cards route to the
+    // clone's product pages via the (RED) aliases)
+    const redRail = page.locator(".rail-scroller").nth(1);
+    await expect(redRail.locator("li")).toHaveCount(6);
+    await expect(redRail.locator("a", { hasText: "HomePod mini 2 (RED) - Red - New" })).toHaveAttribute(
+      "href",
+      "#/product/homepod-mini-2",
+    );
+    await expect(redRail.locator("a", { hasText: "Apple Watch Series 12 with Sport Band (RED)" })).toHaveAttribute(
+      "href",
+      "#/product/apple-watch-series-12",
+    );
+    await expect(redRail.locator("a", { hasText: "AirPods Max 2 - Silver (RED) - New" })).toHaveAttribute(
+      "href",
+      "#/product/airpods-max-2",
+    );
+    await expect(redRail.locator("a", { hasText: "AirTag with AirTag FineWoven Key Ring (RED)" })).toHaveAttribute(
+      "href",
+      "#/info/airtag-with-airtag-finewoven-key-ring-red-new",
+    );
+    await expect(redRail.locator("a", { hasText: "AirPods Pro 3 with Wrist Strap (RED) - New" })).toHaveAttribute(
+      "href",
+      "#/product/airpods-pro-3",
+    );
+    await expect(redRail.locator("a", { hasText: "Join us in the fight to end AIDS." })).toHaveAttribute(
+      "href",
+      "#/info/join-us-in-the-fight-to-end-aids",
+    );
+    // every (RED) product card carries the measured "New" badge
+    await expect(redRail.locator(".rail-card-eyebrow")).toHaveCount(5);
+    await expect(redRail.locator(".rail-card-eyebrow").first()).toHaveText("New");
     // The F-2 s23 sweep: the Home essentials. service cards route to the
     // reference's measured deep-content destinations (fresh as_loc=SG capture).
     const homeEssentials = page.locator(".rail-scroller").nth(4);
@@ -151,7 +186,9 @@ test.describe("store flow (desktop)", () => {
     // specialist-setup cards dropped this season). The DOM order pin guards
     // the render path against any future re-sorting of the model.
     await page.goto("/#/store");
-    const personalisation = page.locator(".rail-scroller").nth(1).locator("li");
+    // F-15 (s35): Personalisation. moved to rail index 2 (the "(RED)." rail
+    // took slot 2, pushing Personalisation./Holiday picks. down by one).
+    const personalisation = page.locator(".rail-scroller").nth(2).locator("li");
     await expect(personalisation).toHaveCount(10);
     await expect(personalisation.locator("a").first()).toHaveText(/It’s your thought that counts\./);
     // position 2 and 3 are the AirPods Pro 3 / iPad accessory cards — the
@@ -619,12 +656,20 @@ test.describe("store flow (desktop)", () => {
     // S10-1 regression pin: nine session-9 rail labels slugify past the
     // router's old 60-char cap and landed on the 404 page; the cap now
     // covers every measured label (longest 126) and the round-trip specs
-    // guard the boundary.
-    await page.goto("/#/store");
+    // guard the boundary. F-15 (s35): the Beats 360 Pink card's store-rail
+    // home (the "Colourful finds." rail) de-listed with the rail — the
+    // card lives on in the per-category accessories grids (session-12),
+    // so the pin targets the mac accessories view now.
+    await page.goto("/#/store/mac/accessories");
+    // the curated grid is tabbed (the WAI-ARIA tabs pattern) — the Beats 360
+    // Pink card lives on the "Mac Must-Haves" tab (index 2), not the default
+    await page.getByRole("tab", { name: "Mac Must-Haves" }).click();
     const card = page
-      .locator(".rail-scroller li")
+      .locator(".accessories-curated-card")
       .filter({ hasText: "Beats 360 Over‑Ear Headphones – Pink" })
       .first();
+    // the curated grid lazy-renders — bring the card into view first
+    await card.scrollIntoViewIfNeeded();
     await card.locator("a").first().click();
     await expect(page).toHaveURL(/#\/info\/beats-360-over-ear-headphones-pink-with-pink-performance-knit-cushions$/);
     await expect(page.getByRole("heading", { level: 1, name: "Beats 360 Over‑Ear Headphones – Pink with Pink Performance Knit Cushions" })).toBeVisible();
@@ -755,11 +800,13 @@ test.describe("store flow (desktop)", () => {
   test("in-app Buy CTA keeps the configurator heading focused", async ({ page }) => {
     // In-app navigation into ?buy (not a fresh load): the Configurator's
     // heading must own focus — the shell's <main> focus reset must not
-    // steal it back on this path.
+    // steal it back on this path. F-15 (s35): the iPhone Duo hero tile's
+    // Buy CTA went with the merged tile — the first promo tile's Buy CTA
+    // carries the same deep-link contract.
     await page.goto("/");
-    await page.getByRole("link", { name: "Buy, iPhone Duo" }).first().scrollIntoViewIfNeeded();
-    await page.getByRole("link", { name: "Buy, iPhone Duo" }).first().click();
-    await expect(page).toHaveURL(/#\/product\/iphone-duo\?buy$/);
+    await page.getByRole("link", { name: "Buy, Apple HomeView" }).first().scrollIntoViewIfNeeded();
+    await page.getByRole("link", { name: "Buy, Apple HomeView" }).first().click();
+    await expect(page).toHaveURL(/#\/product\/apple-homeview\?buy$/);
     await expect(page.locator("#configure-heading")).toBeVisible();
     expect(await page.evaluate(() => document.activeElement?.id)).toBe("configure-heading");
     // The popstate path (back, then forward) re-enters the same ?buy route
@@ -769,7 +816,7 @@ test.describe("store flow (desktop)", () => {
     // the app renders home.
     await expect(page.getByRole("heading", { name: /Gifts they/ })).toBeVisible();
     await page.goForward();
-    await expect(page).toHaveURL(/#\/product\/iphone-duo\?buy$/);
+    await expect(page).toHaveURL(/#\/product\/apple-homeview\?buy$/);
     await expect(page.locator("#configure-heading")).toBeVisible();
     expect(await page.evaluate(() => document.activeElement?.id)).toBe("configure-heading");
   });

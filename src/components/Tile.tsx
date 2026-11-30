@@ -12,21 +12,9 @@ const HOLIDAY_COLORS: readonly HolidayColor[] = ["pink", "blue", "green", "yello
 function Subhead({ spec }: { spec: TileSpec }) {
   const [ref, revealed] = useInView<HTMLElement>(0.4);
 
-  if (spec.id === "iphone-duo") {
-    return (
-      <p className="tile-subhead typography-tile-subhead">
-        <span className="sr-only">{spec.subhead}</span>
-        <span ref={ref} className={`duo-subhead${revealed ? " is-revealed" : ""}`} aria-hidden="true">
-          <span className="duo-left">
-            <span className="duo-end">Hello, </span>
-            <span className="duo-start">Hello.</span>
-          </span>
-          <span className="duo-right">hello.</span>
-        </span>
-      </p>
-    );
-  }
-
+  // F-15 (s35): the iphone-duo "Hello, hello." reveal went with the tile —
+  // the reference merged the two iPhone hero tiles into one plain-subhead
+  // "iPhone" tile. Only the PROLED light sweep remains special-cased.
   if (spec.id === "macbook-pro-proled-xdr") {
     return (
       <p className="tile-subhead typography-tile-subhead">

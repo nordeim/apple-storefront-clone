@@ -121,13 +121,33 @@ test.describe("home (desktop)", () => {
     await expect(page.locator("[data-tile-id=holiday-2026]")).toHaveAttribute("data-playing", "false");
   });
 
-  test("duo subhead reveals in view", async ({ page }) => {
+  test("(RED) Collection and merged iPhone hero tiles render with the measured CTAs (F-15)", async ({ page }) => {
+    // F-15 (s35, live capture 2026-11-30): the reference's hero row is the
+    // (RED) seasonal state — the (RED) Collection tile (tile 2) and the MERGED
+    // iPhone tile (tile 3; the iPhone Duo and iPhone 18 Pro tiles became
+    // one). The old duo-subhead reveal went with the iPhone Duo tile.
     await page.goto("/");
-    await page.locator("[data-tile-id=iphone-duo]").scrollIntoViewIfNeeded();
-    // state-based polling instead of a fixed sleep: the reveal is class-driven
-    await expect(async () => {
-      expect(await page.locator(".duo-subhead.is-revealed").count()).toBe(1);
-    }).toPass({ timeout: 8_000 });
+    const red = page.locator("[data-tile-id=red-collection]");
+    await expect(red).toBeVisible();
+    // the subhead carries the reference's own NBSP typography plus the
+    // literal footnote marker — pinned via raw textContent (toHaveText's
+    // whitespace normalization would collapse the NBSP before the match)
+    const redSubhead = await red.locator(".tile-subhead").textContent();
+    expect(redSubhead).toBe("Join us in the fight to end\u00A0AIDS.1");
+    await expect(red.getByRole("link", { name: "Learn more, (RED) Collection" })).toHaveAttribute(
+      "href",
+      "#/info/join-us-in-the-fight-to-end-aids",
+    );
+    await expect(red.getByRole("link", { name: "Shop, (RED) Collection" })).toHaveAttribute("href", "#/store");
+    const iphone = page.locator("[data-tile-id=iphone]");
+    await expect(iphone).toBeVisible();
+    const iphoneSubhead = await iphone.locator(".tile-subhead").textContent();
+    expect(iphoneSubhead).toBe("Meet the most powerful iPhone line\u2060-\u2060up ever.");
+    await expect(iphone.getByRole("link", { name: "Learn more, iPhone" })).toHaveAttribute("href", "#/iphone");
+    await expect(iphone.getByRole("link", { name: "Shop iPhone" })).toHaveAttribute("href", "#/store/iphone");
+    // the two removed tiles are gone (the merged tile replaced them)
+    await expect(page.locator("[data-tile-id=iphone-duo]")).toHaveCount(0);
+    await expect(page.locator("[data-tile-id=iphone-18-pro]")).toHaveCount(0);
   });
 
   test("zero console errors or warnings on load", async ({ page }) => {

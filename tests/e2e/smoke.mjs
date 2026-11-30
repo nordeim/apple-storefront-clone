@@ -88,7 +88,12 @@ ok('store rail service cards (F-2)', (await p.locator('.rail-scroller').nth(4).l
 // s34 F-14: the reference re-added the pay-over-time/specialist-setup
 // destinations as second headline links on the trade-in/returns cards —
 // the absence check flipped to the presence + goto-href checks
-ok('store rail seasonal placement (F-4)', (await p.locator('.rail-scroller').nth(1).locator('li').count())===10 && ((await p.locator('.rail-scroller').nth(1).locator('li').nth(1).textContent()) ?? '').includes('AirPods Pro 3') && (await p.locator('.rail-scroller').nth(5).locator('li').count())===7);
+// s35 F-15: the (RED). rail renders in slot 2 (five "New"-badged product
+// cards + the editorial promo) and Personalisation. moved to rail index 2
+// (pushed down by one — its ten-card set and the accessory interleaving
+// unchanged)
+ok('store rail (RED) seasonal placement (F-15)', (await p.locator('.rail-scroller').nth(1).locator('li').count())===6 && ((await p.locator('.rail-scroller').nth(1).locator('li').first().textContent()) ?? '').includes('HomePod mini 2 (RED)') && (await p.locator('.rail-scroller').nth(1).locator('a', {hasText:'AirTag with AirTag FineWoven Key Ring (RED)'}).getAttribute('href'))==='#/info/airtag-with-airtag-finewoven-key-ring-red-new' && (await p.locator('.rail-scroller').nth(1).locator('a', {hasText:'Join us in the fight to end AIDS.'}).getAttribute('href'))==='#/info/join-us-in-the-fight-to-end-aids');
+ok('store rail seasonal placement (F-4)', (await p.locator('.rail-scroller').nth(2).locator('li').count())===10 && ((await p.locator('.rail-scroller').nth(2).locator('li').nth(1).textContent()) ?? '').includes('AirPods Pro 3') && (await p.locator('.rail-scroller').nth(5).locator('li').count())===7);
 ok('store rail two-link cards (F-14)', (await p.locator('.rail-scroller').nth(5).locator('a', {hasText:'Pay in full or pay over time. Your choice.'}).getAttribute('href'))==='#/financing' && (await p.locator('.rail-scroller').nth(5).locator('a', {hasText:'Set up your new device with help from a Specialist.'}).getAttribute('href'))==='#/personal-setup' && (await p.locator('.rail-scroller').nth(5).locator('a', {hasText:'Trade in your device, get credit towards a new one.'}).getAttribute('href'))==='#/trade-in');
 // s34 F-14: the seasonal top band (the old five-label quick-links strip
 // replaced by the reference's right-aligned subhead + two CTAs) and the
@@ -177,9 +182,14 @@ ok('gallery arrow key', (await p.locator('.dotnav-dot[aria-selected=true]').getA
 await p.evaluate(()=>window.scrollTo(0,0));
 await p.getByRole('button',{name:'Pause Holiday 2026 animation'}).click();
 ok('holiday paused', (await p.locator('[data-tile-id=holiday-2026]').getAttribute('data-playing'))==='false');
-// duo reveal (state-based polling — the reveal is class-driven)
-await p.locator('[data-tile-id=iphone-duo]').scrollIntoViewIfNeeded();
-ok('duo subhead revealed', await waitForState(p, async () => (await p.locator('.duo-subhead.is-revealed').count()) === 1));
+// s35 F-15: the (RED) Collection hero tile + the merged iPhone tile (the
+// iPhone Duo reveal went with the removed tile — its subhead is plain now;
+// the NBSP/U+2060 subheads pinned via raw textContent)
+{
+  const redSub = await p.locator('[data-tile-id=red-collection] .tile-subhead').textContent();
+  const ipSub = await p.locator('[data-tile-id=iphone] .tile-subhead').textContent();
+  ok('home hero (RED) + merged iPhone tiles (F-15)', redSub==='Join us in the fight to end\u00A0AIDS.1' && (await p.locator('[data-tile-id=red-collection] a', {hasText:'Learn more'}).getAttribute('href'))==='#/info/join-us-in-the-fight-to-end-aids' && (await p.locator('[data-tile-id=red-collection] a', {hasText:'Shop'}).getAttribute('href'))==='#/store' && ipSub==='Meet the most powerful iPhone line\u2060-\u2060up ever.' && (await p.locator('[data-tile-id=iphone] a', {hasText:'Learn more'}).getAttribute('href'))==='#/iphone' && (await p.locator('[data-tile-id=iphone] a', {hasText:'Shop iPhone'}).getAttribute('href'))==='#/store/iphone' && (await p.locator('[data-tile-id=iphone-duo]').count())===0 && (await p.locator('[data-tile-id=iphone-18-pro]').count())===0);
+}
 // computed styles vs reference tokens
 const css = await p.evaluate(()=>{ const g=(/** @type {string} */ s,/** @type {string} */ pr)=>{ const el=document.querySelector(s); return el ? getComputedStyle(el)[/** @type {keyof CSSStyleDeclaration} */ (pr)] : ''; };
   return { h:g('.section-hero h2','fontSize'), hw:g('.section-hero h2','fontWeight'), sub:g('.section-hero .tile-subhead','fontSize'), btnR:g('.tile .button','borderTopLeftRadius'), btnBg:g('.tile .button','backgroundColor'), tileH:g('.section-hero .tile','minHeight'), promoH:g('.section-promo .tile','minHeight'), navH:g('.globalnav','height'), promoH3:g('.section-promo h3','fontSize'), ribbon:g('.ribbon','fontSize'), footerBg:g('.footer','backgroundColor')}; });

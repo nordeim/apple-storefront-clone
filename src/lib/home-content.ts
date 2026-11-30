@@ -1,5 +1,6 @@
 import type { ArtId } from "./catalog";
 import { routeHref } from "./router";
+import { slugify } from "./slug";
 
 export type TileTheme = "light" | "dark";
 
@@ -39,24 +40,63 @@ export const HERO_TILES: readonly TileSpec[] = [
     ctas: [{ label: "Shop gifts", href: routeHref.store(), ariaLabel: "Shop gifts, Holiday 2026", variant: "primary" }],
   },
   {
-    id: "iphone-duo",
+    // F-15 (s35, live capture 2026-11-30): the (RED) Collection hero tile —
+    // the reference's World AIDS Day seasonal tile (the iPhone Duo and
+    // iPhone 18 Pro tiles it displaced merged into the "iphone" tile
+    // below). Light theme (measured rgb(245,245,247)); the subhead carries
+    // the reference's own NBSP typography ("end\u00A0AIDS.") plus the
+    // literal footnote marker "1" (HOME_FOOTNOTES[1]). Learn more routes
+    // to the one (RED) info page (the reference's /sg/red/ has no clone
+    // equivalent — the placeholder convention; the SAME route as the
+    // (RED). rail's editorial promo, mirroring the reference's single
+    // destination); Shop routes to the store index (the reference's
+    // /sg/shop/goto/store).
+    id: "red-collection",
     theme: "light",
-    headline: "iPhone Duo",
-    subhead: "Hello, hello.",
-    art: "iphone-duo",
-    artLabel: "iPhone Duo, held open in landscape, Star White, photos on the left and apps on the right.",
-    background: "linear-gradient(180deg, #f5f5f7 0%, #ebebef 100%)",
-    ctas: learnBuy("iPhone Duo", "iphone-duo"),
+    headline: "(RED) Collection",
+    subhead: "Join us in the fight to end\u00A0AIDS.1",
+    art: "red-collection",
+    artLabel: "Apple products in (RED) finishes: an over-ear headphone, a watch, a small speaker, earbuds on a strap and a key ring, all in red.",
+    background: "#f5f5f7",
+    ctas: [
+      {
+        label: "Learn more",
+        href: routeHref.info(slugify("Join us in the fight to end AIDS.")),
+        ariaLabel: "Learn more, (RED) Collection",
+        variant: "primary",
+      },
+      { label: "Shop", href: routeHref.store(), ariaLabel: "Shop, (RED) Collection", variant: "secondary" },
+    ],
   },
   {
-    id: "iphone-18-pro",
-    theme: "dark",
-    headline: "iPhone 18 Pro",
-    subhead: "Pro further.",
-    art: "iphone-18-pro",
-    artLabel: "iPhone 18 Pro, rear exterior, against the word PRO in the background.",
-    background: "radial-gradient(ellipse at 50% 100%, #2a2f3d 0%, #0a0a0d 60%, #000 100%)",
-    ctas: learnBuy("iPhone 18 Pro", "iphone-18-pro"),
+    // F-15 (s35): the MERGED iPhone tile — the reference replaced the iPhone
+    // Duo ("Hello, hello.") and iPhone 18 Pro ("Pro further.") tiles with
+    // ONE line-up tile. Light theme (measured rgb(245,245,247)); the
+    // subhead carries the reference's own 2x U+2060 word joiners around
+    // the hyphen ("line\u2060-\u2060up"). Learn more routes to the clone's
+    // iPhone marketing page (the reference's /sg/iphone/); Shop iPhone to
+    // the working store category (the reference's /sg/shop/goto/buy_iphone).
+    id: "iphone",
+    theme: "light",
+    headline: "iPhone",
+    subhead: "Meet the most powerful iPhone line\u2060-\u2060up ever.",
+    art: "iphone-lineup",
+    artLabel: "iPhone 18 Pro Max in burgundy beside iPhone Duo in star white, open to the Home Screen.",
+    background: "#f5f5f7",
+    ctas: [
+      {
+        label: "Learn more",
+        href: routeHref.marketing("iphone"),
+        ariaLabel: "Learn more, iPhone",
+        variant: "primary",
+      },
+      {
+        label: "Shop iPhone",
+        href: routeHref.store("iphone"),
+        ariaLabel: "Shop iPhone",
+        variant: "secondary",
+      },
+    ],
   },
 ];
 
@@ -85,7 +125,7 @@ export const PROMO_TILES: readonly TileSpec[] = [
     id: "apple-watch-series-12",
     theme: "dark",
     headline: "Apple Watch Series 12",
-    subhead: "The most accurate heart rate sensing in a wearable.*",
+    subhead: "The most accurate heart rate sensing in a wearable.2",
     art: "watch",
     artLabel: "Apple Watch Series 12 showing a heart rate waveform.",
     background: "radial-gradient(ellipse at 50% 90%, #4a1218 0%, #120608 62%, #000 100%)",
@@ -148,7 +188,14 @@ export const TV_GALLERY: readonly GalleryItem[] = [
 ];
 
 export const HOME_FOOTNOTES: readonly string[] = [
-  "* Based on data from an Apple-conducted study of heart rate accuracy, during July and August 2026, utilising commercially available best-selling wearables available as of June 2026.",
+  // F-15 (s35, live capture 2026-11-30): the (RED) seasonal footnote set —
+  // the Apple Pay donation footnote (*) joins, the (RED) proceeds footnote
+  // takes marker 1 (the (RED) tile's subhead), the heart-rate study footnote
+  // moves to marker 2 (the Watch tile's subhead) and gains the
+  // apple.com/HRAccuracy tail.
+  "* Until 4 December 2026, Apple will donate US$5 for every purchase made with Apple Pay at an Apple Store, in the Apple Store app or on apple.com. Donations are limited to a maximum of three million US dollars (US$3,000,000). The donation goes to the Fund for the Global Fund, a US charity, to fight AIDS and help fund critical health programmes.",
+  "1 A portion of the proceeds from every (RED) purchase goes to the Fund for the Global Fund, a US charity, to fight AIDS and help fund critical health programmes.",
+  "2 Based on data from an Apple-conducted study of heart rate accuracy, during July and August 2026, utilising commercially available best-selling wearables available as of June 2026. For more information, visit apple.com/HRAccuracy.",
   "A subscription is required for Apple TV.",
   "Features are subject to change. Some features, applications and services may not be available in all regions or all languages.",
 ];

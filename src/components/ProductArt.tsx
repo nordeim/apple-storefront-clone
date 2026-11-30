@@ -195,6 +195,88 @@ function IphoneDuoArt({ label }: { label?: string }) {
   );
 }
 
+/** F-15 (s35): the merged iPhone hero tile's line-up art — the reference's
+ * tile shows the burgundy iPhone 18 Pro Max beside the star-white Duo
+ * (original art, D1 — the reference's photography is not copied). */
+function IphoneLineupArt({ label }: { label?: string }) {
+  const uid = useId().replace(/:/g, "");
+  return (
+    <Frame label={label}>
+      <defs>
+        <linearGradient id={`${uid}-max`} x1="0" x2="1">
+          <stop offset="0" stopColor="#7a2b30" />
+          <stop offset="0.5" stopColor="#4a171c" />
+          <stop offset="1" stopColor="#2a0d10" />
+        </linearGradient>
+        <linearGradient id={`${uid}-maxscreen`} x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0" stopColor="#3a1114" />
+          <stop offset="1" stopColor="#611d22" />
+        </linearGradient>
+        <linearGradient id={`${uid}-duo`} x1="0" x2="1">
+          <stop offset="0" stopColor="#f4f2ec" />
+          <stop offset="1" stopColor="#d9d6cd" />
+        </linearGradient>
+        <linearGradient id={`${uid}-duoscreen`} x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0" stopColor="#cfd8e8" />
+          <stop offset="1" stopColor="#8ea6c9" />
+        </linearGradient>
+      </defs>
+      {/* the burgundy 18 Pro Max, leaning slightly towards the Duo */}
+      <g transform="rotate(-6 330 380)">
+        <rect x={230} y={170} width={200} height={420} rx={36} fill={`url(#${uid}-max)`} stroke="#5a1b20" strokeWidth={3} />
+        <rect x={250} y={190} width={160} height={380} rx={24} fill={`url(#${uid}-maxscreen)`} />
+        <circle cx={330} cy={385} r={54} fill="#f7d9db" opacity={0.22} />
+      </g>
+      {/* the star-white Duo, standing tall beside it */}
+      <g transform="rotate(3 670 380)">
+        <rect x={570} y={190} width={200} height={400} rx={36} fill={`url(#${uid}-duo)`} stroke="#c6c2b8" strokeWidth={3} />
+        <rect x={590} y={210} width={160} height={360} rx={24} fill={`url(#${uid}-duoscreen)`} />
+        <rect x={620} y={250} width={44} height={44} rx={11} fill="#ff9f0a" opacity={0.85} />
+        <rect x={676} y={250} width={44} height={44} rx={11} fill="#0a84ff" opacity={0.85} />
+        <rect x={620} y={306} width={44} height={44} rx={11} fill="#32d74b" opacity={0.85} />
+        <rect x={676} y={306} width={44} height={44} rx={11} fill="#bf5af2" opacity={0.85} />
+      </g>
+    </Frame>
+  );
+}
+
+/** F-15 (s35): the (RED) Collection hero tile's seasonal art — a montage of
+ * (RED)-finish products (an over-ear headphone, a watch, a small speaker and
+ * a key ring, all in the (RED) red family; original art, D1). */
+function RedCollectionArt({ label }: { label?: string }) {
+  const uid = useId().replace(/:/g, "");
+  return (
+    <Frame label={label}>
+      <defs>
+        <linearGradient id={`${uid}-band`} x1="0" x2="1">
+          <stop offset="0" stopColor="#e33b3f" />
+          <stop offset="0.5" stopColor="#c02427" />
+          <stop offset="1" stopColor="#8e1719" />
+        </linearGradient>
+        <linearGradient id={`${uid}-cup`} x1="0" x2="1">
+          <stop offset="0" stopColor="#f05256" />
+          <stop offset="1" stopColor="#b01f22" />
+        </linearGradient>
+      </defs>
+      {/* the over-ear headphone: headband arc + the two cups */}
+      <path d="M340 236v84c0 36 30 66 66 66h188c36 0 66-30 66-66v-84" fill="none" stroke={`url(#${uid}-band)`} strokeWidth={34} strokeLinecap="round" />
+      <rect x={276} y={292} width={118} height={158} rx={52} fill={`url(#${uid}-cup)`} stroke="#7c1214" strokeWidth={3} />
+      <rect x={606} y={292} width={118} height={158} rx={52} fill={`url(#${uid}-cup)`} stroke="#7c1214" strokeWidth={3} />
+      {/* the watch: case + crown + a red strap hint */}
+      <rect x={170} y={400} width={104} height={124} rx={30} fill="#e02b2f" stroke="#8e1719" strokeWidth={3} />
+      <rect x={182} y={412} width={80} height={100} rx={22} fill="#2a0d10" />
+      <circle cx={284} cy={438} r={7} fill="#8e1719" />
+      <path d="M205 400c-14-30-14-58 0-84h50c14 26 14 54 0 84" fill="#c02427" opacity={0.85} />
+      {/* the small speaker */}
+      <rect x={626} y={430} width={132} height={132} rx={44} fill="#e02b2f" stroke="#8e1719" strokeWidth={3} />
+      <circle cx={692} cy={496} r={38} fill="#f2797c" opacity={0.5} />
+      {/* the key ring: ring + tag */}
+      <circle cx={806} cy={258} r={46} fill="none" stroke="#e02b2f" strokeWidth={12} />
+      <rect x={784} y={318} width={44} height={84} rx={16} fill="#c02427" stroke="#8e1719" strokeWidth={3} />
+    </Frame>
+  );
+}
+
 function IphoneAirArt({ label }: { label?: string }) {
   const uid = useId().replace(/:/g, "");
   return (
@@ -1247,6 +1329,10 @@ export function ProductArt({ id, label, holiday = "pink" }: ProductArtProps) {
       return <Iphone18ProArt label={label} />;
     case "iphone-duo":
       return <IphoneDuoArt label={label} />;
+    case "iphone-lineup":
+      return <IphoneLineupArt label={label} />;
+    case "red-collection":
+      return <RedCollectionArt label={label} />;
     case "iphone-air":
       return <IphoneAirArt label={label} />;
     case "iphone-17":

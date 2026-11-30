@@ -141,20 +141,23 @@ describe("STORE_RAILS (the reference's measured store editorial rails)", () => {
   });
 
   it("carries the seven measured rail headers and subheads, in order", () => {
+    // F-15 (s35, live capture 2026-11-30): the (RED) seasonal state — the
+    // "(RED)." rail renders in slot 2 (World AIDS Day) and "Colourful
+    // finds." is GONE. The other six rails' text is byte-stable.
     expect(STORE_RAILS.map((r) => r.header)).toEqual([
       "The latest.",
+      "(RED).",
       "Personalisation.",
       "Holiday picks.",
-      "Colourful finds.",
       "Home essentials.",
       "Only at Apple.",
       "Savings and offers.",
     ]);
     expect(STORE_RAILS.map((r) => r.subhead)).toEqual([
       "Wonderful and colourful choices.",
+      "Make a purchase with purpose.",
       "Leave a lasting impression.",
       "Get them all decked out.",
-      "Delight up the holiday season.",
       "More room to amaze.",
       "The total package.",
       "Exclusive deals, special stores and more.",
@@ -259,9 +262,10 @@ describe("STORE_RAILS (the reference's measured store editorial rails)", () => {
 
   it("models the six editorial rails' card sets on the measured capture", () => {
     const byHeader = (h: string) => STORE_RAILS.find((r) => r.header === h);
+    expect(byHeader("(RED).")?.cards).toHaveLength(6);
     expect(byHeader("Personalisation.")?.cards).toHaveLength(10);
     expect(byHeader("Holiday picks.")?.cards).toHaveLength(12);
-    expect(byHeader("Colourful finds.")?.cards).toHaveLength(10);
+    expect(byHeader("Colourful finds.")).toBeUndefined();
     expect(byHeader("Home essentials.")?.cards).toHaveLength(12);
     expect(byHeader("Only at Apple.")?.cards).toHaveLength(7);
     expect(byHeader("Savings and offers.")?.cards).toHaveLength(3);
@@ -286,6 +290,50 @@ describe("STORE_RAILS (the reference's measured store editorial rails)", () => {
         if (card.productId) expect(card.desc).toBeUndefined();
       }
     }
+  });
+
+  it("models the (RED). rail on the measured capture (F-15)", () => {
+    // F-15 (s35, live capture 2026-11-30): the reference's World AIDS Day
+    // rail — five rf-recommcard product cards (badge "New", the accessory
+    // recommendation anatomy) plus the editorial promo, in the measured
+    // order. The four product-naming cards route to the clone's product
+    // pages via the (RED) alias spellings (prices derive from this clone's
+    // catalog per D10); the AirTag-with-key-ring card names no catalog
+    // product and carries the measured S$89.00 as editorial content; the
+    // editorial promo routes to the (RED) info page (the reference's /sg/red/
+    // has no clone equivalent — the placeholder convention, the same
+    // destination as the home (RED) tile's Learn more).
+    const red = STORE_RAILS.find((r) => r.header === "(RED).");
+    expect(red?.cards.map((c) => c.label)).toEqual([
+      "HomePod mini 2 (RED) - Red - New",
+      "Apple Watch Series 12 with Sport Band (RED) - New",
+      "AirPods Max 2 - Silver (RED) - New",
+      "AirTag with AirTag FineWoven Key Ring (RED) - New",
+      "AirPods Pro 3 with Wrist Strap (RED) - New",
+      "Join us in the fight to end AIDS.",
+    ]);
+    expect(red?.cards.map((c) => c.eyebrow)).toEqual(["New", "New", "New", "New", "New", undefined]);
+    expect(red?.cards.map((c) => c.variant)).toEqual([
+      "accessory",
+      "accessory",
+      "accessory",
+      "accessory",
+      "accessory",
+      "editorial",
+    ]);
+    const [homepodRed, watchRed, maxRed, airTagRed, proRed, promoRed] = red?.cards ?? [];
+    expect(homepodRed?.productId).toBe("homepod-mini-2");
+    expect(homepodRed?.href).toBe("#/product/homepod-mini-2");
+    expect(watchRed?.productId).toBe("apple-watch-series-12");
+    expect(watchRed?.href).toBe("#/product/apple-watch-series-12");
+    expect(maxRed?.productId).toBe("airpods-max-2");
+    expect(maxRed?.href).toBe("#/product/airpods-max-2");
+    expect(proRed?.productId).toBe("airpods-pro-3");
+    expect(proRed?.href).toBe("#/product/airpods-pro-3");
+    expect(airTagRed?.productId).toBeUndefined();
+    expect(airTagRed?.desc).toBe("S$89.00");
+    expect(airTagRed?.href).toBe("#/info/airtag-with-airtag-finewoven-key-ring-red-new");
+    expect(promoRed?.href).toBe("#/info/join-us-in-the-fight-to-end-aids");
   });
 
   // F-4 (s24): the reference's seasonal rail placement re-measured live

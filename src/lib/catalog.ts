@@ -10,6 +10,10 @@ export type ArtId =
   | "holiday"
   | "iphone-duo"
   | "iphone-18-pro"
+  // F-15 (s35): the merged iPhone hero tile's line-up art (the 18 Pro Max
+  // beside the Duo) + the (RED) Collection tile's seasonal art.
+  | "iphone-lineup"
+  | "red-collection"
   | "iphone-air"
   | "iphone-17"
   | "iphone-17e"

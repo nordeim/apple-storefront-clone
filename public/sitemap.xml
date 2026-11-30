@@ -86,11 +86,6 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
-    <loc>http://localhost:5173/#/info/40mm-burgundy-sport-band-m-l-new</loc>
-    <priority>0.3</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
     <loc>http://localhost:5173/#/info/40mm-chalk-calm-nike-sport-loop</loc>
     <priority>0.3</priority>
     <changefreq>monthly</changefreq>
@@ -102,11 +97,6 @@
   </url>
   <url>
     <loc>http://localhost:5173/#/info/40w-dynamic-power-adapter-with-60w-max</loc>
-    <priority>0.3</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
-    <loc>http://localhost:5173/#/info/42mm-chambray-blue-sport-loop-new</loc>
     <priority>0.3</priority>
     <changefreq>monthly</changefreq>
   </url>
@@ -177,11 +167,6 @@
   </url>
   <url>
     <loc>http://localhost:5173/#/info/49mm-burgundy-alpine-loop-medium-black-titanium-finish</loc>
-    <priority>0.3</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
-    <loc>http://localhost:5173/#/info/49mm-burgundy-trail-loop-m-l-black-titanium-finish-new</loc>
     <priority>0.3</priority>
     <changefreq>monthly</changefreq>
   </url>
@@ -322,6 +307,11 @@
   </url>
   <url>
     <loc>http://localhost:5173/#/info/airtag-finewoven-key-ring-dark-olive-new</loc>
+    <priority>0.3</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>http://localhost:5173/#/info/airtag-with-airtag-finewoven-key-ring-red-new</loc>
     <priority>0.3</priority>
     <changefreq>monthly</changefreq>
   </url>
@@ -1316,11 +1306,6 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
-    <loc>http://localhost:5173/#/info/herschel-cloudform-sleeve-for-14-macbook-online-only</loc>
-    <priority>0.3</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
     <loc>http://localhost:5173/#/info/herschel-cloudform-sleeve-for-16-macbook</loc>
     <priority>0.3</priority>
     <changefreq>monthly</changefreq>
@@ -1436,22 +1421,12 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
-    <loc>http://localhost:5173/#/info/iphone-18-pro-max-silicone-case-with-magsafe-magenta-new</loc>
-    <priority>0.3</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
     <loc>http://localhost:5173/#/info/iphone-18-pro-max-silicone-case-with-magsafe-navy-blue</loc>
     <priority>0.3</priority>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>http://localhost:5173/#/info/iphone-18-pro-techwoven-case-with-magsafe-burgundy</loc>
-    <priority>0.3</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
-    <loc>http://localhost:5173/#/info/iphone-18-pro-techwoven-case-with-magsafe-burgundy-new</loc>
     <priority>0.3</priority>
     <changefreq>monthly</changefreq>
   </url>
@@ -1502,6 +1477,11 @@
   </url>
   <url>
     <loc>http://localhost:5173/#/info/join-the-fun-at-apple-camp</loc>
+    <priority>0.3</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>http://localhost:5173/#/info/join-us-in-the-fight-to-end-aids</loc>
     <priority>0.3</priority>
     <changefreq>monthly</changefreq>
   </url>
@@ -1822,11 +1802,6 @@
   </url>
   <url>
     <loc>http://localhost:5173/#/info/mophie-frost-case-with-kickstand-for-iphone-18-pro-max</loc>
-    <priority>0.3</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
-    <loc>http://localhost:5173/#/info/mophie-frost-case-with-kickstand-for-iphone-18-pro-only-at-apple</loc>
     <priority>0.3</priority>
     <changefreq>monthly</changefreq>
   </url>
@@ -2427,11 +2402,6 @@
   </url>
   <url>
     <loc>http://localhost:5173/#/info/tech21-flexfolio-case-for-11-ipad-air</loc>
-    <priority>0.3</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
-    <loc>http://localhost:5173/#/info/tech21-flexfolio-case-for-11-ipad-pro-only-at-apple</loc>
     <priority>0.3</priority>
     <changefreq>monthly</changefreq>
   </url>
