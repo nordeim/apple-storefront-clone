@@ -109,6 +109,13 @@ await p.goto(url+'#/store/ipad'); await p.reload(); await p.waitForTimeout(400);
 ok('ipad first shelf full line-up (F-7)', (await p.locator('.rail-scroller').first().locator('li').count())===6 && (await p.locator('.rail-scroller').first().locator('li').filter({hasText:'iPad Pro'}).count())===1 && (await p.locator('.rail-scroller').first().locator('li').filter({hasText:'iPad mini'}).count())===1);
 await p.goto(url+'#/product/ipad-mini'); await p.reload(); await p.waitForTimeout(400);
 ok('new ipad-mini product route renders (F-7)', await p.getByRole('heading', {name:'iPad mini', exact:true}).isVisible());
+// session-28 F-8: the iphone catalog line-up expansion — the buy-iphone first
+// shelf carries the reference's full eight-card line-up, and the new-model
+// product route renders its configurator
+await p.goto(url+'#/store/iphone'); await p.reload(); await p.waitForTimeout(400);
+ok('iphone first shelf full line-up (F-8)', (await p.locator('.rail-scroller').first().locator('li').count())===8 && (await p.locator('.rail-scroller').first().locator('li').filter({hasText:'iPhone Air'}).count())===1 && (await p.locator('.rail-scroller').first().locator('li').filter({hasText:'iPhone 17e'}).count())===1 && (await p.locator('.rail-scroller').first().locator('li').filter({hasText:'iPhone 16'}).count())===1);
+await p.goto(url+'#/product/iphone-17e'); await p.reload(); await p.waitForTimeout(400);
+ok('new iphone-17e product route renders (F-8)', await p.getByRole('heading', {name:'iPhone 17e', exact:true}).isVisible());
 await p.goto(url+'#/store/watch'); await p.reload(); await p.waitForTimeout(400);
 ok('watch shelf service cards (F-2)', (await p.locator('a', {hasText:'Get three months of Apple Fitness+ free'}).first().getAttribute('href'))==='#/apple-fitness' && (await p.locator('a', {hasText:'Get 3 months of Apple Music free with your Apple Watch.'}).first().getAttribute('href'))==='#/apple-music');
 // 404 / hostile routes

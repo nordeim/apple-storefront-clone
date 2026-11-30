@@ -87,6 +87,32 @@ describe("lookups", () => {
     expect(taglines.get("ipad-air")).toBe("Serious performance in a thin and light design.");
     expect(taglines.get("ipad-mini")).toBe("The full iPad experience in an ultra\u2011portable design.");
   });
+
+  // F-8 (session 28): the iphone catalog carries the reference's full measured
+  // buy-iphone line-up — 6 models, in the reference's "All models." shelf card
+  // order (fresh .scratch/s28 capture: iPhone Duo → iPhone 18 Pro → iPhone
+  // Air → iPhone 17 → iPhone 17e → iPhone 16; the existing Duo/18 Pro keep
+  // their first two positions).
+  it("carries the reference's full six-model iphone line-up in its measured card order (F-8)", () => {
+    expect(productsByCategory("iphone").map((p) => p.id)).toEqual([
+      "iphone-duo",
+      "iphone-18-pro",
+      "iphone-air",
+      "iphone-17",
+      "iphone-17e",
+      "iphone-16",
+    ]);
+  });
+
+  // The measured marketing-tile taglines carry onto the new iphone entries
+  // (the D6 catalog-text convention; the tiles' measured text).
+  it("carries the reference's measured marketing-tile taglines on the new iphones (F-8)", () => {
+    const taglines = new Map(productsByCategory("iphone").map((p) => [p.id, p.tagline]));
+    expect(taglines.get("iphone-air")).toBe("Incredibly light and thin with pro performance.");
+    expect(taglines.get("iphone-17")).toBe("Powerful, durable and delightful.");
+    expect(taglines.get("iphone-17e")).toBe("Feature stacked. Value packed.");
+    expect(taglines.get("iphone-16")).toBe("Amazing performance. Durable design.");
+  });
 });
 
 describe("searchCatalog", () => {

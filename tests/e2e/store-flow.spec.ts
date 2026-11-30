@@ -349,6 +349,49 @@ test.describe("store flow (desktop)", () => {
     await expect(miniTile.locator(".marketing-buy-pill")).toHaveAttribute("href", "#/product/ipad-mini?buy");
   });
 
+  test("the buy-iphone first shelf renders the full measured line-up with working configurators (F-8)", async ({ page }) => {
+    // Session-28 F-8 parity surface: the reference's buy-iphone "All models."
+    // shelf carries six models + the compare card + the accessories card.
+    // The clone's iphone catalog now carries all six — every product card is
+    // a working configurator (the production-superset direction).
+    await page.goto("/#/store/iphone");
+    const firstShelf = page.locator(".rail-scroller").first();
+    await expect(firstShelf.locator("li")).toHaveCount(8);
+    // the measured card order (fresh .scratch/s28 capture)
+    await expect(firstShelf.locator("li").nth(0).getByText("iPhone Duo")).toBeVisible();
+    await expect(firstShelf.locator("li").nth(1).getByText("iPhone 18 Pro")).toBeVisible();
+    await expect(firstShelf.locator("li").nth(2).getByText("iPhone Air")).toBeVisible();
+    await expect(firstShelf.locator("li").nth(3).getByText("iPhone 17")).toBeVisible();
+    await expect(firstShelf.locator("li").nth(4).getByText("iPhone 17e")).toBeVisible();
+    await expect(firstShelf.locator("li").nth(5).getByText("iPhone 16")).toBeVisible();
+    await expect(firstShelf.locator("li").nth(6).getByText("Which iPhone is right for you?")).toBeVisible();
+    await expect(firstShelf.locator("li").nth(7).getByText("Explore iPhone accessories.")).toBeVisible();
+    // a new-model Buy pill deep-links and focuses the working configurator
+    // (the bag flow itself is pinned by the earlier iPhone walk)
+    const eCard = firstShelf.locator("li").filter({ hasText: "iPhone 17e" }).first();
+    await expect(eCard.getByRole("link", { name: "Buy iPhone 17e" })).toHaveAttribute("href", "#/product/iphone-17e?buy");
+    await eCard.getByRole("link", { name: "Buy iPhone 17e" }).click();
+    await expect(page).toHaveURL(/#\/product\/iphone-17e\?buy$/);
+    await expect(page.locator("#configure-heading")).toBeFocused();
+    await expect(page.getByRole("heading", { level: 1, name: "iPhone 17e" })).toBeVisible();
+    // the flyout family links re-route to the new product pages (the
+    // exact-name rule — the info placeholders de-list)
+    await page.goto("/#/iphone");
+    await page.locator("a.globalnav-link", { hasText: "iPhone" }).hover();
+    const flyout = page.locator("#flyout-iphone");
+    await expect(flyout.getByRole("link", { name: "iPhone Air" })).toHaveAttribute("href", "#/product/iphone-air");
+    await expect(flyout.getByRole("link", { name: "iPhone 17", exact: true })).toHaveAttribute("href", "#/product/iphone-17");
+    await expect(flyout.getByRole("link", { name: "iPhone 17e", exact: true })).toHaveAttribute("href", "#/product/iphone-17e");
+    await expect(flyout.getByRole("link", { name: "iPhone 16", exact: true })).toHaveAttribute("href", "#/product/iphone-16");
+    // the marketing iphone page's line-up tiles convert to product destinations
+    const airTile = page.locator(".marketing-tile").filter({ hasText: "iPhone Air" }).first();
+    await expect(airTile.locator(".link-cta")).toHaveAttribute("href", "#/product/iphone-air");
+    await expect(airTile.locator(".marketing-buy-pill")).toHaveAttribute("href", "#/product/iphone-air?buy");
+    const eTile = page.locator(".marketing-tile").filter({ hasText: "iPhone 17e" }).first();
+    await expect(eTile.locator(".link-cta")).toHaveAttribute("href", "#/product/iphone-17e");
+    await expect(eTile.locator(".marketing-buy-pill")).toHaveAttribute("href", "#/product/iphone-17e?buy");
+  });
+
   test("over-long rail labels navigate to their info page, not the 404", async ({ page }) => {
     // S10-1 regression pin: nine session-9 rail labels slugify past the
     // router's old 60-char cap and landed on the 404 page; the cap now

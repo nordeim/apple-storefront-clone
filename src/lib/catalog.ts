@@ -10,6 +10,10 @@ export type ArtId =
   | "holiday"
   | "iphone-duo"
   | "iphone-18-pro"
+  | "iphone-air"
+  | "iphone-17"
+  | "iphone-17e"
+  | "iphone-16"
   | "homeview"
   | "ipad"
   | "ipad-pro"
@@ -134,6 +138,118 @@ export const PRODUCTS: readonly Product[] = [
       ]),
     ],
     highlights: ["Pro camera system", "Always-On display", "Fast-charging battery"],
+  },
+  {
+    // F-8 (session 28): the reference's full buy-iphone line-up joins the
+    // catalog — the four new models in the reference's measured shelf
+    // card order (fresh .scratch/s28 capture: Air → 17 → 17e → 16), each
+    // with a working configurator in the reference's measured option
+    // shapes. Prices are the clone's own illustrative demo data (D6: one
+    // step below the reference's measured From prices); taglines are the
+    // reference's measured marketing-tile texts.
+    id: "iphone-air",
+    name: "iPhone Air",
+    category: "iphone",
+    tagline: "Incredibly light and thin with pro performance.",
+    summary: "A beautifully thin, impossibly light iPhone with pro performance in a durable titanium-class frame.",
+    art: "iphone-air",
+    basePrice: 1649,
+    options: [
+      {
+        id: "color",
+        label: "Finish",
+        choices: [
+          { id: "sky-blue", label: "Sky Blue", deltaSgd: 0, hex: "#a7c4dd" },
+          { id: "cloud-white", label: "Cloud White", deltaSgd: 0, hex: "#f0eee9" },
+          { id: "space-black", label: "Space Black", deltaSgd: 0, hex: "#232529" },
+          { id: "light-gold", label: "Light Gold", deltaSgd: 0, hex: "#d9c7a4" },
+        ],
+      },
+      storage([
+        ["256", "256GB", 0],
+        ["512", "512GB", 300],
+        ["1tb", "1TB", 900],
+      ]),
+    ],
+    highlights: ["Feather-light titanium frame", "A19 Pro performance", "All-day battery in a thin design"],
+  },
+  {
+    id: "iphone-17",
+    name: "iPhone 17",
+    category: "iphone",
+    tagline: "Powerful, durable and delightful.",
+    summary: "The colourful, durable all-glass iPhone with a dual camera system and all-day battery life.",
+    art: "iphone-17",
+    basePrice: 1349,
+    options: [
+      {
+        id: "color",
+        label: "Finish",
+        choices: [
+          { id: "lavender", label: "Lavender", deltaSgd: 0, hex: "#c8b6df" },
+          { id: "mist-blue", label: "Mist Blue", deltaSgd: 0, hex: "#b5ccd8" },
+          { id: "white", label: "White", deltaSgd: 0, hex: "#f2f1ee" },
+          { id: "sage", label: "Sage", deltaSgd: 0, hex: "#b6c2b1" },
+          { id: "black", label: "Black", deltaSgd: 0, hex: "#1c1c1e" },
+        ],
+      },
+      storage([
+        ["256", "256GB", 0],
+        ["512", "512GB", 300],
+      ]),
+    ],
+    highlights: ["Dual camera system", "Ceramic Shield front and back", "All-day battery life"],
+  },
+  {
+    id: "iphone-17e",
+    name: "iPhone 17e",
+    category: "iphone",
+    tagline: "Feature stacked. Value packed.",
+    summary: "The most affordable new iPhone with the essential features people love, in a durable everyday design.",
+    art: "iphone-17e",
+    basePrice: 999,
+    options: [
+      {
+        id: "color",
+        label: "Finish",
+        choices: [
+          { id: "soft-pink", label: "Soft Pink", deltaSgd: 0, hex: "#ecc9d3" },
+          { id: "white", label: "White", deltaSgd: 0, hex: "#f2f1ee" },
+          { id: "black", label: "Black", deltaSgd: 0, hex: "#1c1c1e" },
+        ],
+      },
+      storage([
+        ["256", "256GB", 0],
+        ["512", "512GB", 300],
+      ]),
+    ],
+    highlights: ["Essential pro features", "Two-camera system", "Fast, efficient performance"],
+  },
+  {
+    id: "iphone-16",
+    name: "iPhone 16",
+    category: "iphone",
+    tagline: "Amazing performance. Durable design.",
+    summary: "A beloved earlier iPhone with the A18 chip, Camera Control and five colourful finishes.",
+    art: "iphone-16",
+    basePrice: 1149,
+    options: [
+      {
+        id: "color",
+        label: "Finish",
+        choices: [
+          { id: "ultramarine", label: "Ultramarine", deltaSgd: 0, hex: "#3a4c9c" },
+          { id: "teal", label: "Teal", deltaSgd: 0, hex: "#7fa8a0" },
+          { id: "white", label: "White", deltaSgd: 0, hex: "#f2f1ee" },
+          { id: "pink", label: "Pink", deltaSgd: 0, hex: "#ecc0cd" },
+          { id: "black", label: "Black", deltaSgd: 0, hex: "#1c1c1e" },
+        ],
+      },
+      // the reference ships 128GB only on 16 ("Storage comes with 128GB") —
+      // the single-choice option keeps the configurator honest to it
+      storage([["128", "128GB", 0]]),
+    ],
+    highlights: ["A18 chip performance", "Camera Control", "Five colourful finishes"],
   },
   {
     // F-6 (session 26): the reference's full buy-mac line-up joins the

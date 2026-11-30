@@ -103,6 +103,24 @@ describe("siteRoutes", () => {
     for (const id of ["ipad-pro", "ipad-air", "ipad-mini"]) {
       expect(paths, id).toContain(`/product/${id}`);
     }
+    // s28 F-8: the four new iphone catalog products join the product routes —
+    // every one carries the working configurator the Buy pills deep-link.
+    for (const id of ["iphone-air", "iphone-17", "iphone-17e", "iphone-16"]) {
+      expect(paths, id).toContain(`/product/${id}`);
+    }
+    // …and the four iphone info routes the conversions abandon de-list (the
+    // marketing chapternav/tiles/directory + the MARKETING_INFO_LABELS sweep;
+    // the flyout family links and the store-rail "iPhone 17" card re-route
+    // via the exact-name rule — five seeding surfaces, all converting in this
+    // change). Collision-checked by natural-label grep: the accessories
+    // labels ("iPhone Air MagSafe Battery", the Tech21 iPhone 17 case) are
+    // longer different strings with different slugs.
+    expect(paths).not.toContain("/info/iphone-air");
+    expect(paths).not.toContain("/info/iphone-17");
+    expect(paths).not.toContain("/info/iphone-17e");
+    expect(paths).not.toContain("/info/iphone-16");
+    // the iPhone Air MagSafe Battery label is a different string — it stays seeded
+    expect(paths).toContain("/info/iphone-air-magsafe-battery");
     // …and the three ipad info routes the conversions abandon de-list (the
     // marketing chapternav/tiles/directory + the MARKETING_INFO_LABELS sweep;
     // the flyout family links and the store-rail iPad mini card re-route via
@@ -178,9 +196,15 @@ describe("siteRoutes", () => {
     // abandoned ipad info routes de-list (−3) — all three seeding surfaces
     // (MARKETING_INFO_LABELS, the flyout family row, the store-rail card)
     // convert in the same change. The info split drops 538 → 535.
+    // s28 F-8: 595 → 595 — the iphone catalog line-up expansion is NET-ZERO
+    // on the total: the four new product routes join (+4) and the four
+    // abandoned iphone info routes de-list (−4) — all five seeding surfaces
+    // (MARKETING_INFO_LABELS, the chapternav/tiles/directory, the flyout
+    // family row, the store-rail "iPhone 17" card) convert in the same
+    // change. The info split drops 535 → 531.
     expect(siteRoutes()).toHaveLength(595);
     const info = siteRoutes().filter((r) => r.path.startsWith("/info/"));
-    expect(info).toHaveLength(535);
+    expect(info).toHaveLength(531);
   });
 
   it("routes carry a priority in (0, 1] and a changefreq", () => {

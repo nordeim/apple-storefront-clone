@@ -216,6 +216,13 @@ describe("STORE_RAILS (the reference's measured store editorial rails)", () => {
       "Rains 14” Utility Sleeve for MacBook and iPad - Only at Apple",
       "Make their joy full.",
     ]);
+    // F-8 (session 28): the iPhone 17 card joins the catalog — the measured
+    // price text drops in favour of the catalog-derived render price (the
+    // D12 rule; the same flip the iMac/iPad mini cards made in F-6/F-7)
+    const iphone17 = byHeader("Holiday picks.")?.cards.find((c) => c.label === "iPhone 17");
+    expect(iphone17?.productId).toBe("iphone-17");
+    expect(iphone17?.desc).toBeUndefined();
+    expect(iphone17?.href).toBe("#/product/iphone-17");
     // Home essentials. — the four service-editorial cards interleave with
     // the accessory cards instead of following the HOME APP card as a block
     expect(byHeader("Home essentials.")?.cards.map((c) => c.label)).toEqual([
@@ -259,6 +266,11 @@ describe("railCardHref", () => {
     // F-7 (session 27): iPad mini joins the catalog — its rail card routes
     // to the product page now
     expect(railCardHref("iPad mini")).toBe("#/product/ipad-mini");
+    // F-8 (session 28): iPhone 17 joins the catalog — its rail card routes
+    // to the product page now
+    expect(railCardHref("iPhone 17")).toBe("#/product/iphone-17");
+    expect(railCardHref("iPhone Air")).toBe("#/product/iphone-air");
+    expect(railCardHref("iPhone 16")).toBe("#/product/iphone-16");
   });
 
   it("routes every other measured label to an info page", () => {

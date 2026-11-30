@@ -113,7 +113,7 @@ const productCard = (label: string, eyebrow: string, desc?: string): StoreRailCa
   return productId ? { label, eyebrow, href, productId, variant: "product" } : { label, eyebrow, desc, href, variant: "product" };
 };
 
-const accessoryCard = (label: string, price: string): StoreRailCard => {
+const accessoryCard = (label: string, price?: string): StoreRailCard => {
   const href = railCardHref(label);
   const productId = href.startsWith("#/product/") ? href.slice("#/product/".length) : undefined;
   return productId ? { label, href, productId, variant: "accessory" } : { label, desc: price, href, variant: "accessory" };
@@ -201,7 +201,10 @@ export const STORE_RAILS: readonly StoreRail[] = [
       editorialCard("HOLIDAY ACCESSORIES", "Everything’s better together.", undefined, INK_ON_DARK),
       accessoryCard("iPhone 18 Pro - New", "From S$1,899"),
       accessoryCard("Tech21 FlexPulse Fauxven Art Case for iPhone 17 (MagSafe compatible)", "S$69.00"),
-      accessoryCard("iPhone 17", "From S$1,449"),
+      // F-8 (session 28): iPhone 17 joins the catalog — the measured price
+      // string drops (the helper routes to the product page and the render
+      // price derives from this clone's catalog; the s27 landing lesson)
+      accessoryCard("iPhone 17"),
       accessoryCard("MOFT Snap Field MagSafe Wallet Stand - Only at Apple", "S$69.00"),
       accessoryCard("Powerbeats Pro 2 – High-Performance Earbuds – Quick Sand", "S$329.00"),
       accessoryCard("AirTag FineWoven Key Ring – Dark Olive - New", "S$55.00"),

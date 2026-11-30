@@ -175,6 +175,36 @@ describe("CATEGORY_RAILS (the reference's measured category-page shelves)", () =
     expect(first.cards.filter((c) => c.productId !== undefined)).toHaveLength(4);
   });
 
+  // F-8 (session 28): the iphone first shelf carries the reference's full
+  // measured buy-iphone line-up — the six catalog models in the reference's
+  // card order, closed by the measured COMPARE + accessories editorial
+  // cards (eight cards; fresh .scratch/s28 capture).
+  it("renders the reference's full eight-card iphone line-up on the first shelf (F-8)", () => {
+    const first = CATEGORY_RAILS.iphone[0];
+    if (!first) throw new Error("iphone first shelf missing");
+    expect(first.cards.map((c) => c.label)).toEqual([
+      "iPhone Duo",
+      "iPhone 18 Pro",
+      "iPhone Air",
+      "iPhone 17",
+      "iPhone 17e",
+      "iPhone 16",
+      "Which iPhone is right for you?",
+      "Explore iPhone accessories.",
+    ]);
+    // the measured NEW tags land on Duo/18 Pro (the reference's shelf cards
+    // carry them); the four new models carry none
+    expect(first.cards.find((c) => c.productId === "iphone-duo")?.eyebrow).toBe("NEW");
+    expect(first.cards.find((c) => c.productId === "iphone-18-pro")?.eyebrow).toBe("NEW");
+    expect(first.cards.find((c) => c.productId === "iphone-air")?.eyebrow).toBeUndefined();
+    expect(first.cards.find((c) => c.productId === "iphone-17")?.eyebrow).toBeUndefined();
+    expect(first.cards.find((c) => c.productId === "iphone-17e")?.eyebrow).toBeUndefined();
+    expect(first.cards.find((c) => c.productId === "iphone-16")?.eyebrow).toBeUndefined();
+    // every product card is a working configurator card (the derivation test
+    // covers the href shape; this pins the count)
+    expect(first.cards.filter((c) => c.productId !== undefined)).toHaveLength(6);
+  });
+
   it("carries the measured trailing editorial cards on the first shelves", () => {
     const macCompare = CATEGORY_RAILS.mac[0]?.cards.find((c) => c.eyebrow === "COMPARE ALL MODELS");
     expect(macCompare).toMatchObject({ label: "Which Mac is right for you?", variant: "editorial-wide" });

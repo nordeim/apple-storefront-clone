@@ -161,6 +161,14 @@ describe("flyoutSections", () => {
     ]);
     expect(explore.find((l) => l.label === "iPhone Duo")).toEqual({ label: "iPhone Duo", href: "#/product/iphone-duo" });
     expect(explore.find((l) => l.label === "iPhone 18 Pro")).toEqual({ label: "iPhone 18 Pro", href: "#/product/iphone-18-pro" });
+    // F-8 (session 28): the four new iphone catalog products re-route their
+    // flyout family links from generated info pages to the product pages
+    // (the familyLink exact-name rule); the non-model rows stay info
+    expect(explore.find((l) => l.label === "iPhone Air")).toEqual({ label: "iPhone Air", href: "#/product/iphone-air" });
+    expect(explore.find((l) => l.label === "iPhone 17")).toEqual({ label: "iPhone 17", href: "#/product/iphone-17" });
+    expect(explore.find((l) => l.label === "iPhone 17e")).toEqual({ label: "iPhone 17e", href: "#/product/iphone-17e" });
+    expect(explore.find((l) => l.label === "iPhone 16")).toEqual({ label: "iPhone 16", href: "#/product/iphone-16" });
+    expect(explore.find((l) => l.label === "Compare iPhone")).toEqual({ label: "Compare iPhone", href: "#/info/compare-iphone" });
   });
 
   it("carries the reference's measured family rows for Watch", () => {

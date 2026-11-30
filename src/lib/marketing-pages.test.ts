@@ -139,6 +139,21 @@ describe("MARKETING_PAGES (the reference's measured /sg/{x}/ marketing pages)", 
     expect(MARKETING_PAGES.ipad.chapternav.find((c) => c.label === "Keyboards")?.href).toBe("#/info/keyboards");
   });
 
+  // F-8 (session 28): the four new iphone catalog products convert their
+  // chapternav chips from generated info pages to the clone's own product
+  // routes (the familyLink rule); Duo/18 Pro keep theirs
+  it("routes the iphone chapternav chips to the clone's own product routes (F-8)", () => {
+    expect(MARKETING_PAGES.iphone.chapternav.find((c) => c.label === "iPhone Duo")?.href).toBe("#/product/iphone-duo");
+    expect(MARKETING_PAGES.iphone.chapternav.find((c) => c.label === "iPhone 18 Pro")?.href).toBe("#/product/iphone-18-pro");
+    expect(MARKETING_PAGES.iphone.chapternav.find((c) => c.label === "iPhone Air")?.href).toBe("#/product/iphone-air");
+    expect(MARKETING_PAGES.iphone.chapternav.find((c) => c.label === "iPhone 17")?.href).toBe("#/product/iphone-17");
+    expect(MARKETING_PAGES.iphone.chapternav.find((c) => c.label === "iPhone 17e")?.href).toBe("#/product/iphone-17e");
+    expect(MARKETING_PAGES.iphone.chapternav.find((c) => c.label === "iPhone 16")?.href).toBe("#/product/iphone-16");
+    // Compare/Accessories/Shop iPhone carry no exact catalog names — they keep their routes
+    expect(MARKETING_PAGES.iphone.chapternav.find((c) => c.label === "Compare")?.href).toBe("#/info/compare");
+    expect(MARKETING_PAGES.iphone.chapternav.find((c) => c.label === "Shop iPhone")?.href).toBe("#/store/iphone");
+  });
+
   it("carries the measured line-up galleries (mac 4 tabs 9/4/3/2; the others single-tab)", () => {
     const macLineup = sectionsOf(MARKETING_PAGES.mac, "lineup")[0];
     expect(macLineup.tabs.map((t) => t.chip)).toEqual(["All products", "Laptops", "Desktops", "Displays"]);
@@ -196,7 +211,12 @@ describe("MARKETING_PAGES (the reference's measured /sg/{x}/ marketing pages)", 
       "studio-display-xdr",
     ]);
     const iphone = lineupTiles(MARKETING_PAGES.iphone).filter((t) => t.productId).map((t) => t.productId);
-    expect(iphone).toEqual(["iphone-duo", "iphone-18-pro"]);
+    // F-8 (session 28): the iphone line-up converts fully — the six tiles are
+    // productId cards in the measured order (Duo/18 Pro/Air/17/17e/16)
+    expect(iphone).toEqual(["iphone-duo", "iphone-18-pro", "iphone-air", "iphone-17", "iphone-17e", "iphone-16"]);
+    const airTile = lineupTiles(MARKETING_PAGES.iphone).find((t) => t.productId === "iphone-air");
+    expect(airTile?.measuredPrice).toBeNull();
+    expect(airTile?.badge).toBeNull();
     const home = lineupTiles(MARKETING_PAGES.home).filter((t) => t.productId).map((t) => t.productId);
     expect(home).toEqual(["apple-homeview", "apple-tv-4k"]);
     const watch = lineupTiles(MARKETING_PAGES.watch).filter((t) => t.productId).map((t) => t.productId);

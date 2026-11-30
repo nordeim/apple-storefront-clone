@@ -189,6 +189,154 @@ function IphoneDuoArt({ label }: { label?: string }) {
   );
 }
 
+function IphoneAirArt({ label }: { label?: string }) {
+  const uid = useId().replace(/:/g, "");
+  return (
+    <Frame label={label}>
+      <defs>
+        <linearGradient id={`${uid}-shell`} x1="0" x2="1">
+          <stop offset="0" stopColor="#8fb4d4" />
+          <stop offset="0.5" stopColor="#e3eef7" />
+          <stop offset="1" stopColor="#8fb4d4" />
+        </linearGradient>
+        <linearGradient id={`${uid}-thin`} x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0" stopColor="#d8d2c6" />
+          <stop offset="1" stopColor="#a8a090" />
+        </linearGradient>
+      </defs>
+      {/* the feather-streak field behind the phone */}
+      {[0, 1, 2].map((i) => (
+        <path
+          key={i}
+          d={`M120 ${430 + i * 60}c160-${40 - i * 10} 320-${60 + i * 20} 540-${30 + i * 15}`}
+          stroke="#c3d4e4"
+          strokeOpacity={0.55 - i * 0.12}
+          strokeWidth={10 - i * 2}
+          strokeLinecap="round"
+          fill="none"
+        />
+      ))}
+      {/* the ultra-thin phone, edge-on: a narrow profile with a highlight seam */}
+      <g>
+        <rect x={440} y={190} width={120} height={490} rx={60} fill={`url(#${uid}-shell)`} stroke="#9fb7cc" strokeWidth={3} />
+        <rect x={492} y={212} width={16} height={446} rx={8} fill="#ffffff" opacity={0.75} />
+        <rect x={466} y={214} width={68} height={442} rx={34} fill={`url(#${uid}-thin)`} opacity={0.25} />
+        {/* the side profile: buttons + the thin frame rail */}
+        <circle cx={446} cy={320} r={7} fill="#7f9cb4" />
+        <circle cx={446} cy={360} r={7} fill="#7f9cb4" />
+        <circle cx={554} cy={400} r={7} fill="#7f9cb4" />
+        {/* the weight wordmark — the lightness identity */}
+        <text x={500} y={672} textAnchor="middle" fontSize={44} fontWeight={800} fill="#9fb7cc" opacity={0.7} fontFamily="'SF Pro Display', Helvetica, Arial, sans-serif" letterSpacing={6}>
+          AIR
+        </text>
+      </g>
+    </Frame>
+  );
+}
+
+function Iphone17Art({ label }: { label?: string }) {
+  const uid = useId().replace(/:/g, "");
+  return (
+    <Frame label={label}>
+      <defs>
+        <linearGradient id={`${uid}-wall`} x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0" stopColor="#c8b6df" />
+          <stop offset="0.5" stopColor="#b5ccd8" />
+          <stop offset="1" stopColor="#b6c2b1" />
+        </linearGradient>
+        <linearGradient id={`${uid}-glass`} x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0" stopColor="#f4f3f0" />
+          <stop offset="1" stopColor="#dcdad4" />
+        </linearGradient>
+      </defs>
+      {/* the colourful Lavender/Mist/Sage wall */}
+      <rect x={150} y={150} width={700} height={520} rx={36} fill={`url(#${uid}-wall)`} />
+      <circle cx={310} cy={300} r={80} fill="#ffffff" opacity={0.18} />
+      <circle cx={700} cy={560} r={110} fill="#ffffff" opacity={0.14} />
+      {/* the classic front: full-bleed screen, Dynamic Island, colourful body */}
+      <g>
+        <rect x={370} y={150} width={260} height={500} rx={44} fill={`url(#${uid}-glass)`} stroke="#c9c7c0" strokeWidth={3} />
+        <rect x={384} y={164} width={232} height={472} rx={36} fill="#0e0f13" />
+        {/* the Dynamic Island */}
+        <rect x={456} y={186} width={88} height={26} rx={13} fill="#050507" />
+        {/* the wall's colours leak onto the screen — the delightful identity */}
+        <rect x={384} y={164} width={232} height={472} rx={36} fill={`url(#${uid}-wall)`} opacity={0.35} />
+        {[0, 1, 2, 3].map((i) => (
+          <circle key={i} cx={418 + i * 66} cy={560} r={22} fill={["#e7def4", "#d6e4ec", "#d9e0d4", "#eceae3"][i]} opacity={0.9} />
+        ))}
+      </g>
+    </Frame>
+  );
+}
+
+function Iphone17eArt({ label }: { label?: string }) {
+  const uid = useId().replace(/:/g, "");
+  return (
+    <Frame label={label}>
+      <defs>
+        <linearGradient id={`${uid}-e`} x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0" stopColor="#ecc9d3" />
+          <stop offset="0.6" stopColor="#f2f1ee" />
+          <stop offset="1" stopColor="#d9d7d2" />
+        </linearGradient>
+        <linearGradient id={`${uid}-screen`} x1="0" x2="1">
+          <stop offset="0" stopColor="#1b1d24" />
+          <stop offset="1" stopColor="#33363f" />
+        </linearGradient>
+      </defs>
+      {/* the clean value frame — an honest two-tone phone front */}
+      <g transform="rotate(-4 500 430)">
+        <rect x={390} y={160} width={240} height={490} rx={42} fill={`url(#${uid}-e)`} stroke="#c6c2ba" strokeWidth={3} />
+        <rect x={404} y={174} width={212} height={462} rx={32} fill={`url(#${uid}-screen)`} />
+        {/* the single-lens camera + the notch-pill */}
+        <rect x={478} y={196} width={64} height={24} rx={12} fill="#08090b" />
+        {/* the value identity: the essentials, stacked */}
+        {[0, 1, 2].map((i) => (
+          <rect key={i} x={430} y={330 + i * 66} width={160} height={44} rx={12} fill="#ffffff" opacity={0.14 - i * 0.03} />
+        ))}
+        <circle cx={500} cy={560} r={30} fill="none" stroke="#f2f1ee" strokeOpacity={0.5} strokeWidth={5} />
+      </g>
+      <text x={500} y={668} textAnchor="middle" fontSize={34} fontWeight={800} fill="#c9c4bb" opacity={0.8} fontFamily="'SF Pro Display', Helvetica, Arial, sans-serif" letterSpacing={4}>
+        17e
+      </text>
+    </Frame>
+  );
+}
+
+function Iphone16Art({ label }: { label?: string }) {
+  const uid = useId().replace(/:/g, "");
+  return (
+    <Frame label={label}>
+      <defs>
+        <linearGradient id={`${uid}-16`} x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0" stopColor="#3a4c9c" />
+          <stop offset="0.55" stopColor="#6f83c9" />
+          <stop offset="1" stopColor="#2c3b82" />
+        </linearGradient>
+        <linearGradient id={`${uid}-lens16`} x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0" stopColor="#2a3757" />
+          <stop offset="1" stopColor="#0d1120" />
+        </linearGradient>
+      </defs>
+      {/* the classic back: the vertical two-lens camera module + the finish field */}
+      <g transform="rotate(5 500 420)">
+        <rect x={396} y={150} width={232} height={500} rx={40} fill={`url(#${uid}-16)`} stroke="#2c3b82" strokeWidth={3} />
+        {/* the vertical camera module */}
+        <rect x={420} y={182} width={86} height={180} rx={22} fill={`url(#${uid}-lens16)`} stroke="#5b6ba8" strokeWidth={2} />
+        <Lens cx={463} cy={228} />
+        <Lens cx={463} cy={318} />
+        {/* the Apple-logo placeholder silhouette */}
+        <circle cx={512} cy={470} r={52} fill="#ffffff" opacity={0.85} />
+        <path d="M512 448c-14-15-34-12-34-12s-3 20 12 34-12 34-12 34 20 3 34-12c14 15 34 12 34 12s3-20-12-34c15-14 12-34 12-34s-20-3-34 12z" fill="#3a4c9c" opacity={0.35} />
+      </g>
+      {/* the finish strip — the five measured colours */}
+      {[0, 1, 2, 3, 4].map((i) => (
+        <circle key={i} cx={288 + i * 106} cy={648} r={22} fill={["#3a4c9c", "#7fa8a0", "#f2f1ee", "#ecc0cd", "#1c1c1e"][i]} stroke="#00000018" strokeWidth={2} />
+      ))}
+    </Frame>
+  );
+}
+
 function HomeviewArt({ label }: { label?: string }) {
   return (
     <Frame label={label}>
@@ -738,6 +886,14 @@ export function ProductArt({ id, label, holiday = "pink" }: ProductArtProps) {
       return <Iphone18ProArt label={label} />;
     case "iphone-duo":
       return <IphoneDuoArt label={label} />;
+    case "iphone-air":
+      return <IphoneAirArt label={label} />;
+    case "iphone-17":
+      return <Iphone17Art label={label} />;
+    case "iphone-17e":
+      return <Iphone17eArt label={label} />;
+    case "iphone-16":
+      return <Iphone16Art label={label} />;
     case "homeview":
       return <HomeviewArt label={label} />;
     case "ipad":
