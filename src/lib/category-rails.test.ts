@@ -233,6 +233,32 @@ describe("CATEGORY_RAILS (the reference's measured category-page shelves)", () =
     expect(first.cards.filter((c) => c.productId !== undefined)).toHaveLength(5);
   });
 
+  // F-10 (session 30): the home first shelf carries the reference's full
+  // measured buy-home "Apple Home." line-up — the four catalog models in the
+  // reference's card order, closed by the measured accessories editorial
+  // card (five cards; NO compare card — the reference's home shelf carries
+  // none; fresh .scratch/s30 capture).
+  it("renders the reference's full five-card home line-up on the first shelf (F-10)", () => {
+    const first = CATEGORY_RAILS.home[0];
+    if (!first) throw new Error("home first shelf missing");
+    expect(first.cards.map((c) => c.label)).toEqual([
+      "Apple HomeView",
+      "Apple TV 4K",
+      "HomePod mini 2",
+      "HomePod",
+      "Explore all smart home accessories.",
+    ]);
+    // the measured NEW tags land on HomeView / TV 4K / mini 2 (the
+    // reference's shelf cards carry them); HomePod carries none
+    expect(first.cards.find((c) => c.productId === "apple-homeview")?.eyebrow).toBe("NEW");
+    expect(first.cards.find((c) => c.productId === "apple-tv-4k")?.eyebrow).toBe("NEW");
+    expect(first.cards.find((c) => c.productId === "homepod-mini-2")?.eyebrow).toBe("NEW");
+    expect(first.cards.find((c) => c.productId === "homepod")?.eyebrow).toBeUndefined();
+    // every product card is a working configurator card (the derivation test
+    // covers the href shape; this pins the count)
+    expect(first.cards.filter((c) => c.productId !== undefined)).toHaveLength(4);
+  });
+
   it("carries the measured trailing editorial cards on the first shelves", () => {
     const macCompare = CATEGORY_RAILS.mac[0]?.cards.find((c) => c.eyebrow === "COMPARE ALL MODELS");
     expect(macCompare).toMatchObject({ label: "Which Mac is right for you?", variant: "editorial-wide" });

@@ -130,6 +130,9 @@ describe("STORE_RAILS (the reference's measured store editorial rails)", () => {
       "Apple Watch Ultra 4",
       "MacBook Pro PROLED XDR Display",
       "Apple TV 4K",
+      // F-10 (session 30): HomePod mini 2 joins the catalog — its
+      // latest-rail card converts to the product route too
+      "HomePod mini 2",
       "iMac",
     ]);
     expect(productCards.every((c) => c.productId !== undefined)).toBe(true);
@@ -147,6 +150,13 @@ describe("STORE_RAILS (the reference's measured store editorial rails)", () => {
     expect(ultraCard?.productId).toBe("apple-watch-ultra-4");
     expect(ultraCard?.desc).toBeUndefined();
     expect(ultraCard?.href).toBe("#/product/apple-watch-ultra-4");
+    // F-10 (session 30): the HomePod mini 2 card is a catalog product now —
+    // the measured "S$199" text drops in favour of the catalog-derived render
+    // price (the D12 rule; the same flip the watch cards made)
+    const mini2Card = latest.cards.find((c) => c.label === "HomePod mini 2");
+    expect(mini2Card?.productId).toBe("homepod-mini-2");
+    expect(mini2Card?.desc).toBeUndefined();
+    expect(mini2Card?.href).toBe("#/product/homepod-mini-2");
     // F-6: the iMac card is a catalog product now — the measured price text
     // drops in favour of the catalog-derived render price (the D12 rule)
     const imac = latest.cards.find((c) => c.label === "iMac");

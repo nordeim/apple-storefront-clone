@@ -51,9 +51,10 @@ describe("ACCESSORIES_* (the reference's measured /sg/shop/accessories/all grid 
     expect(together).toMatchObject({ theme: "dark", headline: "Everything\u2019s better together." });
     expect(together?.cta?.label).toBe("Shop Christmas Picks");
     expect(homepod).toMatchObject({ theme: "light", eyebrow: "New", headline: "HomePod mini 2" });
-    // HomePod mini 2 is NOT a clone product — its Buy routes to an info page
-    expect(homepod?.cta?.productId).toBeUndefined();
-    expect(homepod?.cta?.href).toBe("#/info/homepod-mini-2");
+    // F-10 (session 30): HomePod mini 2 IS a clone product now — its Buy
+    // deep-links the configurator (the D12 rule; the same flip TV 4K made)
+    expect(homepod?.cta).toMatchObject({ label: "Buy", productId: "homepod-mini-2" });
+    expect(homepod?.cta?.href).toBe("#/product/homepod-mini-2?buy");
     expect(appletv).toMatchObject({ theme: "light", eyebrow: "New", headline: "Apple TV 4K" });
     // the Apple TV 4K IS a clone product — its Buy deep-links the configurator (D12)
     expect(appletv?.cta).toMatchObject({ label: "Buy", productId: "apple-tv-4k" });
@@ -119,9 +120,11 @@ describe("ACCESSORIES_* (the reference's measured /sg/shop/accessories/all grid 
         if (item.price !== undefined) expect(item.price).toMatch(/^S\$/);
       }
     }
-    // the three catalog-matched cards the reference's grids actually carry
+    // the four catalog-matched cards the reference's grids actually carry
+    // (F-10 session 30: HomePod mini 2 joins the catalog — its curated-grid
+    // card converts to a productId card)
     const matched = curatedCards.flatMap((c) => (c.kind === "card" && c.productId ? [c.productId] : []));
-    expect([...matched].sort()).toEqual(["airpods-pro-3", "airtag-4-pack", "magsafe-charger"]);
+    expect([...matched].sort()).toEqual(["airpods-pro-3", "airtag-4-pack", "homepod-mini-2", "magsafe-charger"]);
   });
 
   it("models the measured value props (four items)", () => {

@@ -128,7 +128,9 @@ export const ACCESSORIES_GALLERY: { headline: string; cards: readonly Accessorie
       eyebrow: "New",
       headline: "HomePod mini 2",
       body: "HomePod mini 2 delivers surprisingly big 360-degree sound in a compact design.",
-      cta: { label: "Buy", href: info("HomePod mini 2") },
+      // F-10 (session 30): a clone product now — its Buy deep-links the
+      // configurator (the D12 rule; the sibling TV 4K card's pattern)
+      cta: { label: "Buy", href: routeHref.productBuy("homepod-mini-2"), productId: "homepod-mini-2" },
     },
     {
       theme: "light",
@@ -240,7 +242,10 @@ export const ACCESSORIES_CURATED: { headline: string; tabs: readonly Accessories
       { kind: "card", badge: "New", label: "Beats 360 Over‑Ear Headphones – Cloud with Cloud Performance Knit Cushions", price: "S$429.00", href: railCardHref("Beats 360 Over‑Ear Headphones – Cloud with Cloud Performance Knit Cushions") },
       { kind: "card", badge: undefined, label: "SteelSeries Nimbus Dual-Mode Cloud Controller", price: "S$219.00", href: railCardHref("SteelSeries Nimbus Dual-Mode Cloud Controller") },
       { kind: "card", badge: "Free engraving", label: "AirPods Max 2 - Orange", price: "S$749.00", href: railCardHref("AirPods Max 2 - Orange") },
-      { kind: "card", badge: undefined, label: "HomePod mini 2", price: "S$199", href: railCardHref("HomePod mini 2") },
+      // F-10 (session 30): a catalog product now — the measured price drops
+      // (the render price derives from this clone's catalog; the D10/D12 rule
+      // the MagSafe Charger card set)
+      { kind: "card", label: "HomePod mini 2", href: railCardHref("HomePod mini 2"), productId: "homepod-mini-2" },
     ],
   },
 
@@ -334,10 +339,12 @@ export const ACCESSORIES_INDEX_NAV: { headline: string; groups: readonly Accesso
  * so the sitemap's info routes and this page's content can never drift apart
  * (labels are the source of truth; hrefs derive through the one slug grammar). */
 const INFO_LABELS: readonly string[] = [
-  // the gallery's five info-routed CTA destinations (the two "Shop all" CTAs
-  // route to the store category pages, not info)
+  // the gallery's four info-routed CTA destinations (the two "Shop all" CTAs
+  // route to the store category pages, not info; F-10 session 30: the
+  // HomePod mini 2 card's CTA routes to the product configurator now, so its
+  // label left the derivation — the href filter keeps labels and routes in
+  // lockstep)
   "Shop Christmas Picks",
-  "HomePod mini 2",
   "Shop Beats 360",
   "Made for iPhone Duo",
   "Shop AirPods 5",

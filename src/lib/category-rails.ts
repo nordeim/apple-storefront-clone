@@ -91,6 +91,9 @@ export const PRODUCT_EYEBROWS: Readonly<Record<string, string>> = {
   "apple-watch-hermes-ultra-4": "NEW",
   "apple-homeview": "NEW",
   "apple-tv-4k": "NEW",
+  // F-10 (session 30): the reference's buy-home shelf tags mini 2 "- NEW"
+  // (HomePod ships no tag).
+  "homepod-mini-2": "NEW",
 };
 
 /** The measured dark/colored card themes (bg/fg pairs converted from the

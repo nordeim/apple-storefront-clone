@@ -113,6 +113,24 @@ describe("siteRoutes", () => {
     for (const id of ["apple-watch-ultra-4", "apple-watch-se-3", "apple-watch-hermes-series-12", "apple-watch-hermes-ultra-4"]) {
       expect(paths, id).toContain(`/product/${id}`);
     }
+    // s30 F-10: the two new home catalog products join the product routes —
+    // every one carries the working configurator the Buy pills deep-link.
+    for (const id of ["homepod-mini-2", "homepod"]) {
+      expect(paths, id).toContain(`/product/${id}`);
+    }
+    // …and the one home info route the conversions abandon de-lists (the
+    // marketing tiles/directory + the MARKETING_INFO_LABELS sweep; the flyout
+    // family links, the store-rail card and the accessories landing rail card
+    // re-route via the exact-name rule; the accessories landing promo CTA and
+    // the home accessories grid gallery card convert by hand — nine seeding
+    // surfaces, all converting in this change). Collision-checked by
+    // natural-label grep: "HomePod mini 2 - Pink" and "HomePod - Midnight"
+    // are longer different strings with different slugs, stay seeded.
+    expect(paths).not.toContain("/info/homepod-mini-2");
+    // /info/homepod STAYS seeded by the two goto surfaces (the refurbished
+    // shop chip + the GOTO_INFO_LABELS static entry) — the F-9 "family label
+    // stays seeded" pattern repeating
+    expect(paths).toContain("/info/homepod");
     // …and the two watch info routes the conversions abandon de-list (the
     // marketing chapternav/tiles/directory + the MARKETING_INFO_LABELS sweep;
     // the flyout family links and the store-rail "Apple Watch Ultra 4" card
@@ -228,9 +246,16 @@ describe("siteRoutes", () => {
     // dedicated info slugs to abandon (their family label "Apple Watch
     // Hermès" stays seeded by four non-converting surfaces). The info split
     // drops 531 → 529; the product split grows 26 → 30.
-    expect(siteRoutes()).toHaveLength(597);
+    // s30 F-10: 597 → 598 — the home catalog line-up expansion: the two new
+    // product routes join (+2) and one info route de-lists (−1) —
+    // homepod-mini-2's nine seeding surfaces all convert in this change, but
+    // /info/homepod stays seeded by the two goto surfaces (the refurbished
+    // shop chip + the GOTO_INFO_LABELS static entry — the F-9 "family label
+    // stays seeded" pattern repeating). The info split drops 529 → 528; the
+    // product split grows 30 → 32.
+    expect(siteRoutes()).toHaveLength(598);
     const info = siteRoutes().filter((r) => r.path.startsWith("/info/"));
-    expect(info).toHaveLength(529);
+    expect(info).toHaveLength(528);
   });
 
   it("routes carry a priority in (0, 1] and a changefreq", () => {

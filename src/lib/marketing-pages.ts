@@ -1155,19 +1155,19 @@ const HOME_PAGE: MarketingPage = {
             name: "HomePod mini 2",
             badge: "New",
             tagline: "Room-filling sound in a compact design.",
-            measuredPrice: "S$199",
-            productId: null,
-            learnHref: "#/info/homepod-mini-2",
-            buyHref: "#/info/homepod-mini-2",
+            measuredPrice: null,
+            productId: "homepod-mini-2",
+            learnHref: "#/product/homepod-mini-2",
+            buyHref: "#/product/homepod-mini-2?buy",
           },
           {
             name: "HomePod",
             badge: null,
             tagline: "Immersive, high-fidelity audio. Profound sound.",
-            measuredPrice: "S$499",
-            productId: null,
-            learnHref: "#/info/homepod",
-            buyHref: "#/info/homepod",
+            measuredPrice: null,
+            productId: "homepod",
+            learnHref: "#/product/homepod",
+            buyHref: "#/product/homepod?buy",
           }
         ] },
       ],
@@ -1244,8 +1244,10 @@ const HOME_PAGE: MarketingPage = {
         { label: "Explore Home", href: "#/info/explore-home" },
         { label: "Apple HomeView", href: "#/product/apple-homeview" },
         { label: "Apple TV 4K", href: "#/product/apple-tv-4k" },
-        { label: "HomePod", href: "#/info/homepod" },
-        { label: "HomePod mini 2", href: "#/info/homepod-mini-2" },
+        // F-10 (session 30): the two new home catalog products convert their
+        // directory rows to the product routes
+        { label: "HomePod", href: "#/product/homepod" },
+        { label: "HomePod mini 2", href: "#/product/homepod-mini-2" },
         { label: "Shop Home", href: "#/store/home" },
         { label: "Shop Home Accessories", href: "#/store/home/accessories" },
         { label: "Personal Setup", href: routeHref.goto("personal-setup") },
@@ -1316,8 +1318,9 @@ export const MARKETING_INFO_LABELS: readonly { label: string; href: string }[] =
   { label: "Golden Gate", href: "#/info/golden-gate" },
   { label: "Home app", href: "#/info/home-app" },
   { label: "Home Support", href: "#/info/home-support" },
-  { label: "HomePod", href: "#/info/homepod" },
-  { label: "HomePod mini 2", href: "#/info/homepod-mini-2" },
+  // F-10 (session 30): the two home family labels left the info directory —
+  // their line-up tiles/directory/CTA destinations now route to the clone's
+  // own product pages (HomePod mini 2, HomePod — now clone products).
   // F-6 (session 26): the eight mac family labels left the info directory —
   // their chapternav/tiles/directory/CTA destinations now route to the
   // clone's own product pages (iMac, Mac mini, Mac Studio, MacBook Neo,

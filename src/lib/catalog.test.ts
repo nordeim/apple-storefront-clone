@@ -172,6 +172,44 @@ describe("lookups", () => {
       "Grand H Titane", "Scub’H Diving", "En Mer",
     ]);
   });
+
+  // F-10 (session 30): the home catalog carries the reference's full measured
+  // buy-home "Apple Home." shelf line-up — 4 models in the measured card order
+  // (fresh .scratch/s30 capture: Apple HomeView → Apple TV 4K → HomePod mini 2
+  // → HomePod; the existing HomeView/TV 4K keep their first two positions).
+  it("carries the reference's full four-model home line-up in its measured card order (F-10)", () => {
+    expect(productsByCategory("home").map((p) => p.id)).toEqual([
+      "apple-homeview",
+      "apple-tv-4k",
+      "homepod-mini-2",
+      "homepod",
+    ]);
+  });
+
+  // The measured marketing-tile taglines carry onto the new home entries (the
+  // D6 catalog-text convention; the reference's own line-up tile text).
+  it("carries the reference's measured marketing-tile taglines on the new home models (F-10)", () => {
+    const taglines = new Map(productsByCategory("home").map((p) => [p.id, p.tagline]));
+    expect(taglines.get("homepod-mini-2")).toBe("Room-filling sound in a compact design.");
+    expect(taglines.get("homepod")).toBe("Immersive, high-fidelity audio. Profound sound.");
+  });
+
+  // The measured configurator option shapes (the s30 live captures): mini 2
+  // carries the reference's five colour finishes, HomePod the two; no deltas.
+  it("carries the reference's measured option shapes on the new home models (F-10)", () => {
+    const byId = new Map(PRODUCTS.map((p) => [p.id, p]));
+    const mini = byId.get("homepod-mini-2");
+    const homepod = byId.get("homepod");
+    if (!mini || !homepod) throw new Error("F-10 home products missing");
+    expect(mini.options.map((o) => o.label)).toEqual(["Colour"]);
+    expect(mini.options[0]?.choices.map((c) => c.label)).toEqual([
+      "White", "Pink", "Blue", "Green", "Midnight",
+    ]);
+    expect(mini.options[0]?.choices.every((c) => c.deltaSgd === 0)).toBe(true);
+    expect(homepod.options.map((o) => o.label)).toEqual(["Colour"]);
+    expect(homepod.options[0]?.choices.map((c) => c.label)).toEqual(["White", "Midnight"]);
+    expect(homepod.options[0]?.choices.every((c) => c.deltaSgd === 0)).toBe(true);
+  });
 });
 
 describe("searchCatalog", () => {

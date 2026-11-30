@@ -1376,11 +1376,6 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
-    <loc>http://localhost:5173/#/info/homepod-mini-2</loc>
-    <priority>0.3</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
     <loc>http://localhost:5173/#/info/homepod-mini-2-green-new</loc>
     <priority>0.3</priority>
     <changefreq>monthly</changefreq>
@@ -2772,6 +2767,16 @@
   </url>
   <url>
     <loc>http://localhost:5173/#/product/apple-watch-ultra-4</loc>
+    <priority>0.7</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>http://localhost:5173/#/product/homepod</loc>
+    <priority>0.7</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>http://localhost:5173/#/product/homepod-mini-2</loc>
     <priority>0.7</priority>
     <changefreq>weekly</changefreq>
   </url>

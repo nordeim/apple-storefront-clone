@@ -751,7 +751,7 @@ const HOME_PAGE: AccessoriesCategoryPage = {
   gallery: {
     headline: "In the spotlight.",
     cards: [
-      { theme: "light", eyebrow: "New", headline: "HomePod mini 2", body: "HomePod mini 2 delivers surprisingly big 360‑degree sound in a compact design.", cta: { label: "Buy", href: "#/info/homepod-mini-2" } },
+      { theme: "light", eyebrow: "New", headline: "HomePod mini 2", body: "HomePod mini 2 delivers surprisingly big 360‑degree sound in a compact design.", cta: { label: "Buy", href: "#/product/homepod-mini-2?buy", productId: "homepod-mini-2" } },
       { theme: "light", eyebrow: "New", headline: "Apple TV 4K", body: "The ultimate cinematic experience with immersive sound and stunning picture quality.", cta: { label: "Buy", href: "#/product/apple-tv-4k?buy", productId: "apple-tv-4k" } },
       { theme: "light", headline: "Smart home accessories", body: "A world of smart home accessories you can connect and control from your Apple devices.", cta: { label: "Shop smart home accessories", href: "#/info/smart-home-accessories-home-accessories" } },
     ],
@@ -1055,7 +1055,9 @@ const INFO_LABELS: readonly string[] = [
   "Lighting - Home Accessories",
   "Smart Home Accessories - Home Accessories",
   "HomeView Mounts and Cables - Home Accessories",
-  "HomePod mini 2",
+  // F-10 (session 30): "HomePod mini 2" left the derivation — its gallery
+  // card's Buy CTA routes to the product configurator now (the href filter
+  // keeps labels and routes in lockstep)
   "Manage your smart home.",
   "HomePod mini 2 - Pink",
   "Belkin Ultra HD High Speed 4K / 8K HDMI Cable (2m)",

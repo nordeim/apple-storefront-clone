@@ -177,6 +177,17 @@ describe("MARKETING_PAGES (the reference's measured /sg/{x}/ marketing pages)", 
     expect(directory.links.find((l) => l.label === "Apple Watch Hermès")?.href).toBe("#/info/apple-watch-herm-s");
   });
 
+  // F-10 (session 30): the home page's closing links directory routes the two
+  // converted model rows to the product pages
+  it("routes the home directory rows to the clone's own product routes (F-10)", () => {
+    const directory = sectionsOf(MARKETING_PAGES.home, "directory")[0];
+    expect(directory.links.find((l) => l.label === "Apple HomeView")?.href).toBe("#/product/apple-homeview");
+    expect(directory.links.find((l) => l.label === "Apple TV 4K")?.href).toBe("#/product/apple-tv-4k");
+    expect(directory.links.find((l) => l.label === "HomePod mini 2")?.href).toBe("#/product/homepod-mini-2");
+    expect(directory.links.find((l) => l.label === "HomePod")?.href).toBe("#/product/homepod");
+    expect(directory.links.find((l) => l.label === "Shop Home")?.href).toBe("#/store/home");
+  });
+
   it("carries the measured line-up galleries (mac 4 tabs 9/4/3/2; the others single-tab)", () => {
     const macLineup = sectionsOf(MARKETING_PAGES.mac, "lineup")[0];
     expect(macLineup.tabs.map((t) => t.chip)).toEqual(["All products", "Laptops", "Desktops", "Displays"]);
@@ -241,7 +252,15 @@ describe("MARKETING_PAGES (the reference's measured /sg/{x}/ marketing pages)", 
     expect(airTile?.measuredPrice).toBeNull();
     expect(airTile?.badge).toBeNull();
     const home = lineupTiles(MARKETING_PAGES.home).filter((t) => t.productId).map((t) => t.productId);
-    expect(home).toEqual(["apple-homeview", "apple-tv-4k"]);
+    // F-10 (session 30): the home line-up converts fully — the four tiles are
+    // productId cards in the measured order (HomeView/TV 4K/mini 2/HomePod)
+    expect(home).toEqual(["apple-homeview", "apple-tv-4k", "homepod-mini-2", "homepod"]);
+    const mini2Tile = lineupTiles(MARKETING_PAGES.home).find((t) => t.productId === "homepod-mini-2");
+    expect(mini2Tile?.measuredPrice).toBeNull();
+    expect(mini2Tile?.badge).toBe("New");
+    const homepodTile = lineupTiles(MARKETING_PAGES.home).find((t) => t.productId === "homepod");
+    expect(homepodTile?.measuredPrice).toBeNull();
+    expect(homepodTile?.badge).toBeNull();
     const watch = lineupTiles(MARKETING_PAGES.watch).filter((t) => t.productId).map((t) => t.productId);
     // F-9 (session 29): the watch line-up converts fully — the three tiles are
     // productId cards in the measured order (Series 12/Ultra 4/SE 3)

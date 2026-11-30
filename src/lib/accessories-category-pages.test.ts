@@ -64,6 +64,12 @@ describe("ACCESSORIES_CATEGORY_PAGES (the reference's measured /sg/shop/{cat}/ac
     expect(ACCESSORIES_CATEGORY_PAGES.mac.gallery.cards.map((c) => c.headline)).toEqual(["Works like magic.", "AirPods 5"]);
     // the reference's "New" eyebrows on the home page's two product cards
     expect(ACCESSORIES_CATEGORY_PAGES.home.gallery.cards.map((c) => c.eyebrow)).toEqual(["New", "New", undefined]);
+    // F-10 (session 30): the home grid's HomePod mini 2 gallery card is a
+    // clone product now — its Buy deep-links the configurator (the D12 rule;
+    // the same flip the sibling Apple TV 4K gallery card made)
+    const mini2Gallery = ACCESSORIES_CATEGORY_PAGES.home.gallery.cards.find((c) => c.headline === "HomePod mini 2");
+    expect(mini2Gallery?.cta).toMatchObject({ label: "Buy", productId: "homepod-mini-2" });
+    expect(mini2Gallery?.cta.href).toBe("#/product/homepod-mini-2?buy");
     for (const page of PAGES) {
       for (const card of page.gallery.cards) {
         expect(["dark", "light"], card.headline).toContain(card.theme);

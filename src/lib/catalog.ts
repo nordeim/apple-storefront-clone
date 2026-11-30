@@ -36,6 +36,8 @@ export type ArtId =
   | "airpods"
   | "vision"
   | "tv"
+  | "homepod-mini-2"
+  | "homepod"
   | "airtag"
   | "charger";
 
@@ -878,6 +880,57 @@ export const PRODUCTS: readonly Product[] = [
       ]),
     ],
     highlights: ["4K Dolby Vision", "Dolby Atmos", "Siri Remote"],
+  },
+  // F-10 (session 30): the home catalog grows to the reference's full
+  // measured buy-home line-up — HomePod mini 2 and HomePod join after Apple
+  // TV 4K, in the reference's measured "Apple Home." shelf card order (the
+  // fresh .scratch/s30 capture). The measured configurator option shapes come
+  // from the reference's own buy-homepod pages: mini 2 carries five colour
+  // finishes, HomePod two (all delta 0 — the reference prices them flat).
+  // Clone-honest pricing per D6 (the F-9 convention: exactly S$100 below the
+  // reference's measured From prices — S$199 → 99, S$499 → 399).
+  {
+    id: "homepod-mini-2",
+    name: "HomePod mini 2",
+    category: "home",
+    tagline: "Room-filling sound in a compact design.",
+    summary: "Surprisingly big 360-degree sound in a compact, colour-matched speaker that runs your smart home.",
+    art: "homepod-mini-2",
+    basePrice: 99,
+    options: [
+      {
+        id: "color",
+        label: "Colour",
+        choices: [
+          { id: "white", label: "White", deltaSgd: 0, hex: "#f2f2f4" },
+          { id: "pink", label: "Pink", deltaSgd: 0, hex: "#f6d4dd" },
+          { id: "blue", label: "Blue", deltaSgd: 0, hex: "#a7c4e2" },
+          { id: "green", label: "Green", deltaSgd: 0, hex: "#cfe3d0" },
+          { id: "midnight", label: "Midnight", deltaSgd: 0, hex: "#2c3441" },
+        ],
+      },
+    ],
+    highlights: ["360-degree sound", "Smart home hub", "Siri Intelligence"],
+  },
+  {
+    id: "homepod",
+    name: "HomePod",
+    category: "home",
+    tagline: "Immersive, high-fidelity audio. Profound sound.",
+    summary: "A high-fidelity speaker with Spatial Audio and room-sensing EQ that doubles as a home hub.",
+    art: "homepod",
+    basePrice: 399,
+    options: [
+      {
+        id: "color",
+        label: "Colour",
+        choices: [
+          { id: "white", label: "White", deltaSgd: 0, hex: "#f2f2f4" },
+          { id: "midnight", label: "Midnight", deltaSgd: 0, hex: "#2c3441" },
+        ],
+      },
+    ],
+    highlights: ["High-fidelity audio", "Spatial Audio", "Room-sensing EQ"],
   },
   {
     id: "airtag-4-pack",

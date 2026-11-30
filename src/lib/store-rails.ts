@@ -176,7 +176,10 @@ export const STORE_RAILS: readonly StoreRail[] = [
       productCard("MacBook Pro PROLED XDR Display", "NEW"),
       productCard("Apple TV 4K", "NEW"),
       productCard("AirPods 5", "NEW", "From S$199"),
-      productCard("HomePod mini 2", "NEW", "S$199"),
+      // F-10 (session 30): HomePod mini 2 joins the catalog — the measured
+      // price string drops (the helper routes to the product page and the
+      // render price derives from this clone's catalog; the s27 lesson)
+      productCard("HomePod mini 2", "NEW"),
       productCard("iMac", "NEW"),
     ],
   },

@@ -123,6 +123,13 @@ await p.goto(url+'#/store/watch'); await p.reload(); await p.waitForTimeout(400)
 ok('watch first shelf full line-up (F-9)', (await p.locator('.rail-scroller').first().locator('li').count())===7 && (await p.locator('.rail-scroller').first().locator('li').filter({hasText:'Apple Watch Ultra 4'}).count())===1 && (await p.locator('.rail-scroller').first().locator('li').filter({hasText:'Apple Watch SE 3'}).count())===1 && (await p.locator('.rail-scroller').first().locator('li').filter({hasText:'Apple Watch Hermès Series 12'}).count())===1);
 await p.goto(url+'#/product/apple-watch-se-3'); await p.reload(); await p.waitForTimeout(400);
 ok('new apple-watch-se-3 product route renders (F-9)', await p.getByRole('heading', {name:'Apple Watch SE 3', exact:true}).isVisible());
+// session-30 F-10: the home catalog line-up expansion — the buy-home first
+// shelf carries the reference's full five-card line-up, and the new-model
+// product route renders its configurator
+await p.goto(url+'#/store/home'); await p.reload(); await p.waitForTimeout(400);
+ok('home first shelf full line-up (F-10)', (await p.locator('.rail-scroller').first().locator('li').count())===5 && (await p.locator('.rail-scroller').first().locator('li').filter({hasText:'HomePod mini 2'}).count())===1 && ((await p.locator('.rail-scroller').first().locator('li').filter({hasText:'HomePod'}).count()) - (await p.locator('.rail-scroller').first().locator('li').filter({hasText:'HomePod mini 2'}).count()))===1);
+await p.goto(url+'#/product/homepod-mini-2'); await p.reload(); await p.waitForTimeout(400);
+ok('new homepod-mini-2 product route renders (F-10)', await p.getByRole('heading', {name:'HomePod mini 2', exact:true}).isVisible());
 await p.goto(url+'#/store/watch'); await p.reload(); await p.waitForTimeout(400);
 ok('watch shelf service cards (F-2)', (await p.locator('a', {hasText:'Get three months of Apple Fitness+ free'}).first().getAttribute('href'))==='#/apple-fitness' && (await p.locator('a', {hasText:'Get 3 months of Apple Music free with your Apple Watch.'}).first().getAttribute('href'))==='#/apple-music');
 // 404 / hostile routes

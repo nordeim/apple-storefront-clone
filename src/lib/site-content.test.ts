@@ -53,6 +53,11 @@ describe("flyoutSections", () => {
     expect(explore.links[0]).toEqual({ label: "Explore Home", href: "#/store/home" });
     expect(explore.links[1]).toEqual({ label: "Apple HomeView", href: "#/product/apple-homeview" });
     expect(explore.links[2]).toEqual({ label: "Apple TV 4K", href: "#/product/apple-tv-4k" });
+    // F-10 (session 30): the two new home catalog products re-route their
+    // flyout family links from generated info pages to the product pages
+    // (the familyLink exact-name rule)
+    expect(explore.links[3]).toEqual({ label: "HomePod", href: "#/product/homepod" });
+    expect(explore.links[4]).toEqual({ label: "HomePod mini 2", href: "#/product/homepod-mini-2" });
     expect(shop.links.map((l) => l.label)).toEqual(["Shop Home", "Shop Home Accessories", "Personal Setup"]);
     expect(shop.links[0]).toEqual({ label: "Shop Home", href: "#/store/home" });
     expect(shop.links[1]).toEqual({ label: "Shop Home Accessories", href: "#/store/home/accessories" });
@@ -345,7 +350,9 @@ describe("flyoutSections", () => {
     expectProductRoute("mac", "Mac Studio", "mac-studio");
     // family labels without a clone catalog counterpart route to info pages
     expect(flyoutSections(nav("mac"))[0].links.find((l) => l.label === "Displays")?.href).toBe("#/info/displays");
-    expect(flyoutSections(nav("home"))[0].links.find((l) => l.label === "HomePod")?.href).toBe("#/info/homepod");
+    // F-10 (session 30): HomePod IS a clone catalog product now — its family
+    // row re-routes to the product page (the familyLink exact-name rule)
+    expect(flyoutSections(nav("home"))[0].links.find((l) => l.label === "HomePod")?.href).toBe("#/product/homepod");
   });
 
   it("routes Shop-section rows through the store (Shop X, X Accessories) and the goto family", () => {

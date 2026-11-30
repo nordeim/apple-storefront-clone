@@ -1020,6 +1020,82 @@ function TvArt({ label }: { label?: string }) {
   );
 }
 
+// F-10 (session 30): the two new home models' art — the compact woven-mesh
+// sphere with its light-touch top plate, and the tall mesh cylinder with its
+// backlit touch surface. All geometry inside the 0-700 viewBox floor, pinned
+// by ProductArt.test.tsx (the s30 bounds test); uid-scoped gradient ids.
+function HomePodMini2Art({ label }: { label?: string }) {
+  const uid = useId().replace(/:/g, "");
+  return (
+    <Frame label={label}>
+      <defs>
+        <radialGradient id={`${uid}-sphere`} cx="0.35" cy="0.3" r="0.85">
+          <stop offset="0" stopColor="#f5f5f7" />
+          <stop offset="0.55" stopColor="#d9d9de" />
+          <stop offset="1" stopColor="#a9a9b0" />
+        </radialGradient>
+        <linearGradient id={`${uid}-plate`} x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0" stopColor="#3c3c43" />
+          <stop offset="1" stopColor="#1c1c20" />
+        </linearGradient>
+      </defs>
+      {/* the woven acoustic sphere — the mesh hinted as light weave lines */}
+      <circle cx={500} cy={430} r={180} fill={`url(#${uid}-sphere)`} stroke="#9a9aa2" strokeWidth={3} />
+      {[0, 1, 2, 3, 4, 5].map((i) => (
+        <path
+          key={`w${i}`}
+          d={`M${352 + i * 26} 400 Q 500 ${340 + i * 30} ${648 - i * 26} 400`}
+          stroke="#b9b9c0"
+          strokeWidth={2}
+          fill="none"
+          opacity={0.35}
+        />
+      ))}
+      {/* the light-touch top plate with the volume symbols */}
+      <ellipse cx={500} cy={316} rx={116} ry={26} fill={`url(#${uid}-plate)`} />
+      <path d="M452 310 a 8 8 0 0 1 -14 -8" stroke="#8e8e96" strokeWidth={4} fill="none" />
+      <path d="M548 310 a 8 8 0 0 0 14 -8" stroke="#8e8e96" strokeWidth={4} fill="none" />
+      {/* the colour-matched edge glow (the five-finish family hint) */}
+      <circle cx={500} cy={430} r={186} fill="none" stroke="#f6d4dd" strokeWidth={5} opacity={0.4} />
+    </Frame>
+  );
+}
+
+function HomePodArt({ label }: { label?: string }) {
+  const uid = useId().replace(/:/g, "");
+  return (
+    <Frame label={label}>
+      <defs>
+        <linearGradient id={`${uid}-mesh`} x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0" stopColor="#2f2f36" />
+          <stop offset="0.5" stopColor="#4c4c55" />
+          <stop offset="1" stopColor="#232329" />
+        </linearGradient>
+        <linearGradient id={`${uid}-top`} x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0" stopColor="#8e8e96" />
+          <stop offset="1" stopColor="#5a5a63" />
+        </linearGradient>
+      </defs>
+      {/* the tall mesh-wrapped cylinder */}
+      <path d="M392 226 h216 a 26 26 0 0 1 26 26 v322 a 26 26 0 0 1 -26 26 h-216 a 26 26 0 0 1 -26 -26 v-322 a 26 26 0 0 1 26 -26 z" fill={`url(#${uid}-mesh)`} />
+      {/* the mesh weave — evenly spaced vertical + horizontal threads */}
+      {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
+        <line key={`v${i}`} x1={388 + i * 32} y1={240} x2={388 + i * 32} y2={580} stroke="#6a6a73" strokeWidth={2} opacity={0.4} />
+      ))}
+      {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((i) => (
+        <line key={`h${i}`} x1={382} y1={252 + i * 34} x2={618} y2={252 + i * 34} stroke="#6a6a73" strokeWidth={2} opacity={0.25} />
+      ))}
+      {/* the backlit touch top — the glow ring and the plus/minus symbols */}
+      <ellipse cx={500} cy={226} rx={108} ry={22} fill={`url(#${uid}-top)`} />
+      <circle cx={500} cy={226} r={30} fill="none" stroke="#64d2ff" strokeWidth={5} opacity={0.6} />
+      <path d="M470 226 h-24 M464 220 l-6 6 6 6" stroke="#d1d1d6" strokeWidth={4} fill="none" />
+      <path d="M530 226 h24 M536 220 l6 6 -6 6" stroke="#d1d1d6" strokeWidth={4} fill="none" />
+      {/* the Siri Intelligence indicator */}
+      <circle cx={500} cy={574} r={9} fill="none" stroke="#64d2ff" strokeWidth={3} opacity={0.7} />
+    </Frame>
+  );
+}
+
 function AirtagArt({ label }: { label?: string }) {
   return (
     <Frame label={label}>
@@ -1110,6 +1186,10 @@ export function ProductArt({ id, label, holiday = "pink" }: ProductArtProps) {
       return <VisionArt label={label} />;
     case "tv":
       return <TvArt label={label} />;
+    case "homepod-mini-2":
+      return <HomePodMini2Art label={label} />;
+    case "homepod":
+      return <HomePodArt label={label} />;
     case "airtag":
       return <AirtagArt label={label} />;
     case "charger":

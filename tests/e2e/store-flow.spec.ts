@@ -444,6 +444,57 @@ test.describe("store flow (desktop)", () => {
     await expect(seTile.locator(".marketing-buy-pill")).toHaveAttribute("href", "#/product/apple-watch-se-3?buy");
   });
 
+  test("the buy-home first shelf renders the full measured line-up with working configurators (F-10)", async ({ page }) => {
+    // Session-30 F-10 parity surface: the reference's buy-home "Apple Home."
+    // shelf carries four models + the accessories card (no compare card —
+    // the reference's home shelf ships none). The clone's home catalog now
+    // carries all four — every product card is a working configurator (the
+    // production-superset direction).
+    await page.goto("/#/store/home");
+    const firstShelf = page.locator(".rail-scroller").first();
+    await expect(firstShelf.locator("li")).toHaveCount(5);
+    // the measured card order (fresh .scratch/s30 capture)
+    await expect(firstShelf.locator("li").nth(0).getByText("Apple HomeView")).toBeVisible();
+    await expect(firstShelf.locator("li").nth(1).getByText("Apple TV 4K")).toBeVisible();
+    await expect(firstShelf.locator("li").nth(2).getByText("HomePod mini 2")).toBeVisible();
+    await expect(firstShelf.locator("li").nth(3).getByText("HomePod", { exact: true })).toBeVisible();
+    await expect(firstShelf.locator("li").nth(4).getByText("Explore all smart home accessories.")).toBeVisible();
+    // a new-model Buy pill deep-links and focuses the working configurator
+    // (the bag flow itself is pinned by the earlier store walk)
+    const miniCard = firstShelf.locator("li").filter({ hasText: "HomePod mini 2" }).first();
+    await expect(miniCard.getByRole("link", { name: "Buy HomePod mini 2" })).toHaveAttribute("href", "#/product/homepod-mini-2?buy");
+    await miniCard.getByRole("link", { name: "Buy HomePod mini 2" }).click();
+    await expect(page).toHaveURL(/#\/product\/homepod-mini-2\?buy$/);
+    await expect(page.locator("#configure-heading")).toBeFocused();
+    await expect(page.getByRole("heading", { level: 1, name: "HomePod mini 2" })).toBeVisible();
+    // the measured option group renders: Colour — the reference's five
+    // finishes (the reference's measured configurator panel)
+    await expect(page.locator("legend", { hasText: "Colour" })).toBeVisible();
+    await expect(page.locator("label", { hasText: "White" })).toBeVisible();
+    await expect(page.locator("label", { hasText: "Pink" })).toBeVisible();
+    await expect(page.locator("label", { hasText: "Blue" })).toBeVisible();
+    await expect(page.locator("label", { hasText: "Green" })).toBeVisible();
+    await expect(page.locator("label", { hasText: "Midnight" })).toBeVisible();
+    // the flyout family links re-route to the new product pages (the
+    // exact-name rule — mini 2's info placeholder de-lists; exact: true for
+    // the prefix family, the s28 lesson applied from birth: "HomePod" is a
+    // prefix of "HomePod mini 2")
+    await page.goto("/#/home");
+    await page.locator("a.globalnav-link", { hasText: "Home" }).hover();
+    const flyout = page.locator("#flyout-home");
+    await expect(flyout.getByRole("link", { name: "HomePod", exact: true })).toHaveAttribute("href", "#/product/homepod");
+    await expect(flyout.getByRole("link", { name: "HomePod mini 2", exact: true })).toHaveAttribute("href", "#/product/homepod-mini-2");
+    await expect(flyout.getByRole("link", { name: "Apple HomeView", exact: true })).toHaveAttribute("href", "#/product/apple-homeview");
+    // the marketing home page's line-up tiles convert to product destinations
+    // (the tagline anchors disambiguate the two HomePod tiles)
+    const miniTile = page.locator(".marketing-tile").filter({ hasText: "Room-filling sound in a compact design." }).first();
+    await expect(miniTile.locator(".link-cta")).toHaveAttribute("href", "#/product/homepod-mini-2");
+    await expect(miniTile.locator(".marketing-buy-pill")).toHaveAttribute("href", "#/product/homepod-mini-2?buy");
+    const homepodTile = page.locator(".marketing-tile").filter({ hasText: "Immersive, high-fidelity audio. Profound sound." }).first();
+    await expect(homepodTile.locator(".link-cta")).toHaveAttribute("href", "#/product/homepod");
+    await expect(homepodTile.locator(".marketing-buy-pill")).toHaveAttribute("href", "#/product/homepod?buy");
+  });
+
   test("over-long rail labels navigate to their info page, not the 404", async ({ page }) => {
     // S10-1 regression pin: nine session-9 rail labels slugify past the
     // router's old 60-char cap and landed on the 404 page; the cap now
