@@ -508,3 +508,31 @@ agent-browser eval "document.querySelector('.marketing-tile') ? 'ok' : document.
 sleep 1
 agent-browser screenshot "$OUT/84-desktop-marketing-mac-lineup.png" >/dev/null 2>&1
 echo "captured 84-desktop-marketing-mac-lineup"
+
+# ---------- session-27: the F-7 ipad catalog line-up expansion ----------
+# Shot 85 pins the buy-ipad first shelf's full six-card line-up (the
+# reference's measured order: iPad Pro → iPad Air → iPad → iPad mini NEW →
+# the compare card → the accessories card — every product card now a working
+# configurator). Shot 86 pins a new-model configurator page (iPad mini —
+# the Buy deep-link target), and shot 87 pins the marketing ipad page's
+# converted line-up gallery (the four productId tiles with the
+# clone-priced cards + Buy pills).
+agent-browser open "$BASE/#/store/ipad" >/dev/null 2>&1
+agent-browser set viewport 1440 900 >/dev/null 2>&1
+sleep 2
+agent-browser eval "document.querySelector('.store-rail').scrollIntoView({ block: 'start' }); 'ok'" >/dev/null 2>&1
+sleep 1
+agent-browser screenshot "$OUT/85-desktop-buyipad-full-lineup.png" >/dev/null 2>&1
+echo "captured 85-desktop-buyipad-full-lineup"
+agent-browser open "$BASE/#/product/ipad-mini?buy" >/dev/null 2>&1
+agent-browser set viewport 1440 900 >/dev/null 2>&1
+sleep 2
+agent-browser screenshot "$OUT/86-desktop-ipad-mini-configurator.png" >/dev/null 2>&1
+echo "captured 86-desktop-ipad-mini-configurator"
+agent-browser open "$BASE/#/ipad" >/dev/null 2>&1
+agent-browser set viewport 1440 900 >/dev/null 2>&1
+sleep 2
+agent-browser eval "document.querySelector('.marketing-tile') ? 'ok' : document.querySelector('[class*=marketing]').scrollIntoView({ block: 'start' }); 'ok'" >/dev/null 2>&1
+sleep 1
+agent-browser screenshot "$OUT/87-desktop-marketing-ipad-lineup.png" >/dev/null 2>&1
+echo "captured 87-desktop-marketing-ipad-lineup"

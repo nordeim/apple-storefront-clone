@@ -6,7 +6,7 @@ re-verified against this codebase** — the prior guide on this branch was
 written for the previous Next.js application and none of its facts (Drizzle,
 7 tables, 13 API routes, standalone server) applied. Verified truths this guide
 is built on: `npm run build` emits exactly one artifact — `dist/index.html`
-(741.34 kB, 188.52 kB gzip; CSS 85,718 bytes / 1,192 rules) — the application makes no
+(746.75 kB, 189.57 kB gzip; CSS 85,718 bytes / 1,192 rules) — the application makes no
 network requests and reads no environment variables at runtime, and the
 optional local PostgreSQL 17 is installed rootless by `docs/setup_pg_z.sh`
 (Verified accepting connections at `postgresql://postgres:postgres@127.0.0.1:5432/app_db`).
@@ -136,10 +136,10 @@ this automatically).
 
 ```bash
 npm run lint && npm run typecheck && npm run typecheck:tests
-npm run test                 # 20 files / 339 tests
-npm run build                # single file, ~741.34 kB
-npm run test:e2e             # 121 Playwright tests against the artifact (90 pins + 31 axe a11y scans)
-npm run test:smoke           # 144 assertions, zero console errors
+npm run test                 # 20 files / 342 tests
+npm run build                # single file, ~746.75 kB
+npm run test:e2e             # 123 Playwright tests against the artifact (91 pins + 32 axe a11y scans)
+npm run test:smoke           # 146 assertions, zero console errors
 ```
 
 Then, on the served artifact: title is "Apple (Singapore)"; `sitemap.xml`
