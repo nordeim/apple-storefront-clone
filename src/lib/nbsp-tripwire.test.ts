@@ -7,21 +7,44 @@ import { ACCESSORIES_CHAPTERNAV, ACCESSORIES_GALLERY, ACCESSORIES_CURATED } from
 import { ACCESSORIES_CATEGORY_PAGES, ACCESSORIES_CATEGORY_INFO_LABELS } from "./accessories-category-pages";
 import { MARKETING_PAGES, MARKETING_INFO_LABELS } from "./marketing-pages";
 import { SERVICE_PAGES, SERVICE_INFO_LABELS } from "./service-pages";
-import { AIRPODS_CHAPTERNAV, AIRPODS_HEROES, AIRPODS_COMPARE, AIRPODS_MUSIC } from "./airpods-page";
-import { HERO_TILES, PROMO_TILES } from "./home-content";
+import { AIRPODS_CHAPTERNAV, AIRPODS_HEROES, AIRPODS_COMPARE, AIRPODS_CONSIDER, AIRPODS_INFO_LABELS, AIRPODS_MUSIC } from "./airpods-page";
+import { HERO_TILES, PROMO_TILES, TV_GALLERY } from "./home-content";
+import { ENTERTAINMENT_PAGE, ENTERTAINMENT_INFO_LABELS } from "./entertainment-page";
+import { GOTO_PAGES, GOTO_INFO_LABELS } from "./goto-pages";
+import { FOOTER_GROUPS, INFO_TITLES, LEGAL_LINKS, STORE_CATEGORY_LABELS } from "./site-content";
+import { ACCESSORIES_VALUE_PROPS, ACCESSORIES_INDEX_NAV, ACCESSORIES_INFO_LABELS } from "./accessories-page";
 
 // The s32 audit's I-4 — the cross-seam tripwire for the s31 lesson
 // ("reference typography hides in the bytes"): a label that names a
 // catalog product modulo whitespace but carries NBSP/U+2060 silently
 // info-routes unless the alias map covers the exact byte spelling. The
 // store-rails alias map is the only seam that normalizes; every other
-// seam compares raw strings. This guard walks EVERY label-bearing seam
-// and fails on any un-aliased NBSP/WJ product spelling BEFORE it ships.
+// seam compares raw strings. This guard walks the label-bearing seams and
+// fails on any un-aliased variant-byte product spelling BEFORE it ships.
+//
+// S33 (the s33 audit's L-1/L-2): the s32 walk claimed "every label-bearing
+// seam" while it missed entertainment-page, goto-pages, the footer/
+// store-category/info-title groups, the accessories value-props/index-nav,
+// the airpods consider block and the TV gallery — and the collector read
+// only `label` fields, leaving the marketing line-up's WJ `name:` fields
+// invisible. The walk now covers every routing-label seam the audit listed
+// (string[]/Record/Map exports are pushed explicitly — the deep walk only
+// sees object fields), the collector reads label/name/title/headline
+// (routing + display fields; prose stays out), and the detector's variant-
+// byte net extends to U+2011 (the non-breaking hyphen the reference's own
+// typography uses in "USB‑C"/"11‑inch") — normalized to "-", not " ".
+// The walk's reach is pinned by sentinels (the marketing WJ name, the TV
+// gallery title, the goto cta) so the coverage claim is a tested spec,
+// not a comment.
 
-const NBSP_OR_WJ = /[\u00A0\u2060]/;
-const NORMALIZE = (label: string): string => label.replace(/[\u00A0\u2060]/g, " ");
+const NBSP_OR_WJ = /[\u00A0\u2060\u2011]/;
+const NORMALIZE = (label: string): string =>
+  label.replace(/[\u00A0\u2060]/g, " ").replace(/[\u2011]/g, "-");
 
-/** Deep-walks a seam export collecting every `label` field's string value. */
+/** Deep-walks a seam export collecting every routing/display string field:
+ * label (links, chips, cards), name (line-up/marketing cards), title (tiles,
+ * gallery items) and headline (value props, features). Prose fields stay
+ * out — the detector only fires on exact product-name matches. */
 function collectLabels(node: unknown, out: string[], seen = new Set<unknown>()): void {
   if (node === null || typeof node !== "object" || seen.has(node)) return;
   seen.add(node);
@@ -30,15 +53,19 @@ function collectLabels(node: unknown, out: string[], seen = new Set<unknown>()):
     return;
   }
   const record = node as Record<string, unknown>;
-  if (typeof record.label === "string") out.push(record.label);
+  for (const key of ["label", "name", "title", "headline"]) {
+    const v = record[key];
+    if (typeof v === "string") out.push(v);
+  }
   for (const key of Object.keys(record)) {
-    if (key === "label") continue;
+    if (key === "label" || key === "name" || key === "title" || key === "headline") continue;
     collectLabels(record[key], out, seen);
   }
 }
 
-/** The detector: an NBSP/WJ label is a violation iff the whitespace-normalized
- * spelling routes to a catalog product but the raw byte spelling does not. */
+/** The detector: a variant-byte label (NBSP/WJ/U+2011) is a violation iff
+ * the normalized spelling routes to a catalog product or alias but the raw
+ * byte spelling does not — it would silently info-route. */
 function unAliasedProductSpellings(labels: readonly string[]): string[] {
   const canonicalProductNames = new Set<string>([
     ...PRODUCTS.map((p) => p.name),
@@ -50,7 +77,7 @@ function unAliasedProductSpellings(labels: readonly string[]): string[] {
     .filter((label) => findProductId(label) === undefined);
 }
 
-describe("the NBSP/WJ product-spelling tripwire (the s32 audit's I-4)", () => {
+describe("the NBSP/WJ/U+2011 product-spelling tripwire (the s32 audit's I-4, hardened s33)", () => {
   it("detector self-check: a synthetic un-aliased NBSP product spelling fires it", () => {
     // "iPhone\u00A0Duo" names a product modulo whitespace but (deliberately)
     // has no alias covering the raw NBSP spelling.
@@ -61,6 +88,27 @@ describe("the NBSP/WJ product-spelling tripwire (the s32 audit's I-4)", () => {
   it("detector self-check: an ALIASED NBSP spelling does not fire it", () => {
     // "AirPods\u00A05" is covered by the store-rails alias map (the s31 fix).
     const ok = unAliasedProductSpellings(["AirPods\u00A05"]);
+    expect(ok).toEqual([]);
+  });
+
+  it("detector self-check: an un-aliased U+2011 (non-breaking hyphen) product spelling fires it", () => {
+    // "AirPods 5 \u2011 New" names the aliased "AirPods 5 - New" label modulo
+    // the hyphen variant but (deliberately) has no raw-byte alias covering it.
+    const bad = unAliasedProductSpellings(["AirPods 5 \u2011 New"]);
+    expect(bad).toEqual(["AirPods 5 \u2011 New"]);
+  });
+
+  it("detector self-check: the U+2011 normalization direction is the hyphen, not the space", () => {
+    // "AirTag 4 pack \u2011 Free engraving" normalizes (U+2011 → "-") onto the
+    // alias key "AirTag 4 pack - Free engraving" — pinning the direction:
+    // a wrong " " normalization matches no canonical name and the pin fails.
+    const bad = unAliasedProductSpellings(["AirTag 4 pack \u2011 Free engraving"]);
+    expect(bad).toEqual(["AirTag 4 pack \u2011 Free engraving"]);
+  });
+
+  it("detector self-check: an ALIASED U+2011 spelling does not fire it", () => {
+    // The alias key itself, raw — resolves through findProductId.
+    const ok = unAliasedProductSpellings(["AirTag 4 pack - Free engraving"]);
     expect(ok).toEqual([]);
   });
 
@@ -87,7 +135,28 @@ describe("the NBSP/WJ product-spelling tripwire (the s32 audit's I-4)", () => {
     collectLabels(AIRPODS_MUSIC, labels);
     collectLabels(HERO_TILES, labels);
     collectLabels(PROMO_TILES, labels);
-    expect(labels.length).toBeGreaterThan(500); // the walk actually reached the seams
+    collectLabels(TV_GALLERY, labels);
+    collectLabels(ENTERTAINMENT_PAGE, labels);
+    collectLabels(ENTERTAINMENT_INFO_LABELS, labels);
+    collectLabels(GOTO_PAGES, labels);
+    labels.push(...GOTO_INFO_LABELS);
+    collectLabels(FOOTER_GROUPS, labels);
+    collectLabels(LEGAL_LINKS, labels);
+    labels.push(...Object.values(STORE_CATEGORY_LABELS));
+    labels.push(...INFO_TITLES.values());
+    collectLabels(ACCESSORIES_VALUE_PROPS, labels);
+    collectLabels(ACCESSORIES_INDEX_NAV, labels);
+    collectLabels(ACCESSORIES_INFO_LABELS, labels);
+    collectLabels(AIRPODS_CONSIDER, labels);
+    collectLabels(AIRPODS_INFO_LABELS, labels);
+    expect(labels.length).toBeGreaterThan(3000); // the walk reached every seam incl. the s33 extensions (measured 3068)
+    // S33 (the s33 audit's L-1): the walk's reach is pinned by sentinels that
+    // only the extended collector + the missing seam walks can contribute —
+    // the marketing line-up's WJ `name` (name-collection), the TV gallery
+    // title (title-collection + the new seam), the goto cta (the goto seam).
+    expect(labels).toContain("MacBook Pro 14″ a\u2060n\u2060d\u2060 1\u20606\u2060″");
+    expect(labels).toContain("The Family Plan 2");
+    expect(labels).toContain("Recycle your device");
     const bad = unAliasedProductSpellings(labels);
     expect(bad, `un-aliased NBSP/WJ product spellings: ${bad.join(" | ")}`).toEqual([]);
   });

@@ -227,18 +227,39 @@ function applyRotates(pt: Pt, rotates: readonly Rotate[]): Pt {
 
 const GEO_TAGS = ["path", "rect", "circle", "ellipse", "line", "text", "polyline", "polygon"];
 
+/** True when a stroke is actually PAINTED on this element (per SVG
+ * presentation-attribute inheritance: the nearest ancestor that sets
+ * `stroke` wins; "none" and the initial value paint nothing). jsdom does
+ * not inherit presentation attributes, so the walk is explicit. */
+function strokePainted(el: Element, root: Element): boolean {
+  let node: Element | null = el;
+  while (node !== null && node !== root.parentElement) {
+    const s = node.getAttribute("stroke");
+    if (s !== null) return s !== "none";
+    node = node.parentElement;
+  }
+  return false; // stroke's initial value is none — nothing paints by default
+}
+
 /** The element's effective stroke-width: the nearest ancestor (or the
  * element itself) that sets one, per SVG presentation-attribute inheritance.
+ * An UNPARSEABLE value counts as unset (SVG 2 §5.1.2 ignores invalid
+ * presentation values) — the walk continues instead of padding 0. When
+ * nothing declares a width but a stroke is painted, the SVG default is 1.
  * jsdom's getComputedStyle does not inherit SVG presentation attributes,
  * so the walk is explicit. */
 function effectiveStrokeWidth(el: Element, root: Element): number {
   let node: Element | null = el;
   while (node !== null && node !== root.parentElement) {
     const sw = node.getAttribute("stroke-width");
-    if (sw !== null) return parseFloat(sw) || 0;
+    if (sw !== null) {
+      const v = parseFloat(sw);
+      if (Number.isFinite(v) && v >= 0) return v;
+      // invalid (NaN or negative) — treated as unset, keep walking
+    }
     node = node.parentElement;
   }
-  return 0;
+  return strokePainted(el, root) ? 1 : 0;
 }
 
 function artViolations(container: HTMLElement): string[] {
@@ -328,5 +349,23 @@ describe("ProductArt geometry bounds — stroke extents (the s32 audit's L-1)", 
     const container = rawSvg(`<path d="M500 699 L600 699" stroke-width="0" fill="none" />`);
     const violations = artViolations(container);
     expect(violations).toEqual([]);
+  });
+
+  it("flags a painted stroke whose UNPARSEABLE stroke-width falls back to the SVG default 1 (the s33 audit's INFO-1)", () => {
+    // stroke-width="garbage" is an invalid presentation value — SVG treats it
+    // as unset, so a painted stroke falls back to the default width 1:
+    // anchor y=699.75 in-bounds, extent 699.75+0.5=700.25 > 700 must flag.
+    // The pre-s33 spec mapped garbage to 0 and false-passed this.
+    const container = rawSvg(`<path d="M500 699.75 L600 699.75" stroke="#000" stroke-width="garbage" fill="none" />`);
+    const violations = artViolations(container);
+    expect(violations.some((v) => /outside the 0 0 1000 700 viewBox/.test(v))).toBe(true);
+  });
+
+  it("flags a painted stroke with NO stroke-width anywhere via the SVG default 1", () => {
+    // stroke is painted but no ancestor declares a width: the default 1
+    // paints half a unit each side — 699.75+0.5 crosses the floor.
+    const container = rawSvg(`<path d="M500 699.75 L600 699.75" stroke="#000" fill="none" />`);
+    const violations = artViolations(container);
+    expect(violations.some((v) => /outside the 0 0 1000 700 viewBox/.test(v))).toBe(true);
   });
 });
