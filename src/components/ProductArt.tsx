@@ -233,6 +233,89 @@ function IpadArt({ label }: { label?: string }) {
   );
 }
 
+function IpadProArt({ label }: { label?: string }) {
+  const uid = useId().replace(/:/g, "");
+  return (
+    <Frame label={label}>
+      <defs>
+        <linearGradient id={`${uid}-xdr`} x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0" stopColor="#0b0b0d" />
+          <stop offset="0.5" stopColor="#1c1c22" />
+          <stop offset="1" stopColor="#34343c" />
+        </linearGradient>
+      </defs>
+      <rect x={250} y={310} width={500} height={390} rx={26} fill="#2e2e32" stroke="#232327" strokeWidth={3} />
+      <rect x={262} y={322} width={476} height={366} rx={16} fill={`url(#${uid}-xdr)`} />
+      {/* the floating pro-stage layers */}
+      <rect x={300} y={360} width={180} height={130} rx={10} fill="#5e5e6a" opacity={0.85} />
+      <rect x={320} y={380} width={180} height={130} rx={10} fill="#8e8e9a" opacity={0.85} />
+      <rect x={340} y={400} width={180} height={130} rx={10} fill="#c8c8d2" opacity={0.9} />
+      {/* the Ultra Retina XDR sheen */}
+      <path d="M262 660 L738 322 L738 400 L262 688 Z" fill="#fff" opacity={0.06} />
+      <path d="M262 560 L738 322 L738 330 L262 620 Z" fill="#64d2ff" opacity={0.12} />
+      {/* the Apple Pencil Pro alongside */}
+      <rect x={760} y={380} width={16} height={250} rx={8} fill="#f2f1ee" stroke="#c9c9cf" strokeWidth={1.5} />
+      <rect x={760} y={380} width={16} height={34} rx={8} fill="#b7a6e3" />
+      <circle cx={257} cy={505} r={3} fill="#6b7a8c" />
+    </Frame>
+  );
+}
+
+function IpadAirArt({ label }: { label?: string }) {
+  const uid = useId().replace(/:/g, "");
+  return (
+    <Frame label={label}>
+      <defs>
+        <linearGradient id={`${uid}-air`} x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0" stopColor="#b7a6e3" />
+          <stop offset="0.5" stopColor="#8fb4d9" />
+          <stop offset="1" stopColor="#f2f1ee" />
+        </linearGradient>
+      </defs>
+      <rect x={250} y={310} width={500} height={390} rx={30} fill="#e9edf3" stroke="#c5ccd8" strokeWidth={2} />
+      <rect x={266} y={326} width={468} height={358} rx={18} fill="#0b0b0d" />
+      <rect x={276} y={336} width={448} height={338} rx={10} fill={`url(#${uid}-air)`} />
+      {/* the thin-and-light motion streaks */}
+      <path d="M310 600 C 380 560, 460 620, 540 570 S 660 520, 700 560" stroke="#fff" strokeWidth={10} fill="none" opacity={0.35} strokeLinecap="round" />
+      <path d="M310 630 C 380 590, 460 650, 540 600 S 660 550, 700 590" stroke="#fff" strokeWidth={10} fill="none" opacity={0.2} strokeLinecap="round" />
+      <circle cx={420} cy={430} r={70} fill="#fff" opacity={0.3} />
+      <circle cx={600} cy={480} r={50} fill="#fff" opacity={0.22} />
+      {/* the hovering Magic Keyboard hint below */}
+      <rect x={330} y={640} width={340} height={14} rx={7} fill="#6e6e73" opacity={0.6} />
+      <circle cx={259} cy={505} r={3} fill="#6b7a8c" />
+    </Frame>
+  );
+}
+
+function IpadMiniArt({ label }: { label?: string }) {
+  const uid = useId().replace(/:/g, "");
+  return (
+    <Frame label={label}>
+      <defs>
+        <linearGradient id={`${uid}-mini`} x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0" stopColor="#2b2d33" />
+          <stop offset="1" stopColor="#5c5f6a" />
+        </linearGradient>
+        <radialGradient id={`${uid}-glow`} cx="0.5" cy="0.4" r="0.7">
+          <stop offset="0" stopColor="#64d2ff" stopOpacity={0.5} />
+          <stop offset="1" stopColor="#64d2ff" stopOpacity={0} />
+        </radialGradient>
+      </defs>
+      {/* the compact one-hand frame — deliberately smaller than the others */}
+      <rect x={330} y={300} width={340} height={420} rx={24} fill={`url(#${uid}-mini)`} stroke="#232327" strokeWidth={3} />
+      <rect x={344} y={314} width={312} height={392} rx={14} fill="#0b0b0d" />
+      <rect x={354} y={324} width={292} height={372} rx={8} fill={`url(#${uid}-glow)`} />
+      {/* the pocketable stack — two minis offset */}
+      <rect x={396} y={560} width={210} height={130} rx={14} fill="#f2f1ee" opacity={0.14} transform="rotate(-8 501 625)" />
+      {/* the Home-touch dots */}
+      {[0, 1, 2].map((i) => (
+        <circle key={i} cx={480 + i * 20} cy={690} r={4} fill="#fff" opacity={0.5} />
+      ))}
+      <circle cx={337} cy={510} r={3} fill="#6b7a8c" />
+    </Frame>
+  );
+}
+
 function WatchArt({ label }: { label?: string }) {
   const uid = useId().replace(/:/g, "");
   return (
@@ -658,6 +741,12 @@ export function ProductArt({ id, label, holiday = "pink" }: ProductArtProps) {
       return <HomeviewArt label={label} />;
     case "ipad":
       return <IpadArt label={label} />;
+    case "ipad-pro":
+      return <IpadProArt label={label} />;
+    case "ipad-air":
+      return <IpadAirArt label={label} />;
+    case "ipad-mini":
+      return <IpadMiniArt label={label} />;
     case "watch":
       return <WatchArt label={label} />;
     case "macbook-proled":

@@ -308,6 +308,47 @@ test.describe("store flow (desktop)", () => {
     await expect(neoTile.locator(".marketing-buy-pill")).toHaveAttribute("href", "#/product/macbook-neo?buy");
   });
 
+  test("the buy-ipad first shelf renders the full measured line-up with working configurators (F-7)", async ({ page }) => {
+    // Session-27 F-7 parity surface: the reference's buy-ipad "All models."
+    // shelf carries four models + the compare card + the accessories card.
+    // The clone's ipad catalog now carries all four — every product card is
+    // a working configurator (the production-superset direction).
+    await page.goto("/#/store/ipad");
+    const firstShelf = page.locator(".rail-scroller").first();
+    await expect(firstShelf.locator("li")).toHaveCount(6);
+    // the measured card order (fresh .scratch/s27 capture)
+    await expect(firstShelf.locator("li").nth(0).getByText("iPad Pro")).toBeVisible();
+    await expect(firstShelf.locator("li").nth(1).getByText("iPad Air")).toBeVisible();
+    await expect(firstShelf.locator("li").nth(2).getByText("iPad", { exact: true })).toBeVisible();
+    await expect(firstShelf.locator("li").nth(3).getByText("NEW")).toBeVisible();
+    await expect(firstShelf.locator("li").nth(3).getByText("iPad mini")).toBeVisible();
+    await expect(firstShelf.locator("li").nth(4).getByText("Which iPad is right for you?")).toBeVisible();
+    await expect(firstShelf.locator("li").nth(5).getByText("Explore all iPad accessories.")).toBeVisible();
+    // a new-model Buy pill deep-links and focuses the working configurator
+    // (the bag flow itself is pinned by the earlier iPhone walk)
+    const miniCard = firstShelf.locator("li").filter({ hasText: "iPad mini" }).first();
+    await expect(miniCard.getByRole("link", { name: "Buy iPad mini" })).toHaveAttribute("href", "#/product/ipad-mini?buy");
+    await miniCard.getByRole("link", { name: "Buy iPad mini" }).click();
+    await expect(page).toHaveURL(/#\/product\/ipad-mini\?buy$/);
+    await expect(page.locator("#configure-heading")).toBeFocused();
+    await expect(page.getByRole("heading", { level: 1, name: "iPad mini" })).toBeVisible();
+    // the flyout family links re-route to the new product pages (the
+    // exact-name rule — the info placeholders de-list)
+    await page.goto("/#/ipad");
+    await page.locator("a.globalnav-link", { hasText: "iPad" }).hover();
+    const flyout = page.locator("#flyout-ipad");
+    await expect(flyout.getByRole("link", { name: "iPad Pro" })).toHaveAttribute("href", "#/product/ipad-pro");
+    await expect(flyout.getByRole("link", { name: "iPad Air" })).toHaveAttribute("href", "#/product/ipad-air");
+    await expect(flyout.getByRole("link", { name: "iPad mini" })).toHaveAttribute("href", "#/product/ipad-mini");
+    // the marketing ipad page's line-up tiles convert to product destinations
+    const proTile = page.locator(".marketing-tile").filter({ hasText: "iPad Pro" }).first();
+    await expect(proTile.locator(".link-cta")).toHaveAttribute("href", "#/product/ipad-pro");
+    await expect(proTile.locator(".marketing-buy-pill")).toHaveAttribute("href", "#/product/ipad-pro?buy");
+    const miniTile = page.locator(".marketing-tile").filter({ hasText: "iPad mini" }).first();
+    await expect(miniTile.locator(".link-cta")).toHaveAttribute("href", "#/product/ipad-mini");
+    await expect(miniTile.locator(".marketing-buy-pill")).toHaveAttribute("href", "#/product/ipad-mini?buy");
+  });
+
   test("over-long rail labels navigate to their info page, not the 404", async ({ page }) => {
     // S10-1 regression pin: nine session-9 rail labels slugify past the
     // router's old 60-char cap and landed on the 404 page; the cap now

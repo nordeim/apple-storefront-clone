@@ -127,6 +127,16 @@ describe("MARKETING_PAGES (the reference's measured /sg/{x}/ marketing pages)", 
     expect(MARKETING_PAGES.mac.chapternav.find((c) => c.label === "Mac Studio")?.href).toBe("#/product/mac-studio");
     // the Displays family carries no exact catalog name — it stays an info route
     expect(MARKETING_PAGES.mac.chapternav.find((c) => c.label === "Displays")?.href).toBe("#/info/displays");
+    // F-7 (session 27): the three new ipad catalog products convert their
+    // chapternav chips from generated info pages to the clone's own product
+    // routes (the familyLink rule); iPad keeps its product route
+    expect(MARKETING_PAGES.ipad.chapternav.find((c) => c.label === "iPad Pro")?.href).toBe("#/product/ipad-pro");
+    expect(MARKETING_PAGES.ipad.chapternav.find((c) => c.label === "iPad Air")?.href).toBe("#/product/ipad-air");
+    expect(MARKETING_PAGES.ipad.chapternav.find((c) => c.label === "iPad mini")?.href).toBe("#/product/ipad-mini");
+    expect(MARKETING_PAGES.ipad.chapternav.find((c) => c.label === "iPad")?.href).toBe("#/product/ipad");
+    // Apple Pencil/Keyboards carry no exact catalog names — they stay info routes
+    expect(MARKETING_PAGES.ipad.chapternav.find((c) => c.label === "Apple Pencil")?.href).toBe("#/info/apple-pencil");
+    expect(MARKETING_PAGES.ipad.chapternav.find((c) => c.label === "Keyboards")?.href).toBe("#/info/keyboards");
   });
 
   it("carries the measured line-up galleries (mac 4 tabs 9/4/3/2; the others single-tab)", () => {
@@ -192,7 +202,12 @@ describe("MARKETING_PAGES (the reference's measured /sg/{x}/ marketing pages)", 
     const watch = lineupTiles(MARKETING_PAGES.watch).filter((t) => t.productId).map((t) => t.productId);
     expect(watch).toEqual(["apple-watch-series-12"]);
     const ipad = lineupTiles(MARKETING_PAGES.ipad).filter((t) => t.productId).map((t) => t.productId);
-    expect(ipad).toEqual(["ipad"]);
+    // F-7 (session 27): the ipad line-up converts fully — the four tiles are
+    // productId cards in the measured order (iPad Pro/Air/iPad/mini)
+    expect(ipad).toEqual(["ipad-pro", "ipad-air", "ipad", "ipad-mini"]);
+    const miniTile = lineupTiles(MARKETING_PAGES.ipad).find((t) => t.productId === "ipad-mini");
+    expect(miniTile?.measuredPrice).toBeNull();
+    expect(miniTile?.badge).toBe("New");
     // the iPhone Duo hero tiles are productId cards too
     const hero = sectionsOf(MARKETING_PAGES.iphone, "cards")[0];
     expect(hero.tiles.filter((t) => t.productId).map((t) => t.productId)).toEqual(["iphone-duo", "iphone-18-pro"]);

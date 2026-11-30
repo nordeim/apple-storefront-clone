@@ -150,6 +150,31 @@ describe("CATEGORY_RAILS (the reference's measured category-page shelves)", () =
     expect(CATEGORY_RAILS.mac[0]?.cards.find((c) => c.productId === "studio-display-xdr")?.eyebrow).toBeUndefined();
   });
 
+  // F-7 (session 27): the ipad first shelf carries the reference's full
+  // measured buy-ipad line-up — the four catalog models in the reference's
+  // card order, closed by the measured COMPARE + accessories editorial
+  // cards (six cards; fresh .scratch/s27 capture).
+  it("renders the reference's full six-card ipad line-up on the first shelf (F-7)", () => {
+    const first = CATEGORY_RAILS.ipad[0];
+    if (!first) throw new Error("ipad first shelf missing");
+    expect(first.cards.map((c) => c.label)).toEqual([
+      "iPad Pro",
+      "iPad Air",
+      "iPad",
+      "iPad mini",
+      "Which iPad is right for you?",
+      "Explore all iPad accessories.",
+    ]);
+    // the measured NEW tag lands on the iPad mini card (the reference's
+    // "- NEW" shelf card); Pro/Air carry none
+    expect(CATEGORY_RAILS.ipad[0]?.cards.find((c) => c.productId === "ipad-mini")?.eyebrow).toBe("NEW");
+    expect(CATEGORY_RAILS.ipad[0]?.cards.find((c) => c.productId === "ipad-pro")?.eyebrow).toBeUndefined();
+    expect(CATEGORY_RAILS.ipad[0]?.cards.find((c) => c.productId === "ipad-air")?.eyebrow).toBeUndefined();
+    // every product card is a working configurator card (the derivation test
+    // covers the href shape; this pins the count)
+    expect(first.cards.filter((c) => c.productId !== undefined)).toHaveLength(4);
+  });
+
   it("carries the measured trailing editorial cards on the first shelves", () => {
     const macCompare = CATEGORY_RAILS.mac[0]?.cards.find((c) => c.eyebrow === "COMPARE ALL MODELS");
     expect(macCompare).toMatchObject({ label: "Which Mac is right for you?", variant: "editorial-wide" });

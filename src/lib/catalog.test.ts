@@ -65,6 +65,28 @@ describe("lookups", () => {
     expect(taglines.get("studio-display")).toBe("A 5K Retina display that’s perfect for Mac.");
     expect(taglines.get("studio-display-xdr")).toBe("The ultimate 5K Retina XDR display for creative and pro workflows.");
   });
+
+  // F-7 (session 27): the ipad catalog carries the reference's full measured
+  // buy-ipad line-up — 4 models, in the reference's "All models." shelf card
+  // order (fresh .scratch/s27 capture: iPad Pro → iPad Air → iPad → iPad mini;
+  // the existing iPad entry moves to third position to match).
+  it("carries the reference's full four-model ipad line-up in its measured card order (F-7)", () => {
+    expect(productsByCategory("ipad").map((p) => p.id)).toEqual([
+      "ipad-pro",
+      "ipad-air",
+      "ipad",
+      "ipad-mini",
+    ]);
+  });
+
+  // The measured marketing-tile taglines carry onto the new ipad entries
+  // (the D6 catalog-text convention; the tiles' measured text).
+  it("carries the reference's measured marketing-tile taglines on the new ipads (F-7)", () => {
+    const taglines = new Map(productsByCategory("ipad").map((p) => [p.id, p.tagline]));
+    expect(taglines.get("ipad-pro")).toBe("The ultimate iPad experience with the most advanced technology.");
+    expect(taglines.get("ipad-air")).toBe("Serious performance in a thin and light design.");
+    expect(taglines.get("ipad-mini")).toBe("The full iPad experience in an ultra\u2011portable design.");
+  });
 });
 
 describe("searchCatalog", () => {

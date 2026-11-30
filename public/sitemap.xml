@@ -1446,21 +1446,6 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
-    <loc>http://localhost:5173/#/info/ipad-air</loc>
-    <priority>0.3</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
-    <loc>http://localhost:5173/#/info/ipad-mini</loc>
-    <priority>0.3</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
-    <loc>http://localhost:5173/#/info/ipad-pro</loc>
-    <priority>0.3</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
     <loc>http://localhost:5173/#/info/ipad-support</loc>
     <priority>0.3</priority>
     <changefreq>monthly</changefreq>
@@ -2807,6 +2792,21 @@
   </url>
   <url>
     <loc>http://localhost:5173/#/product/ipad</loc>
+    <priority>0.7</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>http://localhost:5173/#/product/ipad-air</loc>
+    <priority>0.7</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>http://localhost:5173/#/product/ipad-mini</loc>
+    <priority>0.7</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>http://localhost:5173/#/product/ipad-pro</loc>
     <priority>0.7</priority>
     <changefreq>weekly</changefreq>
   </url>

@@ -125,16 +125,20 @@ describe("STORE_RAILS (the reference's measured store editorial rails)", () => {
       "Apple Watch Series 12",
       "MacBook Pro",
       "Apple HomeView",
+      "iPad mini",
       "iPhone Duo",
       "MacBook Pro PROLED XDR Display",
       "Apple TV 4K",
       "iMac",
     ]);
     expect(productCards.every((c) => c.productId !== undefined)).toBe(true);
-    // the non-catalog cards carry the reference's measured price text
+    // F-7 (session 27): the iPad mini card is a catalog product now — the
+    // measured price text drops in favour of the catalog-derived render
+    // price (the D12 rule; the same flip the iMac card made in F-6)
     const ipadMini = latest.cards.find((c) => c.label === "iPad mini");
-    expect(ipadMini?.desc).toBe("From S$999");
-    expect(ipadMini?.href).toMatch(/^#\/info\//);
+    expect(ipadMini?.productId).toBe("ipad-mini");
+    expect(ipadMini?.desc).toBeUndefined();
+    expect(ipadMini?.href).toBe("#/product/ipad-mini");
     // F-6: the iMac card is a catalog product now — the measured price text
     // drops in favour of the catalog-derived render price (the D12 rule)
     const imac = latest.cards.find((c) => c.label === "iMac");
@@ -252,10 +256,12 @@ describe("railCardHref", () => {
   it("routes an exact catalog product name to its product page", () => {
     expect(railCardHref("iPhone 18 Pro")).toBe("#/product/iphone-18-pro");
     expect(railCardHref("Apple HomeView")).toBe("#/product/apple-homeview");
+    // F-7 (session 27): iPad mini joins the catalog — its rail card routes
+    // to the product page now
+    expect(railCardHref("iPad mini")).toBe("#/product/ipad-mini");
   });
 
   it("routes every other measured label to an info page", () => {
-    expect(railCardHref("iPad mini")).toMatch(/^#\/info\//);
     expect(railCardHref("It’s your thought that counts.")).toMatch(/^#\/info\//);
   });
 

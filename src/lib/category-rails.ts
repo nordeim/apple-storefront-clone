@@ -79,6 +79,8 @@ export const PRODUCT_EYEBROWS: Readonly<Record<string, string>> = {
   imac: "NEW",
   "mac-mini": "NEW",
   "mac-studio": "NEW",
+  // F-7 (session 27): the reference's buy-ipad shelf tags iPad mini "- NEW".
+  "ipad-mini": "NEW",
   "iphone-duo": "NEW",
   "iphone-18-pro": "NEW",
   "apple-watch-series-12": "NEW",

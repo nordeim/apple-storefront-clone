@@ -413,10 +413,13 @@ const IPAD_PAGE: MarketingPage = {
   title: "iPad",
   h1: "iPad",
   chapternav: [
-    { label: "iPad Pro", isNew: false, href: "#/info/ipad-pro" },
-    { label: "iPad Air", isNew: false, href: "#/info/ipad-air" },
+    // F-7 (session 27): the three new ipad catalog products convert their
+    // chips from generated info pages to the clone's own product routes
+    // (the familyLink exact-name rule).
+    { label: "iPad Pro", isNew: false, href: "#/product/ipad-pro" },
+    { label: "iPad Air", isNew: false, href: "#/product/ipad-air" },
     { label: "iPad", isNew: false, href: "#/product/ipad" },
-    { label: "iPad mini", isNew: true, href: "#/info/ipad-mini" },
+    { label: "iPad mini", isNew: true, href: "#/product/ipad-mini" },
     { label: "Compare", isNew: false, href: "#/info/compare" },
     { label: "Apple Pencil", isNew: false, href: "#/info/apple-pencil" },
     { label: "Keyboards", isNew: false, href: "#/info/keyboards" },
@@ -434,19 +437,19 @@ const IPAD_PAGE: MarketingPage = {
             name: "iPad Pro",
             badge: null,
             tagline: "The ultimate iPad experience with the most advanced technology.",
-            measuredPrice: "From S$1,799",
-            productId: null,
-            learnHref: "#/info/ipad-pro",
-            buyHref: "#/info/ipad-pro",
+            measuredPrice: null,
+            productId: "ipad-pro",
+            learnHref: "#/product/ipad-pro",
+            buyHref: "#/product/ipad-pro?buy",
           },
           {
             name: "iPad Air",
             badge: null,
             tagline: "Serious performance in a thin and light design.",
-            measuredPrice: "From S$1,149",
-            productId: null,
-            learnHref: "#/info/ipad-air",
-            buyHref: "#/info/ipad-air",
+            measuredPrice: null,
+            productId: "ipad-air",
+            learnHref: "#/product/ipad-air",
+            buyHref: "#/product/ipad-air?buy",
           },
           {
             name: "iPad",
@@ -461,10 +464,10 @@ const IPAD_PAGE: MarketingPage = {
             name: "iPad mini",
             badge: "New",
             tagline: "The full iPad experience in an ultra‑portable design.",
-            measuredPrice: "From S$999",
-            productId: null,
-            learnHref: "#/info/ipad-mini",
-            buyHref: "#/info/ipad-mini",
+            measuredPrice: null,
+            productId: "ipad-mini",
+            learnHref: "#/product/ipad-mini",
+            buyHref: "#/product/ipad-mini?buy",
           }
         ] },
       ],
@@ -539,10 +542,10 @@ const IPAD_PAGE: MarketingPage = {
       heading: "iPad",
       links: [
         { label: "Explore All iPad", href: "#/info/explore-all-ipad" },
-        { label: "iPad Pro", href: "#/info/ipad-pro" },
-        { label: "iPad Air", href: "#/info/ipad-air" },
+        { label: "iPad Pro", href: "#/product/ipad-pro" },
+        { label: "iPad Air", href: "#/product/ipad-air" },
         { label: "iPad", href: "#/product/ipad" },
-        { label: "iPad mini", href: "#/info/ipad-mini" },
+        { label: "iPad mini", href: "#/product/ipad-mini" },
         { label: "Apple Pencil", href: "#/info/apple-pencil" },
         { label: "Keyboards", href: "#/info/keyboards" },
         { label: "Compare iPad", href: "#/info/compare-ipad" },
@@ -1317,10 +1320,9 @@ export const MARKETING_INFO_LABELS: readonly { label: string; href: string }[] =
   // their chapternav/tiles/directory/CTA destinations now route to the
   // clone's own product pages (iMac, Mac mini, Mac Studio, MacBook Neo,
   // MacBook Air, MacBook Air 13″ a⁠n⁠d⁠ 1⁠5⁠″, Studio Display, Studio Display XDR).
+  // F-7 (session 27): the three ipad family labels left the info directory
+  // the same way (iPad Pro, iPad Air, iPad mini — now clone products).
   { label: "iOS 27", href: "#/info/ios-27" },
-  { label: "iPad Air", href: "#/info/ipad-air" },
-  { label: "iPad mini", href: "#/info/ipad-mini" },
-  { label: "iPad Pro", href: "#/info/ipad-pro" },
   { label: "iPad Support", href: "#/info/ipad-support" },
   { label: "iPadOS 27", href: "#/info/ipados-27" },
   { label: "iPhone 16", href: "#/info/iphone-16" },

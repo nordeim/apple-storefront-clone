@@ -12,6 +12,9 @@ export type ArtId =
   | "iphone-18-pro"
   | "homeview"
   | "ipad"
+  | "ipad-pro"
+  | "ipad-air"
+  | "ipad-mini"
   | "watch"
   | "macbook-proled"
   | "macbook-m6"
@@ -388,6 +391,76 @@ export const PRODUCTS: readonly Product[] = [
     highlights: ["Extreme dynamic range", "P3 wide colour", "Reference-quality colour accuracy"],
   },
   {
+    id: "ipad-pro",
+    name: "iPad Pro",
+    category: "ipad",
+    tagline: "The ultimate iPad experience with the most advanced technology.",
+    summary: "The thinnest, most powerful iPad — Ultra Retina XDR performance for creative and pro workflows.",
+    art: "ipad-pro",
+    basePrice: 1699,
+    options: [
+      {
+        id: "size",
+        label: "Display size",
+        choices: [
+          { id: "11", label: "11-inch", deltaSgd: 0 },
+          { id: "13", label: "13-inch", deltaSgd: 600 },
+        ],
+      },
+      {
+        id: "color",
+        label: "Finish",
+        choices: [
+          { id: "space-black", label: "Space Black", deltaSgd: 0, hex: "#2e2e32" },
+          { id: "silver", label: "Silver", deltaSgd: 0, hex: "#d9d9dc" },
+        ],
+      },
+      storage([
+        ["256", "256GB", 0],
+        ["512", "512GB", 300],
+        ["1tb", "1TB", 700],
+        ["2tb", "2TB", 1200],
+      ]),
+    ],
+    highlights: ["Ultra Retina XDR display", "M5 chip performance", "Apple Pencil Pro support"],
+  },
+  {
+    id: "ipad-air",
+    name: "iPad Air",
+    category: "ipad",
+    tagline: "Serious performance in a thin and light design.",
+    summary: "A seriously thin and light iPad with M-series performance for study, play and everything between.",
+    art: "ipad-air",
+    basePrice: 1049,
+    options: [
+      {
+        id: "size",
+        label: "Display size",
+        choices: [
+          { id: "11", label: "11-inch", deltaSgd: 0 },
+          { id: "13", label: "13-inch", deltaSgd: 300 },
+        ],
+      },
+      {
+        id: "color",
+        label: "Finish",
+        choices: [
+          { id: "purple", label: "Purple", deltaSgd: 0, hex: "#b7a6e3" },
+          { id: "blue", label: "Blue", deltaSgd: 0, hex: "#8fb4d9" },
+          { id: "starlight", label: "Starlight", deltaSgd: 0, hex: "#f2f1ee" },
+          { id: "space-grey", label: "Space Grey", deltaSgd: 0, hex: "#6e6e73" },
+        ],
+      },
+      storage([
+        ["128", "128GB", 0],
+        ["256", "256GB", 150],
+        ["512", "512GB", 450],
+        ["1tb", "1TB", 900],
+      ]),
+    ],
+    highlights: ["M-series performance", "Liquid Retina display", "All-day battery life"],
+  },
+  {
     id: "ipad",
     name: "iPad",
     category: "ipad",
@@ -412,6 +485,31 @@ export const PRODUCTS: readonly Product[] = [
       ]),
     ],
     highlights: ["A16 chip", "11-inch Liquid Retina display", "12MP front Center Stage camera"],
+  },
+  {
+    id: "ipad-mini",
+    name: "iPad mini",
+    category: "ipad",
+    tagline: "The full iPad experience in an ultra\u2011portable design.",
+    summary: "The full iPad experience in an 8.3-inch design that goes anywhere — now with the A20 Pro chip.",
+    art: "ipad-mini",
+    basePrice: 899,
+    options: [
+      {
+        id: "color",
+        label: "Finish",
+        choices: [
+          { id: "midnight", label: "Midnight", deltaSgd: 0, hex: "#2b2d33" },
+          { id: "starlight", label: "Starlight", deltaSgd: 0, hex: "#f2f1ee" },
+        ],
+      },
+      storage([
+        ["128", "128GB", 0],
+        ["256", "256GB", 200],
+        ["512", "512GB", 400],
+      ]),
+    ],
+    highlights: ["A20 Pro chip", "8.3-inch Liquid Retina display", "Fits in one hand"],
   },
   {
     id: "apple-watch-series-12",

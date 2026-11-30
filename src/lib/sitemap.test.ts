@@ -98,6 +98,23 @@ describe("siteRoutes", () => {
     for (const id of ["macbook-neo", "macbook-air", "imac", "mac-mini", "mac-studio", "studio-display", "studio-display-xdr"]) {
       expect(paths, id).toContain(`/product/${id}`);
     }
+    // s27 F-7: the three new ipad catalog products join the product routes —
+    // every one carries the working configurator the Buy pills deep-link.
+    for (const id of ["ipad-pro", "ipad-air", "ipad-mini"]) {
+      expect(paths, id).toContain(`/product/${id}`);
+    }
+    // …and the three ipad info routes the conversions abandon de-list (the
+    // marketing chapternav/tiles/directory + the MARKETING_INFO_LABELS sweep;
+    // the flyout family links and the store-rail iPad mini card re-route via
+    // the exact-name rule). Collision-checked by natural-label grep: the
+    // accessories-category labels ("Smart Folio for iPad Pro …") are longer
+    // different strings with different slugs.
+    expect(paths).not.toContain("/info/ipad-pro");
+    expect(paths).not.toContain("/info/ipad-air");
+    expect(paths).not.toContain("/info/ipad-mini");
+    // Apple Pencil/Keyboards carry no exact catalog names — they stay seeded
+    expect(paths).toContain("/info/apple-pencil");
+    expect(paths).toContain("/info/keyboards");
     // …and the eight mac info routes their conversions abandon de-list (the
     // marketing chapternav/tiles/directory now route to the products; the
     // flyout family links re-route via the exact-name rule). Collision-checked
@@ -156,9 +173,14 @@ describe("siteRoutes", () => {
     // the product routes; the flyout family links re-route automatically).
     // The info split is machine-pinned too (the s26 audit's I-1: the 546
     // figure was doc prose only — the sentinel now guards both numbers).
+    // s27 F-7: 595 → 595 — the ipad catalog line-up expansion is NET-ZERO on
+    // the total: the three new product routes join (+3) and the three
+    // abandoned ipad info routes de-list (−3) — all three seeding surfaces
+    // (MARKETING_INFO_LABELS, the flyout family row, the store-rail card)
+    // convert in the same change. The info split drops 538 → 535.
     expect(siteRoutes()).toHaveLength(595);
     const info = siteRoutes().filter((r) => r.path.startsWith("/info/"));
-    expect(info).toHaveLength(538);
+    expect(info).toHaveLength(535);
   });
 
   it("routes carry a priority in (0, 1] and a changefreq", () => {

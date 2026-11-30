@@ -164,7 +164,7 @@ export const STORE_RAILS: readonly StoreRail[] = [
       productCard("Apple Watch Series 12", "NEW"),
       productCard("MacBook Pro", "NEW 14” WITH M6"),
       productCard("Apple HomeView", "NEW"),
-      productCard("iPad mini", "NEW", "From S$999"),
+      productCard("iPad mini", "NEW"),
       productCard("iPhone Duo", "NEW"),
       productCard("Apple Watch Ultra 4", "NEW", "From S$1,199"),
       productCard("MacBook Pro PROLED XDR Display", "NEW", "From S$3,999"),

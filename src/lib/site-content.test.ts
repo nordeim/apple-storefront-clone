@@ -136,6 +136,14 @@ describe("flyoutSections", () => {
       "Compare iPad",
     ]);
     expect(explore.find((l) => l.label === "iPad")).toEqual({ label: "iPad", href: "#/product/ipad" });
+    // F-7 (session 27): the three new ipad catalog products re-route their
+    // flyout family links from generated info pages to the product pages
+    // (the familyLink exact-name rule); Apple Pencil/Keyboards stay info
+    expect(explore.find((l) => l.label === "iPad Pro")).toEqual({ label: "iPad Pro", href: "#/product/ipad-pro" });
+    expect(explore.find((l) => l.label === "iPad Air")).toEqual({ label: "iPad Air", href: "#/product/ipad-air" });
+    expect(explore.find((l) => l.label === "iPad mini")).toEqual({ label: "iPad mini", href: "#/product/ipad-mini" });
+    expect(explore.find((l) => l.label === "Apple Pencil")).toEqual({ label: "Apple Pencil", href: "#/info/apple-pencil" });
+    expect(explore.find((l) => l.label === "Keyboards")).toEqual({ label: "Keyboards", href: "#/info/keyboards" });
   });
 
   it("carries the reference's measured family rows for iPhone", () => {
