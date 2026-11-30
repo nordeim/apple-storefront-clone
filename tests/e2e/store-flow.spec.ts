@@ -286,8 +286,9 @@ test.describe("store flow (desktop)", () => {
     await expect(firstShelf.locator("li").nth(7).getByText("Studio Display")).toBeVisible();
     await expect(firstShelf.locator("li").nth(8).getByText("Studio Display XDR")).toBeVisible();
     await expect(firstShelf.locator("li").nth(9).getByText("Which Mac is right for you?")).toBeVisible();
-    // a new-model Buy pill deep-links the working configurator, and the
-    // configurator walk completes into the bag (the superset flow)
+    // a new-model Buy pill deep-links and focuses the working configurator
+    // (the bag walk for a new model is the live verification's contract —
+    // the bag flow itself is pinned by the earlier iPhone walk below)
     const miniCard = firstShelf.locator("li").filter({ hasText: "Mac mini" }).first();
     await expect(miniCard.getByRole("link", { name: "Buy Mac mini" })).toHaveAttribute("href", "#/product/mac-mini?buy");
     await miniCard.getByRole("link", { name: "Buy Mac mini" }).click();

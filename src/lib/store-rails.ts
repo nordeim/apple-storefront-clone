@@ -171,7 +171,7 @@ export const STORE_RAILS: readonly StoreRail[] = [
       productCard("Apple TV 4K", "NEW"),
       productCard("AirPods 5", "NEW", "From S$199"),
       productCard("HomePod mini 2", "NEW", "S$199"),
-      productCard("iMac", "NEW", "From S$2,099"),
+      productCard("iMac", "NEW"),
     ],
   },
   {

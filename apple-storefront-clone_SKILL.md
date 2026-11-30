@@ -268,7 +268,7 @@ The session-26 additions (encoded this cycle):
   (the flyout family links, the store-rail cards, the first shelf, the
   search, the sitemap product routes) — but the marketing page's
   chapternav/tiles/directory were static model data and required manual
-  conversions (fourteen tiles, seven chips, five directory rows, the info
+  conversions (fourteen tiles, five chips, five directory rows, the info
   directory sweep). The lesson generalizes the D12 honesty rule: a
   productId conversion is only complete when every static surface that
   quoted the model's measured price de-quotes it (the rendered price
@@ -679,17 +679,17 @@ commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
   chips/groups/13 pairs, the six banks, the two seven-card topic tabs, the
   eleven categories, the catalog-derived featured grid, the href round-trips,
   the text-fidelity guard tier, the slug-space INFO-labels set-equality), entertainment-page (11 tests: the /sg/services/ family — hero, banner, chapternav, the five service models with CTAs, the measured card sets 20/7/30/27/26 incl. the same-named fitness pair, the Apple One section, the footnotes, the round-trip + INFO-labels derivation, the session-16 text-fidelity guard tier), accessories-category-pages
-  (11 tests: the seven per-category models — h1s, chips, galleries, the
+  (14 tests: the seven per-category models — h1s, chips, galleries, the
   measured tab card counts, badge totals, the D10/D11/D12 rules, the
   INFO_LABELS set-equality, the parseHash round-trip),
   marketing-pages (the six nav-main models — titles/h1s/chip counts/section-kind
   sequences, the line-up tile counts, the D10 no-measured-price-on-productId
   guard, the D12 buyHref round-trip, the INFO_LABELS set-equality, the
   parseHash round-trip),
-  store-rails (13 tests: the seven measured rails' headers/subheads/cards,
+  store-rails (15 tests: the seven measured rails' headers/subheads/cards,
   `railCardHref`, `productPriceLabel`, the quick-links strip, the s24 F-4
   re-measured card order + the Only at Apple. 7-card set — plus the
-  parseHash round-trip guard), category-rails (13 tests: the six device pages'
+  parseHash round-trip guard), category-rails (14 tests: the six device pages'
   measured shelf counts/subheads, the D12 catalog-derived product cards with
   Buy deep links, the trailing editorial cards, the content shelves' card
   sets, the round-trip + info-labels derivation, the session-11 dead-key +
@@ -698,7 +698,7 @@ commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
   round-trip + info-labels derivation), accessories-page (8 tests: the chapter
   nav, the gallery, the five-tab curated grid with the measured card counts,
   the D10/D11/D12 routing rule, the value props, the index nav, the info-labels
-  set-equality), service-pages (41 tests: the five measured per-service models —
+  set-equality), service-pages (92 tests: the five measured per-service models —
   the TV promo/hero/statements/featured 7/rails 2×10/devices 16/FAQ 11/cross-
   sell/closing + the Books hero/features/devices 6/FAQ 3/partners + the session-18
   D22 pair (Arcade: the red-pill hero, the six value props, the light river's

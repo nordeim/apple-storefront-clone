@@ -1544,8 +1544,8 @@ credentials.
 ### 8.1 Production Build
 
 `npm run build` → `vite build` with `react()`, `@tailwindcss/vite`, and
-`viteSingleFile()` → **one artifact: `dist/index.html`** (measured 728.64 kB /
-185.81 kB gzip this cycle; CSS 85,714 bytes / 1,192 rules). No server bundle, no image
+`viteSingleFile()` → **one artifact: `dist/index.html`** (measured 741.34 kB /
+188.52 kB gzip this cycle; CSS 85,718 bytes / 1,192 rules). No server bundle, no image
 pipeline, no external requests.
 
 ### 8.2 Environment Variables
