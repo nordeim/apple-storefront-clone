@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  STORE_FOOTNOTES,
   STORE_PAGE_QUICK_LINKS,
   STORE_RAILS,
   STORE_TOP_BAND,
@@ -179,25 +180,32 @@ describe("STORE_RAILS (the reference's measured store editorial rails)", () => {
   it("models 'The latest.' on the reference's twelve measured product cards", () => {
     const latest = STORE_RAILS[0];
     expect(latest.cards).toHaveLength(12);
-    // the reference's measured card order and eyebrows (live capture, 2026-11-28)
+    // the reference's measured card order and eyebrows (live capture,
+    // re-measured 2026-12-02). F-18a (s38): the product-name corpus carries
+    // the reference's own NBSP no-wrap joins, byte-measured per card — while
+    // "iPad mini"/"Apple TV 4K"/"HomePod mini 2"/"iMac"/"MacBook Pro" stay
+    // REGULAR on this rail (measured, per-surface inconsistent).
     expect(latest.cards.map((c) => c.label)).toEqual([
-      "iPhone 18 Pro",
-      "Apple Watch Series 12",
+      "iPhone\u00A018\u00A0Pro",
+      "Apple\u00A0Watch Series\u00A012",
       "MacBook Pro",
-      "Apple HomeView",
+      "Apple\u00A0HomeView",
       "iPad mini",
-      "iPhone Duo",
-      "Apple Watch Ultra 4",
-      "MacBook Pro PROLED XDR Display",
+      "iPhone\u00A0Duo",
+      "Apple Watch Ultra\u00A04",
+      "MacBook\u00A0Pro PROLED\u00A0XDR\u00A0Display",
       "Apple TV 4K",
-      "AirPods 5",
+      "AirPods\u00A05",
       "HomePod mini 2",
       "iMac",
     ]);
     expect(latest.cards.map((c) => c.eyebrow ?? "")).toEqual([
       "NEW",
       "NEW",
-      "NEW 14” WITH M6",
+      // F-18a: the eyebrow carries the reference's own NBSP join
+      // ("WITH\u00A0M6" — measured on BOTH the store rail and the buy-mac
+      // shelf's card, byte-equal forms)
+      "NEW 14” WITH\u00A0M6",
       "NEW",
       "NEW",
       "NEW",
@@ -209,22 +217,23 @@ describe("STORE_RAILS (the reference's measured store editorial rails)", () => {
       "NEW",
     ]);
     // the catalog-matched cards route to THIS clone's product pages (F-6:
-    // iMac joins the catalog — its latest-rail card converts too)
+    // iMac joins the catalog — its latest-rail card converts too). F-18a:
+    // the seven NBSP spellings route via the raw-byte alias keys.
     const productCards = latest.cards.filter((c) => c.href.startsWith("#/product/"));
     expect(productCards.map((c) => c.label)).toEqual([
-      "iPhone 18 Pro",
-      "Apple Watch Series 12",
+      "iPhone\u00A018\u00A0Pro",
+      "Apple\u00A0Watch Series\u00A012",
       "MacBook Pro",
-      "Apple HomeView",
+      "Apple\u00A0HomeView",
       "iPad mini",
-      "iPhone Duo",
-      "Apple Watch Ultra 4",
-      "MacBook Pro PROLED XDR Display",
+      "iPhone\u00A0Duo",
+      "Apple Watch Ultra\u00A04",
+      "MacBook\u00A0Pro PROLED\u00A0XDR\u00A0Display",
       "Apple TV 4K",
       // F-11 (session 31): AirPods 5 joins the catalog — its latest-rail
       // card converts to the product route too (the dead measured-price
       // desc dropped)
-      "AirPods 5",
+      "AirPods\u00A05",
       // F-10 (session 30): HomePod mini 2 joins the catalog — its
       // latest-rail card converts to the product route too
       "HomePod mini 2",
@@ -240,8 +249,10 @@ describe("STORE_RAILS (the reference's measured store editorial rails)", () => {
     expect(ipadMini?.href).toBe("#/product/ipad-mini");
     // F-9 (session 29): the Apple Watch Ultra 4 card is a catalog product now —
     // the measured "From S$1,199" text drops in favour of the catalog-derived
-    // render price (the D12 rule; the same flip iPad mini made in F-7)
-    const ultraCard = latest.cards.find((c) => c.label === "Apple Watch Ultra 4");
+    // render price (the D12 rule; the same flip iPad mini made in F-7).
+    // F-18a (s38): the label carries the reference's own NBSP join
+    // ("Ultra\u00A04").
+    const ultraCard = latest.cards.find((c) => c.label === "Apple Watch Ultra\u00A04");
     expect(ultraCard?.productId).toBe("apple-watch-ultra-4");
     expect(ultraCard?.desc).toBeUndefined();
     expect(ultraCard?.href).toBe("#/product/apple-watch-ultra-4");
@@ -274,10 +285,14 @@ describe("STORE_RAILS (the reference's measured store editorial rails)", () => {
     expect(personalisation?.cards[0].eyebrow).toBe("FREE ENGRAVING");
     expect(personalisation?.cards[0].label).toBe("It’s your thought that counts.");
     // F-6: the MacBook Neo card names a catalog product now — it converts to
-    // a productId card (the price derives from the catalog at render)
-    const neoCard = personalisation?.cards.find((c) => c.label === "MacBook Neo");
+    // a productId card (the price derives from the catalog at render).
+    // F-18b (s38): the label carries the reference's own NBSP join
+    // ("MacBook\u00A0Neo" — measured; the buy-mac page's own h1 stays
+    // REGULAR, the reference's per-surface inconsistency).
+    const neoCard = personalisation?.cards.find((c) => c.label === "MacBook\u00A0Neo");
     expect(neoCard?.productId).toBe("macbook-neo");
     expect(neoCard?.desc).toBeUndefined();
+    expect(neoCard?.gstApprox).toBe(true);
     const savings = byHeader("Savings and offers.");
     expect(savings?.cards.map((c) => c.eyebrow ?? "")).toEqual(["EDUCATION", "CERTIFIED REFURBISHED", "SMALL BUSINESS"]);
   });
@@ -349,7 +364,8 @@ describe("STORE_RAILS (the reference's measured store editorial rails)", () => {
   it("carries the reference's re-measured card order (F-4, s24)", () => {
     const byHeader = (h: string) => STORE_RAILS.find((r) => r.header === h);
     // Personalisation. — the editorial pair now interleaves with the
-    // accessory cards instead of leading the rail in a block
+    // accessory cards instead of leading the rail in a block. F-18b (s38):
+    // "MacBook\u00A0Neo" carries the reference's own NBSP join.
     expect(byHeader("Personalisation.")?.cards.map((c) => c.label)).toEqual([
       "It’s your thought that counts.",
       "AirPods Pro 3 - Free engraving",
@@ -359,31 +375,36 @@ describe("STORE_RAILS (the reference's measured store editorial rails)", () => {
       "46mm Magenta Sport Loop - New",
       "Belkin BoostCharge Pro Power Bank 10K with Apple Watch Charger",
       "Customise their Mac.",
-      "MacBook Neo",
+      "MacBook\u00A0Neo",
       "Belkin UltraCharge Pro 20K Power Bank with Integrated Cable",
     ]);
-    // Holiday picks. — the ALL ACCESSORIES editorial moved to the rail's end
+    // Holiday picks. — the ALL ACCESSORIES editorial moved to the rail's
+    // end. F-18c (s38): the reference's own NBSP joins byte-measured per
+    // label ("iPhone\u00A017", "Light\u00A02", "iPad\u00A0Air",
+    // "Smart\u00A0Folio"/"iPad\u00A0mini"/"A20\u00A0Pro").
     expect(byHeader("Holiday picks.")?.cards.map((c) => c.label)).toEqual([
       "Everything’s better together.",
-      "iPhone 18 Pro - New",
-      "Tech21 FlexPulse Fauxven Art Case for iPhone 17 (MagSafe compatible)",
-      "iPhone 17",
+      "iPhone\u00A018\u00A0Pro - New",
+      "Tech21 FlexPulse Fauxven Art Case for iPhone\u00A017 (MagSafe compatible)",
+      "iPhone\u00A017",
       "MOFT Snap Field MagSafe Wallet Stand - Only at Apple",
       "Powerbeats Pro 2 – High-Performance Earbuds – Quick Sand",
       "AirTag FineWoven Key Ring – Dark Olive - New",
-      "ShiftCam SnapPocket Light 2 Magnetic LED Ring Light - New",
-      "mophie Knit Air Folio Case for 11‑inch iPad Air - Only at Apple",
-      "Smart Folio for iPad mini (A20 Pro) - Taupe - New",
+      "ShiftCam SnapPocket Light\u00A02 Magnetic LED Ring Light - New",
+      "mophie Knit Air Folio Case for 11‑inch iPad\u00A0Air - Only at Apple",
+      "Smart\u00A0Folio for iPad\u00A0mini (A20\u00A0Pro) - Taupe - New",
       "Rains 14” Utility Sleeve for MacBook and iPad - Only at Apple",
       "Make their joy full.",
     ]);
     // F-8 (session 28): the iPhone 17 card joins the catalog — the measured
     // price text drops in favour of the catalog-derived render price (the
-    // D12 rule; the same flip the iMac/iPad mini cards made in F-6/F-7)
-    const iphone17 = byHeader("Holiday picks.")?.cards.find((c) => c.label === "iPhone 17");
+    // D12 rule; the same flip the iMac/iPad mini cards made in F-6/F-7).
+    // F-18c (s38): the label carries the reference's own NBSP join.
+    const iphone17 = byHeader("Holiday picks.")?.cards.find((c) => c.label === "iPhone\u00A017");
     expect(iphone17?.productId).toBe("iphone-17");
     expect(iphone17?.desc).toBeUndefined();
     expect(iphone17?.href).toBe("#/product/iphone-17");
+    expect(iphone17?.gstApprox).toBe(true);
     // s31 (the s30 audit L-1 dead-arg sweep): the three aliased accessory
     // cards carry no measured price string — the helper's productId branch
     // discards it, so the call sites stopped passing it; the render price
@@ -410,43 +431,138 @@ describe("STORE_RAILS (the reference's measured store editorial rails)", () => {
     expect(airpods5?.productId).toBe("airpods-5");
     expect(airpods5?.desc).toBeUndefined();
     expect(airpods5?.href).toBe("#/product/airpods-5");
-    const max2Orange = byHeader("Home essentials.")?.cards.find((c) => c.label === "AirPods Max 2 - Orange - Free engraving");
-    expect(max2Orange?.productId).toBeUndefined();
-    expect(max2Orange?.desc).toBe("S$749.00");
-    expect(max2Orange?.href.startsWith("#/info/")).toBe(true);
+    // F-18d (s38, live capture 2026-12-02): the colour-suffixed Max 2 card
+    // RE-ROUTES — the reference's own card routes to the AirPods Max 2
+    // PRODUCT page (measured href /sg/shop/product/mhwn4za/a/orange; the
+    // label gains the reference's own NBSP join "Max\u00A02" with it). The
+    // colour-suffix convention's info-routing was measured drift, not a
+    // rule — the (RED) card 1/3 precedent pays this.
+    const max2Orange = byHeader("Home essentials.")?.cards.find((c) => c.label === "AirPods Max\u00A02 - Orange - Free engraving");
+    expect(max2Orange?.productId).toBe("airpods-max-2");
+    expect(max2Orange?.desc).toBeUndefined();
+    expect(max2Orange?.href).toBe("#/product/airpods-max-2");
     // Home essentials. — the four service-editorial cards interleave with
-    // the accessory cards instead of following the HOME APP card as a block
+    // the accessory cards instead of following the HOME APP card as a
+    // block. F-18d (s38): "HomePod\u00A0mini\u00A02 - Green" and
+    // "AirPods Max\u00A02" carry the reference's own NBSP joins; the
+    // Green card re-routes to the product page with them (the measured
+    // href /sg/shop/product/mghl4zp/a/green — the Orange card's fix).
     expect(byHeader("Home essentials.")?.cards.map((c) => c.label)).toEqual([
       "See how one app can control your entire home.",
       "Apple HomeView - New",
-      "HomePod mini 2 - Green - New",
+      "HomePod\u00A0mini\u00A02 - Green - New",
       "HomePod - White",
       "Get 3 months of Apple Music free.",
       "AirPods 5 - New",
       "AirPods Pro 3 - Free engraving",
-      "AirPods Max 2 - Orange - Free engraving",
+      "AirPods Max\u00A02 - Orange - Free engraving",
       "Get 3 months of Apple TV free when you buy an eligible Apple device.",
       "Apple TV 4K - New",
       "Get 3 months of Apple Arcade free.",
       "Backbone One Mobile Gaming Controller (USB-C) - 2nd Generation",
     ]);
+    const green = byHeader("Home essentials.")?.cards.find((c) => c.label === "HomePod\u00A0mini\u00A02 - Green - New");
+    expect(green?.productId).toBe("homepod-mini-2");
+    expect(green?.desc).toBeUndefined();
+    expect(green?.href).toBe("#/product/homepod-mini-2");
   });
 
   it("carries the reference's re-measured Only at Apple. card set (F-4, s24)", () => {
     // 9 → 7: the reference dropped "Pay in full or pay over time. Your
     // choice." and "Set up your new device with help from a Specialist."
     // this season; the surviving seven keep their order and themes
-    // (byte-stable vs the s9 measurement).
+    // (byte-stable vs the s9 measurement — re-verified s38: the two
+    // rf-ccard-17 PAIRS per scroller slot confirm the two-link anatomy).
     const only = STORE_RAILS.find((r) => r.header === "Only at Apple.");
+    // F-18e (s38): "Apple\u00A0Camp" carries the reference's own NBSP join;
+    // the trade-in card carries the measured end-of-label ‡ footnote
+    // marker (rendered as a real <sup> — the service-pages Footnote
+    // pattern; the destination footnote lives in STORE_FOOTNOTES).
     expect(only?.cards.map((c) => c.label)).toEqual([
       "Put your bow on it.",
       "Trade in your device, get credit towards a new one.",
       "Free extended returns between now and 8/1/2027.",
-      "Join the fun at Apple Camp",
+      "Join the fun at Apple\u00A0Camp",
       "Get gifts in time for the holidays with free delivery or easy pickup.",
       "Find gifts with an Apple Specialist in a store or online.",
       "Get expert service and support at the Genius Bar.",
     ]);
+    const tradeIn = only?.cards.find((c) => c.label === "Trade in your device, get credit towards a new one.");
+    expect(tradeIn?.footnote).toBe("\u2021");
+    expect(tradeIn?.sublink).toEqual({
+      label: "Pay in full or pay over time. Your choice.",
+      href: "#/financing",
+    });
+  });
+
+  it("models the footnote-marker corpus the reference's rails carry (F-18e/f/g/h, s38)", () => {
+    const byHeader = (h: string) => STORE_RAILS.find((r) => r.header === h);
+    // F-18f: the education card's mid-text ※ (after "Apple\u00A0Watch") and
+    // end-of-label # markers — labelParts (the service-pages
+    // ServiceTextPart pattern; `label` stays the routing/plain key with the
+    // measured trailing period).
+    const education = byHeader("Savings and offers.")?.cards[0];
+    expect(education?.label).toBe("Save on a new Mac, iPad, and Apple\u00A0Watch with education pricing.");
+    expect(education?.labelParts).toEqual([
+      "Save on a new Mac, iPad, and Apple\u00A0Watch",
+      { footnote: "\u203B" },
+      " with education pricing.",
+      { footnote: "#" },
+    ]);
+    // F-18f: the refurb card's measured U+00AD soft hyphens (invisible —
+    // slug-stable: slugify folds the U+00AD+hyphen run into one "-")
+    const refurb = byHeader("Savings and offers.")?.cards[1];
+    expect(refurb?.label).toBe("Shop refurbished Apple products backed by a one\u00AD-\u00ADyear warranty.");
+    // F-18h: the trial-offer editorial markers — Music ± (end-of-desc), TV
+    // § (end-of-label), Arcade † (end-of-desc)
+    const home = byHeader("Home essentials.");
+    const music = home?.cards.find((c) => c.label === "Get 3 months of Apple Music free.");
+    expect(music?.descFootnote).toBe("\u00B1");
+    const tv = home?.cards.find((c) => c.label === "Get 3 months of Apple TV free when you buy an eligible Apple device.");
+    expect(tv?.footnote).toBe("\u00A7");
+    const arcade = home?.cards.find((c) => c.label === "Get 3 months of Apple Arcade free.");
+    expect(arcade?.descFootnote).toBe("\u2020");
+    // F-18g: the GST-approximation lines — exactly FOUR cards measured, the
+    // amounts derive from THIS clone's catalog (D10: 899→S$74.23,
+    // 1799→S$148.54, 1349→S$111.39, 449→S$37.07 — gstIncluded + formatSgd,
+    // rounded to the cent; the Green card carries NO approximation line,
+    // measured)
+    expect(byHeader("Personalisation.")?.cards.find((c) => c.label === "MacBook\u00A0Neo")?.gstApprox).toBe(true);
+    expect(byHeader("Holiday picks.")?.cards.find((c) => c.label === "iPhone\u00A018\u00A0Pro - New")?.gstApprox).toBe(true);
+    expect(byHeader("Holiday picks.")?.cards.find((c) => c.label === "iPhone\u00A017")?.gstApprox).toBe(true);
+    expect(byHeader("Home essentials.")?.cards.find((c) => c.label === "Apple HomeView - New")?.gstApprox).toBe(true);
+    // the other price-bearing cards carry NO approximation line (measured)
+    const GST_CARDS = [
+      "MacBook\u00A0Neo",
+      "iPhone\u00A018\u00A0Pro - New",
+      "iPhone\u00A017",
+      "Apple HomeView - New",
+    ];
+    for (const rail of STORE_RAILS) {
+      for (const card of rail.cards) {
+        if (card.productId && !GST_CARDS.includes(card.label)) {
+          expect(card.gstApprox ?? false, card.label).toBe(false);
+        }
+      }
+    }
+  });
+
+  it("models the store footnotes section — the markers' destination (F-18i, s38)", () => {
+    // The reference's own store-page footnotes block (live capture
+    // 2026-12-02): eight marker+text pairs, in the measured order. The ◊
+    // text carries the reference's own NBSP joins (the same forms as the
+    // home footnotes' fn0); the ‡ text carries U+2011 non-breaking
+    // hyphens ("Trade\u2011in", "third\u2011party").
+    expect(STORE_FOOTNOTES.map((f) => f.marker)).toEqual(["\u25C8", "\u2206", "\u00A7", "\u00B1", "\u2020", "\u2021", "\u203B", "#"]); 
+    const diamond = STORE_FOOTNOTES[0];
+    expect(diamond?.text).toBe("From now until 4\u00A0December\u00A02026, Apple will donate US$5 for every purchase made with Apple\u00A0Pay at an Apple Store, in the Apple Store app or on apple.com. Donations are limited to a maximum of three million US dollars (US$3,000,000). The donation goes to Fund for the Global Fund, a US charity, to fight AIDS and help fund critical health\u00A0programmes.");
+    expect(STORE_FOOTNOTES[1]?.text).toBe("An approximation. Fees may vary over time.");
+    // the ‡ text: 9 measured U+2011s ("Trade\u2011in" ×3, "third\u2011party" ×6)
+    const tradeInFootnote = STORE_FOOTNOTES[5]?.text ?? "";
+    expect(tradeInFootnote.startsWith("Trade\u2011in values determined by Apple\u2019s approved third\u2011party partner")).toBe(true);
+    expect((tradeInFootnote.match(/\u2011/g) ?? []).length).toBe(9);
+    expect(STORE_FOOTNOTES[6]?.text).toBe("Apple Watch Herm\u00E8s is not eligible for education savings.");
+    expect(STORE_FOOTNOTES[7]?.text).toBe("Available to current and newly accepted eligible students in higher education, as well as teachers and staff at all levels. See Terms for more information.");
   });
 });
 

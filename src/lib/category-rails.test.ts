@@ -112,9 +112,12 @@ describe("CATEGORY_RAILS (the reference's measured category-page shelves)", () =
         expect(routeable(card.buyHref ?? "")).toBe(true);
       }
     }
-    // the measured per-product eyebrows carry onto the catalog-matched cards
+    // the measured per-product eyebrows carry onto the catalog-matched cards.
+    // F-18a (s38, live capture 2026-12-02): the eyebrow carries the
+    // reference's own NBSP join ("WITH\u00A0M6" — measured on BOTH the
+    // buy-mac shelf card and the store index rail's card, byte-equal forms)
     const macPro = CATEGORY_RAILS.mac[0]?.cards.find((c) => c.productId === "macbook-pro-m6");
-    expect(macPro?.eyebrow).toBe("NEW 14\u201d WITH M6");
+    expect(macPro?.eyebrow).toBe("NEW 14\u201d WITH\u00A0M6");
     const homeview = CATEGORY_RAILS.home[0]?.cards.find((c) => c.productId === "apple-homeview");
     expect(homeview?.eyebrow).toBe("NEW");
     // the vision hero renders at the measured wide geometry

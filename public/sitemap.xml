@@ -256,11 +256,6 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
-    <loc>http://localhost:5173/#/info/airpods-max-2-orange-free-engraving</loc>
-    <priority>0.3</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
     <loc>http://localhost:5173/#/info/airpods-max-2-starlight</loc>
     <priority>0.3</priority>
     <changefreq>monthly</changefreq>
@@ -1342,11 +1337,6 @@
   </url>
   <url>
     <loc>http://localhost:5173/#/info/homepod-midnight</loc>
-    <priority>0.3</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
-    <loc>http://localhost:5173/#/info/homepod-mini-2-green-new</loc>
     <priority>0.3</priority>
     <changefreq>monthly</changefreq>
   </url>

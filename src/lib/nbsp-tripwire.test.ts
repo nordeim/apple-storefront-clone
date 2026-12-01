@@ -118,10 +118,13 @@ function unAliasedProductSpellings(labels: readonly string[]): string[] {
 
 describe("the NBSP/WJ/U+2011 product-spelling tripwire (the s32 audit's I-4, hardened s33)", () => {
   it("detector self-check: a synthetic un-aliased NBSP product spelling fires it", () => {
-    // "iPhone\u00A0Duo" names a product modulo whitespace but (deliberately)
-    // has no alias covering the raw NBSP spelling.
-    const bad = unAliasedProductSpellings(["iPhone\u00A0Duo"]);
-    expect(bad).toEqual(["iPhone\u00A0Duo"]);
+    // "Apple\u00A0Watch Ultra 4" names a product modulo whitespace but
+    // (deliberately) has no alias covering this raw NBSP spelling — the
+    // s37-era "iPhone\u00A0Duo" spelling joined the alias map at s38's
+    // F-18a landing, so the synthetic probe moved here (the nearest
+    // un-shipped NBSP form of an aliased rail label).
+    const bad = unAliasedProductSpellings(["Apple\u00A0Watch Ultra 4"]);
+    expect(bad).toEqual(["Apple\u00A0Watch Ultra 4"]);
   });
 
   it("detector self-check: an ALIASED NBSP spelling does not fire it", () => {
@@ -138,6 +141,31 @@ describe("the NBSP/WJ/U+2011 product-spelling tripwire (the s32 audit's I-4, har
     for (const [key, id] of Object.entries(PRODUCT_ALIASES)) {
       expect(getProduct(id), `alias "${key}" -> "${id}" resolves to no catalog product`).toBeDefined();
     }
+  });
+
+  it("detector self-check: every F-18 store-rail NBSP spelling is aliased (the s38 re-model)", () => {
+    // F-18a/b/c/d: the NBSP-joined rail labels that name catalog products
+    // (the latest rail's seven, Personalisation's MacBook Neo, Holiday
+    // picks' iPhone 17/18 Pro, Home essentials' Green/Orange cards) each
+    // carry a raw-byte alias — the walk's detector proof that none of them
+    // silently info-routes (the s37 F-17a precedent).
+    const nbLabels = [
+      "iPhone\u00A018\u00A0Pro",
+      "iPhone\u00A018\u00A0Pro - New",
+      "Apple\u00A0Watch Series\u00A012",
+      "Apple\u00A0HomeView",
+      "iPhone\u00A0Duo",
+      "Apple Watch Ultra\u00A04",
+      "MacBook\u00A0Pro PROLED\u00A0XDR\u00A0Display",
+      "MacBook\u00A0Neo",
+      "iPhone\u00A017",
+      "HomePod\u00A0mini\u00A02 - Green - New",
+      "AirPods Max\u00A02 - Orange - Free engraving",
+    ];
+    for (const label of nbLabels) {
+      expect(findProductId(label), `un-aliased: ${label}`).toBeDefined();
+    }
+    expect(unAliasedProductSpellings(nbLabels)).toEqual([]);
   });
 
   it("detector self-check: every F-17 flyout family NBSP spelling is aliased (the s37 re-model)", () => {
@@ -265,7 +293,7 @@ describe("the NBSP/WJ/U+2011 product-spelling tripwire (the s32 audit's I-4, har
       "Apple Intelligence",
       "Apple Trade\u00A0In",
     ]);
-    expect(labels.length).toBeGreaterThan(3000); // the walk reached every seam incl. the s33/s34/s35 extensions (measured 3142 on the s37 tree — the s38 audit's I-3; the s34 comment's 3139 and the s35 comment's 3136 never reproduced — the s35 audit's L-2 precedent: re-measure, don't inherit)
+    expect(labels.length).toBeGreaterThan(3000); // the walk reached every seam incl. the s33/s34/s35 extensions (measured 3140 on the s38 tree — the two F-18d info-routed labels de-listed when the Green/Orange cards re-routed to products; the s34 comment's 3139, the s35's 3136 and the s37's 3142 never reproduced — the s35 audit's L-2 precedent: re-measure, don't inherit)
     // S33 (the s33 audit's L-1): the walk's reach is pinned by sentinels that
     // only the extended collector + the missing seam walks can contribute —
     // the marketing line-up's WJ `name` (name-collection), the TV gallery

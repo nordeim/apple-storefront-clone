@@ -72,7 +72,10 @@ export interface CategoryRail {
  * id (the session-11 audit's M-1 caught a key carrying the Watch card's ArtId
  * instead — its measured tag silently never rendered). */
 export const PRODUCT_EYEBROWS: Readonly<Record<string, string>> = {
-  "macbook-pro-m6": "NEW 14\u201d WITH M6",
+  // F-18a (s38, live capture 2026-12-02): the eyebrow carries the reference's
+  // own NBSP join ("WITH\u00A0M6" — the store index rail's card measures the
+  // same form).
+  "macbook-pro-m6": "NEW 14\u201d WITH\u00A0M6",
   "macbook-pro-proled": "NEW",
   // F-6 (session 26): the three NEW-tagged new models (the reference's
   // measured buy-mac shelf cards).

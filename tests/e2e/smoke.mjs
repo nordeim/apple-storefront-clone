@@ -95,6 +95,41 @@ ok('store rail service cards (F-2)', (await p.locator('.rail-scroller').nth(4).l
 ok('store rail (RED) seasonal placement (F-15)', (await p.locator('.rail-scroller').nth(1).locator('li').count())===6 && ((await p.locator('.rail-scroller').nth(1).locator('li').first().textContent()) ?? '').includes('HomePod mini 2 (RED)') && (await p.locator('.rail-scroller').nth(1).locator('a', {hasText:'AirTag with AirTag FineWoven Key Ring (RED)'}).getAttribute('href'))==='#/info/airtag-with-airtag-finewoven-key-ring-red-new' && (await p.locator('.rail-scroller').nth(1).locator('a', {hasText:'Join us in the fight to end AIDS.'}).getAttribute('href'))==='#/info/join-us-in-the-fight-to-end-aids');
 ok('store rail seasonal placement (F-4)', (await p.locator('.rail-scroller').nth(2).locator('li').count())===10 && ((await p.locator('.rail-scroller').nth(2).locator('li').nth(1).textContent()) ?? '').includes('AirPods Pro 3') && (await p.locator('.rail-scroller').nth(5).locator('li').count())===7);
 ok('store rail two-link cards (F-14)', (await p.locator('.rail-scroller').nth(5).locator('a', {hasText:'Pay in full or pay over time. Your choice.'}).getAttribute('href'))==='#/financing' && (await p.locator('.rail-scroller').nth(5).locator('a', {hasText:'Set up your new device with help from a Specialist.'}).getAttribute('href'))==='#/personal-setup' && (await p.locator('.rail-scroller').nth(5).locator('a', {hasText:'Trade in your device, get credit towards a new one.'}).getAttribute('href'))==='#/trade-in');
+// s38 F-18a/b/c/d: the rail product-name NBSP corpus — BYTE-EXACT (raw
+// textContent equality; hasText normalizes NBSP→space on both sides, so
+// it cannot pin the bytes) + the Green/Orange cards' product re-routing
+// (the measured reference hrefs) + the "MacBook Pro" title stays REGULAR
+// on the rail (measured, per-surface)
+{
+  const first = await p.locator('.rail-scroller').first().locator('li .rail-card-name').allTextContents();
+  ok('store rail NBSP product-name corpus (F-18a)', JSON.stringify(first)===JSON.stringify(['iPhone\u00A018\u00A0Pro','Apple\u00A0Watch Series\u00A012','MacBook Pro','Apple\u00A0HomeView','iPad mini','iPhone\u00A0Duo','Apple Watch Ultra\u00A04','MacBook\u00A0Pro PROLED\u00A0XDR\u00A0Display','Apple TV 4K','AirPods\u00A05','HomePod mini 2','iMac']));
+  const m6Eyebrow = await p.locator('.rail-scroller').first().locator('li .rail-card-eyebrow').nth(2).textContent();
+  ok('store rail M6 eyebrow NBSP (F-18a)', m6Eyebrow==='NEW 14\u201d WITH\u00A0M6');
+  const holidayNames = await p.locator('.rail-scroller').nth(3).locator('li .rail-card-name').allTextContents();
+  ok('store rail Holiday picks NBSP labels (F-18c)', JSON.stringify(holidayNames)===JSON.stringify(['Everything\u2019s better together.','iPhone\u00A018\u00A0Pro - New','Tech21 FlexPulse Fauxven Art Case for iPhone\u00A017 (MagSafe compatible)','iPhone\u00A017','MOFT Snap Field MagSafe Wallet Stand - Only at Apple','Powerbeats Pro 2 \u2013 High-Performance Earbuds \u2013 Quick Sand','AirTag FineWoven Key Ring \u2013 Dark Olive - New','ShiftCam SnapPocket Light\u00A02 Magnetic LED Ring Light - New','mophie Knit Air Folio Case for 11\u2011inch iPad\u00A0Air - Only at Apple','Smart\u00A0Folio for iPad\u00A0mini (A20\u00A0Pro) - Taupe - New','Rains 14\u201d Utility Sleeve for MacBook and iPad - Only at Apple','Make their joy full.']));
+  const greenH = await p.locator('.rail-scroller').nth(4).locator('a', {hasText:'HomePod mini 2 - Green'}).getAttribute('href');
+  const orangeH = await p.locator('.rail-scroller').nth(4).locator('a', {hasText:'AirPods Max 2 - Orange'}).getAttribute('href');
+  ok('store rail Green/Orange re-route to products (F-18d)', greenH==='#/product/homepod-mini-2' && orangeH==='#/product/airpods-max-2');
+}
+// s38 F-18e/f/g/h/i: the footnote-marker corpus + the GST-approximation
+// lines (render prices derive from THIS clone's catalog, D10) + the store
+// footnotes section (the markers' destination — raw textContent pins)
+{
+  const tradeIn = await p.locator('.rail-scroller').nth(5).locator('li', {hasText:'Trade in your device, get credit towards a new one.'}).locator('.rail-card-main-link').textContent();
+  ok('store rail trade-in ‡ marker (F-18e)', tradeIn==='Trade in your device, get credit towards a new one.\u2021');
+  const edu = await p.locator('.rail-scroller').nth(6).locator('li', {hasText:'education pricing'}).locator('.rail-card-name').textContent();
+  ok('store rail education ※/# markers (F-18f)', edu==='Save on a new Mac, iPad, and Apple\u00A0Watch\u203B with education pricing.#');
+  const camp = await p.locator('.rail-scroller').nth(5).locator('li', {hasText:'Join the fun at Apple Camp'}).locator('.rail-card-name').textContent();
+  ok('store rail Apple Camp NBSP (F-18e)', camp==='Join the fun at Apple\u00A0Camp');
+  const neo = await p.locator('.rail-scroller').nth(2).locator('li', {hasText:'MacBook Neo'}).locator('.rail-card-desc').nth(1).textContent();
+  ok('store rail GST approximation line (F-18g)', neo==='Includes GST of approx. S$74.23.\u2206');
+  const musicDesc = await p.locator('.rail-scroller').nth(4).locator('li', {hasText:'3 months of Apple Music'}).locator('.rail-card-desc').textContent();
+  ok('store rail Music ± marker (F-18h)', musicDesc==='Included with the purchase of selected Apple devices.\u00B1');
+  const footCount = await p.locator('.store-footnotes .store-footnote').count();
+  const firstFoot = await p.locator('.store-footnotes .store-footnote').first().textContent();
+  const diamondFoot = 'From now until 4\u00A0December\u00A02026, Apple will donate US$5 for every purchase made with Apple\u00A0Pay at an Apple Store, in the Apple Store app or on apple.com. Donations are limited to a maximum of three million US dollars (US$3,000,000). The donation goes to Fund for the Global Fund, a US charity, to fight AIDS and help fund critical health\u00A0programmes.';
+  ok('store footnotes section renders (F-18i)', footCount===8 && firstFoot==='\u25C8 '+diamondFoot);
+}
 // s34 F-14: the seasonal top band (the old five-label quick-links strip
 // replaced by the reference's right-aligned subhead + two CTAs) and the
 // bottom Quick Links section — NBSP pinned via raw textContent

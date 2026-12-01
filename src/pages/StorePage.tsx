@@ -3,7 +3,7 @@ import { AccessoriesCategoryPageSections, AccessoriesPageSections } from "@/comp
 import { AirPodsPageSections } from "@/components/AirPodsSections";
 import { PageShell, PageTitle } from "@/components/PageShell";
 import { ProductCard } from "@/components/ProductCard";
-import { CategoryShelves, StorePageQuickLinks, StoreRails, StoreTopBand } from "@/components/StoreRails";
+import { CategoryShelves, StoreFootnotes, StorePageQuickLinks, StoreRails, StoreTopBand } from "@/components/StoreRails";
 import { PRODUCTS, getCategory, productsByCategory, type CategoryId, type Product } from "@/lib/catalog";
 import { ACCESSORIES_CATEGORY_PAGES } from "@/lib/accessories-category-pages";
 import { STORE_CATEGORY_LABELS, STORE_CHIPS } from "@/lib/site-content";
@@ -167,6 +167,12 @@ export function StorePage({ category, view }: { category?: CategoryId; view?: "a
               the rails, before the superset grid (the standing "superset
               below" convention). */}
           <StorePageQuickLinks />
+          {/* F-18i (s38): the reference's own store-page footnotes block — the
+              destination of the rail cards' inline footnote markers
+              (∆ ± § † ‡ ※ #), rendered on every route that renders the
+              rails (the store index + airpods/accessories + the seven
+              per-category accessories views — the else branch). */}
+          <StoreFootnotes />
           <section aria-labelledby="store-all-products" className="mt-16">
             <h2 id="store-all-products" className="m-0 mb-8 font-display text-[28px] leading-tight font-semibold tracking-[-0.012em]">
               All products.

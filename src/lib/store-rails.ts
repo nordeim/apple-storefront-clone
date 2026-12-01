@@ -58,6 +58,26 @@ export interface StoreRailCard {
    * trade-in and returns cards carry a SECOND 24px/600 headline link stacked
    * under the main label inside the same card. */
   sublink?: { label: string; href: string };
+  /** F-18 (s38, live census 2026-12-02): the reference's rail cards carry
+   * inline footnote markers — real `<sup>` glyphs rendered after the label
+   * (the trade-in card's ‡, the trial-offer TV card's §). `label` stays the
+   * routing/plain key; the sup is a display-only suffix (the service-pages
+   * Footnote pattern). */
+  footnote?: string;
+  /** The same marker at the end of the DESC line (the trial-offer Music ±
+   * and Arcade † cards — the marker follows the sub-copy, not the label). */
+  descFootnote?: string;
+  /** The education card's MID-TEXT marker (※ after "Apple\u00A0Watch", before
+   * " with education pricing.") plus its end-of-label #: rendered parts —
+   * the service-pages ServiceTextPart pattern. When present the renderer
+   * emits the parts instead of the bare label; `label` keeps the plain
+   * routing/a11y text. */
+  labelParts?: readonly (string | { footnote: string })[];
+  /** F-18g (s38): the reference renders an "Includes GST of approx. S$X.∆"
+   * line under the price on exactly FOUR cards (measured — MacBook Neo,
+   * iPhone 18 Pro, iPhone 17, Apple HomeView). The amount derives from THIS
+   * clone's catalog at render (D10: gstIncluded(product.basePrice)). */
+  gstApprox?: boolean;
 }
 
 export interface StoreRail {
@@ -119,6 +139,25 @@ export const PRODUCT_ALIASES: Readonly<Record<string, string>> = {
   // but the detector's rule is name-based — the alias documents the raw
   // spelling and keeps the walk's detector quiet, exactly as designed)
   "Apple Vision\u00A0Pro": "apple-vision-pro",
+  // F-18a (s38, live census 2026-12-02): "The latest." rail's product-name
+  // corpus — the reference's own NBSP no-wrap joins, byte-measured per card
+  // ("iPad mini"/"Apple TV 4K"/"HomePod mini 2"/"iMac"/"MacBook Pro" stay
+  // REGULAR on this rail, measured).
+  "iPhone\u00A018\u00A0Pro": "iphone-18-pro",
+  "Apple\u00A0Watch Series\u00A012": "apple-watch-series-12",
+  "Apple\u00A0HomeView": "apple-homeview",
+  "iPhone\u00A0Duo": "iphone-duo",
+  "Apple Watch Ultra\u00A04": "apple-watch-ultra-4",
+  "MacBook\u00A0Pro PROLED\u00A0XDR\u00A0Display": "macbook-pro-proled",
+  // F-18b/c/d: Personalisation's MacBook Neo, Holiday picks' iPhone 17 /
+  // iPhone 18 Pro, Home essentials' Green/Orange cards (the reference routes
+  // the colour-suffixed cards to PRODUCT pages — measured hrefs; the (RED)
+  // card 1/3 precedent)
+  "MacBook\u00A0Neo": "macbook-neo",
+  "iPhone\u00A018\u00A0Pro - New": "iphone-18-pro",
+  "iPhone\u00A017": "iphone-17",
+  "HomePod\u00A0mini\u00A02 - Green - New": "homepod-mini-2",
+  "AirPods Max\u00A02 - Orange - Free engraving": "airpods-max-2",
   // the marketing line-up quotes the two MacBook Pros with their display sizes
   // (session-13 D17) — the M6 card carries double primes U+2033, the PROLED
   // card right double quotes U+201D (the reference's own distinction), both
@@ -220,25 +259,29 @@ export const STORE_RAILS: readonly StoreRail[] = [
     header: "The latest.",
     subhead: "Wonderful and colourful choices.",
     cards: [
-      productCard("iPhone 18 Pro", "NEW"),
-      productCard("Apple Watch Series 12", "NEW"),
-      productCard("MacBook Pro", "NEW 14” WITH M6"),
-      productCard("Apple HomeView", "NEW"),
+      // F-18a (s38, live census 2026-12-02): the product-name corpus carries
+      // the reference's own NBSP no-wrap joins, byte-measured per card —
+      // "iPad mini"/"Apple TV 4K"/"HomePod mini 2"/"iMac" stay REGULAR on
+      // this rail (measured; the reference's per-surface inconsistency).
+      productCard("iPhone\u00A018\u00A0Pro", "NEW"),
+      productCard("Apple\u00A0Watch Series\u00A012", "NEW"),
+      productCard("MacBook Pro", "NEW 14” WITH\u00A0M6"),
+      productCard("Apple\u00A0HomeView", "NEW"),
       productCard("iPad mini", "NEW"),
-      productCard("iPhone Duo", "NEW"),
+      productCard("iPhone\u00A0Duo", "NEW"),
       // F-9 (session 29): Apple Watch Ultra 4 joins the catalog — the measured
       // price string drops (the helper routes to the product page and the
       // render price derives from this clone's catalog; the s27 landing lesson)
-      productCard("Apple Watch Ultra 4", "NEW"),
+      productCard("Apple Watch Ultra\u00A04", "NEW"),
       // the measured "From S$3,999" price string dropped (the alias resolves
       // to the product route and the render price derives from this clone's
       // catalog — the s29 audit L-1, the same dead-arg lesson as Ultra 4)
-      productCard("MacBook Pro PROLED XDR Display", "NEW"),
+      productCard("MacBook\u00A0Pro PROLED\u00A0XDR\u00A0Display", "NEW"),
       productCard("Apple TV 4K", "NEW"),
       // F-11 (session 31): AirPods 5 joins the catalog — the measured price
       // string drops (the exact-name rule resolves the product route and the
       // render price derives from the catalog; the s29 L-1 dead-arg class)
-      productCard("AirPods 5", "NEW"),
+      productCard("AirPods\u00A05", "NEW"),
       // F-10 (session 30): HomePod mini 2 joins the catalog — the measured
       // price string drops (the helper routes to the product page and the
       // render price derives from this clone's catalog; the s27 lesson)
@@ -283,7 +326,9 @@ export const STORE_RAILS: readonly StoreRail[] = [
       accessoryCard("46mm Magenta Sport Loop - New", "S$69.00"),
       accessoryCard("Belkin BoostCharge Pro Power Bank 10K with Apple Watch Charger", "S$139.00"),
       editorialCard(undefined, "Customise their Mac.", "Choose the chip, memory, storage and even colour.", INK_ON_DARK),
-      accessoryCard("MacBook Neo", "From S$999"),
+      // F-18b (s38): the label carries the reference's own NBSP join; the
+      // F-18g GST-approximation line (∆) derives at render (D10).
+      { ...accessoryCard("MacBook\u00A0Neo", "From S$999"), gstApprox: true },
       accessoryCard("Belkin UltraCharge Pro 20K Power Bank with Integrated Cable", "S$139.00"),
     ],
   },
@@ -293,18 +338,21 @@ export const STORE_RAILS: readonly StoreRail[] = [
     cards: [
       // F-4 (s24): the ALL ACCESSORIES editorial moved to the rail's end
       editorialCard("HOLIDAY ACCESSORIES", "Everything’s better together.", undefined, INK_ON_DARK),
-      accessoryCard("iPhone 18 Pro - New", "From S$1,899"),
-      accessoryCard("Tech21 FlexPulse Fauxven Art Case for iPhone 17 (MagSafe compatible)", "S$69.00"),
+      // F-18c (s38): the iPhone 18 Pro / iPhone 17 labels carry the
+      // reference's own NBSP joins; both carry the F-18g GST-approximation
+      // line (∆, derived at render — D10).
+      { ...accessoryCard("iPhone\u00A018\u00A0Pro - New", "From S$1,899"), gstApprox: true },
+      accessoryCard("Tech21 FlexPulse Fauxven Art Case for iPhone\u00A017 (MagSafe compatible)", "S$69.00"),
       // F-8 (session 28): iPhone 17 joins the catalog — the measured price
       // string drops (the helper routes to the product page and the render
       // price derives from this clone's catalog; the s27 landing lesson)
-      accessoryCard("iPhone 17"),
+      { ...accessoryCard("iPhone\u00A017"), gstApprox: true },
       accessoryCard("MOFT Snap Field MagSafe Wallet Stand - Only at Apple", "S$69.00"),
       accessoryCard("Powerbeats Pro 2 – High-Performance Earbuds – Quick Sand", "S$329.00"),
       accessoryCard("AirTag FineWoven Key Ring – Dark Olive - New", "S$55.00"),
-      accessoryCard("ShiftCam SnapPocket Light 2 Magnetic LED Ring Light - New", "S$59.00"),
-      accessoryCard("mophie Knit Air Folio Case for 11‑inch iPad Air - Only at Apple", "S$109.00"),
-      accessoryCard("Smart Folio for iPad mini (A20 Pro) - Taupe - New", "S$119.00"),
+      accessoryCard("ShiftCam SnapPocket Light\u00A02 Magnetic LED Ring Light - New", "S$59.00"),
+      accessoryCard("mophie Knit Air Folio Case for 11‑inch iPad\u00A0Air - Only at Apple", "S$109.00"),
+      accessoryCard("Smart\u00A0Folio for iPad\u00A0mini (A20\u00A0Pro) - Taupe - New", "S$119.00"),
       accessoryCard("Rains 14” Utility Sleeve for MacBook and iPad - Only at Apple", "S$139.00"),
       editorialCard("ALL ACCESSORIES", "Make their joy full.", undefined, INK),
     ],
@@ -316,19 +364,32 @@ export const STORE_RAILS: readonly StoreRail[] = [
       // F-4 (s24): the four service-editorial cards interleave with the
       // accessory cards instead of following the HOME APP card as a block
       editorialCard("APPLE HOME APP", "See how one app can control your entire home.", undefined, WHITE_ON_BLACK),
-      // the three aliased cards' measured price strings dropped (the helper's
-      // productId branch discards `desc` — the s31 sweep of the s30 audit L-1
-      // dead-arg class; the render price derives from the catalog, D12)
-      accessoryCard("Apple HomeView - New"),
-      accessoryCard("HomePod mini 2 - Green - New", "S$199.00"),
+      // F-18g (s38): the HomeView card carries the GST-approximation line
+      // (∆, derived at render — D10). Its label stays REGULAR here (measured
+      // on THIS rail, the reference's per-surface inconsistency — "The
+      // latest." rail's own HomeView card carries the NBSP join).
+      { ...accessoryCard("Apple HomeView - New"), gstApprox: true },
+      // F-18d (s38, live capture 2026-12-02): the Green card's label carries
+      // the reference's own NBSP joins AND re-routes to the product page (the
+      // measured href /sg/shop/product/mghl4zp/a/green — the (RED) card 1
+      // precedent; measured WITHOUT a GST-approximation line — the four ∆
+      // cards are enumerated in the F-18g comment below).
+      accessoryCard("HomePod\u00A0mini\u00A02 - Green - New", "S$199.00"),
       accessoryCard("HomePod - White", "S$499.00"),
-      editorialCard("APPLE MUSIC", "Get 3 months of Apple Music free.", "Included with the purchase of selected Apple devices.", INK_ON_DARK, MUSIC_OFFER_HREF),
+      // F-18h (s38): the trial-offer editorial markers — Music ± at the end
+      // of the desc (a real <sup> — the service-pages Footnote pattern).
+      { ...editorialCard("APPLE MUSIC", "Get 3 months of Apple Music free.", "Included with the purchase of selected Apple devices.", INK_ON_DARK, MUSIC_OFFER_HREF), descFootnote: "\u00B1" },
       accessoryCard("AirPods 5 - New"),
       accessoryCard("AirPods Pro 3 - Free engraving"),
-      accessoryCard("AirPods Max 2 - Orange - Free engraving", "S$749.00"),
-      editorialCard("APPLE TV", "Get 3 months of Apple TV free when you buy an eligible Apple device.", undefined, WHITE_ON_BLACK, TV_OFFER_HREF),
+      // F-18d (s38): the Orange card re-routes to the product page (the
+      // measured href /sg/shop/product/mhwn4za/a/orange) with the
+      // reference's own NBSP join "Max\u00A02".
+      accessoryCard("AirPods Max\u00A02 - Orange - Free engraving", "S$749.00"),
+      // F-18h (s38): the TV editorial's § at the end of the label.
+      { ...editorialCard("APPLE TV", "Get 3 months of Apple TV free when you buy an eligible Apple device.", undefined, WHITE_ON_BLACK, TV_OFFER_HREF), footnote: "\u00A7" },
       accessoryCard("Apple TV 4K - New"),
-      editorialCard("APPLE ARCADE", "Get 3 months of Apple Arcade free.", "Play Sneaky Sasquatch and over 200 fun games with no ads. Included with the purchase of selected Apple devices.", INK, ARCADE_OFFER_HREF),
+      // F-18h (s38): the Arcade editorial's † at the end of the desc.
+      { ...editorialCard("APPLE ARCADE", "Get 3 months of Apple Arcade free.", "Play Sneaky Sasquatch and over 200 fun games with no ads. Included with the purchase of selected Apple devices.", INK, ARCADE_OFFER_HREF), descFootnote: "\u2020" },
       accessoryCard("Backbone One Mobile Gaming Controller (USB-C) - 2nd Generation", "S$190.75"),
     ],
   },
@@ -344,15 +405,21 @@ export const STORE_RAILS: readonly StoreRail[] = [
       // trade-in/returns cards (the two-link card anatomy) — the clone
       // routes them to its own working goto pages.
       editorialCard("APPLE STORE APP", "Put your bow on it.", "Make the gift unmistakably theirs with a personalised message created especially for them.", { bg: "#fae492", fg: "#57161a" }),
-      editorialCard(undefined, "Trade in your device, get credit towards a new one.", undefined, { bg: "#420052", fg: "#c4b8eb" }, routeHref.goto("trade-in"), {
-        label: "Pay in full or pay over time. Your choice.",
-        href: routeHref.goto("financing"),
-      }),
+      // F-18e (s38, live census 2026-12-02): the trade-in card carries the
+      // measured end-of-label ‡ footnote marker (rendered as a real <sup>;
+      // the destination footnote lives in STORE_FOOTNOTES[5]).
+      {
+        ...editorialCard(undefined, "Trade in your device, get credit towards a new one.", undefined, { bg: "#420052", fg: "#c4b8eb" }, routeHref.goto("trade-in"), {
+          label: "Pay in full or pay over time. Your choice.",
+          href: routeHref.goto("financing"),
+        }),
+        footnote: "\u2021",
+      },
       editorialCard(undefined, "Free extended returns between now and 8/1/2027.", undefined, { bg: "#9bceaa", fg: "#1a4c44" }, undefined, {
         label: "Set up your new device with help from a Specialist.",
         href: routeHref.goto("personal-setup"),
       }),
-      editorialCard("TODAY AT APPLE", "Join the fun at Apple Camp", "Create a helpful superhero in a free session on iPad. For kids 6–10.", INK),
+      editorialCard("TODAY AT APPLE", "Join the fun at Apple\u00A0Camp", "Create a helpful superhero in a free session on iPad. For kids 6–10.", INK),
       editorialCard(undefined, "Get gifts in time for the holidays with free delivery or easy pickup.", undefined, { bg: "#71cfff", fg: "#00224d" }),
       editorialCard("APPLE SPECIALIST", "Find gifts with an Apple Specialist in a store or online.", undefined, { bg: "#ffc1db", fg: "#5a122c" }),
       editorialCard(undefined, "Get expert service and support at the Genius Bar.", undefined, INK),
@@ -362,10 +429,76 @@ export const STORE_RAILS: readonly StoreRail[] = [
     header: "Savings and offers.",
     subhead: "Exclusive deals, special stores and more.",
     cards: [
-      editorialCard("EDUCATION", "Save on a new Mac, iPad, and Apple Watch with education pricing", undefined, INK),
-      editorialCard("CERTIFIED REFURBISHED", "Shop refurbished Apple products backed by a one-year warranty.", undefined, INK),
+      // F-18f (s38, live census 2026-12-02): the education card carries the
+      // reference's own NBSP join ("Apple\u00A0Watch"), the measured trailing
+      // period, and TWO inline footnote markers — the mid-text ※ (after
+      // "Apple\u00A0Watch") and the end-of-label # — modeled as labelParts
+      // (the service-pages ServiceTextPart pattern; `label` keeps the plain
+      // routing/a11y text and the slug is unchanged — NBSP folds to "-").
+      {
+        ...editorialCard("EDUCATION", "Save on a new Mac, iPad, and Apple\u00A0Watch with education pricing.", undefined, INK),
+        labelParts: [
+          "Save on a new Mac, iPad, and Apple\u00A0Watch",
+          { footnote: "\u203B" },
+          " with education pricing.",
+          { footnote: "#" },
+        ],
+      },
+      // F-18f (s38): the refurb card carries the reference's measured U+00AD
+      // soft hyphens ("one\u00AD-\u00ADyear" — invisible joiners around the
+      // hyphen; the slug is unchanged — slugify folds the whole
+      // non-alnum run into one "-").
+      editorialCard("CERTIFIED REFURBISHED", "Shop refurbished Apple products backed by a one\u00AD-\u00ADyear warranty.", undefined, INK),
       editorialCard("SMALL BUSINESS", "Simple solutions for all the ways you work.", undefined, WHITE_ON_BLACK),
     ],
+  },
+];
+
+/** F-18i (s38, live census 2026-12-02): the reference's own store-page
+ * footnotes block — the destination of the rail cards' inline footnote
+ * markers (∆ ± § † ‡ ※ #), eight marker+text pairs in the measured order
+ * (the reference's `.footnotes` region at the store-family bottom, above
+ * the footer: 980px container, 12px/16 rgba(0,0,0,0.56) on the #f5f5f7
+ * canvas — the ServiceFootnotes anatomy). The ◊ text carries the
+ * reference's own NBSP joins (the same forms as the home footnotes' fn0);
+ * the ‡ text carries U+2011 non-breaking hyphens ("Trade\u2011in" ×3,
+ * "third\u2011party" ×6). Rendered by StoreFootnotes after the bottom
+ * Quick Links section, on every route that renders the rails (the store
+ * index + airpods/accessories + the seven per-category accessories views).
+ * The ◊ marker's footnote has no rail-card marker on the store index — the
+ * reference ships it for its /sg/red/ family; the clone renders the set
+ * verbatim (measured). */
+export interface StoreFootnote {
+  marker: string;
+  text: string;
+}
+
+export const STORE_FOOTNOTES: readonly StoreFootnote[] = [
+  {
+    marker: "\u25C8",
+    text: "From now until 4\u00A0December\u00A02026, Apple will donate US$5 for every purchase made with Apple\u00A0Pay at an Apple Store, in the Apple Store app or on apple.com. Donations are limited to a maximum of three million US dollars (US$3,000,000). The donation goes to Fund for the Global Fund, a US charity, to fight AIDS and help fund critical health\u00A0programmes.",
+  },
+  { marker: "\u2206", text: "An approximation. Fees may vary over time." },
+  {
+    marker: "\u00A7",
+    text: "New and qualified returning subscribers only. S$13.98/month after free trial. Apple TV subscription does not include third-party branded subscription services or content available for rental or purchase in the Apple TV app. Only one offer per Apple Account and only one offer per family if you\u2019re part of a Family Sharing group, regardless of the number of devices that you or your family purchase. This offer is not available if you or your family have previously accepted an Apple TV subscription three-months-free or one-year-free offer. Offer valid for three months after eligible device has been activated. Plan automatically renews until cancelled. Restrictions and other terms apply.",
+  },
+  {
+    marker: "\u00B1",
+    text: "New subscribers only. S$11.98/month after trial. Offer is available for new Apple Music subscribers with a new eligible device for a limited time only. Offer redemption for eligible audio devices requires connecting or pairing to an Apple device running the latest iOS or iPadOS. Offer redemption for Apple Watch requires connecting or pairing to an iPhone running the latest iOS. Offer good for three months after eligible device activation. Only one offer per Apple Account, regardless of the number of eligible devices you purchase. Plan automatically renews until cancelled. Restrictions and other terms apply.",
+  },
+  {
+    marker: "\u2020",
+    text: "New and qualified returning subscribers only. S$9.98/month after free trial. Only one offer per Apple Account and only one offer per family if you\u2019re part of a Family Sharing group, regardless of the number of devices that you or your family purchase. This offer is not available if you or your family have previously accepted an Apple Arcade three-months-free offer. Offer valid for three months after eligible device activation. Plan automatically renews until cancelled. Restrictions and other terms apply. Game availability for the hundreds of titles across devices varies based on hardware and software compatibility. Some content may not be available in all areas.",
+  },
+  {
+    marker: "\u2021",
+    text: "Trade\u2011in values determined by Apple\u2019s approved third\u2011party partner may vary based on the condition and model of your trade\u2011in device. Offer is only available via Apple\u2019s approved third\u2011party partner, and not all devices are eligible for credit. You must be at least the age of majority to trade in your device. Actual value awarded is based on Apple\u2019s approved third\u2011party partner receiving a qualifying device matching the description provided when estimate was made. Apple\u2019s approved third\u2011party partner reserves the right to refuse, cancel or limit the quantity of any device for any reason. To see if your device is eligible, please visit Apple\u2019s approved third\u2011party partner for trade\u2011in and recycling partner for recycling of eligible devices. Restrictions and limitations may apply. You will be required to agree to the full terms and conditions available at Apple\u2019s approved third\u2011party partner website. You are solely responsible for removing all data, including confidential and personal data, from the device prior to shipping. Neither Apple nor the approved partner accepts any responsibility or liability for any lost files or data.",
+  },
+  { marker: "\u203B", text: "Apple Watch Herm\u00E8s is not eligible for education savings." },
+  {
+    marker: "#",
+    text: "Available to current and newly accepted eligible students in higher education, as well as teachers and staff at all levels. See Terms for more information.",
   },
 ];
 

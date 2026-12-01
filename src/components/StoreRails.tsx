@@ -1,9 +1,11 @@
 import { memo } from "react";
 import { CATEGORY_RAILS, type CategoryRail, type CategoryRailCard } from "@/lib/category-rails";
 import { getProduct, type CategoryId, type Product } from "@/lib/catalog";
-import { RAIL_HEADER_COLOR, STORE_PAGE_QUICK_LINKS, STORE_RAILS, STORE_TOP_BAND, productPriceLabel, type StoreRail, type StoreRailCard } from "@/lib/store-rails";
+import { RAIL_HEADER_COLOR, STORE_FOOTNOTES, STORE_PAGE_QUICK_LINKS, STORE_RAILS, STORE_TOP_BAND, productPriceLabel, type StoreRail, type StoreRailCard } from "@/lib/store-rails";
+import { formatSgd, gstIncluded } from "@/lib/money";
 import { ProductArt } from "./ProductArt";
 import { ChevronRightIcon } from "./Icons";
+import { PageShell } from "./PageShell";
 
 /** The neutral art surface for rail cards that carry no catalog product —
  * a light wash in the clone's own canvas tones (deviation D1: no reference
@@ -23,11 +25,42 @@ function RailCardArt({ productId }: { productId: string | undefined }) {
   );
 }
 
+/** F-18 (s38): the inline footnote marker — a real `<sup>` glyph, the
+ * service-pages Footnote pattern (`.service-fn`'s 0.66em scale). */
+function RailCardFootnote({ marker }: { marker: string }) {
+  return <sup className="store-fn">{marker}</sup>;
+}
+
+/** F-18f (s38): running label text with inline footnote markers — plain
+ * strings render verbatim, `{ footnote }` parts render as real `<sup>`
+ * markers (the service-pages ServiceTextPart pattern; the education
+ * card's mid-text ※ + end-of-label #). */
+function RailCardLabelParts({ parts }: { parts: readonly (string | { footnote: string })[] }) {
+  return (
+    <>
+      {parts.map((part, i) =>
+        typeof part === "string" ? (
+          part
+        ) : (
+          <RailCardFootnote key={i} marker={part.footnote} />
+        ),
+      )}
+    </>
+  );
+}
+
 const RailCard = memo(function RailCard({ card }: { card: StoreRailCard }) {
   const product = card.productId ? getProduct(card.productId) : undefined;
   const price = product ? productPriceLabel(product) : card.desc;
   const accessory = card.variant === "accessory";
   const theme = card.theme ?? { bg: "#ffffff", fg: "#1d1d1f" };
+  // F-18g (s38): the GST-approximation line derives from the catalog price
+  // (D10 — "Includes GST of approx. S$X." with the ∆ marker; exactly four
+  // measured cards carry it, flagged per card in the seam).
+  const gstLine =
+    card.gstApprox && product
+      ? `Includes GST of approx. ${formatSgd(gstIncluded(product.basePrice))}.`
+      : null;
   // F-14 (s34): the two-link card anatomy — the reference's "Only at Apple."
   // trade-in/returns cards carry TWO stacked SIBLING links (never nested — a
   // nested <a> is invalid HTML and a WCAG nested-interactive violation):
@@ -43,6 +76,7 @@ const RailCard = memo(function RailCard({ card }: { card: StoreRailCard }) {
           {card.eyebrow && <p className="rail-card-eyebrow m-0">{card.eyebrow}</p>}
           <a href={card.href} className="rail-card-main-link block no-underline">
             {card.label}
+            {card.footnote ? <RailCardFootnote marker={card.footnote} /> : null}
           </a>
           <a href={card.sublink.href} className="rail-card-sublink block no-underline hover:underline">
             {card.sublink.label}
@@ -66,8 +100,25 @@ const RailCard = memo(function RailCard({ card }: { card: StoreRailCard }) {
         {card.variant !== "editorial" && <RailCardArt productId={card.productId} />}
         <div className={`rail-card-info ${card.variant === "editorial" ? "" : "rail-card-info-on-art"}`}>
           {card.eyebrow && <p className="rail-card-eyebrow m-0">{card.eyebrow}</p>}
-          <p className={`rail-card-name m-0 ${accessory ? "rail-card-name-accessory" : ""}`}>{card.label}</p>
-          {price && <p className="rail-card-desc m-0">{price}</p>}
+          <p className={`rail-card-name m-0 ${accessory ? "rail-card-name-accessory" : ""}`}>
+            {card.labelParts ? <RailCardLabelParts parts={card.labelParts} /> : card.label}
+            {card.footnote ? <RailCardFootnote marker={card.footnote} /> : null}
+          </p>
+          {price && (
+            <p className="rail-card-desc m-0">
+              {price}
+              {card.descFootnote ? <RailCardFootnote marker={card.descFootnote} /> : null}
+            </p>
+          )}
+          {gstLine && (
+            <p className="rail-card-desc m-0">
+              {gstLine}
+              {/* a JSX expression, not an attribute string literal — JSX
+                  attribute strings do not process \u escapes (the marker
+                  would render as the literal six characters) */}
+              <RailCardFootnote marker={"\u2206"} />
+            </p>
+          )}
         </div>
         <span className="rail-card-chevron" aria-hidden="true">
           <ChevronRightIcon />
@@ -153,6 +204,27 @@ export function StorePageQuickLinks() {
           </li>
         ))}
       </ul>
+    </section>
+  );
+}
+
+/** F-18i (s38, live census 2026-12-02): the reference's own store-page
+ * footnotes block — the destination of the rail cards' inline footnote
+ * markers (the ServiceFootnotes anatomy: marker + text per row, on the
+ * #f5f5f7 canvas, 12px/1.5 #6e6e73). Rendered after StorePageQuickLinks on
+ * every route that renders the rails (the markers' sources). */
+export function StoreFootnotes() {
+  return (
+    <section aria-label="Footnotes" className="store-footnotes">
+      <PageShell>
+        <ul role="list" className="m-0 list-none p-0">
+          {STORE_FOOTNOTES.map((f) => (
+            <li key={f.marker} className="store-footnote">
+              {f.marker} {f.text}
+            </li>
+          ))}
+        </ul>
+      </PageShell>
     </section>
   );
 }

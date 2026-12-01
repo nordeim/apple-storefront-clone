@@ -318,9 +318,14 @@ describe("siteRoutes", () => {
     // Find a Store via the flyouts, AirPods is a category route, Apple Trade
     // In via the goto page) — PREDICTED +1 info route, MEASURED at gate time
     // (the s34/s35 lesson: measure, don't predict).
-    expect(siteRoutes()).toHaveLength(592);
+    // s38 F-18d: 592 → 590 — the reference's own Green/Orange cards route to
+    // PRODUCT pages (measured hrefs, the (RED) card 1/3 precedent), so their
+    // two info slugs de-list ("homepod-mini-2-green-new" and
+    // "airpods-max-2-orange-free-engraving" — seeded by no other seam,
+    // verified): PREDICTED −2 info routes, MEASURED at gate time.
+    expect(siteRoutes()).toHaveLength(590);
     const info = siteRoutes().filter((r) => r.path.startsWith("/info/"));
-    expect(info).toHaveLength(519);
+    expect(info).toHaveLength(517);
   });
 
   it("routes carry a priority in (0, 1] and a changefreq", () => {
