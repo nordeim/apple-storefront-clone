@@ -10,7 +10,7 @@ import { expect, test } from "@playwright/test";
 
 test("the Trade In page renders its measured model", async ({ page }) => {
   await page.goto("/#/trade-in");
-  await expect(page).toHaveTitle("Apple Trade In - Apple (Singapore)");
+  await expect(page).toHaveTitle("Apple Trade In - Apple (Singapore)");
   await expect(page.getByRole("heading", { level: 1, name: "Trade in. Upgrade. Save. Or recycle it for free." })).toBeVisible();
 
   // the device chips: the reference's five device types, info-routed (D11)
@@ -174,7 +174,7 @@ test("the footer and flyout goto links land on the five routes", async ({ page }
 
   // navigating: the footer's Trade In link opens the real page
   await footer.getByRole("link", { name: "Apple Trade In" }).click();
-  await expect(page).toHaveTitle("Apple Trade In - Apple (Singapore)");
+  await expect(page).toHaveTitle("Apple Trade In - Apple (Singapore)");
   await expect(page.getByRole("heading", { level: 1, name: "Trade in. Upgrade. Save. Or recycle it for free." })).toBeVisible();
 });
 

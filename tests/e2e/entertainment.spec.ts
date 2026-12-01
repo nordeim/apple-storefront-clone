@@ -38,9 +38,9 @@ test.describe("entertainment (the /sg/services/ family)", () => {
     await expect(sections).toHaveCount(5);
     const names = await sections.locator("h2").allTextContents();
     // the TV name carries the reference's own NBSP (measured: Apple&nbsp;TV)
-    expect(names).toEqual(["Apple\u00a0TV", "Apple Music", "Apple Arcade", "Apple Fitness+", "Apple Podcasts"]);
+    expect(names).toEqual(["Apple\u00a0TV", "Apple Music", "Apple Arcade", "Apple\u00a0Fitness+", "Apple Podcasts"]);
     const first = sections.nth(0);
-    await expect(first.getByRole("heading", { level: 3 })).toHaveText("Stream award-winning Apple Originals on every screen.");
+    await expect(first.getByRole("heading", { level: 3 })).toHaveText("Stream award-winning Apple Originals on every screen.");
     await expect(first.locator(".entertainment-service-ctas a", { hasText: "Get started" })).toHaveAttribute(
       "href",
       "https://tv.apple.com/sg",
@@ -54,7 +54,7 @@ test.describe("entertainment (the /sg/services/ family)", () => {
     // the music h3 carries its superscript footnote marker as a separate sup
     const musicHead = sections.nth(1).getByRole("heading", { level: 3 });
     await expect(musicHead).toContainText("All music. Highest audio quality.");
-    await expect(musicHead).toContainText("Zero ads.");
+    await expect(musicHead).toContainText("Zero ads.");
     await expect(sections.nth(1).locator(".entertainment-service-subhead sup")).toHaveText("1");
     // the try-it-free CTAs carry their own markers
     const fitnessCta = sections.nth(3).locator(".entertainment-service-ctas a", { hasText: "Try it free" });

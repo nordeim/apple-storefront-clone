@@ -66,11 +66,26 @@ export interface GotoFaqGroup {
   items: readonly GotoFaqItem[];
 }
 
+/**
+ * F-20b (s40, live census 2026-12-01): the trade-in hero's INLINE Footnote
+ * \u25CA sup anatomy — the reference ships ONE second paragraph ("lead" + a
+ * real <sup> carrying the visually-hidden "label" (the reference's own
+ * NBSP bytes "\u00A0Footnote\u00A0") + the visible "marker" \u25CA + the
+ * "continuation"), rendered by GotoHero as a single <p> with the inline sup
+ * (the F-18h RailCardFootnote pattern), not a separate footnote paragraph.
+ */
+export interface GotoHeroFootnote {
+  lead: string;
+  label: string;
+  marker: string;
+  continuation: string;
+}
+
 export interface TradeInPage {
   id: "trade-in";
   headline: string;
   intro: string;
-  footnote: string;
+  footnote: GotoHeroFootnote;
   deviceChipsHeading: string;
   deviceChips: readonly { label: string; href: string }[];
   stepsHeading: string;
@@ -211,8 +226,13 @@ const TRADE_IN: TradeInPage = {
   id: "trade-in",
   headline: "Trade in. Upgrade. Save. Or recycle it for free.",
   intro:
-    "With Apple Trade In, you can get a great value for your current device and apply it toward a new one, online. If your device isn’t eligible for credit, we’ll recycle it — and other devices and accessories you no longer use — securely and for free. Either way, it’s a great deal for you and a great way to protect the earth’s precious resources. Simply start with a visit to our partner website for a trade-in estimate.",
-  footnote: "◊ If your device isn’t eligible for credit, we’ll recycle it for free. It’s a win-win for you and the planet.",
+    "With Apple Trade In, you can get a great value for your current device and apply it toward a new one, online. If your device isn’t eligible for credit, we’ll recycle it — and other devices and accessories you no longer use — securely and for free. Either way, it’s a great deal for you and a great way to protect the earth’s precious resources.",
+  footnote: {
+    lead: "Simply start with a visit to our partner website for a trade-in estimate.",
+    label: " Footnote ",
+    marker: "◊",
+    continuation: " If your device isn’t eligible for credit, we’ll recycle it for free. It’s a win-win for you and the planet.",
+  },
   deviceChipsHeading: "Select your device:",
   deviceChips: ["Smartphone", "Tablet", "Computer", "Watch", "Recycling"].map(info),
   stepsHeading: "Get credit via bank transfer.",

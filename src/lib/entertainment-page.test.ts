@@ -23,7 +23,12 @@ describe("ENTERTAINMENT_PAGE (the reference's measured /sg/services/ family)", (
   it("models the hero and the document title family (session-16 D20)", () => {
     expect(ENTERTAINMENT_PAGE.h1).toBe("Meet the A-list of entertainment.");
     expect(ENTERTAINMENT_PAGE.intro).toContain("Award‑winning movies. Binge‑worthy programmes.");
-    expect(ENTERTAINMENT_PAGE.intro.endsWith("— only on Apple.")).toBe(true);
+    // F-20b (s40, live census 2026-12-01): the hero's three measured NBSP
+    // joins — "Spatial Audio", "here —", "on Apple" ("on Apple" landed
+    // with D20; the s40 census re-measured all three) — pinned whole
+    expect(ENTERTAINMENT_PAGE.intro).toBe(
+      "Award‑winning movies. Binge‑worthy programmes. Your favourite music mastered in Spatial Audio. And the most epic collection of mobile games. The best entertainment and experiences live here — only on Apple.",
+    );
   });
 
   it("models the Apple One banner with its footnote marker", () => {
@@ -47,16 +52,18 @@ describe("ENTERTAINMENT_PAGE (the reference's measured /sg/services/ family)", (
 
   it("models the five service sections with measured h2/h3 and CTAs", () => {
     const services = ENTERTAINMENT_PAGE.services;
+    // F-20b (s40): "Apple TV" (measured since D21) + "Apple Fitness+"
+    // (the s40 re-byte); Music/Arcade/Podcasts stay regular (measured)
     expect(services.map((s) => s.name)).toEqual([
       "Apple TV",
       "Apple Music",
       "Apple Arcade",
-      "Apple Fitness+",
+      "Apple Fitness+",
       "Apple Podcasts",
     ]);
     const tv = services[0];
     if (tv?.id !== "apple-tv") throw new Error("unreachable");
-    expect(tv.subhead).toBe("Stream award-winning Apple Originals on every screen.");
+    expect(tv.subhead).toBe("Stream award-winning Apple Originals on every screen.");
     expect(tv.primaryCta.label).toBe("Get started");
     expect(tv.primaryCta.href).toBe("https://tv.apple.com/sg");
     // session-17 D21: the reference's Apple TV Learn-more destination is the
@@ -68,9 +75,12 @@ describe("ENTERTAINMENT_PAGE (the reference's measured /sg/services/ family)", (
     // the reference's own superscript markers are modeled as footnote fields
     expect(music.subhead).toBe("All music. Highest audio quality.");
     expect(music.subheadFootnote).toBe("1");
-    expect(music.subheadAfter).toBe(" Zero ads.");
+    expect(music.subheadAfter).toBe(" Zero ads.");
     expect(music.primaryCta.label).toBe("Try it free");
     expect(music.primaryCta.footnote).toBe("2");
+    const arcade = services[2];
+    if (arcade?.id !== "apple-arcade") throw new Error("unreachable");
+    expect(arcade.subhead).toBe("The best collection of mobile games, now in the Apple Games app.");
     const fitness = services[3];
     if (fitness?.id !== "apple-fitness") throw new Error("unreachable");
     expect(fitness.primaryCta.footnote).toBe("3");

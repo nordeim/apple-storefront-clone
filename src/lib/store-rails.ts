@@ -191,6 +191,14 @@ export const PRODUCT_ALIASES: Readonly<Record<string, string>> = {
   // it, but the alias keeps findProductId resolving + the blanket value pin
   // covering it (the single documented normalized-equality exception).
   "iPhone\u00A018\u00A0Pro & iPhone\u00A018\u00A0Pro Max": "iphone-18-pro",
+  // F-20a (s40, live census 2026-12-01): the marketing line-up TILE forms —
+  // "Apple\u00A0Watch" joined, the model words REGULAR (the inverse of the
+  // rail forms' "Series\u00A012" joins — the reference's own per-surface
+  // inconsistency; the tile labels reach findProductId through the search
+  // seam's label surface, so they join the alias map)
+  "Apple\u00A0Watch Series 12": "apple-watch-series-12",
+  "Apple\u00A0Watch Ultra 4": "apple-watch-ultra-4",
+  "Apple\u00A0Watch SE 3": "apple-watch-se-3",
 };
 
 function findProduct(label: string): Product | undefined {

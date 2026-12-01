@@ -1,6 +1,7 @@
 import { memo, useRef, useState, type KeyboardEvent } from "react";
 import type {
   FinancingPage,
+  GotoHeroFootnote,
   GotoQuickAnswer,
   GotoValueCard,
   PersonalSetupPage,
@@ -21,13 +22,33 @@ import { PageShell } from "@/components/PageShell";
 
 /* ---------------------------------- Trade In --------------------------------- */
 
-const GotoHero = memo(function GotoHero({ headline, intro, footnote }: { headline: string; intro: string; footnote: string | null }) {
+const GotoHero = memo(function GotoHero({
+  headline,
+  intro,
+  footnote,
+}: {
+  headline: string;
+  intro: string;
+  /** F-20b (s40): the reference's inline Footnote\u25CA sup anatomy — ONE
+   * paragraph with the real sup (the F-18h RailCardFootnote pattern), not
+   * a separate footnote paragraph. */
+  footnote: GotoHeroFootnote | null;
+}) {
   return (
     <section className="goto-hero">
       <PageShell>
         <h1 className="goto-hero-headline">{headline}</h1>
         <p className="goto-hero-intro">{intro}</p>
-        {footnote ? <p className="goto-footnote">{footnote}</p> : null}
+        {footnote ? (
+          <p className="goto-hero-intro">
+            {footnote.lead}
+            <sup className="goto-hero-sup">
+              <span className="sr-only">{footnote.label}</span>
+              {footnote.marker}
+            </sup>
+            {footnote.continuation}
+          </p>
+        ) : null}
       </PageShell>
     </section>
   );

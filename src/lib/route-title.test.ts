@@ -121,7 +121,7 @@ describe("routeTitle", () => {
     // The reference's /sg/shop/{...} document titles, measured live —
     // "Help - Apple (SG)" for the shopping-help hub; the site suffix is the
     // clone's own "Apple (Singapore)" as everywhere.
-    expect(routeTitle({ name: "goto", page: "trade-in" })).toBe(`Apple Trade In - ${SITE}`);
+    expect(routeTitle({ name: "goto", page: "trade-in" })).toBe(`Apple\u00A0Trade\u00A0In - ${SITE}`);
     expect(routeTitle({ name: "goto", page: "financing" })).toBe(`0% Interest Instalments for Apple Products - ${SITE}`);
     expect(routeTitle({ name: "goto", page: "personal-setup" })).toBe(`Personal Setup - Online Personal Sessions - ${SITE}`);
     expect(routeTitle({ name: "goto", page: "shopping-help" })).toBe(`Help - ${SITE}`);

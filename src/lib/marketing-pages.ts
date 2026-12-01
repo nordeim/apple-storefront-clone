@@ -103,17 +103,17 @@ const MAC_PAGE: MarketingPage = {
     // F-6 (session 26): the seven new mac catalog products convert their
     // chips from generated info pages to the clone's own product routes
     // (the familyLink exact-name rule).
-    { label: "MacBook Neo", isNew: false, href: "#/product/macbook-neo" },
-    { label: "MacBook Air", isNew: false, href: "#/product/macbook-air" },
-    { label: "MacBook Pro", isNew: true, href: "#/product/macbook-pro-m6" },
+    { label: "MacBook Neo", isNew: false, href: "#/product/macbook-neo" },
+    { label: "MacBook Air", isNew: false, href: "#/product/macbook-air" },
+    { label: "MacBook Pro", isNew: true, href: "#/product/macbook-pro-m6" },
     { label: "iMac", isNew: true, href: "#/product/imac" },
-    { label: "Mac mini", isNew: true, href: "#/product/mac-mini" },
-    { label: "Mac Studio", isNew: true, href: "#/product/mac-studio" },
+    { label: "Mac mini", isNew: true, href: "#/product/mac-mini" },
+    { label: "Mac Studio", isNew: true, href: "#/product/mac-studio" },
     { label: "Compare", isNew: false, href: "#/info/compare" },
     { label: "Displays", isNew: false, href: "#/info/displays" },
     { label: "Accessories", isNew: false, href: "#/store/mac/accessories" },
     { label: "Shop Mac", isNew: false, href: "#/store/mac" },
-    { label: "Golden Gate", isNew: false, href: "#/info/golden-gate" },
+    { label: "Golden Gate", isNew: false, href: "#/info/golden-gate" },
   ],
   sections: [
     {
@@ -351,7 +351,7 @@ const MAC_PAGE: MarketingPage = {
     },
     {
       kind: "cards",
-      heading: "Unlock the world of Apple.",
+      heading: "Unlock the world of Apple.",
       tiles: [
         {
           eyebrow: null, headline: "Mac and iPhone",
@@ -366,7 +366,7 @@ const MAC_PAGE: MarketingPage = {
           ctas: [],
         },
         {
-          eyebrow: null, headline: "Mac and Apple Watch",
+          eyebrow: null, headline: "Mac and Apple Watch",
           copy: "Automatically log in to your Mac when you’re wearing your Apple Watch with Auto Unlock. No password t⁠y⁠p⁠i⁠n⁠g⁠ ⁠r⁠e⁠q⁠u⁠i⁠r⁠e⁠d⁠.", measuredPrice: null,
           productId: null,
           ctas: [],
@@ -416,16 +416,16 @@ const IPAD_PAGE: MarketingPage = {
     // F-7 (session 27): the three new ipad catalog products convert their
     // chips from generated info pages to the clone's own product routes
     // (the familyLink exact-name rule).
-    { label: "iPad Pro", isNew: false, href: "#/product/ipad-pro" },
-    { label: "iPad Air", isNew: false, href: "#/product/ipad-air" },
+    { label: "iPad Pro", isNew: false, href: "#/product/ipad-pro" },
+    { label: "iPad Air", isNew: false, href: "#/product/ipad-air" },
     { label: "iPad", isNew: false, href: "#/product/ipad" },
-    { label: "iPad mini", isNew: true, href: "#/product/ipad-mini" },
+    { label: "iPad mini", isNew: true, href: "#/product/ipad-mini" },
     { label: "Compare", isNew: false, href: "#/info/compare" },
-    { label: "Apple Pencil", isNew: false, href: "#/info/apple-pencil" },
+    { label: "Apple Pencil", isNew: false, href: "#/info/apple-pencil" },
     { label: "Keyboards", isNew: false, href: "#/info/keyboards" },
     { label: "Accessories", isNew: false, href: "#/store/ipad/accessories" },
-    { label: "iPadOS 27", isNew: false, href: "#/info/ipados-27" },
-    { label: "Shop iPad", isNew: false, href: "#/store/ipad" },
+    { label: "iPadOS 27", isNew: false, href: "#/info/ipados-27" },
+    { label: "Shop iPad", isNew: false, href: "#/store/ipad" },
   ],
   sections: [
     {
@@ -573,18 +573,18 @@ const IPHONE_PAGE: MarketingPage = {
   title: "iPhone",
   h1: "iPhone",
   chapternav: [
-    { label: "iPhone Duo", isNew: true, href: "#/product/iphone-duo" },
-    { label: "iPhone 18 Pro", isNew: true, href: "#/product/iphone-18-pro" },
+    { label: "iPhone Duo", isNew: true, href: "#/product/iphone-duo" },
+    { label: "iPhone 18 Pro", isNew: true, href: "#/product/iphone-18-pro" },
     // F-8 (session 28): the four new iphone catalog products convert their
     // chips from generated info pages to the clone's own product routes
-    { label: "iPhone Air", isNew: false, href: "#/product/iphone-air" },
-    { label: "iPhone 17", isNew: false, href: "#/product/iphone-17" },
-    { label: "iPhone 17e", isNew: false, href: "#/product/iphone-17e" },
-    { label: "iPhone 16", isNew: false, href: "#/product/iphone-16" },
+    { label: "iPhone Air", isNew: false, href: "#/product/iphone-air" },
+    { label: "iPhone 17", isNew: false, href: "#/product/iphone-17" },
+    { label: "iPhone 17e", isNew: false, href: "#/product/iphone-17e" },
+    { label: "iPhone 16", isNew: false, href: "#/product/iphone-16" },
     { label: "Compare", isNew: false, href: "#/info/compare" },
     { label: "Accessories", isNew: false, href: "#/store/iphone/accessories" },
-    { label: "Shop iPhone", isNew: false, href: "#/store/iphone" },
-    { label: "iOS 27", isNew: false, href: "#/info/ios-27" },
+    { label: "Shop iPhone", isNew: false, href: "#/store/iphone" },
+    { label: "iOS 27", isNew: false, href: "#/info/ios-27" },
   ],
   sections: [
     {
@@ -592,13 +592,13 @@ const IPHONE_PAGE: MarketingPage = {
       heading: "iPhone Duo",
       tiles: [
         {
-          eyebrow: null, headline: "iPhone Duo",
+          eyebrow: null, headline: "iPhone Duo",
           copy: "Hello, hello.", measuredPrice: null,
           productId: "iphone-duo",
           ctas: [{ label: "Buy", href: "#/product/iphone-duo?buy" }, { label: "Learn more", href: "#/product/iphone-duo" }],
         },
         {
-          eyebrow: null, headline: "iPhone 18 Pro",
+          eyebrow: null, headline: "iPhone 18 Pro",
           copy: "Pro further.", measuredPrice: null,
           productId: "iphone-18-pro",
           ctas: [{ label: "Buy", href: "#/product/iphone-18-pro?buy" }, { label: "Learn more", href: "#/product/iphone-18-pro" }],
@@ -611,7 +611,7 @@ const IPHONE_PAGE: MarketingPage = {
       tabs: [
         { chip: "All", tiles: [
           {
-            name: "iPhone Duo",
+            name: "iPhone Duo",
             badge: "New",
             tagline: "The largest display of any iPhone. Foldable. Posable. And durable.",
             measuredPrice: null,
@@ -620,7 +620,7 @@ const IPHONE_PAGE: MarketingPage = {
             buyHref: "#/product/iphone-duo?buy",
           },
           {
-            name: "iPhone 18 Pro",
+            name: "iPhone 18 Pro",
             badge: "New",
             tagline: "The ultimate performance and camera of any iPhone, with exceptional battery life.",
             measuredPrice: null,
@@ -629,7 +629,7 @@ const IPHONE_PAGE: MarketingPage = {
             buyHref: "#/product/iphone-18-pro?buy",
           },
           {
-            name: "iPhone Air",
+            name: "iPhone Air",
             badge: null,
             tagline: "Incredibly light and thin with pro performance.",
             measuredPrice: null,
@@ -638,7 +638,7 @@ const IPHONE_PAGE: MarketingPage = {
             buyHref: "#/product/iphone-air?buy",
           },
           {
-            name: "iPhone 17",
+            name: "iPhone 17",
             badge: null,
             tagline: "Powerful, durable and delightful.",
             measuredPrice: null,
@@ -647,7 +647,7 @@ const IPHONE_PAGE: MarketingPage = {
             buyHref: "#/product/iphone-17?buy",
           },
           {
-            name: "iPhone 17e",
+            name: "iPhone 17e",
             badge: null,
             tagline: "Feature stacked. Value packed.",
             measuredPrice: null,
@@ -656,7 +656,7 @@ const IPHONE_PAGE: MarketingPage = {
             buyHref: "#/product/iphone-17e?buy",
           },
           {
-            name: "iPhone 16",
+            name: "iPhone 16",
             badge: null,
             tagline: "Amazing performance. Durable design.",
             measuredPrice: null,
@@ -672,7 +672,7 @@ const IPHONE_PAGE: MarketingPage = {
       heading: "Why Apple is the best place to buy iPhone.",
       headCta: { label: "Shop iPhone", href: "#/store/iphone" },
       rows: [
-        { title: "Apple Trade In", copy: "Save on a new iPhone with a trade‑in.",
+        { title: "Apple Trade In", copy: "Save on a new iPhone with a trade‑in.",
           cta: null },
         { title: "Financing", copy: "Pay 0% interest for up to 24 months.",
           cta: null },
@@ -682,7 +682,7 @@ const IPHONE_PAGE: MarketingPage = {
           cta: null },
         { title: "Guided Shopping", copy: "Shop one on one with a Specialist online.",
           cta: null },
-        { title: "Apple Store App", copy: "Explore a shopping experience designed around you.",
+        { title: "Apple Store App", copy: "Explore a shopping experience designed around you.",
           cta: null },
       ],
     },
@@ -691,7 +691,7 @@ const IPHONE_PAGE: MarketingPage = {
       heading: "Why Apple is the best place to buy iPhone.",
       headCta: { label: "Shop iPhone", href: "#/store/iphone" },
       rows: [
-        { title: "Apple Trade In", copy: "You can get up to S$515 for your Android smartphone.*",
+        { title: "Apple Trade In", copy: "You can get up to S$515 for your Android smartphone.*",
           cta: null },
         { title: "Financing", copy: "Pay 0% interest for up to 24 months.",
           cta: null },
@@ -701,13 +701,13 @@ const IPHONE_PAGE: MarketingPage = {
           cta: null },
         { title: "Guided Shopping", copy: "Shop one on one with a Specialist online.",
           cta: null },
-        { title: "Apple Store App", copy: "Explore a shopping experience designed around you.",
+        { title: "Apple Store App", copy: "Explore a shopping experience designed around you.",
           cta: null },
       ],
     },
     {
       kind: "cards",
-      heading: "Upgrade to iPhone.",
+      heading: "Upgrade to iPhone.",
       tiles: [
         {
           eyebrow: null, headline: "Discover how easy it is to switch.",
@@ -741,7 +741,7 @@ const IPHONE_PAGE: MarketingPage = {
       items: [
         { headline: "iPhone and Mac", copy: "With iPhone Mirroring, you can view your iPhone screen on your Mac and control it without picking up your phone. Continuity features also let you answer calls or messages directly from your Mac. You can even copy images, video or text from your iPhone and paste it all into a different app on your Mac. And with iCloud, you can access your files from either device.",
           ctas: [] },
-        { headline: "iPhone and Apple Watch", copy: "Misplaced your iPhone? The latest Apple Watch models can show you its approximate distance and direction.2 To set up a group photo on your iPhone, join the group and use Apple Watch as a viewfinder to snap the shot. And when you take a call on your Apple Watch, just tap your iPhone to continue the conversation there.",
+        { headline: "iPhone and Apple Watch", copy: "Misplaced your iPhone? The latest Apple Watch models can show you its approximate distance and direction.2 To set up a group photo on your iPhone, join the group and use Apple Watch as a viewfinder to snap the shot. And when you take a call on your Apple Watch, just tap your iPhone to continue the conversation there.",
           ctas: [] },
         { headline: "iPhone and AirPods", copy: "Set up AirPods on iPhone with just a tap. You’ll love Adaptive Audio, which automatically tailors the noise control for you to provide the best listening experience across different environments and interactions throughout the day.",
           ctas: [] },
@@ -785,7 +785,7 @@ const IPHONE_PAGE: MarketingPage = {
 const WATCH_PAGE: MarketingPage = {
   id: "watch",
   title: "Apple Watch",
-  h1: "Apple Watch",
+  h1: "Apple Watch",
   chapternav: [
     { label: "Apple Watch Series 12", isNew: true, href: "#/product/apple-watch-series-12" },
     { label: "Apple Watch Ultra 4", isNew: true, href: "#/product/apple-watch-ultra-4" },
@@ -795,9 +795,9 @@ const WATCH_PAGE: MarketingPage = {
     { label: "Compare", isNew: false, href: "#/info/compare" },
     { label: "Straps", isNew: true, href: "#/info/apple-watch-straps" },
     { label: "Accessories", isNew: false, href: "#/store/watch/accessories" },
-    { label: "Apple Fitness+", isNew: false, href: routeHref.service("apple-fitness") },
+    { label: "Apple Fitness+", isNew: false, href: routeHref.service("apple-fitness") },
     { label: "Shop Watch", isNew: false, href: "#/store/watch" },
-    { label: "watchOS 27", isNew: false, href: "#/info/watchos-27" },
+    { label: "watchOS 27", isNew: false, href: "#/info/watchos-27" },
   ],
   sections: [
     {
@@ -806,7 +806,7 @@ const WATCH_PAGE: MarketingPage = {
       tabs: [
         { chip: "All", tiles: [
           {
-            name: "Apple Watch Series 12",
+            name: "Apple Watch Series 12",
             badge: "New",
             tagline: "The ultimate way to watch your health.",
             measuredPrice: null,
@@ -815,7 +815,7 @@ const WATCH_PAGE: MarketingPage = {
             buyHref: "#/product/apple-watch-series-12?buy",
           },
           {
-            name: "Apple Watch Ultra 4",
+            name: "Apple Watch Ultra 4",
             badge: "New",
             tagline: "The ultimate sports and adventure watch.",
             measuredPrice: null,
@@ -824,7 +824,7 @@ const WATCH_PAGE: MarketingPage = {
             buyHref: "#/product/apple-watch-ultra-4?buy",
           },
           {
-            name: "Apple Watch SE 3",
+            name: "Apple Watch SE 3",
             badge: null,
             tagline: "Essential health features at a great value.",
             measuredPrice: null,
@@ -837,7 +837,7 @@ const WATCH_PAGE: MarketingPage = {
     },
     {
       kind: "valueprops",
-      heading: "Why Apple is the best place to buy Apple Watch.",
+      heading: "Why Apple is the best place to buy Apple Watch.",
       headCta: { label: "Shop Apple Watch", href: "#/store/watch" },
       rows: [
         { title: "Financing", copy: "Pay 0% interest for up to 24 months.",
@@ -858,7 +858,7 @@ const WATCH_PAGE: MarketingPage = {
     },
     {
       kind: "cards",
-      heading: "Apple Watch essentials.",
+      heading: "Apple Watch essentials.",
       tiles: [
         {
           eyebrow: null, headline: "Make it personal. Make it pop.",
@@ -870,22 +870,22 @@ const WATCH_PAGE: MarketingPage = {
     },
     {
       kind: "cards",
-      heading: "Made for each other.",
+      heading: "Made for each other.",
       tiles: [
         {
-          eyebrow: null, headline: "Apple Watch and iPhone",
+          eyebrow: null, headline: "Apple Watch and iPhone",
           copy: "Combining Apple Watch and iPhone opens up a world of features that make each device better. You can do things like create a custom route with Maps on your iPhone, then download it to your watch to use anytime. Or start a workout on your watch and see your metrics automatically appear as a Live Activity on your iPhone.", measuredPrice: null,
           productId: null,
           ctas: [],
         },
         {
-          eyebrow: null, headline: "Apple Watch and AirPods",
+          eyebrow: null, headline: "Apple Watch and AirPods",
           copy: "You can do so much with just Apple Watch and AirPods — all without your iPhone. Take calls, stream music and podcasts, hear incoming notifications. Even respond to messages with Siri.", measuredPrice: null,
           productId: null,
           ctas: [],
         },
         {
-          eyebrow: null, headline: "Apple Watch and Apple Fitness+",
+          eyebrow: null, headline: "Apple Watch and Apple Fitness+",
           copy: "Apple Watch supercharges your Fitness+ experience with real‑time, personalised metrics on screen, like your heart rate, calories burned and Activity rings.3 And you get the freedom of audio‑guided walks, runs and meditations with just your watch and AirPods.", measuredPrice: null,
           productId: null,
           ctas: [],
@@ -894,7 +894,7 @@ const WATCH_PAGE: MarketingPage = {
     },
     {
       kind: "directory",
-      heading: "Apple Watch",
+      heading: "Apple Watch",
       links: [
         { label: "Explore All Apple Watch", href: "#/info/explore-all-apple-watch" },
         { label: "Apple Watch Series 12", href: "#/product/apple-watch-series-12" },
@@ -924,7 +924,7 @@ const WATCH_PAGE: MarketingPage = {
 const VISION_PAGE: MarketingPage = {
   id: "vision",
   title: "Apple Vision Pro",
-  h1: "Apple Vision Pro",
+  h1: "Apple Vision Pro",
   chapternav: [
 
   ],
@@ -932,7 +932,7 @@ const VISION_PAGE: MarketingPage = {
     {
       kind: "statement",
       // the reference's section-hero (the D12 pin: Buy deep-links the configurator)
-      heading: "New powerful M5 chip and comfortable Dual Knit Band.",
+      heading: "New powerful M5 chip and comfortable Dual Knit Band.",
       paragraphs: [
       ],
       ctas: [{ label: "Book a demo", href: "#/info/book-a-demo" }, { label: "Buy", href: "#/product/apple-vision-pro?buy" }],
@@ -951,7 +951,7 @@ const VISION_PAGE: MarketingPage = {
     {
       kind: "statement",
       // section-design: the video caption pair leads, then the measured drawer copy; the AR quick-look link is the reference's own
-      heading: "Take a closer look.",
+      heading: "Take a closer look.",
       paragraphs: [
         "Stream Wolfs on Apple TV with a subscription",
         "PlayStation VR2 Sense controller sold separately.",
@@ -1074,7 +1074,7 @@ const VISION_PAGE: MarketingPage = {
         "A high‑performance eye-tracking system of LEDs and infrared cameras projects invisible light patterns onto each eye. This advanced system provides ultra-precise input, so you can accurately select elements just by looking at them.",
         "A sophisticated sensor array.",
         "A pair of high-resolution cameras transmit over 1 billion pixels per second to the displays so you can see the world around you clearly. The system also helps deliver precise head and hand tracking and real‑time 3D mapping, all while understanding your hand gestures from a wide range of positions.",
-        "Revolutionary dual‑chip performance. Now powered by M5.",
+        "Revolutionary dual‑chip performance. Now powered by M5.",
         "Apple Vision Pro makes a giant leap in chip performance with the new M5. It simultaneously runs visionOS, executes advanced computer vision algorithms and delivers stunning graphics. And the R1 chip is specifically dedicated to process input from the cameras, sensors and microphones, streaming images to the displays within 12 milliseconds — for a virtually lag‑free, real‑time view of the world. With the extra power and efficiency provided by M5, Apple Vision Pro delivers even more incredible spatial experiences.",
         "Enables up to 120Hz refresh rates",
         "Renders 10% more pixels8",
@@ -1103,7 +1103,7 @@ const VISION_PAGE: MarketingPage = {
     {
       kind: "statement",
       // section-routers: the accessories router
-      heading: "Explore Apple Vision Pro accessories.",
+      heading: "Explore Apple Vision Pro accessories.",
       paragraphs: [
       ],
       ctas: [{ label: "Shop", href: "#/store/vision/accessories" }],
@@ -1111,7 +1111,7 @@ const VISION_PAGE: MarketingPage = {
     {
       kind: "statement",
       // section-routers: the developer router
-      heading: "An exciting new platform. A world of new opportunities for developers.",
+      heading: "An exciting new platform. A world of new opportunities for developers.",
       paragraphs: [
         "The opportunities for what developers can dream up and build for Apple Vision Pro are endless. And with familiar tools and frameworks like Xcode, SwiftUI, RealityKit and ARKit, as well as support for Unity and the 3D-content preparation app Reality Composer Pro, developers have everything they need to create amazing spatial experiences.",
       ],
@@ -1134,7 +1134,7 @@ const HOME_PAGE: MarketingPage = {
       tabs: [
         { chip: "All", tiles: [
           {
-            name: "Apple HomeView",
+            name: "Apple HomeView",
             badge: "New",
             tagline: "Keep the whole home connected, entertained, and in the know.",
             measuredPrice: null,
@@ -1143,7 +1143,7 @@ const HOME_PAGE: MarketingPage = {
             buyHref: "#/product/apple-homeview?buy",
           },
           {
-            name: "Apple TV 4K",
+            name: "Apple TV 4K",
             badge: "New",
             tagline: "The ultimate cinematic experience.",
             measuredPrice: null,
@@ -1152,7 +1152,7 @@ const HOME_PAGE: MarketingPage = {
             buyHref: "#/product/apple-tv-4k?buy",
           },
           {
-            name: "HomePod mini 2",
+            name: "HomePod mini 2",
             badge: "New",
             tagline: "Room-filling sound in a compact design.",
             measuredPrice: null,
@@ -1174,7 +1174,7 @@ const HOME_PAGE: MarketingPage = {
     },
     {
       kind: "valueprops",
-      heading: "Why Apple is the best place to shop Apple Home.",
+      heading: "Why Apple is the best place to shop Apple Home.",
       headCta: { label: "Shop Apple Home", href: "#/store/home" },
       rows: [
         { title: "Guided Shopping", copy: "Shop live with a Specialist.",
@@ -1183,15 +1183,15 @@ const HOME_PAGE: MarketingPage = {
           cta: null },
         { title: "Delivery and Pickup", copy: "Free delivery and pickup.",
           cta: null },
-        { title: "Apple Store App", copy: "Explore a shopping experience designed around you.",
+        { title: "Apple Store App", copy: "Explore a shopping experience designed around you.",
           cta: null },
       ],
     },
     {
       kind: "statement",
-      heading: "Get to know Apple Home.",
+      heading: "Get to know Apple Home.",
       paragraphs: [
-        "Get to know Apple Home.",
+        "Get to know Apple Home.",
         "Delightful and connected",
         "Products built to elevate your living space.",
         "Delightful and connected",

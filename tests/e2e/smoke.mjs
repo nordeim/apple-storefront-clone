@@ -176,6 +176,32 @@ ok('store rail two-link cards (F-14)', (await p.locator('.rail-scroller').nth(5)
   await p.goto(url+'#/store/ipad'); await p.reload(); await p.waitForTimeout(400);
   const ipd = await p.locator('.rail-scroller').first().locator('li .rail-card-name').allTextContents();
   ok('ipad shelf all-regular (F-19b)', JSON.stringify(ipd)===JSON.stringify(['iPad Pro','iPad Air','iPad','iPad mini','Which iPad is right for you?','Explore all iPad accessories.']));
+
+// s40 F-20a/F-20b: the marketing + goto/entertainment name-form corpus —
+// BYTE-EXACT (the chapternav labels, the h1s, the section heads, the tile
+// names + the trade-in hero's inline sup anatomy; JS-escape byte pins)
+{
+  await p.goto(url+'#/iphone'); await p.reload(); await p.waitForTimeout(400);
+  // the chips carry a "New" badge span — read the label's own text node
+  const ch = await p.evaluate(() => [...document.querySelectorAll('.accessories-chapternav .accessories-chip')].map((a) => a.childNodes[0].textContent));
+  ok('iphone chapternav NBSP labels (F-20a)', JSON.stringify(ch)===JSON.stringify(['iPhone\u00A0Duo','iPhone\u00A018\u00A0Pro','iPhone\u00A0Air','iPhone\u00A017','iPhone\u00A017e','iPhone\u00A016','Compare','Accessories','Shop\u00A0iPhone','iOS\u00A027']));
+  await p.goto(url+'#/watch'); await p.reload(); await p.waitForTimeout(400);
+  // getByRole name matching normalizes NBSP, so these pins read the raw
+  // textContent bytes instead (the h2s' exact forms)
+  const wheads = await p.evaluate(() => [...document.querySelectorAll('h2')].map((h) => h.textContent));
+  ok('watch h1 NBSP + heads (F-20a)', (await p.locator('h1').textContent())==='Apple\u00A0Watch' && wheads.includes('Apple\u00A0Watch essentials.') && wheads.includes('Made for each\u00A0other.') && wheads.some((t)=>t.startsWith('Why Apple is the best place to buy Apple\u00A0Watch.')) && !wheads.some((t)=>t.startsWith('Why Apple is the best place to buy Apple Watch.')));
+  await p.goto(url+'#/vision'); await p.reload(); await p.waitForTimeout(400);
+  const vheads = await p.evaluate(() => [...document.querySelectorAll('h2, h3')].map((h) => h.textContent));
+  ok('vision h1 + M5 chip head NBSP (F-20a)', (await p.locator('h1').textContent())==='Apple\u00A0Vision\u00A0Pro' && vheads.includes('New powerful M5\u00A0chip and comfortable\u00A0Dual\u00A0Knit\u00A0Band.') && vheads.includes('Take a closer\u00A0look.') && vheads.includes('Explore Apple\u00A0Vision\u00A0Pro accessories.') && !vheads.includes('New powerful M5 chip and comfortable Dual Knit Band.'));
+  await p.goto(url+'#/home'); await p.reload(); await p.waitForTimeout(400);
+  const hnames = await p.locator('.marketing-lineup h3, .marketing-tile-name').allTextContents();
+  ok('home lineup tile NBSP forms (F-20a)', hnames.some((t)=>t==='Apple\u00A0HomeView') && hnames.some((t)=>t==='Apple\u00A0TV\u00A04K') && hnames.some((t)=>t==='HomePod\u00A0mini\u00A02'));
+  await p.goto(url+'#/trade-in'); await p.reload(); await p.waitForTimeout(400);
+  ok('trade-in inline Footnote sup (F-20b)', ((await p.locator('.goto-hero-sup .sr-only').textContent()) ?? '')==='\u00A0Footnote\u00A0' && ((await p.locator('.goto-hero-sup').textContent()) ?? '')==='\u00A0Footnote\u00A0\u25CA');
+  await p.goto(url+'#/entertainment'); await p.reload(); await p.waitForTimeout(400);
+  const enames = await p.locator('.entertainment-service h2').allTextContents();
+  ok('entertainment Fitness+ NBSP + hero bytes (F-20b)', JSON.stringify(enames)===JSON.stringify(['Apple\u00a0TV','Apple Music','Apple Arcade','Apple\u00a0Fitness+','Apple Podcasts']) && ((await p.locator('.entertainment-hero-intro, .entertainment-hero p').first().textContent()) ?? '').includes('Spatial\u00a0Audio'));
+}
   // back to the store page — the following F-14 block probes the store
   // page's top band in the flow position (no goto of its own)
   await p.goto(url+'#/store'); await p.reload(); await p.waitForTimeout(400);
@@ -308,7 +334,7 @@ ok('tokens', css.h==='56px'&&css.hw==='600'&&css.sub==='28px'&&css.btnR==='980px
 // session-15 D18: the goto marketing family — the footer links land on the
 // five real pages (desktop).
 await p.goto(url+'#/trade-in'); await p.reload(); await p.waitForTimeout(400);
-ok('goto trade-in renders', (await p.locator('.goto-hero-headline').count())===1 && (await p.title())==='Apple Trade In - Apple (Singapore)');
+ok('goto trade-in renders (s40 NBSP title + inline sup)', (await p.locator('.goto-hero-headline').count())===1 && (await p.title())==='Apple\u00A0Trade\u00A0In - Apple (Singapore)' && (await p.locator('.goto-hero-intro').count())===2 && (await p.locator('.goto-hero-sup').textContent())==='\u00A0Footnote\u00A0\u25CA');
 await p.goto(url+'#/refurbished'); await p.reload(); await p.waitForTimeout(400);
 ok('goto refurbished featured grid', (await p.locator('.goto-featured-card').count())===3);
 // session-16 D20: the /sg/services/ family — the measured model + the

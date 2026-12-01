@@ -53,12 +53,23 @@ const everyHref = (page: MarketingPage): string[] => {
 };
 
 describe("MARKETING_PAGES (the reference's measured /sg/{x}/ marketing pages)", () => {
-  it("carries the six nav-main pages with their measured titles and h1s (D17)", () => {
+  it("carries the six nav-main pages with their measured titles and h1s (D17; F-20a the title/h1 byte split)", () => {
     expect(PAGES.map((p) => p.id)).toEqual(["mac", "ipad", "iphone", "watch", "vision", "home"]);
     expect(MARKETING_PAGES.mac.title).toBe("Mac");
     expect(MARKETING_PAGES.watch.title).toBe("Apple Watch");
     expect(MARKETING_PAGES.vision.title).toBe("Apple Vision Pro");
-    for (const page of PAGES) expect(page.h1).toBe(page.title);
+    // F-20a (s40, live census 2026-12-01): the reference's own titles ship
+    // REGULAR forms while the watch/vision h1s ship NBSP joins (the F-19a
+    // title/h1 split, measured on /sg/watch/ "Apple Watch - Apple (SG)"
+    // + h1 "Apple\u00A0Watch" and /sg/vision/ "Apple Vision Pro - Apple
+    // (SG)" + h1 "Apple\u00A0Vision\u00A0Pro") — the other four pages'
+    // h1s equal their titles (measured).
+    expect(MARKETING_PAGES.mac.h1).toBe("Mac");
+    expect(MARKETING_PAGES.ipad.h1).toBe("iPad");
+    expect(MARKETING_PAGES.iphone.h1).toBe("iPhone");
+    expect(MARKETING_PAGES.watch.h1).toBe("Apple\u00A0Watch");
+    expect(MARKETING_PAGES.vision.h1).toBe("Apple\u00A0Vision\u00A0Pro");
+    expect(MARKETING_PAGES.home.h1).toBe("Home");
   });
 
   it("models each page's measured section sequence", () => {
@@ -84,13 +95,13 @@ describe("MARKETING_PAGES (the reference's measured /sg/{x}/ marketing pages)", 
       "statement", "statement", "statement", "statement", "statement", "statement", "statement",
     ]);
     expect(MARKETING_PAGES.vision.sections.map((s) => s.heading)).toEqual([
-      "New powerful M5 chip and comfortable Dual Knit Band.",
+      "New powerful M5\u00A0chip and comfortable\u00A0Dual\u00A0Knit\u00A0Band.",
       null,
-      "Take a closer look.",
+      "Take a closer\u00A0look.",
       "Entertainment", "Productivity", "Photos and Videos", "Connection", "Apps",
       "visionOS", "Technology", "Values",
-      "Explore Apple Vision Pro accessories.",
-      "An exciting new platform. A world of new opportunities for developers.",
+      "Explore Apple\u00A0Vision\u00A0Pro accessories.",
+      "An exciting new platform. A world of new opportunities for\u00A0developers.",
     ]);
     expect(MARKETING_PAGES.home.sections.map((s) => s.kind)).toEqual([
       "lineup", "valueprops", "statement", "cards", "directory",
@@ -105,7 +116,7 @@ describe("MARKETING_PAGES (the reference's measured /sg/{x}/ marketing pages)", 
     expect(MARKETING_PAGES.vision.chapternav).toHaveLength(0);
     expect(MARKETING_PAGES.home.chapternav).toHaveLength(0);
     // badge extraction: the reference's "New" chips
-    expect(MARKETING_PAGES.mac.chapternav.find((c) => c.label === "MacBook Pro")?.isNew).toBe(true);
+    expect(MARKETING_PAGES.mac.chapternav.find((c) => c.label === "MacBook\u00A0Pro")?.isNew).toBe(true);
     expect(MARKETING_PAGES.watch.chapternav.find((c) => c.label === "Apple Watch Nike")?.isNew).toBe(true);
     expect(MARKETING_PAGES.mac.chapternav.find((c) => c.label === "Compare")?.isNew).toBe(false);
   });
@@ -115,27 +126,27 @@ describe("MARKETING_PAGES (the reference's measured /sg/{x}/ marketing pages)", 
     expect(MARKETING_PAGES.mac.chapternav.find((c) => c.label === "Shop Mac")?.href).toBe("#/store/mac");
     expect(MARKETING_PAGES.watch.chapternav.find((c) => c.label === "Accessories")?.href).toBe("#/store/watch/accessories");
     // the family labels that name clone catalog products route to them (D6)
-    expect(MARKETING_PAGES.mac.chapternav.find((c) => c.label === "MacBook Pro")?.href).toBe("#/product/macbook-pro-m6");
-    expect(MARKETING_PAGES.iphone.chapternav.find((c) => c.label === "iPhone Duo")?.href).toBe("#/product/iphone-duo");
+    expect(MARKETING_PAGES.mac.chapternav.find((c) => c.label === "MacBook\u00A0Pro")?.href).toBe("#/product/macbook-pro-m6");
+    expect(MARKETING_PAGES.iphone.chapternav.find((c) => c.label === "iPhone\u00A0Duo")?.href).toBe("#/product/iphone-duo");
     // F-6 (session 26): the seven new mac catalog products convert their
     // chapternav chips from generated info pages to the clone's own product
     // routes (the familyLink rule).
-    expect(MARKETING_PAGES.mac.chapternav.find((c) => c.label === "MacBook Neo")?.href).toBe("#/product/macbook-neo");
-    expect(MARKETING_PAGES.mac.chapternav.find((c) => c.label === "MacBook Air")?.href).toBe("#/product/macbook-air");
+    expect(MARKETING_PAGES.mac.chapternav.find((c) => c.label === "MacBook\u00A0Neo")?.href).toBe("#/product/macbook-neo");
+    expect(MARKETING_PAGES.mac.chapternav.find((c) => c.label === "MacBook\u00A0Air")?.href).toBe("#/product/macbook-air");
     expect(MARKETING_PAGES.mac.chapternav.find((c) => c.label === "iMac")?.href).toBe("#/product/imac");
-    expect(MARKETING_PAGES.mac.chapternav.find((c) => c.label === "Mac mini")?.href).toBe("#/product/mac-mini");
-    expect(MARKETING_PAGES.mac.chapternav.find((c) => c.label === "Mac Studio")?.href).toBe("#/product/mac-studio");
+    expect(MARKETING_PAGES.mac.chapternav.find((c) => c.label === "Mac\u00A0mini")?.href).toBe("#/product/mac-mini");
+    expect(MARKETING_PAGES.mac.chapternav.find((c) => c.label === "Mac\u00A0Studio")?.href).toBe("#/product/mac-studio");
     // the Displays family carries no exact catalog name — it stays an info route
     expect(MARKETING_PAGES.mac.chapternav.find((c) => c.label === "Displays")?.href).toBe("#/info/displays");
     // F-7 (session 27): the three new ipad catalog products convert their
     // chapternav chips from generated info pages to the clone's own product
     // routes (the familyLink rule); iPad keeps its product route
-    expect(MARKETING_PAGES.ipad.chapternav.find((c) => c.label === "iPad Pro")?.href).toBe("#/product/ipad-pro");
-    expect(MARKETING_PAGES.ipad.chapternav.find((c) => c.label === "iPad Air")?.href).toBe("#/product/ipad-air");
-    expect(MARKETING_PAGES.ipad.chapternav.find((c) => c.label === "iPad mini")?.href).toBe("#/product/ipad-mini");
+    expect(MARKETING_PAGES.ipad.chapternav.find((c) => c.label === "iPad\u00A0Pro")?.href).toBe("#/product/ipad-pro");
+    expect(MARKETING_PAGES.ipad.chapternav.find((c) => c.label === "iPad\u00A0Air")?.href).toBe("#/product/ipad-air");
+    expect(MARKETING_PAGES.ipad.chapternav.find((c) => c.label === "iPad\u00A0mini")?.href).toBe("#/product/ipad-mini");
     expect(MARKETING_PAGES.ipad.chapternav.find((c) => c.label === "iPad")?.href).toBe("#/product/ipad");
     // Apple Pencil/Keyboards carry no exact catalog names — they stay info routes
-    expect(MARKETING_PAGES.ipad.chapternav.find((c) => c.label === "Apple Pencil")?.href).toBe("#/info/apple-pencil");
+    expect(MARKETING_PAGES.ipad.chapternav.find((c) => c.label === "Apple\u00A0Pencil")?.href).toBe("#/info/apple-pencil");
     expect(MARKETING_PAGES.ipad.chapternav.find((c) => c.label === "Keyboards")?.href).toBe("#/info/keyboards");
   });
 
@@ -143,15 +154,15 @@ describe("MARKETING_PAGES (the reference's measured /sg/{x}/ marketing pages)", 
   // chapternav chips from generated info pages to the clone's own product
   // routes (the familyLink rule); Duo/18 Pro keep theirs
   it("routes the iphone chapternav chips to the clone's own product routes (F-8)", () => {
-    expect(MARKETING_PAGES.iphone.chapternav.find((c) => c.label === "iPhone Duo")?.href).toBe("#/product/iphone-duo");
-    expect(MARKETING_PAGES.iphone.chapternav.find((c) => c.label === "iPhone 18 Pro")?.href).toBe("#/product/iphone-18-pro");
-    expect(MARKETING_PAGES.iphone.chapternav.find((c) => c.label === "iPhone Air")?.href).toBe("#/product/iphone-air");
-    expect(MARKETING_PAGES.iphone.chapternav.find((c) => c.label === "iPhone 17")?.href).toBe("#/product/iphone-17");
-    expect(MARKETING_PAGES.iphone.chapternav.find((c) => c.label === "iPhone 17e")?.href).toBe("#/product/iphone-17e");
-    expect(MARKETING_PAGES.iphone.chapternav.find((c) => c.label === "iPhone 16")?.href).toBe("#/product/iphone-16");
+    expect(MARKETING_PAGES.iphone.chapternav.find((c) => c.label === "iPhone\u00A0Duo")?.href).toBe("#/product/iphone-duo");
+    expect(MARKETING_PAGES.iphone.chapternav.find((c) => c.label === "iPhone\u00A018\u00A0Pro")?.href).toBe("#/product/iphone-18-pro");
+    expect(MARKETING_PAGES.iphone.chapternav.find((c) => c.label === "iPhone\u00A0Air")?.href).toBe("#/product/iphone-air");
+    expect(MARKETING_PAGES.iphone.chapternav.find((c) => c.label === "iPhone\u00A017")?.href).toBe("#/product/iphone-17");
+    expect(MARKETING_PAGES.iphone.chapternav.find((c) => c.label === "iPhone\u00A017e")?.href).toBe("#/product/iphone-17e");
+    expect(MARKETING_PAGES.iphone.chapternav.find((c) => c.label === "iPhone\u00A016")?.href).toBe("#/product/iphone-16");
     // Compare/Accessories/Shop iPhone carry no exact catalog names — they keep their routes
     expect(MARKETING_PAGES.iphone.chapternav.find((c) => c.label === "Compare")?.href).toBe("#/info/compare");
-    expect(MARKETING_PAGES.iphone.chapternav.find((c) => c.label === "Shop iPhone")?.href).toBe("#/store/iphone");
+    expect(MARKETING_PAGES.iphone.chapternav.find((c) => c.label === "Shop\u00A0iPhone")?.href).toBe("#/store/iphone");
   });
 
   // F-9 (session 29): the two new watch catalog products convert their
@@ -353,5 +364,187 @@ describe("MARKETING_PAGES text fidelity (the S14-3 guard)", () => {
   it("no string carries the known word joins ('bestplace', 'towatch', 'sportsand', 'soundin', 'loveto')", () => {
     const offenders = texts.filter((t) => /bestplace|towatch|sportsand|soundin|loveto/.test(t));
     expect(offenders).toEqual([]);
+  });
+});
+
+describe("MARKETING_PAGES F-20 name-form corpus (s40, live census 2026-12-01)", () => {
+  // The reference's own no-wrap typography per surface: the chapternav
+  // labels, the h1s, the section heads, the hero card headlines, the
+  // line-up tile names, the valueprops row titles and the continuity
+  // accordion heads each carry their own measured bytes — the reference's
+  // per-surface inconsistency is total (the same product ships
+  // "iPhone␣Duo" on its chapternav, regular "iPhone Duo" on its closing
+  // directory), so every surface pins its own forms; never promote one
+  // surface's form to a canonical form (the F-18 lesson). The `title`
+  // fields stay REGULAR (the measured title/h1 split, pinned above).
+
+  it("carries the measured chapternav label forms (the NBSP joins)", () => {
+    expect(MARKETING_PAGES.mac.chapternav.map((c) => c.label)).toEqual([
+      "MacBook\u00A0Neo",
+      "MacBook\u00A0Air",
+      "MacBook\u00A0Pro",
+      "iMac",
+      "Mac\u00A0mini",
+      "Mac\u00A0Studio",
+      "Compare",
+      "Displays",
+      "Accessories",
+      "Shop Mac",
+      "Golden\u00A0Gate",
+    ]);
+    expect(MARKETING_PAGES.ipad.chapternav.map((c) => c.label)).toEqual([
+      "iPad\u00A0Pro",
+      "iPad\u00A0Air",
+      "iPad",
+      "iPad\u00A0mini",
+      "Compare",
+      "Apple\u00A0Pencil",
+      "Keyboards",
+      "Accessories",
+      "iPadOS\u00A027",
+      "Shop\u00A0iPad",
+    ]);
+    expect(MARKETING_PAGES.iphone.chapternav.map((c) => c.label)).toEqual([
+      "iPhone\u00A0Duo",
+      "iPhone\u00A018\u00A0Pro",
+      "iPhone\u00A0Air",
+      "iPhone\u00A017",
+      "iPhone\u00A017e",
+      "iPhone\u00A016",
+      "Compare",
+      "Accessories",
+      "Shop\u00A0iPhone",
+      "iOS\u00A027",
+    ]);
+    // the watch family labels ship REGULAR "Apple Watch …" on the
+    // chapternav (the two-span chapternav label anatomy — its own form,
+    // the inverse of the line-up tiles' "Apple\u00A0Watch …" below)
+    expect(MARKETING_PAGES.watch.chapternav.map((c) => c.label)).toEqual([
+      "Apple Watch Series 12",
+      "Apple Watch Ultra 4",
+      "Apple Watch SE 3",
+      "Apple Watch Nike",
+      "Apple Watch Herm\u00E8s",
+      "Compare",
+      "Straps",
+      "Accessories",
+      "Apple\u00A0Fitness+",
+      "Shop Watch",
+      "watchOS\u00A027",
+    ]);
+  });
+
+  it("carries the measured section-head forms (the NBSP-bearing heads)", () => {
+    // mac: the "Unlock the world of␣Apple." head
+    expect(sectionsOf(MARKETING_PAGES.mac, "cards")[0].heading).toBe("Switch to Mac.");
+    expect(sectionsOf(MARKETING_PAGES.mac, "cards")[2].heading).toBe("Unlock the world of\u00A0Apple.");
+    // iphone: "Upgrade to␣iPhone."
+    expect(MARKETING_PAGES.iphone.sections.map((s) => s.heading)).toContain("Upgrade to\u00A0iPhone.");
+    // watch: the four NBSP-bearing heads + the final directory band
+    expect(MARKETING_PAGES.watch.sections.map((s) => s.heading)).toEqual([
+      "Explore the line-up.",
+      "Why Apple is the best place to buy Apple\u00A0Watch.",
+      "Apple\u00A0Watch essentials.",
+      "Made for each\u00A0other.",
+      "Apple\u00A0Watch",
+    ]);
+    // vision: the Revolutionary head (the Technology statement's first
+    // paragraph pin lives in the statement corpus below)
+    // home: the two statement heads
+    expect(MARKETING_PAGES.home.sections.map((s) => s.heading)).toEqual([
+      "Explore the lineup.",
+      "Why Apple is the best place to shop Apple\u00A0Home.",
+      "Get to know Apple\u00A0Home.",
+      "Home accessories.",
+      "Home",
+    ]);
+  });
+
+  it("carries the measured hero card headlines + line-up tile names", () => {
+    // iphone: the two hero cards + the six line-up tiles all ship the
+    // NBSP-joined product forms
+    const hero = sectionsOf(MARKETING_PAGES.iphone, "cards")[0];
+    expect(hero.tiles.map((t) => t.headline)).toEqual(["iPhone\u00A0Duo", "iPhone\u00A018\u00A0Pro"]);
+    expect(lineupTiles(MARKETING_PAGES.iphone).map((t) => t.name)).toEqual([
+      "iPhone\u00A0Duo",
+      "iPhone\u00A018\u00A0Pro",
+      "iPhone\u00A0Air",
+      "iPhone\u00A017",
+      "iPhone\u00A017e",
+      "iPhone\u00A016",
+    ]);
+    // watch: the tiles join "Apple␣Watch" and leave the model words regular
+    expect(lineupTiles(MARKETING_PAGES.watch).map((t) => t.name)).toEqual([
+      "Apple\u00A0Watch Series 12",
+      "Apple\u00A0Watch Ultra 4",
+      "Apple\u00A0Watch SE 3",
+    ]);
+    // home: the tiles join every product family ("HomePod" is single-word)
+    expect(lineupTiles(MARKETING_PAGES.home).map((t) => t.name)).toEqual([
+      "Apple\u00A0HomeView",
+      "Apple\u00A0TV\u00A04K",
+      "HomePod\u00A0mini\u00A02",
+      "HomePod",
+    ]);
+    // the other pages' tiles stay regular (unmeasured mac/ipad tile forms —
+    // the D45 candidates): the mac/ipad line-ups keep their catalog names
+    expect(lineupTiles(MARKETING_PAGES.ipad).map((t) => t.name)).toEqual([
+      "iPad Pro",
+      "iPad Air",
+      "iPad",
+      "iPad mini",
+    ]);
+  });
+
+  it("carries the measured valueprops row titles + continuity accordion heads", () => {
+    // iphone: BOTH valueprops sections ship the NBSP-joined feature-card
+    // labels (the reference's own forms — the inverse of watch/ipad/mac's
+    // regular rows, measured on the same pass)
+    const iphoneProps = MARKETING_PAGES.iphone.sections.filter(
+      (s): s is Extract<MarketingSection, { kind: "valueprops" }> => s.kind === "valueprops",
+    );
+    expect(iphoneProps).toHaveLength(2);
+    for (const section of iphoneProps) {
+      expect(section.rows.map((r) => r.title)).toContain("Apple\u00A0Trade\u00A0In");
+      expect(section.rows.map((r) => r.title)).toContain("Apple\u00A0Store App");
+    }
+    // watch/ipad/mac rows stay REGULAR (measured — the inverse of iphone)
+    expect(sectionsOf(MARKETING_PAGES.watch, "valueprops")[0].rows.map((r) => r.title)).toContain("Apple Trade In");
+    expect(sectionsOf(MARKETING_PAGES.watch, "valueprops")[0].rows.map((r) => r.title)).toContain("Apple Store App");
+    expect(sectionsOf(MARKETING_PAGES.mac, "valueprops")[0].rows.map((r) => r.title)).toContain("Apple Store App");
+    expect(sectionsOf(MARKETING_PAGES.ipad, "valueprops")[0].rows.map((r) => r.title)).toContain("Apple Trade In");
+    // home: the "Apple␣Store App" row (measured NBSP)
+    expect(sectionsOf(MARKETING_PAGES.home, "valueprops")[0].rows.map((r) => r.title)).toContain("Apple\u00A0Store App");
+    // the continuity accordion heads: watch joins both words, mac/iphone
+    // join only the product name, ipad stays regular (all measured)
+    const accordion = sectionsOf(MARKETING_PAGES.iphone, "accordion")[0];
+    expect(accordion.items.map((i) => i.headline)).toEqual([
+      "iPhone and Mac",
+      "iPhone and Apple\u00A0Watch",
+      "iPhone and AirPods",
+    ]);
+    expect(sectionsOf(MARKETING_PAGES.watch, "cards")[1].tiles.map((t) => t.headline)).toEqual([
+      "Apple\u00A0Watch and\u00A0iPhone",
+      "Apple\u00A0Watch and\u00A0AirPods",
+      "Apple\u00A0Watch and Apple\u00A0Fitness+",
+    ]);
+    expect(sectionsOf(MARKETING_PAGES.mac, "cards")[2].tiles.map((t) => t.headline)).toEqual([
+      "Mac and iPhone",
+      "Mac and iPad",
+      "Mac and Apple\u00A0Watch",
+    ]);
+  });
+
+  it("carries the vision statement's Revolutionary head + the home statement heads", () => {
+    // the vision Technology statement's head (measured
+    // "Revolutionary dual‑chip performance. Now␣powered by M5.")
+    const tech = MARKETING_PAGES.vision.sections.find(
+      (s): s is Extract<MarketingSection, { kind: "statement" }> => s.kind === "statement" && s.heading === "Technology",
+    );
+    expect(tech?.paragraphs).toContain("Revolutionary dual\u2011chip performance. Now\u00A0powered by M5.");
+    // the home statement's heading + first paragraph (both NBSP-joined)
+    const statement = sectionsOf(MARKETING_PAGES.home, "statement")[0];
+    expect(statement.heading).toBe("Get to know Apple\u00A0Home.");
+    expect(statement.paragraphs[0]).toBe("Get to know Apple\u00A0Home.");
   });
 });

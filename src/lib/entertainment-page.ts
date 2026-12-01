@@ -117,7 +117,7 @@ export interface EntertainmentPageData {
 export const ENTERTAINMENT_PAGE: EntertainmentPageData = {
   h1: "Meet the A-list of entertainment.",
   intro:
-    "Award‑winning movies. Binge‑worthy programmes. Your favourite music mastered in Spatial Audio. And the most epic collection of mobile games. The best entertainment and experiences live here — only on Apple.",
+    "Award‑winning movies. Binge‑worthy programmes. Your favourite music mastered in Spatial Audio. And the most epic collection of mobile games. The best entertainment and experiences live here — only on Apple.",
   chapternav: [
     "iCloud+",
     "Apple TV",
@@ -138,7 +138,7 @@ export const ENTERTAINMENT_PAGE: EntertainmentPageData = {
   {
     id: "apple-tv",
     name: "Apple TV",
-    subhead: "Stream award-winning Apple Originals on every screen.",
+    subhead: "Stream award-winning Apple Originals on every screen.",
     primaryCta: { label: "Get started", href: "https://tv.apple.com/sg" },
     // session-17 D21: the reference's Apple TV Learn-more destination is the
     // per-service page /sg/apple-tv/ — the clone's service route
@@ -172,7 +172,7 @@ export const ENTERTAINMENT_PAGE: EntertainmentPageData = {
     name: "Apple Music",
     subhead: "All music. Highest audio quality.",
     subheadFootnote: "1",
-    subheadAfter: " Zero ads.",
+    subheadAfter: " Zero ads.",
     primaryCta: { label: "Try it free", footnote: "2", href: "https://music.apple.com/sg/" },
     learnCta: { label: "Learn more", href: routeHref.service("apple-music") },
     cardCta: "Listen now",
@@ -189,7 +189,7 @@ export const ENTERTAINMENT_PAGE: EntertainmentPageData = {
   {
     id: "apple-arcade",
     name: "Apple Arcade",
-    subhead: "The best collection of mobile games, now in the Apple Games app.",
+    subhead: "The best collection of mobile games, now in the Apple Games app.",
     primaryCta: { label: "Get the app", href: "https://apps.apple.com/sg/arcade" },
     learnCta: { label: "Learn more", href: routeHref.service("apple-arcade") },
     cardCta: "Play now",
@@ -228,7 +228,7 @@ export const ENTERTAINMENT_PAGE: EntertainmentPageData = {
   },
   {
     id: "apple-fitness",
-    name: "Apple Fitness+",
+    name: "Apple Fitness+",
     subhead: "From Strength to Meditation, there’s something for everyone.",
     primaryCta: { label: "Try it free", footnote: "3", href: "https://fitness.apple.com/sg/subscribe" },
     learnCta: { label: "Learn more", href: routeHref.service("apple-fitness") },

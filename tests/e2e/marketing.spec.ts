@@ -64,22 +64,22 @@ test("the Home page's line-up derives catalog prices (D10) and deep-links the co
 
   // the reference quotes S$399 for the Apple TV 4K line-up card; this clone's
   // catalog says From S$229 — the derived price must win (D10).
-  const tvTile = page.locator("li", { has: page.getByRole("heading", { name: "Apple TV 4K" }) });
+  const tvTile = page.locator("li", { has: page.getByRole("heading", { name: "Apple\u00A0TV\u00A04K" }) });
   await expect(tvTile).toContainText("From S$229");
   await expect(tvTile).not.toContainText("S$399");
   await expect(tvTile.getByRole("link", { name: "Buy" })).toHaveAttribute("href", "#/product/apple-tv-4k?buy");
 
   // the HomeView tile derives too (the catalog's S$449, not the measured S$399)
-  const hvTile = page.locator("li", { has: page.getByRole("heading", { name: "Apple HomeView" }) });
+  const hvTile = page.locator("li", { has: page.getByRole("heading", { name: "Apple\u00A0HomeView" }) });
   await expect(hvTile).toContainText("From S$449");
 });
 
 test("the Vision page renders its hero-led statement family", async ({ page }) => {
   await page.goto("/#/vision");
   await expect(page).toHaveTitle("Apple Vision Pro - Apple (Singapore)");
-  await expect(page.getByRole("heading", { level: 1, name: "Apple Vision Pro" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Apple\u00A0Vision\u00A0Pro" })).toBeVisible();
   // the hero statement + its CTAs
-  await expect(page.getByRole("heading", { name: "New powerful M5 chip and comfortable Dual Knit Band." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "New powerful M5\u00A0chip and comfortable\u00A0Dual\u00A0Knit\u00A0Band." })).toBeVisible();
   await expect(page.getByRole("link", { name: "Buy" }).first()).toBeVisible();
   // S14-11 (the audit's F6): the hero's Buy deep-links the configurator (D12)
   await expect(page.getByRole("link", { name: "Buy" }).first()).toHaveAttribute("href", "#/product/apple-vision-pro?buy");
@@ -96,9 +96,9 @@ test("the Vision page carries the rebuilt measured structure (S14-8)", async ({ 
     ).toBeVisible();
   }
   // the two routers (the F5 fix: exactly one accessories + one developer)
-  await expect(page.getByRole("heading", { name: "Explore Apple Vision Pro accessories." })).toHaveCount(1);
+  await expect(page.getByRole("heading", { name: "Explore Apple\u00A0Vision\u00A0Pro accessories." })).toHaveCount(1);
   await expect(
-    page.getByRole("heading", { name: "An exciting new platform. A world of new opportunities for developers." }),
+    page.getByRole("heading", { name: "An exciting new platform. A world of new opportunities for\u00A0developers." }),
   ).toHaveCount(1);
   // the experiences' corrected running text (S14-4's class)
   await expect(page.getByText("The ultimate theatre. Wherever you are.")).toBeVisible();
@@ -116,7 +116,7 @@ test("the MarketingAccordion interaction (expand reveals the panel)", async ({ p
   await page.goto("/#/iphone");
   // the first item ("iPhone and Mac") is open by default (useState(0)) — pin
   // the second item's collapsed -> expanded -> collapsed cycle
-  const watch = page.getByRole("button", { name: "iPhone and Apple Watch" });
+  const watch = page.getByRole("button", { name: "iPhone and Apple\u00A0Watch" });
   await expect(watch).toHaveAttribute("aria-expanded", "false");
   await watch.click();
   await expect(watch).toHaveAttribute("aria-expanded", "true");

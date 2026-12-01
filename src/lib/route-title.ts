@@ -64,7 +64,10 @@ const MARKETING_PAGE_TITLES: Readonly<Record<MarketingCategoryId, string>> = {
  * Personal Sessions - Apple (SG)", "Help - Apple (SG)", "Certified Refurbished
  * Products - Apple (SG)"). */
 const GOTO_PAGE_TITLES: Readonly<Record<GotoPageId, string>> = {
-  "trade-in": "Apple Trade In",
+  // F-20b (s40, live census 2026-12-01): the reference's trade-in TITLE ships
+  // the NBSP form "Apple\u00A0Trade\u00A0In - Apple (SG)" — the INVERSE of the
+  // F-19a regular-title pattern (measured on /sg/shop/trade-in)
+  "trade-in": "Apple Trade In",
   financing: "0% Interest Instalments for Apple Products",
   "personal-setup": "Personal Setup - Online Personal Sessions",
   "shopping-help": "Help",
