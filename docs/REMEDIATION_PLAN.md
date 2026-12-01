@@ -4468,3 +4468,183 @@ re-captured → `.env.example` re-verified → the docs lockstep sweep
 (README/AGENTS/CLAUDE/DEPLOYMENT/PAD/SKILL/reference-investigation D46
 row/worklog Task 154/session_72) → the atomic commits + the SSH-wrapper
 push to main.
+
+## Session 43 — the marketing page top structure cycle (S43: the F-23 landing + the s42-cycle audit findings paid)
+
+Task: the operator's standing review prompt (session 43 on this repo, the 27th
+renewal): refresh (the workspace was reset — re-cloned at `3fa1a1e`, npm
+install + the Playwright chromium-1255 re-install + the rootless PostgreSQL 17
+data directory recovered again: the reset dropped its EMPTY subdirectories —
+`pg_tblspc`/`pg_serial` joined the known `pg_notify`/`pg_logical/snapshots`
+set this time; all recreated, `postgres:postgres@127.0.0.1:5432/app_db`
+re-verified) → the baseline gates all green byte-matching the docs (lint 0+3 ·
+typecheck ×2 · unit 23/462 · build 795.18/199.57 kB · e2e 137/137 · smoke
+206/206 · sitemap 590/517 idempotent zero-delta) → the s42-cycle increment
+audit (read-only subagent, range `c392ebe..3fa1a1e`, skills/ excluded:
+**0C/0H/4M/0L/2I** — all four M are stale-figure drift: M-1 the SKILL §2
+environment table (the Vitest row's 461/397/3172 + the Playwright row's
+136/98 vs the actual 462/398/3179 + 137/99), M-2 the SKILL Appendix B
+project_state's four inline figures (category-rails 16 vs 20 `it()`, the
+"3172-label walk" vs 3179, ProductArt 42/36 vs 45/38, a11y 33 vs 38 — the
+breakdown rows sum to 132 against their own 137 header), M-3 the seam's own
+comments still documenting the gap-matrix values the L-2 fix declared wrong
+(`src/lib/marketing-pages.ts` the `gap` variant JSDoc + the iphone/home
+directory comments + `marketing-pages.test.ts`'s home compact-variant comment
+— the s41 18/10px text-to-text values in box-margin slots, 4 sites), M-4 the
+PAD §11 "Key Files Reference" table (the smoke row's "136 assertions" ~20
+cycles stale + the tree diagram's "152-assertion" + ten drifted line counts
+incl. index.css/marketing-pages.ts/smoke.mjs which drifted inside this range);
+I-1 the smoke F-22 block nests inside the F-21 block (structural only),
+I-2 the e2e chapternav lookups are name-form while the byte tier correctly
+lives in the unit corpus + smoke probes) → the mobile-nav standing
+verification re-run (27/27 ALL PASS — the re-open trap clear, no Tailwind v4
+defect) → the D47 census measured live (the FULL top-structure surface) →
+this plan → TDD execution → gate → screenshots → docs → commit + push.
+
+### The audit's findings (the s42-cycle audit, 0C/0H/4M/0L/2I)
+
+- **M-1** SKILL `apple-storefront-clone_SKILL.md` §2 environment table:
+  the Vitest row (461/397/3172 + the marketing-pages listing missing the
+  F-22 corpus pin) and the Playwright row (136/98) — corrected to the
+  measured current figures (462/398/3179 + 137/99).
+- **M-2** the SKILL Appendix B project_state's four inline figures
+  (category-rails 16→20, the 3172-label walk→3179, ProductArt 42/36→45/38,
+  a11y 33→38) — the breakdown must sum to its own 137 header.
+- **M-3** the seam's stale gap-matrix comments (4 sites:
+  `marketing-pages.ts` the `gap` variant JSDoc `:93-97` + the iphone
+  directory `:809` + the home directory `:1350-1352` +
+  `marketing-pages.test.ts:300-301`): the s41 18/10px values corrected to
+  the measured 14/6/−2px box-matrix + the default description gains its
+  measured 32px mobile value (mirroring `index.css:642-648,694`).
+- **M-4** PAD §11 "Key Files Reference" refresh: the drifted line counts
+  (index.css 1302→1313, marketing-pages.ts 1,355→1,486, MarketingSections
+  358→418, MarketingPage 33→38, ProductArt 1,115→1,420 (+38 ArtId cases),
+  StoreRails 275→352, StorePage 169→188, AirPodsSections 161→165,
+  mobile-navigation.spec 178→182, marketing.spec 86→212, smoke.mjs
+  235→573) + the stale assertion figures (the §11 table's "136
+  assertions"→206; the §4 tree diagram's "152-assertion"→206) + the column
+  annotated "as of v2.32" (the §11 rows fall outside the count-lockstep
+  contract's named PAD scope — the annotation retires the staleness).
+
+### The D47 census (measured live 2026-12-01, both reference and clone)
+
+The FULL top-structure surface, all five chapternav-bearing pages × three
+breakpoints (1440/834/390), box-to-box:
+
+- **ORDER**: the reference is h1 FIRST → chapternav BELOW on every
+  chapternav-bearing page at every breakpoint (the clone inverts:
+  chapternav above h1 — corrected in the renderer).
+- **h1 type family** (uniform on all five pages): 80px/600, LH 84px, LS
+  −1.2px, rgb(29,29,31) desktop ≥1069; 64px/600, LH 68px, LS −0.576px
+  tablet 735–1068; mobile ≤734: 40px LH 44px LS normal (mac/ipad/watch) or
+  48px LH 52px LS −0.144px (iphone/home). The clone's PageTitle ships
+  40/48px only — the desktop 80px and tablet 64px families are missing.
+  The h1 is LEFT-aligned at the container's left edge (x=90/52/24).
+- **top matrix** (gnav-bottom → h1-top box gap): mac/ipad "default"
+  148/124/92px; iphone/watch "tall" 148/144/132px; home "flush"
+  112/112/132px. (Decomposition: a constant 52px pre-section gap at
+  desktop + the band's own 96/72/40px padding on default; the tall pages
+  carry 72/72 + 92/40 at tablet/mobile; home's page-hero ships 60px
+  constant band padding.)
+- **gap matrix** (h1-bottom → chapternav-top box gap): mac/ipad/watch
+  "default" 52/36/28px; iphone "tall" 73/57/49px; home "flush" 0/0/0px
+  (the nav mounts flush under the h1).
+- **band bottoms** (chapternav-bottom → next-section-top): the gap-default
+  family 52/36/28px (ipad/watch measured; mac's own 2-row chapternav
+  overflow makes its section read 0 at desktop — the reference's own
+  quirk, re-measures when the column-chip family lands); gap-tall 21px
+  constant; gap-flush 16/0/8px.
+- **aria-label forms** (per-page, byte-exact): "Mac Family of products" ·
+  "iPad family of products" · "iPhone family" · "Apple Watch family of
+  products" · "Home family" (the clone's uniform "{h1} family" is wrong on
+  mac/ipad/watch; home coincides byte-exact).
+- **alignment**: the chapternav chips are LEFT-aligned (the ul at the
+  container's left edge minus the chips' own 4px optical bleed —
+  ulX 86/48/20 vs the container's 90/52/24) — the clone ships centered
+  chips on the marketing pages. The left-alignment lands this arc (the
+  −4px bleed + the chip column-family internals are the recorded D48
+  chip-family arc).
+- **container**: the top band renders the marcom content width — 1260px
+  @ x=90 (1440), 730px @ x=52 (834), 341px @ x=24 (390) — the same
+  1260px family the F-21 directory landed; the clone's top band ships
+  max-w-1024 today.
+- **the store-surface discovery** (recorded for D48): the reference's
+  /sg/shop/accessories/all ships the SAME top family — h1 "Accessories"
+  80px/600 left-aligned, chapternav BELOW the h1 (gap 65px) — the store
+  accessories surfaces carry the same inversion gap the marketing pages
+  carried; /sg/store/accessories and /sg/store/mac/accessories are 404s
+  on the reference (the clone's own superset routes).
+- **the vision page** (recorded for D48): its h1 is the 34px/600 LH 50px
+  LS −0.374px family deep inside the hero (y 893/870/956) — its own
+  top-structure arc; this arc leaves the vision page's current shape
+  untouched (no chapternav ships there — the F-22 pin holds).
+
+### S43-1 (the fix tree — the audit's findings)
+
+M-1/M-2: the SKILL figures corrected (the environment table's two rows +
+the project_state's four inline figures — every corrected figure
+recounted from the tree, not inherited). M-3: the four seam comment sites
+swept to the measured 14/6/−2px matrix + the default's 32px mobile value
+(mirroring the index.css comment block the L-2 fix itself landed).
+M-4: the PAD §11 table refreshed (the eleven line counts + the two
+assertion figures) and the column header annotated "as of v2.32"; the §4
+tree diagram's smoke figure corrected.
+
+### S43-2 (the feature tree — F-23, the top structure re-model, RED first)
+
+- **The model** (`src/lib/marketing-pages.ts`): every page gains
+  `chapternavLabel: string | null` (the measured per-page aria forms; null
+  on vision) and the five chapternav-bearing pages gain the two measured
+  variant fields — `top?: "default" | "tall" | "flush"` (mac/ipad
+  default, iphone/watch tall, home flush) and `gap?: "default" | "tall" |
+  "flush"` (mac/ipad/watch default, iphone tall, home flush) — the
+  directory section's own two-field precedent (pad + gap) applied to the
+  top band. The mobile h1 family + the band bottoms track the `gap`
+  field (the reference's own coupling: the tall/flush gap pages ship the
+  48px mobile h1).
+- **The renderer** (`src/pages/MarketingPage.tsx`): the order corrected —
+  the top band (`section.marketing-top` with the variant classes) renders
+  the h1 FIRST, then the chapternav BELOW it (mounted only when chips
+  exist AND the label is non-null — the F-22 convention); the band
+  renders for pages carrying `top` (the five) — the vision page keeps its
+  legacy top (its own family is the recorded D48 arc). The chapternav
+  mounts with the measured per-page `chapternavLabel`.
+- **The chips** (`src/components/MarketingSections.tsx`): the marketing
+  chapternav's ul drops the `justify-center` utility for a left-aligned
+  flex family (`marketing-chapternav-list`) — the store accessories
+  chapternav keeps its centered family (its own reference surface).
+- **The CSS** (`src/index.css`, `@layer components`): the
+  `.marketing-top` band family — the top matrix (default 148/124/92 ·
+  tall 148/144/132 · flush 112/112/132 at the three breakpoints), the
+  `.marketing-h1` type family (80px/84px/−1.2px → 64px/68px/−0.576px →
+  40px/44px default | 48px/52px/−0.144px tall+flush), the gap matrix
+  (default 52/36/28 · tall 73/57/49 · flush 0), the band bottoms
+  (52/36/28 · 21 · 16/0/8), and the band's container (max-w-1260 →
+  max-w-730 at tablet → px-24 at mobile, the F-21 directory's container
+  family + the measured tablet/mobile widths).
+- **Pins, RED first**: the unit corpus pin (the five labels byte-exact +
+  the top/gap variant assignments + the vision null + the coupling
+  guards: label non-null ⟺ chips exist; top set ⟺ chips exist) — the e2e
+  marketing spec grows the top-structure test (the order on all five
+  pages, the h1 computed family at the three breakpoints on mac + iphone,
+  the aria forms via role lookups — the mac/ipad/watch lookups re-based to
+  the measured forms) — the smoke battery grows the box-gap probes (the
+  gnav-bottom→h1-top + h1-bottom→nav-top matrices at the three
+  breakpoints, CSS-level pins per the L-1 lesson) + the aria byte pins +
+  the h1 computed-style pins at the three breakpoints.
+- **The tripwire pool re-measured on the landed tree** (predicted: 3179
+  unchanged — the new `chapternavLabel` field is not a
+  label/name/title/headline field, and none of its values names a catalog
+  product modulo whitespace; re-measured, not inherited).
+
+### S43-3..S43-6 (gate, screenshots, docs, commit, push)
+
+The full gate (lint · typecheck ×2 · unit · build · e2e · smoke · sitemap
+idempotence — 590/517 unchanged, no new route) → the mobile-nav standing
+verification re-run post-change → the F-23 surfaces verified live (the
+order, the h1 family, the gap matrix byte-matching the reference's
+measured matrix on all five pages at all three breakpoints) → the 99
+screenshots re-captured → `.env.example` re-verified → the docs lockstep
+sweep (README/AGENTS/CLAUDE/DEPLOYMENT/PAD v2.32/SKILL
+v2.32.0/reference-investigation D47 row/worklog Task 155/session_73) →
+the atomic commits + the SSH-wrapper push to main.
