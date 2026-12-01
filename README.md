@@ -19,10 +19,10 @@ Apple's proprietary assets were deliberately not copied or hot-linked.
 | Lint | `npm run lint` (ESLint 10 flat config — must exit 0) |
 | Typecheck (app) | `npm run typecheck` |
 | Typecheck (tests + configs) | `npm run typecheck:tests` |
-| Unit tests | `npm run test` (Vitest, jsdom — 23 files / 461 tests) |
+| Unit tests | `npm run test` (Vitest, jsdom — 23 files / 462 tests) |
 | Production build (single file → `dist/index.html`) | `npm run build` |
-| E2E suite (builds + serves `dist/` via `vite preview`) | `npm run test:e2e` (Playwright — 136 tests: 98 pins + 38 axe-core a11y scans) |
-| File-protocol smoke battery | `npm run test:smoke` (199 assertions over `dist/index.html`) |
+| E2E suite (builds + serves `dist/` via `vite preview`) | `npm run test:e2e` (Playwright — 137 tests: 99 pins + 38 axe-core a11y scans) |
+| File-protocol smoke battery | `npm run test:smoke` (206 assertions over `dist/index.html`) |
 | Regenerate `public/sitemap.xml` (590 routes) | `npm run sitemap` |
 | Clean gate order | `npm run lint && npm run typecheck && npm run typecheck:tests && npm run test && npm run build && npm run test:e2e && npm run test:smoke` |
 
@@ -43,9 +43,9 @@ npm run dev          # → http://localhost:5173
 
 ```bash
 npm run typecheck    # clean, no output
-npm run test         # 23 files / 461 tests passed
-npm run build        # dist/index.html (~794.67 kB single file)
-npm run test:e2e     # 136 passed (98 pins + 38 axe a11y scans)
+npm run test         # 23 files / 462 tests passed
+npm run build        # dist/index.html (~795.18 kB single file)
+npm run test:e2e     # 137 passed (99 pins + 38 axe a11y scans)
 ```
 
 Node.js ≥ 20 (verified on Node 24); npm is the package manager and `package-lock.json` is the lockfile.
@@ -203,7 +203,23 @@ iphone/home compact header gap), and 17 re-byted NBSP link forms (mac
 (the reference's own inverse — every iphone link stays regular); the watch directory's
 missing 21st row "Apple Fitness+" added (the reference's own list — it routes to the service
 page the watch chapternav already routes); the vision page ships NO closing directory (the
-reference's own shape, verified live and pinned).
+reference's own shape, verified live and pinned). F-22 (s42) corrected the directory
+header-gap matrix to the reference's full box-to-box measurement (the audit's L-2 paid):
+the DEFAULT pages' 48/40/32px gaps track the h2's own font size at every breakpoint (the
+former mobile 2px was the compact observation's text gap written into the default rule), and
+the COMPACT pages' gaps are 14/6/−2px — the s41 18/10 values were text-to-text measurements
+written as box margins (a +4px systematic error), and the mobile compact form is the
+reference's FLUSH −2px (the h2's text bottom touches the first group heading).
+
+The home page's chapternav (F-22, s42 — the D46 candidate, measured live): the reference's
+/sg/home/ now ships `nav[aria-label="Home family"]` with 7 chips (the D17-era "home carries
+none" record was stale) — "Apple\u00A0HomeView"/"Apple\u00A0TV\u00A04K"/"HomePod\u00A0mini\u00A02"
+each carrying the reference's New badge, then "HomePod"/"Accessories"/"Shop\u00A0Home"/"Home
+app" ("Home app" ships a REGULAR space — the reference's own inverse), every href mapping to
+the clone's existing home family routes (three product configurators, the home accessories
+grid, the home store page, and the already-seeded "Home app" info page — no new route); the
+vision page ships NO chapternav at all (re-verified live — the renderer mounts the
+chapternav only when chips exist, no empty nav element).
 
 The goto marketing family (session-15, D18) renders the reference's `/sg/shop/{...}` destinations
 the footer and the flyouts link to: `#/trade-in` (the Apple Trade In page — hero + the five

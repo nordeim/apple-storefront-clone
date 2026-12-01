@@ -8,12 +8,12 @@ description: >
   to it. Covers the architecture, design tokens, the Tailwind v4 trap log, the
   three-tier test suite, the build/SEO posture, and the hard lessons of the 2026-11
   remediation cycle.
-version: 2.30.0
+version: 2.31.0
 last_updated: 2026-12-01
 tags: [react, vite, tailwindcss-v4, typescript, spa, e-commerce-clone, e2e-testing, accessibility]
 ---
 
-# apple-storefront-clone — Engineering Skill (v2.30.0)
+# apple-storefront-clone — Engineering Skill (v2.31.0)
 
 > **What this is:** the distilled, codebase-verified engineering reference for
 > the remediated `apple-storefront-clone`. Every number below was measured in
@@ -246,10 +246,10 @@ real screen readers (documented Unknown).
 
 ```bash
 npm run lint && npm run typecheck && npm run typecheck:tests   # 0 / clean / clean
-npm run test                       # 23 files / 461 tests
-npm run build                      # dist/index.html ~794.67 kB (CSS 88.6 kB)
-npm run test:e2e                   # 136/136 (98 pins + 38 axe scans)
-npm run test:smoke                 # 199 assertions, 0 console errors
+npm run test                       # 23 files / 462 tests
+npm run build                      # dist/index.html ~795.18 kB (CSS 88.7 kB)
+npm run test:e2e                   # 137/137 (99 pins + 38 axe scans)
+npm run test:smoke                 # 206 assertions, 0 console errors
 npm run sitemap                    # if routes changed: regenerate + re-check the
                                    #   count (590 / 517 info) and idempotency
 ```
@@ -258,6 +258,30 @@ Plus: counts swept in README/PAD/SKILL; no `TODO`/placeholder text; docs and
 code in the same commit; `git status` clean before the SSH-wrapper push.
 
 ## §12 Lessons Learnt (the 2026-11 remediation cycle)
+
+The session-42 additions (encoded this cycle):
+
+- **A measurement convention is itself a surface — pin the basis, not just
+  the number.** The s41 directory census measured the compact header gaps
+  text-to-text (18/10px, the glyph-to-glyph distance) but wrote them as
+  BOX margins (`margin-bottom`), shipping a +4px systematic error at two
+  breakpoints — and the default pages' mobile gap was modeled from the
+  compact observation's text-gap (2px) rather than its own measurement
+  (32px). The s42 audit's L-2 led to the full box-to-box matrix
+  (default 48/40/32, compact 14/6/−2 — measured h2.bottom → first-h3.top,
+  the clone's own margin convention), now pinned at all three breakpoints
+  in the smoke battery. The guard consequence: when a measurement feeds a
+  CSS box property, measure in the box's own terms, and pin the basis in
+  the probe — a text-gap number in a margin slot drifts by the leading.
+- **A stale "carries none" record is a live-site drift risk — the
+  reference evolves.** The D17-era record "vision and home carry none"
+  (chapternavs) was true when measured in session 13, but the reference's
+  home page NOW ships a 7-chip chapternav (measured live: three New
+  badges, NBSP joins, mapped hrefs — the F-22 arc). The guard
+  consequence: a "none" record ages like a count — re-verify the absence
+  surface in the census, don't inherit it; and a renderer that mounts a
+  landmark for an empty list (the vision page's empty nav) is a bug the
+  day the record flips.
 
 The session-41 additions (encoded this cycle):
 
@@ -1050,9 +1074,9 @@ lockfiles, running app) → IMPLEMENT (small typed test-backed increments) →
 VERIFY (the full gate, browser-verified UI) → DELIVER (atomic conventional
 commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
 
-## Appendix B — project_state (measured 2026-12-01, session 41)
+## Appendix B — project_state (measured 2026-12-01, session 42)
 
-- Unit: **23 files / 461 tests** (20 seam files, 397 cases — cart (+ `bagLineSummary`),
+- Unit: **23 files / 462 tests** (20 seam files, 398 cases — cart (+ `bagLineSummary`),
   catalog, checkout, the per-category flyout content model, home tiles,
   money, router (+ `hasBuyParam` + the per-category accessories view + the six
   D17 marketing routes + the five D18 goto routes), route-title (+ the seven D16
@@ -1120,7 +1144,7 @@ commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
   standalone-cta guard — the service-pages spec grows the D24 model block:
   the plan-table/blocks/plantable/canvas pins, the marked-link pills, the
   10-row FAQ, the 13 footnotes and the de-seed expectation updates)
-- E2e: **136 tests** (home 10 (incl. the S16-1 no-dead-info-links class guard),
+- E2e: **137 tests** (home 10 (incl. the S16-1 no-dead-info-links class guard),
   entertainment 6 (the measured model, the rails, the marquee state machine),
   service-pages 25 (the per-service family: the TV promo/hero/statements, the
   featured 7 + both rails 2×20 with each rail's own first card, the play/pause
@@ -1138,9 +1162,10 @@ commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
   the 70px dark heads; the session-21 D25 page — the iCloud+ light hero +
   plan chips + the promo panel + the mosaic bands + the scroll row + the
   FAQ + the closing art pair),
-  mobile-navigation 11, store-flow 26 (the s24 F-4 seasonal-placement pin + the s25 F-5
+  mobile-navigation 11, store-flow 27 (the s24 F-4 seasonal-placement pin + the s25 F-5
   category-shelf card-set pin + the s26 F-6, s27 F-7, s28 F-8, s29 F-9, s30 F-10 and
-  s31 F-11 full line-up pins join), marketing 9,
+  s31 F-11 full line-up pins join), marketing 11 (the F-22 home chapternav test
+  + the vision no-nav pin),
   goto 9 — the session-15 goto pins: the five pages' measured models, the FAQ
   accordion state machine (filter + expand/aria-expanded/mount), the topic
   tabs, the D10/D12 featured-grid derivation, the footer/mobile-menu
@@ -1158,7 +1183,7 @@ commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
   over `vite preview --host 127.0.0.1:4173`; the a11y tier =
   `tests/e2e/a11y.spec.ts` (axe-core WCAG 2 A+AA, two measured-reference
   exclusions documented in the spec header)
-- Smoke: **199 assertions**, `file://dist/index.html`, 0 console errors — the
+- Smoke: **206 assertions**, `file://dist/index.html`, 0 console errors — the
   battery is now JSDoc-typed and covered by `typecheck:tests`; the green
   check counts the FAIL lines too (the session-21 lesson: the fix tree
   shipped two latent smoke FAILs a count-only check missed)
@@ -1214,8 +1239,8 @@ commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
   promo) — 564 info pages, 612 unchanged again: +1 service −1 info);
   robots.txt rendered by the same seam + generator (one `VITE_SITE_URL` stamps
   both; the value resolves from the shell or a `.env` file via Vite `loadEnv`)
-- Build: `dist/index.html` **794.67 kB / 199.51 kB gzip**; CSS **88,641 characters (88,645 UTF-8 bytes) /
-  1,235 rules** (the s41 F-21 grouped large-type directory family replaced the flat strip; the session-17 `service-*` family added ~7.5 kB / 100 rules,
+- Build: `dist/index.html` **795.18 kB / 199.57 kB gzip**; CSS **88,721 characters (88,725 UTF-8 bytes) /
+  1,236 rules** (the s42 F-22 growth: the home chapternav chips + the directory gap-matrix correction's one added mobile rule; the s41 F-21 grouped large-type directory family replaced the flat strip; the session-17 `service-*` family added ~7.5 kB / 100 rules,
   the session-18 D22 block ~4 kB / 52 rules, the session-19 D23 families
   ~1.3 kB / 15 rules + the session-21 S21-1/D25 families ~6.3 kB / 84 rules,
   all inside `@layer components` — the smoke guard

@@ -1,12 +1,48 @@
-# apple-storefront-clone — Master Project Architecture Document (PAD) v2.30
+# apple-storefront-clone — Master Project Architecture Document (PAD) v2.31
 
 **Classification:** Internal Engineering Reference
 **Status:** DEFINITIVE, PRODUCTION-LOCKED BLUEPRINT
 **Companion Document:** `README.md` (quick start), `AGENTS.md` (agent traps), `CLAUDE.md` (conventions), `docs/reference-investigation.md` (parity dossier)
-**Last Updated:** 2026-12-01 (session 41)
+**Last Updated:** 2026-12-01 (session 42)
 **Audience:** Senior Engineers, Tech Leads, DevOps, and Onboarding Engineers
 **Rule:** Every architectural decision in this document traces to a specific rationale.
 Nothing is here "because it's popular."
+
+#### Revision Block — v2.31 (the session-42 cycle — the home chapternav cycle: the F-22 landing + the s41-cycle audit findings paid)
+
+- `[FIX]` **The s41-cycle audit findings paid (0C/0H/1M/3L/4I):** M-1 the
+  `CLAUDE.md` smoke figure corrected ("185-assertion" → the current figure —
+  the cell was stale by ≥5 cycles and missed by the s41 sweep that updated
+  the two adjacent rows); L-3 the same file's Testing Strategy prose refreshed
+  to the current reality (the 20 seam + 3 component specs; the 8 e2e spec
+  files); L-1 the watch directory's full link corpus joined the byte-exact
+  DOM-pin class the other four pages carry (the commit's own "five full
+  group arrays" claim, made true); L-2 the directory header-gap matrix
+  corrected to the reference's full box-to-box measurement — the DEFAULT
+  pages' gaps track the h2's own font size at every breakpoint (48/40/32px;
+  the former mobile 2px was the compact observation's text gap written into
+  the default rule) and the COMPACT pages' gaps are 14/6/−2px (the s41
+  18/10 values were text-to-text measurements written as box margins — a
+  +4px systematic error — and the mobile compact form is the reference's
+  FLUSH −2px, formerly inheriting the tablet 10px).
+- `[FEAT]` **F-22 — the home chapternav (the D46 candidate, live census
+  2026-12-01):** the reference's /sg/home/ NOW ships
+  `nav[aria-label="Home family"]` with 7 chips (the D17-era "home carries
+  none" record was stale) — "Apple\u00A0HomeView"/"Apple\u00A0TV\u00A04K"/
+  "HomePod\u00A0mini\u00A02" each carrying the reference's New badge, then
+  "HomePod"/"Accessories"/"Shop\u00A0Home"/"Home app" (a REGULAR space — the
+  reference's own inverse), every href mapping to the clone's existing home
+  family routes (three product configurators, the home accessories grid, the
+  home store page, the already-seeded "Home app" info page — no new route,
+  sitemap 590/517 unchanged); the vision page ships NO chapternav at all
+  (re-verified live — the renderer mounts the chapternav only when chips
+  exist, no empty nav element). The tripwire pool re-measured 3172→3179
+  (the 7 new labels; the detector silent exactly as predicted — every NBSP
+  form already aliased, the composites can't fire). Unit 23/462 (the F-22
+  corpus pin + the count pin), e2e 136→137 (the home chapternav test + the
+  vision no-nav pin), smoke 199→206 (the watch full-array, the home
+  chapternav, the vision/mac no-nav and still-11 pins, the header-gap
+  matrix ×3 breakpoints).
 
 #### Revision Block — v2.30 (the session-41 cycle — the closing-directory re-model cycle: the F-21 grouped large-type directory + the s40-cycle audit findings paid)
 
@@ -2335,17 +2371,17 @@ credentials.
 
 | Category | Files | Tests | Location | Framework |
 |---|---|---|---|---|
-| Unit (seam) | 20 | 397 | `src/lib/*.test.ts` | Vitest 4 + jsdom (the s39 F-19 per-product name-form pins in product-display.test.ts — the buy-h1/shelf-label/title-override corpus + the anti-typo guards; the s40 F-20 corpus pins + the s41 F-21 closing-directory corpus pins in marketing-pages.test.ts — the chapternav/h1/section-head/tile/row/accordion forms + the 3-group shapes with the per-item big/sep flags + the vision-absence pin; the s37-hardened tripwire walks 3172 labels incl. the s39/s40/s41 seams) |
+| Unit (seam) | 20 | 398 | `src/lib/*.test.ts` | Vitest 4 + jsdom (the s39 F-19 per-product name-form pins in product-display.test.ts — the buy-h1/shelf-label/title-override corpus + the anti-typo guards; the s40 F-20 corpus pins + the s41 F-21 closing-directory corpus pins in marketing-pages.test.ts — the chapternav/h1/section-head/tile/row/accordion forms + the 3-group shapes with the per-item big/sep flags + the vision-absence pin; the s42 F-22 home-chapternav corpus pin; the s37-hardened tripwire walks 3179 labels incl. the s39/s40/s41/s42 seams) |
 | Unit (component) | 3 | 64 | `src/components/{ErrorBoundary,ServiceSections,ProductArt}.test.tsx` | Vitest 4 + jsdom (React `act`; the art bounds spec — 45 cases incl. the coverage pin + the 6 stroke-extent cases) |
 | E2E — desktop | 1 | 10 | `tests/e2e/home.spec.ts` | Playwright (1440×900; the (RED) ribbon pin, F-16c) |
 | E2E — mobile nav | 1 | 11 | `tests/e2e/mobile-navigation.spec.ts` | Playwright (iPhone 13 viewport, touch) |
 | E2E — store flow | 1 | 27 | `tests/e2e/store-flow.spec.ts` | Playwright (1440×900; the F-14 top band + bottom Quick Links pins) |
-| E2E — marketing | 1 | 10 | `tests/e2e/marketing.spec.ts` | Playwright (1440×900; the F-21 grouped-shapes test with byte-exact NBSP pins) |
+| E2E — marketing | 1 | 11 | `tests/e2e/marketing.spec.ts` | Playwright (1440×900; the F-21 grouped-shapes test with byte-exact NBSP pins; the F-22 home chapternav test + the vision no-nav pin) |
 | E2E — goto | 1 | 9 | `tests/e2e/goto.spec.ts` | Playwright (1440×900 + 390×844) |
 | E2E — entertainment | 1 | 6 | `tests/e2e/entertainment.spec.ts` | Playwright (1440×900; the services family pins + the marquee state machine) |
 | E2E — service pages | 1 | 25 | `tests/e2e/service-pages.spec.ts` | Playwright (1440×900; the per-service family pins + the rail state machine, sessions 17–21 blocks) |
 | E2E — a11y scans | 1 | 38 | `tests/e2e/a11y.spec.ts` | Playwright + @axe-core/playwright (WCAG 2 A+AA) |
-| File:// smoke battery | 1 | 199 assertions | `tests/e2e/smoke.mjs` | Playwright library |
+| File:// smoke battery | 1 | 206 assertions | `tests/e2e/smoke.mjs` | Playwright library |
 
 ### 7.2 Test Patterns
 
@@ -2362,10 +2398,10 @@ credentials.
 
 - [ ] `npm run lint` exit 0
 - [ ] `npm run typecheck` && `npm run typecheck:tests` clean
-- [ ] `npm run test` — 23 files / 461 tests
-- [ ] `npm run build` — single-file `dist/index.html` (794.67 kB / 199.51 kB gzip)
-- [ ] `npm run test:e2e` — 136 passed (98 pins + 38 axe scans)
-- [ ] `npm run test:smoke` — 199 assertions, zero FAIL lines, zero console errors
+- [ ] `npm run test` — 23 files / 462 tests
+- [ ] `npm run build` — single-file `dist/index.html` (795.18 kB / 199.57 kB gzip)
+- [ ] `npm run test:e2e` — 137 passed (99 pins + 38 axe scans)
+- [ ] `npm run test:smoke` — 206 assertions, zero FAIL lines, zero console errors
 - [ ] Docs touched in the same commit; counts in lockstep
 
 ---
@@ -2375,14 +2411,13 @@ credentials.
 ### 8.1 Production Build
 
 `npm run build` → `vite build` with `react()`, `@tailwindcss/vite`, and
-`viteSingleFile()` → **one artifact: `dist/index.html`** (measured 794.67 kB /
-199.51 kB gzip this cycle — the F-21 growth over the s40 tree's 790.79 kB is
-JS string content + the directory CSS; CSS 88,641 characters (88,645 UTF-8
-bytes) / 1,235 rules, measured as the inlined <style> block — the F-21
-growth over the s40 tree's 86,226 characters is the grouped large-type
-directory family (the visible-header + group/item/link classes + the three
-breakpoint blocks) minus the s41-1 deletion of the orphaned .goto-footnote
-rule). No
+`viteSingleFile()` → **one artifact: `dist/index.html`** (measured 795.18 kB /
+199.57 kB gzip this cycle — the F-22 growth over the s41 tree's 794.67 kB is
+the home chapternav chips + the gap-matrix CSS; CSS 88,721 characters (88,725
+UTF-8 bytes) / 1,236 rules, measured as the inlined <style> block — the
+F-22 growth over the s41 tree's 88,641 characters is the directory
+gap-matrix correction's one added mobile rule (the compact-gap family's
+explicit ≤734 declaration). No
 server bundle, no image pipeline, no external requests.
 
 ### 8.2 Environment Variables
