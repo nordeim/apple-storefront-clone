@@ -80,7 +80,10 @@ test.describe("mobile navigation (390×844, touch)", () => {
     await expect(page.locator("#mac-menu-section p", { hasText: "Shop Mac" })).toBeVisible();
     await expect(page.locator("#mac-menu-section p", { hasText: "More from Mac" })).toBeVisible();
     await expect(page.locator("#mac-menu-section a", { hasText: "Explore All Mac" })).toBeVisible();
-    // F-17a: the family rows carry the reference's NBSP no-wrap joins
+    // F-17a: the family rows carry the reference's NBSP no-wrap joins.
+    // REACHABILITY pin: `hasText` normalizes NBSP→space on both sides (the
+    // s38 audit's L-2), so it passes under either byte form — the byte
+    // guarantee lives in the unit `toEqual` pins (site-content.test.ts).
     await expect(page.locator("#mac-menu-section a", { hasText: "MacBook\u00A0Pro" }).first()).toBeVisible();
     // sub-links keep a touch-sized hit area (session-3 audit LOW-3 fix)
     const subLink = page.locator("#mac-menu-section a", { hasText: "Mac Support" });

@@ -207,7 +207,10 @@ ok('holiday paused', (await p.locator('[data-tile-id=holiday-2026]').getAttribut
   await p.getByRole('button', {name:'Search apple.com'}).click();
   const ql = await p.locator('#search-panel ul a').allTextContents();
   const apH = await p.locator('#search-panel ul a', {hasText:'AirPods'}).getAttribute('href');
-  // F-17c: the label carries the reference's own NBSP join
+  // F-17c: the label carries the reference's own NBSP join. The hasText
+  // lookup is a REACHABILITY finder (hasText normalizes NBSP→space on both
+  // sides, the s38 audit's L-2); the byte guarantee is the JSON.stringify
+  // equality below (allTextContents returns raw textContent).
   const tiH = await p.locator('#search-panel ul a', {hasText:'Apple Trade\u00A0In'}).getAttribute('href');
   await p.keyboard.press('Escape');
   ok('search overlay Quick Links (F-16d/F-17c)', JSON.stringify(ql)===JSON.stringify(['Shop Gifts','Find a Store','AirPods','Apple Intelligence','Apple Trade\u00A0In']) && apH==='#/store/airpods' && tiH==='#/trade-in');

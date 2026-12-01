@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { PRODUCTS } from "./catalog";
+import { PRODUCTS, getProduct } from "./catalog";
 import { PRODUCT_ALIASES, STORE_PAGE_QUICK_LINKS, STORE_RAILS, STORE_TOP_BAND, findProductId } from "./store-rails";
 import { NAV_LINKS, flyoutSections, FOOTER_GROUPS, INFO_TITLES, LEGAL_LINKS, SEARCH_QUICK_LINKS, STORE_CATEGORY_LABELS, STORE_CHIPS } from "./site-content";
 import { CATEGORY_RAILS, CATEGORY_RAIL_INFO_LABELS } from "./category-rails";
@@ -65,12 +65,14 @@ import { ACCESSORIES_VALUE_PROPS, ACCESSORIES_INDEX_NAV, ACCESSORIES_INFO_LABELS
 //
 // Deliberate exclusions (documented, s34 — the s34 audit's I-4): NAV_LINKS'
 // own `label` fields (they carry explicit hrefs — the label-derived-misroute
-// bug class does not apply; only flyoutSections(nav) is walked),
-// PRODUCT_EYEBROWS (a non-routing display field) and HOME_FOOTNOTES (prose)
-// are not walked. RIBBON stays excluded the same way (s37, the s36 audit's
-// L-2: `sentence`/`shopLabel`/`footnoteMarker` are prose/display fields the
-// label/name/title/headline collector never reads — its SHOP href is
-// explicit). RAIL_INFO_LABELS is derived from STORE_RAILS +
+// bug class does not apply; only flyoutSections(nav) is walked), CATEGORIES'
+// `label` fields (catalog.ts — the same explicit-href rule transitively: they
+// feed NAV_LINKS' rows, never a routing lookup; documented s38, the
+// s37-cycle audit's I-1), PRODUCT_EYEBROWS (a non-routing display field) and
+// HOME_FOOTNOTES (prose) are not walked. RIBBON stays excluded the same way
+// (s37, the s36 audit's L-2: `sentence`/`shopLabel`/`footnoteMarker` are
+// prose/display fields the label/name/title/headline collector never reads —
+// its SHOP href is explicit). RAIL_INFO_LABELS is derived from STORE_RAILS +
 // STORE_TOP_BAND.ctas + STORE_PAGE_QUICK_LINKS (walking it would only
 // duplicate labels).
 
@@ -126,6 +128,16 @@ describe("the NBSP/WJ/U+2011 product-spelling tripwire (the s32 audit's I-4, har
     // "AirPods\u00A05" is covered by the store-rails alias map (the s31 fix).
     const ok = unAliasedProductSpellings(["AirPods\u00A05"]);
     expect(ok).toEqual([]);
+  });
+
+  it("every PRODUCT_ALIASES VALUE resolves through getProduct (the s38 audit's I-2)", () => {
+    // The walk's detector only fires on labels whose NORMALIZED spelling
+    // matches a product/alias name — a typo'd alias VALUE on a regular-spaced
+    // key silently info-routes with no detector fire (the map grew 16 → 26
+    // keys at s37; the s38 F-18 landing grows it again).
+    for (const [key, id] of Object.entries(PRODUCT_ALIASES)) {
+      expect(getProduct(id), `alias "${key}" -> "${id}" resolves to no catalog product`).toBeDefined();
+    }
   });
 
   it("detector self-check: every F-17 flyout family NBSP spelling is aliased (the s37 re-model)", () => {
@@ -253,7 +265,7 @@ describe("the NBSP/WJ/U+2011 product-spelling tripwire (the s32 audit's I-4, har
       "Apple Intelligence",
       "Apple Trade\u00A0In",
     ]);
-    expect(labels.length).toBeGreaterThan(3000); // the walk reached every seam incl. the s33/s34/s35 extensions (measured 3136 on the s35 tree; the s34 comment's 3139 never reproduced — the s35 audit's L-2)
+    expect(labels.length).toBeGreaterThan(3000); // the walk reached every seam incl. the s33/s34/s35 extensions (measured 3142 on the s37 tree — the s38 audit's I-3; the s34 comment's 3139 and the s35 comment's 3136 never reproduced — the s35 audit's L-2 precedent: re-measure, don't inherit)
     // S33 (the s33 audit's L-1): the walk's reach is pinned by sentinels that
     // only the extended collector + the missing seam walks can contribute —
     // the marketing line-up's WJ `name` (name-collection), the TV gallery

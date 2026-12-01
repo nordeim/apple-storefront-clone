@@ -3430,3 +3430,224 @@ the s34 "mobile defects are not parity targets" lesson.
   via `docs/ssh_git_wrapper_v3.py --remote
   git@github.com:nordeim/apple-storefront-clone.git` (dry-run first, the key
   shredded after).
+
+---
+
+## Session 38 (S38) — the store-rails NBSP + footnote-marker corpus cycle (the F-18 re-model + the s37-cycle audit findings paid)
+
+Workspace at HEAD `9658123` (the pushed S37 tree + the operator's S37
+chat-log paste as `docs/session_63.md`). Baseline gates re-verified first,
+all byte-matching the docs: lint 0 (+3 accepted) · typecheck ×2 · unit
+22/428 · build 782.60/196.66 kB · e2e 135/135 · smoke 163/163 · sitemap
+592/519 (idempotent). PostgreSQL 17 verified via the idempotent
+`docs/setup_pg_z.sh` (postgres@app_db @ 127.0.0.1:5432).
+
+### The audit (read-only subagent, range e7cb0c2..b3a903d): 0C/0H/1M/2L/3I
+
+- **M1** — `STORE_CATEGORY_LABELS.watch`'s NBSP re-byte feeds a FIFTH
+  consumer the s37 enumeration never named: the marketing watch page's
+  closing superset band (`MarketingPage.tsx` — `Shop {storeLabel}.` h2 +
+  CTA) — unmeasured at s37, held by no byte pin (the `getByRole` e2e pin is
+  NBSP-blind, empirically verified).
+- **L1** — `route-title.ts`'s watch entry keeps the regular form while the
+  h1 renders NBSP; the header comment ("the tab and the page never
+  disagree") is byte-false + the test quote at
+  `route-title.test.ts:17` is stale.
+- **L2** — the new e2e NBSP pins' comments mis-justify them: `hasText`/
+  `getByRole` normalize NBSP→space on BOTH sides (empirically verified),
+  so they are reachability pins; the byte guarantee lives in the unit
+  `toEqual` pins + the `allTextContents`/`JSON.stringify` probes.
+- **I1** — `CATEGORIES` (catalog.ts) is a label-bearing export not named
+  in the tripwire's documented exclusions (its labels feed `NAV_LINKS`'
+  explicit-href rows — transitively safe, undocumented).
+- **I2** — no blanket "every PRODUCT_ALIASES value resolves" pin (a typo'd
+  alias VALUE on a regular-spaced key silently info-routes; the map grew
+  16 → 26 keys at s37).
+- **I3** — the tripwire pool-size comment cites the s35 measurement
+  (3136) — the s37 walk measured 3142.
+
+### The mobile-nav standing verification (390×844, before the changes)
+
+ALL PASS — the bar geometry byte-equal (logo x=0 w=48, Search@246, Bag@294,
+Menu@342, all 48×48 flush right); the menu mounts 11 rows + 11 expanders
+(display=block, visibility=visible, top=48); the Mac expansion renders its
+3 sections (37 links; the NBSP family rows "MacBook\u00A0Air"/"MacBook
+\u00A0Pro" byte-verified, "MacBook Neo" regular — measured); a sub-link
+navigates (#/product/macbook-air, title updates, menu unmounts); the
+re-open trap check PASSES (React-state remount, no Tailwind v4
+display-toggling defect); zero horizontal overflow on the 25 standing
+routes; zero console errors/warnings.
+
+### The F-18 drift re-measurement (live census, apple.com/sg, 2026-12-02)
+
+Zero CONTENT drift re-verified on the standing surfaces: the chip row
+(incl. the F-17d "Apple Vision\u00A0Pro" chip), the 7 rail heads, the top
+band + CTAs, the bottom Quick Links, the (RED) rail's five cards + prices,
+the buy-page h1s, and the "Only at Apple." SEVEN-slot anatomy (the two
+`rf-ccard-17` pairs per slot confirmed — the s34 two-link model is
+correct; the 9 `.rf-ccard` count is DOM cards vs visual slots, an
+over-count trap the census now documents).
+
+**The byte-level census found the D41 candidate's store-rails surface —
+the reference's own NBSP product-name corpus + the footnote-marker system
+the rails carry (invisible to every standing harness):**
+
+1. **F-18a — "The latest." rail (7 NBSP titles + 1 NBSP eyebrow):**
+   "iPhone\u00A018\u00A0Pro" (2), "Apple\u00A0Watch Series\u00A012" (2),
+   "Apple\u00A0HomeView" (1), "iPhone\u00A0Duo" (1), "Apple Watch
+   Ultra\u00A04" (1), "MacBook\u00A0Pro PROLED\u00A0XDR\u00A0Display" (3),
+   "AirPods\u00A05" (1 — the alias exists since s31). REGULAR (measured,
+   stay): "iPad mini", "Apple TV 4K", "HomePod mini 2", "iMac", "MacBook
+   Pro" (the title). The eyebrow "NEW 14” WITH\u00A0M6" (1 NBSP — the
+   buy-mac shelf card carries the SAME form, so the PRODUCT_EYEBROWS
+   entry re-bytes with it; the five other buy pages' eyebrows are the D42
+   corpus).
+2. **F-18b — "Personalisation.":** "MacBook\u00A0Neo" (1).
+3. **F-18c — "Holiday picks." (six labels):** "Tech21 FlexPulse Fauxven
+   Art Case for iPhone\u00A017 (MagSafe compatible)",
+   "iPhone\u00A017" (alias), "iPhone\u00A018\u00A0Pro - New" (alias),
+   "ShiftCam SnapPocket Light\u00A02 Magnetic LED Ring Light - New",
+   "mophie Knit Air Folio Case for 11‑inch iPad\u00A0Air - Only at Apple"
+   (the U+2011 ships already), "Smart\u00A0Folio for iPad\u00A0mini
+   (A20\u00A0Pro) - Taupe - New" (3 NBSPs).
+4. **F-18d — "Home essentials." (two labels + two ROUTING fixes):**
+   "HomePod\u00A0mini\u00A02 - Green - New" and "AirPods Max\u00A02 -
+   Orange - Free engraving" — the reference routes BOTH to PRODUCT pages
+   (measured hrefs; the clone info-routes — the (RED) card 1/3 precedent
+   pays this with raw-byte aliases → homepod-mini-2 / airpods-max-2);
+   sitemap 592→590 routes / 519→517 info (the two info slugs de-list).
+5. **F-18e — "Only at Apple.":** "Join the fun at Apple\u00A0Camp" (slug
+   stable) + the trade-in card's end-of-label ‡ footnote marker.
+6. **F-18f — "Savings and offers.":** the education card gains its
+   trailing period + the mid-text ※ (after "Apple\u00A0Watch") + the
+   end-of-label # markers; the refurb card gains "one\u00AD-\u00ADyear"
+   (two U+00AD soft hyphens — slug-stable, verified).
+7. **F-18g — the GST-approximation lines (∆, exactly FOUR cards
+   measured):** "Includes GST of approx. S$X.∆" under the price on the
+   MacBook Neo / iPhone 18 Pro / iPhone 17 / Apple HomeView cards —
+   derived from THIS clone's catalog via `gstIncluded` (D10: the clone's
+   own prices — 899→S$74.25, 1799→S$148.52, 1349→S$111.33, 449→S$37.06).
+8. **F-18h — the trial-offer editorial markers:** Apple Music ±
+   (end-of-desc), Apple TV § (end-of-label), Apple Arcade † (end-of-desc).
+9. **F-18i — the store footnotes section (the markers' destination — a NEW
+   surface):** eight footnotes (◊ ∆ § ± † ‡ ※ #) at the store-family
+   bottom, rendered after StorePageQuickLinks on the else-branch routes
+   (the store index + airpods/accessories + the 7 per-category
+   accessories views — exactly where the rails render); the ◊ text
+   carries the reference's own NBSP joins ("4\u00A0December\u00A02026",
+   "Apple\u00A0Pay"), the ‡ text carries U+2011s ("Trade\u2011in",
+   "third\u2011party"); the ServiceFootnotes pattern (marker + text list).
+
+**Out of scope this cycle (recorded as the D42 next-cycle candidates):**
+the buy-shelf product-name corpus (buy-mac measured today: "MacBook
+\u00A0Pro PROLED\u00A0XDR\u00A0Display", "Studio\u00A0Display XDR", the
+five other buy pages unmeasured), the marketing pages' own section heads
+("Why Apple is the best place to buy Apple\u00A0Watch.",
+"Apple\u00A0Watch essentials.", "All Apple\u00A0Watch accessories"), the
+product-page (configurator) h1 forms (the reference's per-product buy
+h1s: "Buy iPhone\u00A018\u00A0Pro" NBSP vs "Buy MacBook Neo" regular vs
+"Buy MacBook Pro with PROLED XDR Display" a different NAME form), and
+the goto/entertainment page corpora. The reference's per-surface
+inconsistency is total (the same product NBSP-joined on one surface,
+regular on the next) — every surface gets its own measured bytes, never a
+canonical form (the s37 lesson, re-confirmed).
+
+### The clone-side model decisions (validated before the plan)
+
+- `StoreRailCard` gains: `footnote?: string` (an end-of-label `<sup>`
+  marker), `descFootnote?: string` (an end-of-desc marker),
+  `gstApprox?: boolean` (the GST line + ∆ under the catalog-derived
+  price), and `labelParts?: readonly (string | { footnote: string })[]`
+  (the education card's mid-text ※ — the service-pages ServiceTextPart
+  pattern; `label` stays the routing/plain key so slugify, INFO_TITLES
+  and the aria name are untouched).
+- `PRODUCT_ALIASES` gains the eleven raw-byte keys: "iPhone\u00A018
+  \u00A0Pro", "iPhone\u00A018\u00A0Pro - New", "Apple\u00A0Watch Series
+  \u00A012", "Apple\u00A0HomeView", "iPhone\u00A0Duo", "Apple Watch
+  Ultra\u00A04", "MacBook\u00A0Pro PROLED\u00A0XDR\u00A0Display",
+  "MacBook\u00A0Neo", "iPhone\u00A017", "HomePod\u00A0mini\u00A02 - Green
+  - New", "AirPods Max\u00A02 - Orange - Free engraving" — the tripwire
+  walk collects the re-byte'd labels and its detector requires exactly
+  these (the s37 machinery, unchanged).
+- The education/refurb/Apple-Camp label re-bytes keep every slug stable
+  (NBSP/U+00AD → "-" in slugify — measured on every changed label; the
+  sitemap delta is exactly the TWO de-listed F-18d info slugs).
+- The eyebrow fix lands in BOTH places it lives (the store-rails
+  literal + `PRODUCT_EYEBROWS["macbook-pro-m6"]`) with both seams' pins
+  updated — the shared map move is a D42 refactor candidate, not this
+  cycle's drift.
+- L1 resolves as a NO-CODE-CHANGE finding on the title itself: the
+  reference's own /sg/shop/buy-watch `<title>` is REGULAR ("Buy or Trade
+  In Apple Watch - Apple (SG)") while its h1 is NBSP — the clone's regular
+  title + NBSP h1 mirrors the reference's own split. The payment is the
+  comment reword (the deliberate byte divergence, both forms measured) +
+  the stale test quote fix.
+
+### S38-1 (the fix tree — the audit's findings paid, TDD RED first)
+
+- **M1**: the F-17a enumeration comment in site-content.ts names the
+  fifth `STORE_CATEGORY_LABELS.watch` consumer (the marketing watch
+  page's closing superset band); a byte-exact `textContent()` pin lands
+  in marketing.spec.ts (the byte-exact pin class — `toEqual` on raw
+  textContent, never `toHaveText` which normalizes).
+- **L1**: the route-title.ts header comment states the measured split
+  (title regular measured on the reference's own buy-watch `<title>`;
+  h1 NBSP measured); `route-title.test.ts:17`'s stale h1 quote fixed.
+- **L2**: the four e2e pin comments reworded (reachability pins over a
+  whitespace-normalizing matcher; byte parity lives in the unit `toEqual`
+  pins + the `allTextContents`/`JSON.stringify` probes).
+- **I1**: `CATEGORIES` joins the tripwire's documented exclusions (labels
+  feed `NAV_LINKS`' explicit-href rows).
+- **I2**: the blanket alias-value pin — every `PRODUCT_ALIASES` value
+  resolves through `getProduct` (one loop in nbsp-tripwire.test.ts).
+- **I3**: the pool-size comment re-measured after the F-18 landing (the
+  walk grows with the re-byte'd labels).
+
+### S38-2 (the feature tree — the F-18 re-model, RED first)
+
+- `src/lib/store-rails.ts`: the eighteen label re-bytes (F-18a/b/c/d/e/f)
+  + the eyebrow re-byte + the eleven alias keys + the four `gstApprox`
+  flags + the five footnote/descFootnote/labelParts fields +
+  `STORE_FOOTNOTES` (the eight-text model, marker + text pairs).
+- `src/components/StoreRails.tsx`: the `RailCardFootnote` sup renderer
+  (the service-pages `service-fn` pattern), the labelParts renderer, the
+  `footnote`/`descFootnote` sups, the GST line ("Includes GST of approx.
+  {formatSgd(gstIncluded(basePrice))}.∆"), and the `StoreFootnotes`
+  section component (the ServiceFootnotes anatomy).
+- `src/lib/category-rails.ts`: the `PRODUCT_EYEBROWS["macbook-pro-m6"]`
+  re-byte.
+- `src/pages/StorePage.tsx`: `<StoreFootnotes />` after
+  `<StorePageQuickLinks />` in the else branch.
+- `src/index.css`: `.store-footnotes`/`.store-footnote` (the
+  service-footnotes pattern: #f5f5f7 canvas, 12px/1.5, #6e6e73) +
+  `.store-fn { font-size: 0.66em; }` — all inside `@layer components`.
+- Unit pins RED-first: store-rails.test.ts (the label bytes, the alias
+  keys, the GST derivation, the footnote fields, STORE_FOOTNOTES' eight
+  texts incl. the ◊ NBSPs + ‡ U+2011s, the sitemap count 590/517),
+  category-rails.test.ts (the eyebrow byte), nbsp-tripwire.test.ts (the
+  F-18 alias self-check + the pool re-measure), sitemap.test.ts (590/517).
+- E2E/smoke re-pins: store-flow.spec.ts (the rail card NBSP forms via
+  byte-exact textContent probes where the pin class requires it), the
+  smoke.mjs rail-card/footnote probes.
+
+### S38-3..S38-6 (gate, screenshots, docs, commit, push)
+
+- The full clean gate on the final tree (lint → typecheck ×2 → unit →
+  build → e2e → smoke → sitemap — the sitemap count-lockstep sweep 592/519
+  → 590/517 lands in the same commit).
+- The mobile-nav standing verification re-run AFTER the changes (the
+  re-open trap check + the route overflow scan + the console check).
+- Screenshots: the standing 99 re-captured over the final tree.
+- Docs lockstep: README (the counts + the F-18 narrative + the store
+  footnotes section), AGENTS + CLAUDE (the counts), DEPLOYMENT (the
+  counts + build figures), PAD → v2.27 (the revision block + §7.1 +
+  §8.1), SKILL → v2.27.0 (the figures + the §12 s38 lesson: the DOM-card
+  vs visual-slot over-count trap — count the SCROLLER SLOTS, not the
+  card elements, when measuring a rail's anatomy + Appendix B
+  project_state = session 38), reference-investigation D42 (the F-18
+  drift record + the next-cycle candidates), worklog Task 150,
+  `docs/session_64.md`, `.env.example` re-verified.
+- Atomic commits on main (fix tree → feat tree → docs → session log),
+  pushed via `docs/ssh_git_wrapper_v3.py --remote
+  git@github.com:nordeim/apple-storefront-clone.git` (dry-run first, the
+  key shredded after).

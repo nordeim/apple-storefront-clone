@@ -14,8 +14,12 @@ describe("routeTitle", () => {
   });
 
   it("titles category store pages with the full-form label, matching the h1", () => {
-    // The store page's h1 renders STORE_CATEGORY_LABELS ("Shop Apple Watch");
-    // the tab title must not diverge to the short category label.
+    // The store page's h1 renders STORE_CATEGORY_LABELS; the tab title must
+    // not diverge to the short category label. The h1's watch form carries
+    // the reference's own NBSP join ("Shop Apple\u00A0Watch", F-17a) while
+    // this TAB title stays regular — mirroring the reference's own split
+    // (its `<title>` is regular, its h1 NBSP — both measured, the s38
+    // audit's L-1; see the route-title.ts header comment).
     expect(routeTitle({ name: "store", category: "watch" })).toBe(`Shop Apple Watch - ${SITE}`);
     expect(routeTitle({ name: "store", category: "vision" })).toBe(`Shop Apple Vision Pro - ${SITE}`);
     expect(routeTitle({ name: "store", category: "mac" })).toBe(`Shop Mac - ${SITE}`);

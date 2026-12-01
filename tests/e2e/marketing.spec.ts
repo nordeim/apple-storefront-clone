@@ -131,6 +131,13 @@ test("the routing fixes land on their modeled surfaces (S14-7)", async ({ page }
   await page.goto("/#/watch");
   // "Shop Apple Watch" routes to the store (the reference: goto/buy_watch)
   await expect(page.getByRole("link", { name: "Shop Apple Watch" }).first()).toHaveAttribute("href", "#/store/watch");
+  // S38-1 M1: the closing superset band's headline carries
+  // STORE_CATEGORY_LABELS.watch's reference bytes (F-17a NBSP) — the fifth
+  // consumer of that label. This is a BYTE-EXACT pin: `textContent()` +
+  // `toBe`/`toEqual` compares raw codepoints, so a regression to a regular
+  // space fails it (`toBeVisible`/`getByRole` names normalize NBSP→space on
+  // both sides and pass under either byte form — the s38 audit's L-2).
+  expect(await page.locator(".marketing-shop-band-headline").textContent()).toBe("Shop Apple\u00A0Watch.");
   await page.goto("/#/iphone");
   // the AirTag card's Buy deep-links the configurator (AirTag IS a catalog
   // product — the D12 rule)

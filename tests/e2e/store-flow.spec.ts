@@ -159,6 +159,11 @@ test.describe("store flow (desktop)", () => {
       "href",
       "#/info/airtag-with-airtag-finewoven-key-ring-red-new",
     );
+    // F-17f: the fifth card's title carries the reference's own five-word
+    // NBSP no-wrap join. REACHABILITY pin: `hasText` normalizes NBSP→space
+    // on both sides (the s38 audit's L-2), so it passes under either byte
+    // form — the byte guarantee lives in the unit `toEqual` pin
+    // (store-rails.test.ts).
     await expect(redRail.locator("a", { hasText: "AirPods\u00A0Pro\u00A03\u00A0with Wrist\u00A0Strap\u00A0(RED) - New" })).toHaveAttribute(
       "href",
       "#/product/airpods-pro-3",

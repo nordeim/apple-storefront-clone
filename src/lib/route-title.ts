@@ -7,10 +7,15 @@ const SITE = "Apple (Singapore)";
 
 /**
  * The document title for a route — the tab-title contract. Store category
- * pages use the same full-form label map as the store page's h1
- * ("Shop Apple Watch"), so the tab and the page never disagree; every other
- * route derives from the catalogue or the INFO_TITLES map and degrades to
- * honest fallbacks rather than throwing.
+ * pages use the same full-form label map as the store page's h1, so the tab
+ * and the page never disagree in WORDS. Their BYTES deliberately diverge on
+ * watch (the s38 audit's L-1, both measured on the reference's own
+ * /sg/shop/buy-watch): the reference's `<title>` ships the regular form
+ * ("Buy or Trade In Apple Watch - Apple (SG)") while its h1 ships the NBSP
+ * join ("Shop Apple\u00A0Watch") — the clone mirrors that split (title
+ * regular, h1 NBSP via STORE_CATEGORY_LABELS). Every other route derives
+ * from the catalogue or the INFO_TITLES map and degrades to honest
+ * fallbacks rather than throwing.
  *
  * Two categories render their reference's own page families, not the "Shop X"
  * store family: airpods is the marketing page (h1 "AirPods", the reference's

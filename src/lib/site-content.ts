@@ -93,9 +93,11 @@ const infoLink = (label: string): FlyoutLink => ({ label, href: routeHref.info(s
  * for the store page's category h1 ("Shop Apple Watch", measured live).
  * F-17a (s37): the watch label carries the reference's own NBSP join — it
  * feeds the store flyout's category row, the watch flyout's "Explore All/Shop
- * Apple Watch" template links, the accessories flyout's row and the store
- * page h1, all measured NBSP-joined; the chip row is a separate literal
- * (measured regular) and the support flyout uses the short "Watch". */
+ * Apple Watch" template links, the accessories flyout's row, the store page
+ * h1 and the marketing watch page's closing superset band ("Shop Apple
+ * Watch." — the s38 audit's M1, the fifth consumer, pinned byte-exactly in
+ * marketing.spec.ts), all measured NBSP-joined; the chip row is a separate
+ * literal (measured regular) and the support flyout uses the short "Watch". */
 export const STORE_CATEGORY_LABELS: Readonly<Record<CategoryId, string>> = {
   mac: "Mac",
   ipad: "iPad",

@@ -50,7 +50,12 @@ test.describe("home (desktop)", () => {
       await expect(ent.locator("p", { hasText: heading })).toBeVisible();
     }
     // F-17a: the flyout's service labels carry the reference's NBSP no-wrap
-    // joins (hasText does substring matching — the raw form must be quoted)
+    // joins. REACHABILITY pins: Playwright's `hasText` normalizes NBSP→space
+    // on BOTH the element text and the expected string (the s38 audit's
+    // L-2, verified empirically), so these pass under either byte form —
+    // they pin that the labels render at all; the byte guarantee lives in
+    // the unit `toEqual` pins (site-content.test.ts) and the byte-exact
+    // `allTextContents`/`JSON.stringify` probes (smoke.mjs).
     await expect(ent.locator("a", { hasText: "Apple\u00A0Music" }).first()).toBeVisible();
     await expect(ent.locator("a", { hasText: "Apple\u00A0TV Support" })).toBeVisible();
     await page.mouse.move(700, 850);
