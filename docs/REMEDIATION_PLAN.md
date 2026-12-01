@@ -4648,3 +4648,152 @@ screenshots re-captured → `.env.example` re-verified → the docs lockstep
 sweep (README/AGENTS/CLAUDE/DEPLOYMENT/PAD v2.32/SKILL
 v2.32.0/reference-investigation D47 row/worklog Task 155/session_73) →
 the atomic commits + the SSH-wrapper push to main.
+
+---
+
+## S44 — the chapternav chip VISUAL family (the D48 primary), live census 2026-12-02
+
+The D48-recorded primary candidate, measured in FULL before the plan (both
+reference and clone at 1440/834/390, all six chapternav surfaces). The
+reference ships THREE chip families where the clone ships ONE inline pill
+family; every chip on the reference carries an ICON.
+
+### The measured reference state (all Verified live 2026-12-02)
+
+**Family A — the marketing ChapterNav (mac/ipad/iphone/watch, 42 chips):**
+- Chip anatomy: `a` display block, no pill, pad 0 → [icon figure h 64
+  (iphone 66; display flex, justify center, align end)] + [label 14px/600,
+  ls −0.224px, rgba(0,0,0,0.8), lh 18] + [optional "New" badge 10px/600,
+  ls −0.08px, rgb(182,68,0), h 12, BELOW the label].
+- Internal gaps: icon→label 10px; label→badge 4px. Chip heights: 92/108
+  (mac/ipad), 94/110 (iphone, icon 66), 110/126 (watch, 2-line labels h 36).
+- Chip widths content-driven (max of icon/label; nowrap labels); the watch
+  chips icon-driven at 86.
+- The watch labels ship the reference's own 2-line `<span>Apple
+  Watch<br>Series 12</span>` family (all 5 product chips, REGULAR spaces).
+- **Single row at ALL breakpoints; the ul scrolls horizontally** (mac/watch
+  scroll even at 1440 — scrollW 1377/1305 > 1268; ipad/iphone scroll ≤834);
+  scrollbar hidden (scrollbar-width none). The s43-era "the chips wrap at
+  mobile, no scroll strip" record was WRONG (re-measured: rowCount=1,
+  canScroll=true at all three breakpoints) — the wrap family is corrected
+  to the reference's single-row scroll strip.
+- The ul's 4px optical bleed at all breakpoints (ulX 86/48/20 vs the
+  container 90/52/24: margin-inline −4px + padding-inline 4px); mac's own
+  ul pad-bottom 56/40/32 (the band-bottom mechanism; the others 4/3).
+- a-to-a gap 40px; hover: NO visual change (no color/decoration delta).
+- 28 unique icon glyphs across the 42 chips (incl. the service glyphs:
+  Compare, Displays, Accessories, Shop, Golden Gate, iPadOS/iOS/watchOS,
+  Apple Pencil, Keyboards, Straps, Apple Fitness+, Home app).
+
+**Family B — the home overview chapternav (7 chips, its own family):**
+- `a` display flex, column, center; pad 0 20px 15px (390: 0 11px 15px);
+  chip w 116 (390: 100), h 109 (390: 103).
+- Icon h 64 (per-glyph widths: HomeView 51, TV 51, HomePod mini 35,
+  HomePod 51, Accessories 100, Shop 103, Home app 65).
+- Label P 14px/600 ls −0.224px rgb(29,29,31), h 30 (390: 24): the label
+  text line + the badge on its own line — the "New" badge span sits INSIDE
+  the label P (12px/600 ls −0.12px rgb(182,68,0), h 16).
+- The ul: display flex, pad 56/40/32px 0px (top+bottom), overflow-x scroll;
+  li mR 12 (834: 10; 390: li pad 0 9px) — a-to-a gap 12/10/18; single row,
+  scrolls (scrollW 872 > 341 at 390).
+
+**Family C — the store re-chapternav (/sg/shop/accessories/all, 9 chips):**
+- nav > `div.re-chapternav-items` (**overflow scroll auto — the scroll
+  container**, scrollW 1137 at 390) > chips (in item divs).
+- `a` display grid, pad 0; icon h 64 (390: 72) + label 14px/600 h 18
+  (dy 74/82); chip h 92 (390: 100); a-to-a gap 40; chips at +3 from the
+  container edge (93/55/27 vs 90/52/24); single row always, scrolls ≤834.
+- The visible label is the short form ("iPhone"); the accessible name
+  carries " - Accessories" (the clone's model already matches).
+
+### The clone's gaps (all Verified on the current tree)
+
+1. The marketing chapternav ships inline pill chips (.accessories-chip,
+   14px pill, badge inline, ~35px tall) — no icons, wrong anatomy.
+2. The home chapternav ships the SAME pill family — should be family B.
+3. The store chapternav ships centered text pills — should be family C
+   (icon column chips, left-aligned, gap 40, single-row scroll).
+4. The marketing list WRAPS (4 rows at 390) — should be single-row scroll.
+5. No chip carries an icon; the watch 2-line label family missing; the 4px
+   optical bleed missing; the badge sits INLINE not below the label.
+
+### The F-24 plan (TDD, RED first)
+
+**S44-1 (RED — the pins):**
+- Unit `marketing-pages.test.ts`: the icon corpus pin (every chip's icon
+  id on all five chapternav-bearing pages) + the watch labelLines forms
+  (the 5 two-line chips) + the absence pins (no other page ships them).
+- Unit `accessories-page.test.ts`: the 9 store chips' icon ids.
+- Component `ChapterIcon.test.tsx` (new): the glyph set spec — every
+  ChapterIconId renders an aria-hidden svg with its intrinsic size.
+- E2E `marketing.spec.ts`: the chip anatomy test — family A on mac +
+  iphone + watch (a display block, no pill background, the label
+  14px/600 ls −0.224px, the badge 10px rgb(182,68,0) BELOW the label,
+  icon h 64/66, chip h 92/108 | 94/110 | 110/126, gap 40, single-row
+  scroll at 390, the watch 2-line label) + family B on home (a flex
+  column center, chip w 116/h 109, the badge INSIDE the label at 12px,
+  single-row scroll at 390) — the L-1 audit pin (the family now has
+  runtime pins).
+- E2E `store-flow.spec.ts`: family C on the accessories page (a grid,
+  icon h 64, label 14px/600, gap 40, single-row scroll at 390, h 92).
+- Smoke: CSS-level pins for all three families at the three breakpoints.
+- Re-base (the class split): the marketing nav drops the vestigial
+  `accessories-chapternav` class (nav.marketing-chapternav only; the
+  store nav keeps nav.accessories-chapternav) — the vision no-nav pins
+  (marketing.spec ×2, smoke ×2), the home chip/badge selectors (smoke
+  F-20a/F-22, marketing.spec F-22 badge count) re-base to the new chip
+  classes; `.accessories-chip`/`.marketing-chip-badge` die (no remaining
+  consumers).
+
+**S44-2 (GREEN — the implementation):**
+- `src/components/ChapterIcon.tsx` (new): the 28-glyph set (original
+  monochrome SVG silhouettes, intrinsic h 64/66, per-glyph aspect from
+  the census: macbook 69/64, imac 73/64, mac-mini 61/64, mac-studio
+  77/64, studio-display 79/64, compare 84/64, accessories 83/64,
+  shop-bag, golden-gate 85/64, ipad 56/64, ipad-mini 62/64,
+  apple-pencil 83/64, keyboard 72/64, os 69/64, iphone 37/66,
+  iphone-duo 76/66, watch 86/64, straps 62/64, fitness 101/64,
+  homeview 51/64, tv 51/64, homepod-mini 35/64, homepod 51/64,
+  home-app 65/64, vision 99/64, airpods 88/64, airtag 99/64,
+  beats 99/64) — aria-hidden decorative glyphs.
+- Model `marketing-pages.ts`: MarketingChapterChip gains
+  `icon: ChapterIconId`; the watch chips gain
+  `labelLines?: readonly [string, string]` (the 2-line forms); the home
+  chips gain their icons; no label text changes (the byte-exact NBSP
+  corpus is untouched).
+- Model `accessories-page.ts`: AccessoriesChapterChip gains
+  `icon: ChapterIconId` (9 chips).
+- Renderer `MarketingSections.tsx`: the chip column anatomy (family A)
+  + the home overview variant (family B, the badge inside the label) +
+  the single-row scroll ul (gap 40, the −4px/+4px bleed, hidden
+  scrollbar); the nav className drops accessories-chapternav.
+- Renderer `AccessoriesSections.tsx`: family C (the grid chips + the
+  inner scroll container `accessories-chapternav-items`, left-aligned,
+  gap 40, +3px edge offset, label 14px/600).
+- CSS `src/index.css` (@layer components): the three chip families +
+  the dead pill classes deleted (.accessories-chip,
+  .accessories-chip:hover, .marketing-chip-badge, the mobile pill
+  overrides).
+
+**S44-3..S44-6 (gate, screenshots, docs, commit, push):** the full gate
+(lint · typecheck ×2 · unit · build · e2e · smoke · sitemap idempotence
+— no new route) → the tripwire pool re-measured (prediction: 3179
+unchanged — `icon`/`labelLines` are not label/name/title/headline
+fields; the label text itself is untouched) → mobile-nav standing
+verification re-run → the chip surfaces verified live against the
+reference's measured matrices → the 99 screenshots re-captured →
+.env.example re-verified → the docs lockstep sweep (README / AGENTS /
+CLAUDE / DEPLOYMENT / PAD v2.33 / SKILL v2.33.0 / the D48 row / worklog
+Task 156 / docs/session_76.md) → atomic commits + the SSH-wrapper push.
+
+### The recorded D49 deferrals (measured, not landed this arc)
+
+- The store accessories TOP structure (the reference's h1 "Accessories"
+  80px/600 left-aligned + the 65px h1→nav gap — the store surface's own
+  top-structure arc).
+- The vision page's own top structure (the 34px/600 LH 50px LS −0.374px
+  hero h1 family, y 893/870/956).
+- The carried copy-corpus candidates (the valueprops two-sentence corpus,
+  the statement copies, the <br> anatomies, the (RED) content gaps, the
+  visuallyhidden compare labels, the remaining sections' container
+  widths incl. the band-vs-directory tablet 730/790 question).
