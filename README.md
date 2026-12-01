@@ -19,10 +19,10 @@ Apple's proprietary assets were deliberately not copied or hot-linked.
 | Lint | `npm run lint` (ESLint 10 flat config — must exit 0) |
 | Typecheck (app) | `npm run typecheck` |
 | Typecheck (tests + configs) | `npm run typecheck:tests` |
-| Unit tests | `npm run test` (Vitest, jsdom — 23 files / 462 tests) |
+| Unit tests | `npm run test` (Vitest, jsdom — 23 files / 463 tests) |
 | Production build (single file → `dist/index.html`) | `npm run build` |
-| E2E suite (builds + serves `dist/` via `vite preview`) | `npm run test:e2e` (Playwright — 137 tests: 99 pins + 38 axe-core a11y scans) |
-| File-protocol smoke battery | `npm run test:smoke` (206 assertions over `dist/index.html`) |
+| E2E suite (builds + serves `dist/` via `vite preview`) | `npm run test:e2e` (Playwright — 139 tests: 101 pins + 38 axe-core a11y scans) |
+| File-protocol smoke battery | `npm run test:smoke` (210 assertions over `dist/index.html`) |
 | Regenerate `public/sitemap.xml` (590 routes) | `npm run sitemap` |
 | Clean gate order | `npm run lint && npm run typecheck && npm run typecheck:tests && npm run test && npm run build && npm run test:e2e && npm run test:smoke` |
 
@@ -43,9 +43,9 @@ npm run dev          # → http://localhost:5173
 
 ```bash
 npm run typecheck    # clean, no output
-npm run test         # 23 files / 462 tests passed
-npm run build        # dist/index.html (~795.18 kB single file)
-npm run test:e2e     # 137 passed (99 pins + 38 axe a11y scans)
+npm run test         # 23 files / 463 tests passed
+npm run build        # dist/index.html (~797.63 kB single file)
+npm run test:e2e     # 139 passed (101 pins + 38 axe a11y scans)
 ```
 
 Node.js ≥ 20 (verified on Node 24); npm is the package manager and `package-lock.json` is the lockfile.
@@ -220,6 +220,24 @@ the clone's existing home family routes (three product configurators, the home a
 grid, the home store page, and the already-seeded "Home app" info page — no new route); the
 vision page ships NO chapternav at all (re-verified live — the renderer mounts the
 chapternav only when chips exist, no empty nav element).
+
+The marketing pages' top structure (F-23, s43 — the D47 candidate, measured live at
+1440/834/390 on all five chapternav-bearing pages): the reference's order is the h1 FIRST
+with the chapternav BELOW it (the clone's former chapternav-above-h1 inversion is
+corrected); the h1 ships the 80/64/40|48px family the clone never had — 80px/600 LH 84px
+LS −1.2px desktop, 64px LH 68px LS −0.576px tablet, and at mobile the gap-default pages
+(mac/ipad/watch) ship the 40px form while the tall/flush pages (iphone/home) ship the
+48px LH 52.008px LS −0.144px form (the reference's own coupling: the mobile h1 family
+tracks the gap variant); the measured matrices are pinned at all three breakpoints — the
+top matrix (gnav-bottom→h1-top: default 148/124/92 · tall 148/144/132 · flush 112/112/132)
+and the gap matrix (h1-bottom→chapternav-top: default 52/36/28 · tall 73/57/49 · flush
+0/0/0); the chapternav aria-labels are the reference's own per-page forms ("Mac Family of
+products" with the capital F, "iPad family of products", "iPhone family", "Apple Watch
+family of products", "Home family"); and the chapternav chips are LEFT-aligned in the
+band (the centered chip family belongs to the store accessories surface — the marketing
+ul carries its own wrap family that the accessories mobile scroll-strip rule cannot
+reach). The vision page keeps its legacy top — its 34px hero h1 family is the recorded
+next-cycle arc.
 
 The goto marketing family (session-15, D18) renders the reference's `/sg/shop/{...}` destinations
 the footer and the flyouts link to: `#/trade-in` (the Apple Trade In page — hero + the five
