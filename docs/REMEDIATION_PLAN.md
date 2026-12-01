@@ -4797,3 +4797,153 @@ Task 156 / docs/session_76.md) → atomic commits + the SSH-wrapper push.
   the statement copies, the <br> anatomies, the (RED) content gaps, the
   visuallyhidden compare labels, the remaining sections' container
   widths incl. the band-vs-directory tablet 730/790 question).
+
+
+## S45 — the store accessories TOP structure (the D49 primary), live census 2026-12-01/02
+
+The D49-recorded primary candidate, measured in FULL before the plan (both
+reference and clone at 1440/834/390 — the all-accessories page plus all seven
+per-category accessories pages). The reference ships a marcom-band header the
+clone renders as a centered-in-shell PageTitle; the top matrix, the h1 type
+family, the right-section and the gap matrix are all re-measured live.
+
+### The measured reference state (all Verified live 2026-12-01/02)
+
+**The all-accessories page (/sg/shop/accessories/all):**
+- The h1 type family: 80px/600 LH 84px LS −1.2px desktop ≥1069 · 64px/600
+  LH 68px LS −0.576px tablet · 48px/600 LH 52.0077px LS −0.144px mobile —
+  the SAME family the marketing top ships (the tall/flush mobile form), NOT
+  the clone's 48px-centered PageTitle.
+- The top matrix (gnav bottom 44 → h1 top): 80/80/56.
+- The header band: the marcom width matrix 1260 @ x 90 / 730 @ x 52 / 341 @
+  x 24 — the h1 sits left-aligned at the band edge (x 90/52/24).
+- The right-section: two links ("Connect with a Specialist" + "Find an Apple
+  Store", 17px/400 #06c, no underline, rows h 20 at 37px pitch) — BESIDE the
+  h1 at ≥835 (right-aligned at the band's right edge, x 1030 @ 1440 / x 475
+  @ 834; the first row 13px below the h1's top at 1440, 5px at 834), stacked
+  BELOW the h1 at mobile (x 24, first row 18px below the h1's bottom, rows
+  y 174/211 — the 78px stacked block).
+- The gap (the h1 section bottom → the chapternav strip top): 65/65 at
+  ≥835 · 53 at mobile (the raw 131px mobile h1-bottom→nav distance decomposes
+  as the 78px stacked right-section + the 53px gap — measured, not guessed).
+- The chapternav band: the SAME marcom width matrix (1260/730/341 @ x 90/52/24),
+  the strip h 92/92/100, chips at +3 inside the band edge.
+
+**The per-category pages (/sg/shop/{mac,ipad,iphone,watch,vision,airpods,home}/accessories):**
+- The same h1 type family + top matrix (80/80/56), left-aligned at the band
+  edge x 90/52/24. NO right-section (the header is the h1 alone).
+- The gap matrix (h1 bottom → nav top): 60/60/46 on six pages — the vision
+  page's own tighter 51/51/37.
+- The h1 texts: "Mac Accessories" · "iPad Accessories" · "iPhone Accessories"
+  · "Apple Watch Accessories" · "Apple Vision\u00A0Pro Accessories" (the
+  vision h1 carries the reference's own NBSP join — the clone ships regular
+  spaces) · "AirPods & Accessories" · "Home Accessories".
+- The h1 wraps at mobile (2-line, h 104 at 390 on every page) and the vision
+  h1 wraps at tablet too (h 136 at 834, h 156 at 390 — 3 lines).
+- The nav band: the same marcom width matrix; the bands carry their own
+  heights (mac 102/102/114 · vision 120/120/132 vs the all-page's 92/92/100)
+  — the band-internal anatomy + the gallery top offset are recorded as D50
+  candidates, not landed this arc.
+
+### The clone's gaps (all Verified on the current tree)
+
+1. The accessories h1 ships the in-shell PageTitle (48px/600 LH 52.8 LS
+   normal @ x 230 at 1440) — the 80/64/48px family + the marcom band edge
+   are missing on all eight surfaces.
+2. The top matrix is 56/56/40 (the reference's 80/80/56).
+3. The gap is 68/68/68 on every surface (the reference's 65/65/53 all-page
+   · 60/60/46 per-category · 51/51/37 vision).
+4. No right-section on the all-page.
+5. The chapternav band spans the 1024 shell at tablet/mobile (w 790 @ x 22
+   at 834; w 346 @ x 22 at 390) — the reference's marcom matrix 730 @ x 52 /
+   341 @ x 24.
+6. The vision per-category h1 uses regular spaces ("Apple Vision Pro
+   Accessories") — the reference's NBSP form is "Apple Vision\u00A0Pro
+   Accessories".
+
+### The F-25 plan (TDD, RED first)
+
+**S45-1 (RED — the pins):**
+- Unit `accessories-page.test.ts`: the F-25 header model pin (the gap
+  variant field + the right-section CTA corpus — the shared SPECIALIST_CTAS
+  constant, byte-exact labels + hrefs).
+- Unit `accessories-category-pages.test.ts`: the per-page gap variant pins
+  (six pages "category" 60/60/46, vision "tight" 51/51/37) + the vision h1
+  NBSP re-byte + the 41-chip icon corpus pin (the s44 audit's L-4).
+- E2E `store-flow.spec.ts`: the F-25 top-structure test — the all-page (h1
+  type family at the three breakpoints, the top matrix 80/80/56, the band
+  x-edge 90/52/24, the right-section's two links + geometry + routing, the
+  gap 65/65/53, the band widths 1260/730/341) + per-category pages (mac 60/
+  60/46, vision 51/51/37 + the NBSP h1 lookup).
+- E2E: the s44-audit M-1 pin — the store band escape at ≥1300 (computed
+  margin-inline −140px, the band w 1260 @ x 90 at 1440, the escape OFF at
+  1299).
+- E2E/smoke: the s44-audit L-5 pin — the family-B (home overview) chip band
+  at tablet (gap 10px / padding-top 40px at 834).
+- Smoke: the CSS-level pins at the three breakpoints (the h1 family, the
+  top/gap matrices, the band width matrix, the aside links 17px #06c, the
+  M-1 escape pins).
+- Re-base: the smoke/e2e pins that assume the PageTitle-centered h1 (the
+  store-flow accessories geometry probes).
+
+**S45-2 (GREEN — the implementation):**
+- `src/lib/store-rails.ts`: export `SPECIALIST_CTAS` (the two CTAs' labels +
+  info-page hrefs) — shared by STORE_TOP_BAND and the accessories header
+  (one content source; the labels already join the INFO_TITLES derivation,
+  no sitemap delta).
+- `src/lib/accessories-page.ts`: the model gains the header spec (the gap
+  variant "default" 65/65/53 + the rightSection reference).
+- `src/lib/accessories-category-pages.ts`: each page gains its gap variant
+  ("category" 60/60/46 · vision "tight" 51/51/37); the vision h1 re-byted
+  to the reference's NBSP form.
+- `src/components/AccessoriesSections.tsx`: the new `AccessoriesHeader`
+  component (the full-width top section, the marcom band, the h1 family,
+  the optional right-section stacked/beside per breakpoint).
+- `src/pages/StorePage.tsx`: the accessories + accessoriesView branches
+  render the header; the PageTitle block retires from those branches.
+- CSS `src/index.css` (@layer components): the `.accessories-top` family
+  (the top matrix 80/80/56, the h1 family 80/64/48 LH 84/68/52.0077 LS
+  −1.2/−0.576/−0.144, the band widths 1260/730/341 + the ≥1300 escape, the
+  aside links 17px/400 #06c beside ≥835 / stacked below at mobile, the gap
+  matrices 65/65/53 · 60/60/46 · 51/51/37 composed with the chapternav
+  band's own 26px top pad) + the chapternav band's tablet/mobile width fix
+  (max-width 730 @ ≤1068, the 24px gutters @ ≤734).
+- The s44-audit pays: M-1 (the escape runtime pin), L-1 (the stale F-23
+  comment reworded), L-2 (the overview branch honors badgeText), L-3 (the
+  family-B side padding moves to the chip), L-4 (the icon corpus pin),
+  L-5 (the tablet probe), I-1 (the 4px top-pad comment), I-3 (the stale
+  "measured 92px strip" comment folded into the F-24 block).
+
+**S45-3..S45-6 (gate, screenshots, docs, commit, push):** the full gate
+(lint · typecheck ×2 · unit · build · e2e · smoke · sitemap idempotence —
+no new route) → the tripwire pool re-measured (prediction: 3179 unchanged —
+the two CTA labels already ship in store-rails and the vision h1's NBSP
+form is already aliased) → mobile-nav standing verification re-run → the
+top surfaces verified live against the reference's measured matrices → the
+99 screenshots re-captured → .env.example re-verified → the docs lockstep
+sweep (README / AGENTS / CLAUDE / DEPLOYMENT / PAD / SKILL / the D49 row /
+worklog / docs/session_78.md) → atomic commits + the SSH-wrapper push.
+
+### The recorded D50 deferrals (measured, not landed this arc)
+
+- The vision page's own top structure: the 34px/600 LH 50px LS −0.374px h1
+  deep in the hero (y 793/770/856; gnav→h1Top 679/656/673), x 90/52/24,
+  mobile CENTERED, the hero-copy div pad 0/58/58/38, the hero art region
+  above (the page is hero-led; the clone ships the legacy PageTitle top).
+- The valueprops two-sentence corpus (fully measured on all five pages):
+  the h2 `<br>` anatomies — mac `<span>Why Apple is the best<br>place to
+  shop Mac.</span>` · ipad `<span>...best<br>place to buy iPad.</span>` ·
+  iphone `best<br>place to buy iPhone.` · watch `best <br>place to buy
+  Apple&nbsp;Watch.` · home `best <br class="large"><br class="medium">
+  place to shop Apple&nbsp;Home.` — plus the two-sentence row corpus per
+  page (the bold head sentence + the description sentence; the clone ships
+  the heads only).
+- The store index's own top: the h1 "Store" ships the 80px family too but
+  its own matrix (y 182/182/259, x 140 @ 1440 in the 640px band beside the
+  seasonal top band — x 22 at 834/390; 80px even at tablet, 48px mobile).
+- The store nav bands' internal anatomy (the all-page strip 92/92/100 vs
+  the per-category bands 102/102/114 mac · 120/120/132 vision) + the
+  gallery's top offset (unmeasured).
+- The carried copy-corpus candidates (the statement copies, the (RED)
+  content gaps, the visuallyhidden compare labels, the remaining sections'
+  container widths).
