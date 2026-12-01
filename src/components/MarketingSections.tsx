@@ -18,8 +18,13 @@ const derivedPrice = (tile: { productId: string | null; measuredPrice: string | 
   return tile.measuredPrice;
 };
 
-/** The reference's chapter nav: product-family chips with "New" badges, a
- * horizontal strip above the h1's section (the accessories family's anatomy). */
+/** The reference's chapter nav (F-23, live census 2026-12-01): product-family
+ * chips with "New" badges BELOW the h1 — the reference's marketing pages ship
+ * the chapternav under the h1 (h1 first on every chapternav-bearing page at
+ * every breakpoint; the former above-the-h1 order is corrected). The chips
+ * are LEFT-aligned (the reference's ul sits at the container's left edge —
+ * the centered family belongs to the store accessories surface); the chips
+ * wrap (the reference's own mobile shape — no horizontal scroll strip). */
 export const MarketingChapterNav = memo(function MarketingChapterNav({
   chips,
   navLabel,
@@ -28,8 +33,8 @@ export const MarketingChapterNav = memo(function MarketingChapterNav({
   navLabel: string;
 }) {
   return (
-    <nav aria-label={navLabel} className="accessories-chapternav">
-      <ul role="list" className="m-0 flex list-none flex-wrap items-center justify-center gap-2 p-0">
+    <nav aria-label={navLabel} className="accessories-chapternav marketing-chapternav">
+      <ul role="list" className="marketing-chapternav-list">
         {chips.map((chip) => (
           <li key={chip.label} className="m-0 list-none">
             <a href={chip.href} className="accessories-chip">

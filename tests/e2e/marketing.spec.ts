@@ -15,8 +15,9 @@ test("the Mac marketing page renders its measured model", async ({ page }) => {
   await expect(page).toHaveTitle("Mac - Apple (Singapore)");
   await expect(page.getByRole("heading", { level: 1, name: "Mac" })).toBeVisible();
 
-  // chapternav: the measured 11 chips
-  const chapternav = page.getByRole("navigation", { name: "Mac family" });
+  // chapternav: the measured 11 chips — F-23: the reference's own aria form
+  // ("Mac Family of products", capital F — measured live 2026-12-01)
+  const chapternav = page.getByRole("navigation", { name: "Mac Family of products" });
   await expect(chapternav.getByRole("link", { name: "MacBook Neo" })).toBeVisible();
   await expect(chapternav.getByRole("link", { name: "Shop Mac" })).toHaveAttribute("href", "#/store/mac");
   await expect(chapternav.getByRole("link", { name: "Accessories" })).toHaveAttribute("href", "#/store/mac/accessories");
@@ -209,4 +210,64 @@ test("the nav main links route to the marketing pages", async ({ page }) => {
   // the store stays one click away via the flyout's "Shop Mac"
   await page.getByRole("navigation", { name: "Global" }).getByRole("link", { name: "Mac", exact: true }).hover();
   await expect(page.getByRole("link", { name: "Shop Mac", exact: true }).first()).toHaveAttribute("href", "#/store/mac");
+});
+
+test("the marketing pages ship the reference's measured top structure (F-23, live census 2026-12-01)", async ({ page }) => {
+  // The reference's order on every chapternav-bearing page at every
+  // breakpoint: h1 FIRST, the chapternav BELOW it (the clone's former
+  // chapternav-above-h1 order is corrected); the per-page aria forms are the
+  // reference's own (not a uniform "{h1} family").
+  const pages = [
+    ["mac", "Mac Family of products"],
+    ["ipad", "iPad family of products"],
+    ["iphone", "iPhone family"],
+    ["watch", "Apple Watch family of products"],
+    ["home", "Home family"],
+  ] as const;
+  for (const [route, aria] of pages) {
+    await page.goto(`#/${route}`);
+    const nav = page.getByRole("navigation", { name: aria });
+    await expect(nav).toBeVisible();
+    const h1Box = await page.locator("main h1").boundingBox();
+    const navBox = await nav.boundingBox();
+    expect(h1Box).not.toBeNull();
+    expect(navBox).not.toBeNull();
+    expect(h1Box!.y + h1Box!.height).toBeLessThanOrEqual(navBox!.y + 1);
+  }
+  // vision ships no chapternav nav at all (the F-22 pin holds)
+  await page.goto("#/vision");
+  await expect(page.locator("nav.accessories-chapternav")).toHaveCount(0);
+});
+
+test("the marketing h1 ships the reference's 80/64/40|48px type family (F-23)", async ({ page }) => {
+  // The measured family: 80px/600 LH 84px LS -1.2px desktop, 64px/600 LH
+  // 68px LS -0.576px tablet, and at mobile the gap-default pages ship the
+  // 40px LH 44px form while the tall/flush pages ship the 48px LH 52px LS
+  // -0.144px form (the reference's own coupling: the mobile h1 family
+  // tracks the gap variant).
+  await page.goto("#/mac");
+  const macH1 = page.locator("main h1");
+  await expect(macH1).toHaveCSS("font-size", "80px");
+  await expect(macH1).toHaveCSS("font-weight", "600");
+  await expect(macH1).toHaveCSS("line-height", "84px");
+  await expect(macH1).toHaveCSS("letter-spacing", "-1.2px");
+  await page.setViewportSize({ width: 834, height: 1216 });
+  await expect(macH1).toHaveCSS("font-size", "64px");
+  await expect(macH1).toHaveCSS("line-height", "68px");
+  await expect(macH1).toHaveCSS("letter-spacing", "-0.576px");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(macH1).toHaveCSS("font-size", "40px");
+  await expect(macH1).toHaveCSS("line-height", "44px");
+  await expect(macH1).toHaveCSS("letter-spacing", "normal");
+
+  // the tall-gap iphone page ships the 48px mobile family (back to desktop
+  // first — the hash navigation carries the mobile viewport over)
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("#/iphone");
+  const iphoneH1 = page.locator("main h1");
+  await expect(iphoneH1).toHaveCSS("font-size", "80px");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(iphoneH1).toHaveCSS("font-size", "48px");
+  await expect(iphoneH1).toHaveCSS("line-height", "52.008px");
+  await expect(iphoneH1).toHaveCSS("letter-spacing", "-0.144px");
 });

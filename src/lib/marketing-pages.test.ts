@@ -685,6 +685,42 @@ describe("MARKETING_PAGES F-20 name-form corpus (s40, live census 2026-12-01)", 
     ]);
   });
 
+  it("carries the measured top structure — the per-page chapternav aria forms + the top/gap variant matrix (F-23, live census 2026-12-01)", () => {
+    // The reference's per-page aria-label forms, byte-exact (measured live on
+    // /sg/{x}/ at 1440/834/390): the uniform "{h1} family" convention is
+    // corrected — mac carries the capital-F "Mac Family of products", ipad
+    // the lowercase "iPad family of products", iphone the short "iPhone
+    // family" (no "of products"), watch the full "Apple Watch family of
+    // products"; home's "Home family" coincides with the uniform form.
+    // Vision ships no chapternav, so it carries null.
+    expect(MARKETING_PAGES.mac.chapternavLabel).toBe("Mac Family of products");
+    expect(MARKETING_PAGES.ipad.chapternavLabel).toBe("iPad family of products");
+    expect(MARKETING_PAGES.iphone.chapternavLabel).toBe("iPhone family");
+    expect(MARKETING_PAGES.watch.chapternavLabel).toBe("Apple Watch family of products");
+    expect(MARKETING_PAGES.home.chapternavLabel).toBe("Home family");
+    expect(MARKETING_PAGES.vision.chapternavLabel).toBeNull();
+    // The measured top-band variants: `top` — the gnav-bottom→h1-top box
+    // gap (default 148/124/92px mac/ipad; tall 148/144/132px iphone/watch;
+    // flush 112/112/132px home); `gap` — the h1-bottom→chapternav-top box
+    // gap + band-bottom + the mobile h1 family (default 52/36/28px + the
+    // 40px mobile h1 mac/ipad/watch; tall 73/57/49px + 21px + the 48px
+    // mobile h1 iphone; flush 0px + 16/0/8px + the 48px mobile h1 home).
+    expect(MARKETING_PAGES.mac).toMatchObject({ top: "default", gap: "default" });
+    expect(MARKETING_PAGES.ipad).toMatchObject({ top: "default", gap: "default" });
+    expect(MARKETING_PAGES.iphone).toMatchObject({ top: "tall", gap: "tall" });
+    expect(MARKETING_PAGES.watch).toMatchObject({ top: "tall", gap: "default" });
+    expect(MARKETING_PAGES.home).toMatchObject({ top: "flush", gap: "flush" });
+    // The coupling guards (the F-22 lesson): a label exists exactly when
+    // chips do, and the re-modelled top band exists exactly when chips do —
+    // vision keeps its legacy top (its 34px hero h1 family is the recorded
+    // D48 arc, not this one).
+    for (const p of PAGES) {
+      expect(p.chapternavLabel !== null).toBe(p.chapternav.length > 0);
+      expect(p.top !== undefined).toBe(p.chapternav.length > 0);
+      expect(p.gap !== undefined).toBe(p.chapternav.length > 0);
+    }
+  });
+
   it("carries the vision statement's Revolutionary head + the home statement heads", () => {
     // the vision Technology statement's head (measured
     // "Revolutionary dual‑chip performance. Now␣powered by M5.")

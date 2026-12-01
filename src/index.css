@@ -604,6 +604,70 @@ body {
 
 
 /* ---------- Nav-main marketing pages (session-13; measured off /sg/{x}/) ---------- */
+/* F-23 (s43, live census 2026-12-01): the marketing top band — the reference's
+   measured top structure: the h1 FIRST with the chapternav BELOW it (the clone's
+   former chapternav-above-h1 inversion corrected on every chapternav-bearing
+   page at every breakpoint), the 80/64/40|48px h1 family the clone never
+   shipped, the measured top matrix (gnav-bottom→h1-top box gap: default
+   148/124/92 · tall 148/144/132 · flush 112/112/132), the measured gap matrix
+   (h1-bottom→chapternav-top: default 52/36/28 · tall 73/57/49 · flush 0) and
+   the band bottoms (default 52/36/28 · tall 21 · flush 16/0/8). The mobile h1
+   family tracks the gap variant (the reference's own coupling): the tall/flush
+   gap pages ship the 48px mobile form. The band's container is the marcom
+   content width — 1260px desktop / 730px tablet / 341px mobile @ x=24. */
+.marketing-top { padding: 148px 0 52px; }
+.marketing-top-pad-tall { padding-top: 148px; }
+.marketing-top-pad-flush { padding-top: 112px; }
+.marketing-top-gap-tall { padding-bottom: 21px; }
+.marketing-top-gap-flush { padding-bottom: 16px; }
+.marketing-top-content { margin-inline: auto; max-width: 1260px; }
+.marketing-h1 { margin: 0; font: 600 80px/84px var(--font-display); letter-spacing: -1.2px; color: #1d1d1f; }
+.marketing-top-gap-default .marketing-chapternav { margin-top: 52px; }
+.marketing-top-gap-tall .marketing-chapternav { margin-top: 73px; }
+.marketing-top-gap-flush .marketing-chapternav { margin-top: 0; }
+/* the band's chapternav: the store family's own paddings reset (the band
+   carries the measured gap matrix; the reference's marketing chapternav
+   ships no own padding) + the LEFT-aligned wrap family (the reference's
+   ul sits at the container's left edge minus the chips' own 4px optical
+   bleed — the chip-family arc re-models the internals; the centered
+   family belongs to the store accessories surface) */
+.marketing-chapternav { padding: 0; }
+/* (0,2,0) on purpose: the accessories family's mobile strip rule
+   (.accessories-chapternav ul, 0,1,1 — nowrap + horizontal scroll) must
+   NOT reach the marketing band's list; the reference's marketing chips
+   WRAP at mobile) */
+.marketing-chapternav .marketing-chapternav-list { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 8px; margin: 0; padding: 0; list-style: none; }
+/* tablet 735–1068: the measured 64px h1 family + the 730px container + the
+   top/gap matrices' tablet row (default 124/36 · tall 144/57 · flush 112/0)
+   + the band bottoms (default 36 · tall 21 · flush 0) */
+@media (max-width: 1068px) {
+  .marketing-top { padding-top: 124px; padding-bottom: 36px; }
+  .marketing-top-pad-tall { padding-top: 144px; }
+  .marketing-top-pad-flush { padding-top: 112px; }
+  .marketing-top-gap-tall { padding-bottom: 21px; }
+  .marketing-top-gap-flush { padding-bottom: 0px; }
+  .marketing-top-content { max-width: 730px; }
+  .marketing-h1 { font-size: 64px; line-height: 68px; letter-spacing: -0.576px; }
+  .marketing-top-gap-default .marketing-chapternav { margin-top: 36px; }
+  .marketing-top-gap-tall .marketing-chapternav { margin-top: 57px; }
+}
+/* mobile ≤734: the measured mobile row (default 92/28 · tall 132/49 · flush
+   132/0), the band bottoms (default 28 · tall 21 · flush 8), the 341px
+   container @ x=24 — and the reference's own mobile h1 coupling: the
+   gap-default pages ship the 40px form, the tall/flush pages the 48px
+   LH 52.008px LS -0.144px form */
+@media (max-width: 734px) {
+  .marketing-top { padding-top: 92px; padding-bottom: 28px; }
+  .marketing-top-pad-tall { padding-top: 132px; }
+  .marketing-top-pad-flush { padding-top: 132px; }
+  .marketing-top-gap-tall { padding-bottom: 21px; }
+  .marketing-top-gap-flush { padding-bottom: 8px; }
+  .marketing-top-content { max-width: none; padding-inline: 24px; }
+  .marketing-h1 { font-size: 40px; line-height: 44px; letter-spacing: normal; }
+  .marketing-top-gap-tall .marketing-h1, .marketing-top-gap-flush .marketing-h1 { font-size: 48px; line-height: 52.008px; letter-spacing: -0.144px; }
+  .marketing-top-gap-default .marketing-chapternav { margin-top: 28px; }
+  .marketing-top-gap-tall .marketing-chapternav { margin-top: 49px; }
+}
 .marketing-section { padding: 72px 0 0; }
 .marketing-section-header { font: 600 40px/1.08 var(--font-display); letter-spacing: -0.014em; margin: 0 0 28px; max-width: 720px; }
 .marketing-eyebrow { margin: 0 0 6px; font: 600 12px/1.2 var(--font-text); letter-spacing: 0.01em; color: #6e6e73; text-transform: none; }

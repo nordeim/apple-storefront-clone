@@ -316,6 +316,84 @@ ok('store rail two-link cards (F-14)', (await p.locator('.rail-scroller').nth(5)
   ok('directory header-gap matrix tablet (L-2 fix)', macT===40 && homeT===6, `mac=${macT} home=${homeT}`);
   ok('directory header-gap matrix mobile (L-2 fix)', macM===32 && homeM===-2, `mac=${macM} home=${homeM}`);
 }
+// s43 F-23: the marketing top structure — the ORDER (h1 first, the
+// chapternav below it — the clone's former inversion corrected), the
+// per-page aria-label forms (the reference's own byte forms, not a uniform
+// "{h1} family"), the top matrix (gnav-bottom→h1-top box gap: default
+// 148/124/92 · tall 148/144/132 · flush 112/112/132) and the gap matrix
+// (h1-bottom→chapternav-top box gap: default 52/36/28 · tall 73/57/49 ·
+// flush 0/0/0) — CSS-level pins at all three breakpoints, per the L-1
+// lesson (model pins don't catch CSS wiring drift)
+{
+  /** @param {import('playwright').ViewportSize} vp @param {string} route */
+  const topAt = async (vp, route) => {
+    const c = await page(vp);
+    await c.goto(url+route); await c.reload(); await c.waitForTimeout(400);
+    const m = await c.evaluate(() => {
+      const gnav = document.querySelector('nav.globalnav-bar, [aria-label="Global"]');
+      const h1 = document.querySelector('main h1');
+      const nav = document.querySelector('nav.accessories-chapternav');
+      if (!gnav || !h1 || !nav) return null;
+      return {
+        aria: nav.getAttribute('aria-label') ?? '',
+        order: h1.getBoundingClientRect().bottom <= nav.getBoundingClientRect().top + 1,
+        topGap: Math.round(h1.getBoundingClientRect().top - gnav.getBoundingClientRect().bottom),
+        navGap: Math.round(nav.getBoundingClientRect().top - h1.getBoundingClientRect().bottom),
+      };
+    });
+    await c.close();
+    // the fail-shaped sentinel (empty/−1) — a missing element fails every pin
+    return m ?? { aria: '', order: false, topGap: -1, navGap: -1 };
+  };
+  const D = {width:1440,height:900}, T = {width:834,height:1216}, M = {width:390,height:844};
+  const macD = await topAt(D, '#/mac'),    iphD = await topAt(D, '#/iphone'), hmD = await topAt(D, '#/home');
+  const macT = await topAt(T, '#/mac'),    iphT = await topAt(T, '#/iphone'), hmT = await topAt(T, '#/home');
+  const macM = await topAt(M, '#/mac'),    iphM = await topAt(M, '#/iphone'), hmM = await topAt(M, '#/home');
+  ok('top structure order + aria forms (F-23)',
+    [macD,iphD,hmD,macT,iphT,hmT,macM,iphM,hmM].every(m => m && m.order) &&
+    macD.aria==='Mac Family of products' && iphD.aria==='iPhone family' && hmD.aria==='Home family',
+    JSON.stringify({mac:macD?.aria, iph:iphD?.aria, home:hmD?.aria}));
+  ok('top matrix: gnav→h1 box gap (F-23)',
+    macD.topGap===148 && iphD.topGap===148 && hmD.topGap===112 &&
+    macT.topGap===124 && iphT.topGap===144 && hmT.topGap===112 &&
+    macM.topGap===92  && iphM.topGap===132 && hmM.topGap===132,
+    `mac=${macD?.topGap}/${macT?.topGap}/${macM?.topGap} iph=${iphD?.topGap}/${iphT?.topGap}/${iphM?.topGap} home=${hmD?.topGap}/${hmT?.topGap}/${hmM?.topGap}`);
+  ok('gap matrix: h1→chapternav box gap (F-23)',
+    macD.navGap===52 && iphD.navGap===73 && hmD.navGap===0 &&
+    macT.navGap===36 && iphT.navGap===57 && hmT.navGap===0 &&
+    macM.navGap===28 && iphM.navGap===49 && hmM.navGap===0,
+    `mac=${macD?.navGap}/${macT?.navGap}/${macM?.navGap} iph=${iphD?.navGap}/${iphT?.navGap}/${iphM?.navGap} home=${hmD?.navGap}/${hmT?.navGap}/${hmM?.navGap}`);
+}
+// s43 F-23: the h1 type family — the 80/64px desktop/tablet family the
+// clone never shipped (measured live: 80px/600 LH 84px LS -1.2px ≥1069,
+// 64px/600 LH 68px LS -0.576px tablet, the mobile 40px default form and
+// the 48px/52.008px/-0.144px tall-gap form)
+{
+  /** @param {import('playwright').ViewportSize} vp @param {string} route */
+  const h1At = async (vp, route) => {
+    const c = await page(vp);
+    await c.goto(url+route); await c.reload(); await c.waitForTimeout(400);
+    const cs = await c.evaluate(() => {
+      const h1 = document.querySelector('main h1');
+      if (!h1) return null;
+      const s = getComputedStyle(h1);
+      return { size: s.fontSize, lh: s.lineHeight, ls: s.letterSpacing, weight: s.fontWeight };
+    });
+    await c.close();
+    // the fail-shaped sentinel (empty strings) — a missing h1 fails every pin
+    return cs ?? { size: '', lh: '', ls: '', weight: '' };
+  };
+  const macD = await h1At({width:1440,height:900}, '#/mac');
+  const macT = await h1At({width:834,height:1216}, '#/mac');
+  const macM = await h1At({width:390,height:844}, '#/mac');
+  const iphM = await h1At({width:390,height:844}, '#/iphone');
+  ok('marketing h1 type family (F-23)',
+    macD && macD.size==='80px' && macD.lh==='84px' && macD.ls==='-1.2px' && macD.weight==='600' &&
+    macT && macT.size==='64px' && macT.lh==='68px' && macT.ls==='-0.576px' &&
+    macM && macM.size==='40px' && macM.lh==='44px' && macM.ls==='normal' &&
+    iphM && iphM.size==='48px' && iphM.lh==='52.008px' && iphM.ls==='-0.144px',
+    JSON.stringify({macD, macT, macM, iphM}));
+}
   // back to the store page — the following F-14 block probes the store
   // page's top band in the flow position (no goto of its own)
   await p.goto(url+'#/store'); await p.reload(); await p.waitForTimeout(400);

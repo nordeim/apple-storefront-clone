@@ -117,6 +117,26 @@ export interface MarketingPage {
   title: string;
   h1: string;
   chapternav: readonly MarketingChapterChip[];
+  /** The reference's per-page chapternav aria-label (F-23, live census
+   *  2026-12-01): the reference's own forms — "Mac Family of products" (the
+   *  capital F) / "iPad family of products" / "iPhone family" (no "of
+   *  products") / "Apple Watch family of products" / "Home family" (the one
+   *  that coincides with the former uniform "{h1} family" form). Null on
+   *  vision — it ships no chapternav, so it carries no form. */
+  chapternavLabel: string | null;
+  /** The measured top-band padding variant (F-23): the gnav-bottom→h1-top
+   *  box gap — "default" = 148/124/92px desktop/tablet/mobile (mac, ipad);
+   *  "tall" = 148/144/132px (iphone, watch); "flush" = 112/112/132px (home,
+   *  the reference's own constant). Omitted on vision (its 34px hero h1
+   *  family is a recorded next-cycle arc — the legacy top stays). */
+  top?: "default" | "tall" | "flush";
+  /** The measured h1→chapternav gap + band-bottom + mobile-h1 variant
+   *  (F-23): "default" = 52/36/28px gap + 52/36/28px band-bottom + the 40px
+   *  mobile h1 (mac, ipad, watch); "tall" = 73/57/49px + 21px + the 48px
+   *  mobile h1 (iphone); "flush" = the chapternav flush under the h1 (gap 0)
+   *  + 16/0/8px + the 48px mobile h1 (home). The reference's own coupling:
+   *  the mobile h1 family tracks this field. Omitted on vision. */
+  gap?: "default" | "tall" | "flush";
   sections: readonly MarketingSection[];
 }
 
@@ -124,6 +144,9 @@ const MAC_PAGE: MarketingPage = {
   id: "mac",
   title: "Mac",
   h1: "Mac",
+  chapternavLabel: "Mac Family of products",
+  top: "default",
+  gap: "default",
   chapternav: [
     // F-6 (session 26): the seven new mac catalog products convert their
     // chips from generated info pages to the clone's own product routes
@@ -452,6 +475,9 @@ const IPAD_PAGE: MarketingPage = {
   id: "ipad",
   title: "iPad",
   h1: "iPad",
+  chapternavLabel: "iPad family of products",
+  top: "default",
+  gap: "default",
   chapternav: [
     // F-7 (session 27): the three new ipad catalog products convert their
     // chips from generated info pages to the clone's own product routes
@@ -627,6 +653,9 @@ const IPHONE_PAGE: MarketingPage = {
   id: "iphone",
   title: "iPhone",
   h1: "iPhone",
+  chapternavLabel: "iPhone family",
+  top: "tall",
+  gap: "tall",
   chapternav: [
     { label: "iPhone Duo", isNew: true, href: "#/product/iphone-duo" },
     { label: "iPhone 18 Pro", isNew: true, href: "#/product/iphone-18-pro" },
@@ -861,6 +890,9 @@ const WATCH_PAGE: MarketingPage = {
   id: "watch",
   title: "Apple Watch",
   h1: "Apple Watch",
+  chapternavLabel: "Apple Watch family of products",
+  top: "tall",
+  gap: "default",
   chapternav: [
     { label: "Apple Watch Series 12", isNew: true, href: "#/product/apple-watch-series-12" },
     { label: "Apple Watch Ultra 4", isNew: true, href: "#/product/apple-watch-ultra-4" },
@@ -1022,6 +1054,7 @@ const VISION_PAGE: MarketingPage = {
   id: "vision",
   title: "Apple Vision Pro",
   h1: "Apple Vision Pro",
+  chapternavLabel: null,
   chapternav: [
 
   ],
@@ -1221,6 +1254,9 @@ const HOME_PAGE: MarketingPage = {
   id: "home",
   title: "Home",
   h1: "Home",
+  chapternavLabel: "Home family",
+  top: "flush",
+  gap: "flush",
   // F-22 (s42, live census 2026-12-01): the reference's home page NOW ships a
   // 7-chip chapternav (nav[aria-label="Home family"]) — the D17-era "home
   // carries none" record was stale. The first three chips carry the New
