@@ -1,12 +1,52 @@
-# apple-storefront-clone — Master Project Architecture Document (PAD) v2.29
+# apple-storefront-clone — Master Project Architecture Document (PAD) v2.30
 
 **Classification:** Internal Engineering Reference
 **Status:** DEFINITIVE, PRODUCTION-LOCKED BLUEPRINT
 **Companion Document:** `README.md` (quick start), `AGENTS.md` (agent traps), `CLAUDE.md` (conventions), `docs/reference-investigation.md` (parity dossier)
-**Last Updated:** 2026-12-01 (session 39)
+**Last Updated:** 2026-12-01 (session 41)
 **Audience:** Senior Engineers, Tech Leads, DevOps, and Onboarding Engineers
 **Rule:** Every architectural decision in this document traces to a specific rationale.
 Nothing is here "because it's popular."
+
+#### Revision Block — v2.30 (the session-41 cycle — the closing-directory re-model cycle: the F-21 grouped large-type directory + the s40-cycle audit findings paid)
+
+- `[FIX]` **The s40-cycle audit findings paid (0C/0H/0M/1L/2I):** L-1 the
+  orphaned `.goto-footnote` CSS rule deleted (the F-20b trade-in hero
+  restructure left the rule's only consumer behind — no
+  `className="goto-footnote"` remains in src/); I-1 the F-20b test
+  comment's wrong diamond escape corrected (\u25C8 → \u25CA — the
+  pinned data, model, renderer and live DOM all carry U+25CA; \u25C8 is
+  the store footnotes family's own marker); I-2 the F-20 alias-entry
+  comment's inaccurate routing rationale reworded (the tile names enter
+  the NBSP tripwire's walked label pool, not the search seam's label
+  surface).
+- `[FEAT]` **F-21 — the closing-directory re-model (the D45 candidate's
+  full-directory census, 2026-12-01, the D44 caution note paid):** the
+  reference ships a GROUPED, LARGE-TYPE closing directory the clone
+  modeled as a flat small-type strip — the directory sections now carry
+  the measured 3-group shapes (mac 10/5/11, ipad 8/5/9, iphone 9/5/10,
+  watch 8/6/7, home 5/3/8 links — the flat lists already matched 1:1 in
+  order and routing, only the shapes differed) + the measured variant
+  fields (pad: home compact 112/96/56px; gap: iphone/home compact
+  18/10px + 26px mobile) + the per-item big/sep flags (the reference's
+  itemElevated split: the Explore group's product rows 28/24/21px big vs
+  every other row 17/17/14px small, li mb 11 vs 14, the Compare separator
+  30/22/19px + the iphone page's own 31px tall desktop form) + 17 NBSP
+  link re-bytes + the iphone group heading "Explore\u00A0iPhone" (every
+  iphone link stays regular — the reference's own inverse); the watch
+  directory's missing 21st row "Apple Fitness+" added (routes to the
+  service page the watch chapternav already routes); the vision page's
+  directory ABSENCE verified live and pinned (the reference ships none).
+  The renderer re-model: a VISIBLE 48/40/32px h2 (formerly sr-only) +
+  h3-headed flex-wrap columns on the reference's own #fafafc contiguous
+  band, laid out by the measured breakpoints (3-col \u22651069 · 1+2 at
+  735\u20131068 · stacked \u2264734 — matching the established 1068/734
+  conventions exactly, pinned by scan). The tripwire pool re-measured
+  3171\u21923172 (the added Fitness+ label; the detector silent exactly as
+  predicted). Unit 23/461 (11 new F-21 pins), e2e 136/136 (the new
+  grouped-shapes test with byte-exact NBSP pins), smoke 191\u2192199
+  (eight F-21 probes), sitemap 590/517 idempotent zero-delta (slugify
+  collapses NBSP — no label feeds a slug).
 
 #### Revision Block — v2.29 (the session-40 cycle — the marketing + goto/entertainment name-form corpus cycle: the F-20 re-model + the s39-cycle audit findings paid)
 
@@ -2295,17 +2335,17 @@ credentials.
 
 | Category | Files | Tests | Location | Framework |
 |---|---|---|---|---|
-| Unit (seam) | 20 | 386 | `src/lib/*.test.ts` | Vitest 4 + jsdom (the s39 F-19 per-product name-form pins in product-display.test.ts — the buy-h1/shelf-label/title-override corpus + the anti-typo guards; the s40 F-20 corpus pins in marketing-pages.test.ts — the chapternav/h1/section-head/tile/row/accordion forms; the s37-hardened tripwire walks 3171 labels incl. the s39/s40 seams) |
+| Unit (seam) | 20 | 397 | `src/lib/*.test.ts` | Vitest 4 + jsdom (the s39 F-19 per-product name-form pins in product-display.test.ts — the buy-h1/shelf-label/title-override corpus + the anti-typo guards; the s40 F-20 corpus pins + the s41 F-21 closing-directory corpus pins in marketing-pages.test.ts — the chapternav/h1/section-head/tile/row/accordion forms + the 3-group shapes with the per-item big/sep flags + the vision-absence pin; the s37-hardened tripwire walks 3172 labels incl. the s39/s40/s41 seams) |
 | Unit (component) | 3 | 64 | `src/components/{ErrorBoundary,ServiceSections,ProductArt}.test.tsx` | Vitest 4 + jsdom (React `act`; the art bounds spec — 45 cases incl. the coverage pin + the 6 stroke-extent cases) |
 | E2E — desktop | 1 | 10 | `tests/e2e/home.spec.ts` | Playwright (1440×900; the (RED) ribbon pin, F-16c) |
 | E2E — mobile nav | 1 | 11 | `tests/e2e/mobile-navigation.spec.ts` | Playwright (iPhone 13 viewport, touch) |
 | E2E — store flow | 1 | 27 | `tests/e2e/store-flow.spec.ts` | Playwright (1440×900; the F-14 top band + bottom Quick Links pins) |
-| E2E — marketing | 1 | 9 | `tests/e2e/marketing.spec.ts` | Playwright (1440×900) |
+| E2E — marketing | 1 | 10 | `tests/e2e/marketing.spec.ts` | Playwright (1440×900; the F-21 grouped-shapes test with byte-exact NBSP pins) |
 | E2E — goto | 1 | 9 | `tests/e2e/goto.spec.ts` | Playwright (1440×900 + 390×844) |
 | E2E — entertainment | 1 | 6 | `tests/e2e/entertainment.spec.ts` | Playwright (1440×900; the services family pins + the marquee state machine) |
 | E2E — service pages | 1 | 25 | `tests/e2e/service-pages.spec.ts` | Playwright (1440×900; the per-service family pins + the rail state machine, sessions 17–21 blocks) |
 | E2E — a11y scans | 1 | 38 | `tests/e2e/a11y.spec.ts` | Playwright + @axe-core/playwright (WCAG 2 A+AA) |
-| File:// smoke battery | 1 | 191 assertions | `tests/e2e/smoke.mjs` | Playwright library |
+| File:// smoke battery | 1 | 199 assertions | `tests/e2e/smoke.mjs` | Playwright library |
 
 ### 7.2 Test Patterns
 
@@ -2322,10 +2362,10 @@ credentials.
 
 - [ ] `npm run lint` exit 0
 - [ ] `npm run typecheck` && `npm run typecheck:tests` clean
-- [ ] `npm run test` — 23 files / 450 tests
-- [ ] `npm run build` — single-file `dist/index.html` (790.79 kB / 198.76 kB gzip)
-- [ ] `npm run test:e2e` — 135 passed (97 pins + 38 axe scans)
-- [ ] `npm run test:smoke` — 191 assertions, zero FAIL lines, zero console errors
+- [ ] `npm run test` — 23 files / 461 tests
+- [ ] `npm run build` — single-file `dist/index.html` (794.67 kB / 199.51 kB gzip)
+- [ ] `npm run test:e2e` — 136 passed (98 pins + 38 axe scans)
+- [ ] `npm run test:smoke` — 199 assertions, zero FAIL lines, zero console errors
 - [ ] Docs touched in the same commit; counts in lockstep
 
 ---
@@ -2335,13 +2375,14 @@ credentials.
 ### 8.1 Production Build
 
 `npm run build` → `vite build` with `react()`, `@tailwindcss/vite`, and
-`viteSingleFile()` → **one artifact: `dist/index.html`** (measured 790.79 kB /
-198.76 kB gzip this cycle — the F-20 growth over the s39 tree's 790.28 kB is
-JS string content; CSS 86,226 characters (86,230 UTF-8 bytes) / 1,196 rules, measured as the inlined
-<style> block — the F-20 growth over the s38/s39 trees' 86,131 characters is
-the F-20b goto-hero sup CSS (the .goto-hero-intro sibling rule + the
-.goto-hero-sup glyph sizing); the session-36 record's 85,987 was the
-standalone-asset measurement). No
+`viteSingleFile()` → **one artifact: `dist/index.html`** (measured 794.67 kB /
+199.51 kB gzip this cycle — the F-21 growth over the s40 tree's 790.79 kB is
+JS string content + the directory CSS; CSS 88,641 characters (88,645 UTF-8
+bytes) / 1,235 rules, measured as the inlined <style> block — the F-21
+growth over the s40 tree's 86,226 characters is the grouped large-type
+directory family (the visible-header + group/item/link classes + the three
+breakpoint blocks) minus the s41-1 deletion of the orphaned .goto-footnote
+rule). No
 server bundle, no image pipeline, no external requests.
 
 ### 8.2 Environment Variables
@@ -2422,7 +2463,7 @@ The full remediation history of this cycle: `docs/REMEDIATION_PLAN.md`.
 | `src/lib/checkout.ts` | 49 | Singapore checkout validation + order numbers |
 | `src/lib/sitemap.ts` | 90 | Route-set enumeration + sitemap.xml/robots.txt rendering (590 URLs — 4 bare + 16 store incl. the 7 accessories views + 6 marketing + 5 goto + 7 service + 35 product + 517 info) |
 | `src/lib/site-content.ts` | 574 | Nav links (the device categories route to the marketing pages), the per-category flyout content model, footer directory, info-page map |
-| `src/index.css` | 1244 | Tailwind v4 tokens + all component CSS (incl. the marketing-* family) + source scoping |
+| `src/index.css` | 1302 | Tailwind v4 tokens + all component CSS (incl. the marketing-* family with the F-21 grouped directory family) + source scoping |
 | `src/components/GlobalNav.tsx` | 253 | Desktop flyouts, mobile accordion menu, bag popover, search trigger |
 | `src/components/ProductArt.tsx` | 1,115 | The original SVG art library (31 ArtId cases — type-enforced exhaustive) |
 | `src/components/EntertainmentGallery.tsx` | 153 | The TV+ gallery state machine (dwell, pause, keys) |

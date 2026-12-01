@@ -8,12 +8,12 @@ description: >
   to it. Covers the architecture, design tokens, the Tailwind v4 trap log, the
   three-tier test suite, the build/SEO posture, and the hard lessons of the 2026-11
   remediation cycle.
-version: 2.29.0
+version: 2.30.0
 last_updated: 2026-12-01
 tags: [react, vite, tailwindcss-v4, typescript, spa, e-commerce-clone, e2e-testing, accessibility]
 ---
 
-# apple-storefront-clone — Engineering Skill (v2.29.0)
+# apple-storefront-clone — Engineering Skill (v2.30.0)
 
 > **What this is:** the distilled, codebase-verified engineering reference for
 > the remediated `apple-storefront-clone`. Every number below was measured in
@@ -48,8 +48,8 @@ entertainment/support pages. Philosophy:
 | TypeScript | 5.9.3 | `strict`, `noUnusedLocals/Parameters`, bundler resolution, `@/*` → `src/*` |
 | Vite | 7.3.7 | `react()` + `@tailwindcss/vite` + `viteSingleFile()`; dep scan pinned to `index.html` |
 | Tailwind CSS | 4.1.17 | CSS-first: `@theme` tokens in `src/index.css`; NO JS config; NO PostCSS config |
-| Vitest | 4.1.12 (jsdom 29.1.1) | 23 files / 450 tests (20 seam, 386 cases — incl. the goto-pages spec with its session-15 text-fidelity guard, the entertainment-page spec with its session-16 guard tier, the service-pages spec with its session-17..21 measured models + href round-trips + no-new-slugs guard + the D22-fidelity restoration tier, the store-rails, category-rails, airpods-page, accessories-page, accessories-category-pages and marketing-pages specs with their session-14 text-fidelity guards, the s39 product-display spec (12 tests: the F-19 buy-h1/shelf-label/title-override corpus + the anti-typo normalized-equality guards), and the s33-hardened nbsp-tripwire (10 tests: the NBSP/WJ/U+2011 self-checks + the s37 F-17 + s38 F-18 + s39 F-19 alias-coverage self-checks + the s38 blanket alias-value pin + the 3171-label exhaustive walk) — + 3 render-level component specs, 64 cases: the ErrorBoundary + the service sections render family incl. the localnav pills + the scroll interception + the session-30 ProductArt geometry-bounds spec (45 cases — 38 one-per-ArtId (the s36 seam-derived exhaustive set), the s36 coverage pin, the s31 own-transform strengthening + the 6 stroke-extent cases incl. the s33 SVG-default-1/garbage-unset pins)) |
-| Playwright | 1.65.1 | 135 e2e over the production build (97 pins + 38 axe-core a11y scans); Chromium only (WebKit unavailable in the sandbox) |
+| Vitest | 4.1.12 (jsdom 29.1.1) | 23 files / 461 tests (20 seam, 397 cases — incl. the goto-pages spec with its session-15 text-fidelity guard, the entertainment-page spec with its session-16 guard tier, the service-pages spec with its session-17..21 measured models + href round-trips + no-new-slugs guard + the D22-fidelity restoration tier, the store-rails, category-rails, airpods-page, accessories-page, accessories-category-pages and marketing-pages specs with their session-14 text-fidelity guards, the s39 product-display spec (12 tests: the F-19 buy-h1/shelf-label/title-override corpus + the anti-typo normalized-equality guards), the s41 F-21 closing-directory corpus pins (11 tests: the five 3-group shapes with the full byte-exact link arrays + the vision-absence pin + the five per-item big/sep splits with the iphone tall-separator form), and the s33-hardened nbsp-tripwire (10 tests: the NBSP/WJ/U+2011 self-checks + the s37 F-17 + s38 F-18 + s39 F-19 + s40 F-20 alias-coverage self-checks + the s38 blanket alias-value pin + the 3172-label exhaustive walk) — + 3 render-level component specs, 64 cases: the ErrorBoundary + the service sections render family incl. the localnav pills + the scroll interception + the session-30 ProductArt geometry-bounds spec (45 cases — 38 one-per-ArtId (the s36 seam-derived exhaustive set), the s36 coverage pin, the s31 own-transform strengthening + the 6 stroke-extent cases incl. the s33 SVG-default-1/garbage-unset pins)) |
+| Playwright | 1.65.1 | 136 e2e over the production build (98 pins + 38 axe-core a11y scans); Chromium only (WebKit unavailable in the sandbox) |
 | axe-core | @axe-core/playwright ^4.14.1 (devDep) | WCAG 2 A+AA scan tier (`tests/e2e/a11y.spec.ts`); nothing ships in the single-file artifact |
 | ESLint | 10.15.0 (typescript-eslint 8.74.0) | Flat config; `skills/**` and `docs/**` ignored |
 | (removed) | — | `clsx`/`tailwind-merge` and the dead `cn()` helper were dropped in session 3 (zero importers) |
@@ -246,10 +246,10 @@ real screen readers (documented Unknown).
 
 ```bash
 npm run lint && npm run typecheck && npm run typecheck:tests   # 0 / clean / clean
-npm run test                       # 23 files / 450 tests
-npm run build                      # dist/index.html ~790.79 kB (CSS 86.1 kB)
-npm run test:e2e                   # 135/135 (97 pins + 38 axe scans)
-npm run test:smoke                 # 191 assertions, 0 console errors
+npm run test                       # 23 files / 461 tests
+npm run build                      # dist/index.html ~794.67 kB (CSS 88.6 kB)
+npm run test:e2e                   # 136/136 (98 pins + 38 axe scans)
+npm run test:smoke                 # 199 assertions, 0 console errors
 npm run sitemap                    # if routes changed: regenerate + re-check the
                                    #   count (590 / 517 info) and idempotency
 ```
@@ -259,7 +259,33 @@ code in the same commit; `git status` clean before the SSH-wrapper push.
 
 ## §12 Lessons Learnt (the 2026-11 remediation cycle)
 
-The session-40 additions (encoded this cycle):
+The session-41 additions (encoded this cycle):
+
+- **Measure the FULL surface before landing the corpus — the first-pass
+  census that cuts early lands the wrong arc.** The D44 census measured the
+  closing directories but cut at the first 10 links per directory, so D45
+  recorded the surface as a name-form re-byte. The S41 full-directory
+  census (the D44 caution note: "the next cycle measures the FULL
+  directories first") revealed the dominant gap was STRUCTURAL +
+  TYPOGRAPHIC — the reference ships a visible 48px h2 + three h3-headed
+  group columns of big/small links the clone modeled as a hidden-heading
+  flat 14px strip. The 17 NBSP re-bytes were the smallest part of the arc.
+  The guard consequence: a caution note that the census under-measured a
+  surface is a scope-changing datum — the next cycle pays it BEFORE writing
+  the plan, because the full measurement rewrites the plan's shape.
+- **A first-element CSS measurement generalizes to nothing — measure per
+  item.** The S41 first CSS anatomy pass read the FIRST directory link's
+  computed style (28px/600) and wrote it as the family's typography; the
+  per-item pass found the reference's own itemElevated split (the first
+  two-to-eight product rows at 28px, EVERY other row at 17px/600 with
+  ls -0.374px and mb 14px — a completely different scale) + the 30px
+  Compare separator + a 1px h3-margin quirk. The clone's first CSS
+  re-model rendered every link at 28px — the wrap even broke the 1069px
+  breakpoint (the wider columns wrapped 2+1). The guard consequence:
+  when a list's items can differ, measure EVERY item's computed style —
+  dedup the per-item table, never sample the first.
+
+The session-40 additions (encoded that cycle):
 
 - **The reference's per-surface inconsistency is TOTAL — and it inverts
   across ADJACENT surfaces of the same page.** The F-20 census measured the
@@ -1024,9 +1050,9 @@ lockfiles, running app) → IMPLEMENT (small typed test-backed increments) →
 VERIFY (the full gate, browser-verified UI) → DELIVER (atomic conventional
 commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
 
-## Appendix B — project_state (measured 2026-12-01, session 40)
+## Appendix B — project_state (measured 2026-12-01, session 41)
 
-- Unit: **23 files / 450 tests** (20 seam files, 386 cases — cart (+ `bagLineSummary`),
+- Unit: **23 files / 461 tests** (20 seam files, 397 cases — cart (+ `bagLineSummary`),
   catalog, checkout, the per-category flyout content model, home tiles,
   money, router (+ `hasBuyParam` + the per-category accessories view + the six
   D17 marketing routes + the five D18 goto routes), route-title (+ the seven D16
@@ -1079,7 +1105,7 @@ commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
   guard, the service-factory round-trip, the session-17..19 text-fidelity tier,
   the D22-fidelity restoration tier (M-1..M-3) + the Explicit/inline-digit guard
   classes), the s33-hardened nbsp-tripwire (10 tests: the NBSP fires/aliased pair,
-  the U+2011 fires/direction/aliased triple, the s37 F-17 + s38 F-18 + s39 F-19 + s40 F-20 alias-coverage self-checks, the s38 blanket alias-value pin, and the exhaustive 3171-label walk
+  the U+2011 fires/direction/aliased triple, the s37 F-17 + s38 F-18 + s39 F-19 + s40 F-20 alias-coverage self-checks, the s38 blanket alias-value pin, and the exhaustive 3172-label walk
   over every routing-label seam incl. the s34 store-rails home seam — the
   sentinels pin the marketing WJ name, the TV gallery title, the goto cta,
   the aliased rail card and the F-14 band/section labels), sitemap + robots — plus the render-level
@@ -1094,7 +1120,7 @@ commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
   standalone-cta guard — the service-pages spec grows the D24 model block:
   the plan-table/blocks/plantable/canvas pins, the marked-link pills, the
   10-row FAQ, the 13 footnotes and the de-seed expectation updates)
-- E2e: **135 tests** (home 10 (incl. the S16-1 no-dead-info-links class guard),
+- E2e: **136 tests** (home 10 (incl. the S16-1 no-dead-info-links class guard),
   entertainment 6 (the measured model, the rails, the marquee state machine),
   service-pages 25 (the per-service family: the TV promo/hero/statements, the
   featured 7 + both rails 2×20 with each rail's own first card, the play/pause
@@ -1132,7 +1158,7 @@ commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
   over `vite preview --host 127.0.0.1:4173`; the a11y tier =
   `tests/e2e/a11y.spec.ts` (axe-core WCAG 2 A+AA, two measured-reference
   exclusions documented in the spec header)
-- Smoke: **191 assertions**, `file://dist/index.html`, 0 console errors — the
+- Smoke: **199 assertions**, `file://dist/index.html`, 0 console errors — the
   battery is now JSDoc-typed and covered by `typecheck:tests`; the green
   check counts the FAIL lines too (the session-21 lesson: the fix tree
   shipped two latent smoke FAILs a count-only check missed)
@@ -1188,8 +1214,8 @@ commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
   promo) — 564 info pages, 612 unchanged again: +1 service −1 info);
   robots.txt rendered by the same seam + generator (one `VITE_SITE_URL` stamps
   both; the value resolves from the shell or a `.env` file via Vite `loadEnv`)
-- Build: `dist/index.html` **790.79 kB / 198.76 kB gzip**; CSS **86,131 characters (86,135 UTF-8 bytes) /
-  1,194 rules** (the session-17 `service-*` family added ~7.5 kB / 100 rules,
+- Build: `dist/index.html` **794.67 kB / 199.51 kB gzip**; CSS **88,641 characters (88,645 UTF-8 bytes) /
+  1,235 rules** (the s41 F-21 grouped large-type directory family replaced the flat strip; the session-17 `service-*` family added ~7.5 kB / 100 rules,
   the session-18 D22 block ~4 kB / 52 rules, the session-19 D23 families
   ~1.3 kB / 15 rules + the session-21 S21-1/D25 families ~6.3 kB / 84 rules,
   all inside `@layer components` — the smoke guard

@@ -19,10 +19,10 @@ Apple's proprietary assets were deliberately not copied or hot-linked.
 | Lint | `npm run lint` (ESLint 10 flat config — must exit 0) |
 | Typecheck (app) | `npm run typecheck` |
 | Typecheck (tests + configs) | `npm run typecheck:tests` |
-| Unit tests | `npm run test` (Vitest, jsdom — 23 files / 450 tests) |
+| Unit tests | `npm run test` (Vitest, jsdom — 23 files / 461 tests) |
 | Production build (single file → `dist/index.html`) | `npm run build` |
-| E2E suite (builds + serves `dist/` via `vite preview`) | `npm run test:e2e` (Playwright — 135 tests: 97 pins + 38 axe-core a11y scans) |
-| File-protocol smoke battery | `npm run test:smoke` (191 assertions over `dist/index.html`) |
+| E2E suite (builds + serves `dist/` via `vite preview`) | `npm run test:e2e` (Playwright — 136 tests: 98 pins + 38 axe-core a11y scans) |
+| File-protocol smoke battery | `npm run test:smoke` (199 assertions over `dist/index.html`) |
 | Regenerate `public/sitemap.xml` (590 routes) | `npm run sitemap` |
 | Clean gate order | `npm run lint && npm run typecheck && npm run typecheck:tests && npm run test && npm run build && npm run test:e2e && npm run test:smoke` |
 
@@ -43,9 +43,9 @@ npm run dev          # → http://localhost:5173
 
 ```bash
 npm run typecheck    # clean, no output
-npm run test         # 23 files / 450 tests passed
-npm run build        # dist/index.html (~790.79 kB single file)
-npm run test:e2e     # 135 passed (97 pins + 38 axe a11y scans)
+npm run test         # 23 files / 461 tests passed
+npm run build        # dist/index.html (~794.67 kB single file)
+npm run test:e2e     # 136 passed (98 pins + 38 axe a11y scans)
 ```
 
 Node.js ≥ 20 (verified on Node 24); npm is the package manager and `package-lock.json` is the lockfile.
@@ -185,6 +185,25 @@ own forms ("Unlock the world of\u00A0Apple.", "Upgrade to\u00A0iPhone.", "Made f
 "Apple\u00A0Trade\u00A0In"/"Apple\u00A0Store App" (the inverse of watch/ipad/mac's regular rows) and
 the continuity accordion heads join the product names — every surface pinned byte-exact, the
 titles stay regular, no label feeds a slug (sitemap verified idempotent, zero delta).
+
+The six marketing pages' closing directories (F-21, s41 — the D45 caution note paid with the
+full-directory census) ship the reference's own grouped, large-type strip the earlier sessions
+modeled as a flat small-type list: a VISIBLE 48/40/32px h2 (formerly sr-only) + three h3-headed
+group columns ("Explore X" / "Shop X" / "More from X" — mac 10/5/11, ipad 8/5/9, iphone 9/5/10,
+watch 8/6/7, home 5/3/8 links) on the reference's own #fafafc contiguous band, laid out by the
+measured breakpoints (3 columns ≥1069px · group 1 full row + groups 2/3 side by side at
+735–1068px · stacked ≤734px), with the reference's per-item typography split (the Explore
+group's product rows ship the big 28/24/21px "itemElevated" form, every other row the small
+17/17/14px form, the Compare rows carry the measured separator gap — the iphone page's own
+31px tall desktop form), the per-page variant fields (home's compact section padding, the
+iphone/home compact header gap), and 17 re-byted NBSP link forms (mac
+"MacBook\u00A0Air"/"MacBook\u00A0Pro"/"Mac\u00A0mini"/"Mac\u00A0Studio"; ipad "iPad\u00A0Pro"…/
+"Compare\u00A0iPad"; watch "Explore All Apple\u00A0Watch"/"Apple\u00A0Watch\u00A0Nike"…; home
+"Apple\u00A0TV\u00A04K"/"Apple\u00A0TV app") + the iphone group heading "Explore\u00A0iPhone"
+(the reference's own inverse — every iphone link stays regular); the watch directory's
+missing 21st row "Apple Fitness+" added (the reference's own list — it routes to the service
+page the watch chapternav already routes); the vision page ships NO closing directory (the
+reference's own shape, verified live and pinned).
 
 The goto marketing family (session-15, D18) renders the reference's `/sg/shop/{...}` destinations
 the footer and the flyouts link to: `#/trade-in` (the Apple Trade In page — hero + the five

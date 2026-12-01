@@ -6,7 +6,7 @@ re-verified against this codebase** — the prior guide on this branch was
 written for the previous Next.js application and none of its facts (Drizzle,
 7 tables, 13 API routes, standalone server) applied. Verified truths this guide
 is built on: `npm run build` emits exactly one artifact — `dist/index.html`
-(790.79 kB, 198.76 kB gzip; CSS 86,226 characters (86,230 UTF-8 bytes) / 1,196 rules, measured as the inlined <style> block — byte-identical to the s38 tree: the F-19 changes are JS string content, no CSS growth) — the application makes no
+(794.67 kB, 199.51 kB gzip; CSS 88,641 characters (88,645 UTF-8 bytes) / 1,235 rules, measured as the inlined <style> block — the F-21 closing-directory re-model growth over the s40 tree: the grouped large-type directory family replaces the flat small-type strip) — the application makes no
 network requests and reads no environment variables at runtime, and the
 optional local PostgreSQL 17 is installed rootless by `docs/setup_pg_z.sh`
 (Verified accepting connections at `postgresql://postgres:postgres@127.0.0.1:5432/app_db`).
@@ -136,10 +136,10 @@ this automatically).
 
 ```bash
 npm run lint && npm run typecheck && npm run typecheck:tests
-npm run test                 # 23 files / 450 tests
-npm run build                # single file, ~790.79 kB
-npm run test:e2e             # 135 Playwright tests against the artifact (97 pins + 38 axe a11y scans)
-npm run test:smoke           # 191 assertions, zero console errors
+npm run test                 # 23 files / 461 tests
+npm run build                # single file, ~794.67 kB
+npm run test:e2e             # 136 Playwright tests against the artifact (98 pins + 38 axe a11y scans)
+npm run test:smoke           # 199 assertions, zero console errors
 ```
 
 Then, on the served artifact: title is "Apple (Singapore)"; `sitemap.xml`
