@@ -4332,3 +4332,139 @@ re-captured → `.env.example` re-verified → the docs lockstep sweep
 (README/AGENTS/CLAUDE/DEPLOYMENT/PAD §8.1+§11/SKILL/reference-
 investigation D45 row/worklog Task 153/session_70) → the atomic commits
 + the SSH-wrapper push to main.
+
+## Session 42 — the home chapternav cycle (S42: the F-22 landing + the s41-cycle audit findings paid)
+
+The operator's standing review prompt (the 26th renewal): refresh (the
+workspace was RESET — re-cloned at `c392ebe` = the pushed session-41 tree +
+`docs/session_70.md` + `docs/session_71.md`, the S41 session log pair; npm
+install + the Playwright Chromium re-install + the PostgreSQL 17 data
+directory recovered — the reset had dropped its EMPTY subdirectories
+(pg_notify, pg_logical/snapshots, …), recreated and re-verified
+`postgres@app_db @ 127.0.0.1:5432`) → baseline gates re-verified GREEN
+byte-matching the docs (lint 0+3 · typecheck ×2 · unit 23/461 · build
+794.67/199.51 kB · e2e 136/136 · smoke 199/199 · sitemap 590/517 idempotent
+zero-delta) → audit the session-41 increment (read-only subagent, range
+`6e25262..c392ebe`, skills/ excluded: **0C/0H/1M/3L/4I**) → mobile-nav
+standing verification (rebuilt script v3 against the current GlobalNav
+markup: 27/27 ALL PASS — bar geometry byte-equal 48px with logo x=0 w=48,
+Search@246, Bag@294, Menu flush right at 390; 11 rows/11 expanders; the Mac
+section's 26 links with the NBSP family rows byte-verified; sub-navigation
+works; the re-open trap CLEAR after both navigate and close; zero overflow
+on 25 routes; zero console errors) → the D46 census measured live (the home
+chapternav in full + the L-2 directory header-gap matrix completed at all
+three breakpoints, both reference and clone) → this plan.
+
+### The audit's findings (0C/0H/1M/3L/4I)
+
+- **M-1:** `CLAUDE.md:116` still reads "185-assertion" for the smoke battery
+  (the tree ships 199; the cell is stale by ≥5 cycles AND was missed by the
+  s41 sweep that updated the two adjacent rows in the same table).
+- **L-1:** the watch directory's full link corpus is not DOM-pinned in the
+  smoke battery — the commit claims "the five full group arrays" but only
+  four pages carry full-array pins; the watch probe pins only the h2, the
+  three group headings and the Fitness+ href (a model+pin co-drift on the
+  watch directory's 21 rows — incl. six NBSP forms — has no DOM-level net).
+- **L-2:** the compact-gap h2 margin is unmeasured/undeclared at ≤734 (the
+  ≤1068 block's 10px wins by specificity at mobile). The full measurement
+  (below) reveals the mobile values were modeled from the WRONG page family
+  and the desktop/tablet compact values carry a +4px systematic error (the
+  s41 census measured text-to-text gaps and wrote them as box margins).
+- **L-3:** `CLAUDE.md`'s Testing Strategy prose is structurally stale ("the
+  one component-level spec, ErrorBoundary" — there are three component
+  specs; the e2e bullet lists 4 of the 8 spec files).
+- I-1..I-4: informational (the commit-message count nit; the −1px quirk's
+  media-qualification; the 1260px container — already the recorded D46
+  candidate; the build/CSS figures lockstep-consistent, re-verified green
+  by the orchestrator).
+
+### The D46 census (measured live 2026-12-01, both reference and clone)
+
+**(a) The home chapternav — the reference NOW ships one (the D17-era
+"home carries none" record is stale): `nav[aria-label="Home family"]`
+with 7 links — "Apple␣HomeView"+New · "Apple␣TV␣4K"+New ·
+"HomePod␣mini␣2"+New · "HomePod" · "Accessories" · "Shop␣Home" ·
+"Home app" (␣ = NBSP; "Home app" REGULAR — the reference's own inverse;
+badges on the first three only, the badge structure mirrors the clone's
+existing isNew chips). The hrefs map to the clone's home family routes:
+apple-homeview / apple-tv-4k / homepod-mini-2 / homepod product pages,
+the home accessories grid, the home store page, and the existing
+"Home app" info page (already seeded via the flyout seam — NO sitemap
+growth; every href round-trips parseHash). The vision page re-verified:
+NO chapternav (familyNavs: [] — the clone's empty-array model is right,
+but the renderer ships an EMPTY nav element — the reference ships none).
+
+**(b) The L-2 directory header-gap matrix (box-to-box: h2.bottom →
+first-h3.top, the clone's own margin convention):**
+
+| breakpoint | default (mac/ipad/watch) | compact (iphone/home) | clone ships |
+|---|---|---|---|
+| 1440 | 48 | 14 | 48 ✓ / 18 (+4) |
+| 834 | 40 | 6 | 40 ✓ / 10 (+4) |
+| 390 | 32 | −2 (flush) | 2 (−30!) / 10-inherited (+12) |
+
+The reference's mechanism: the default pages carry the gap INSIDE the nav
+structure (h2 mb 0 + the nav's own 48/40/32), the compact pages carry it
+on the h2 (mb 48/40/32 — the h2's own size) with the nav pulled up to
+14/6/−2. The clone's convention (the h2's margin-bottom carries the whole
+box gap) reproduces the reference's geometry exactly with the corrected
+values: default 48/40/**32**, compact **14**/**6**/**−2**. The s41 CSS
+had the default mobile modeled at 2px (the compact observation — its
+text-gap — written into the default rule) and the compact mobile left
+inheriting 10px.
+
+**(c) The NEW D47 candidates discovered by the census (recorded with all
+today's measured data):** (1) the marketing page TOP STRUCTURE — the
+reference's order is h1 FIRST → chapternav BELOW on all five
+chapternav-bearing pages at all three breakpoints (the clone inverts:
+chapternav above the h1), the h1 family is 80/64/40-48px/600 (iphone and
+home ship 48px at 390; mac/ipad/watch 40px) where the clone's PageTitle
+ships 40/48px — the desktop 80px and tablet 64px are missing, and the
+h1→chapternav gaps measure 52/36/28px (iphone 73/57/49 — its own taller
+hero; home 0/0/0 — the chapternav sits flush under the h1); (2) the
+chapternav chip VISUAL FAMILY — the reference ships column chips (the
+label stacked above the "New" badge: ChapterNav on /sg/{x}/ h≈92-108,
+the home family's own 17px/400 ls −0.374px rgb(29,29,31) chips w=116
+h=109, badge at +93px) where the clone ships the unified inline pill
+family (.accessories-chip 14px, badge inline); (3) the chapternav
+aria-label forms — the reference's per-page forms ("Mac Family of
+products" on /sg/mac/ vs "Home family" on /sg/home/) vs the clone's
+uniform "{h1} family" (the home page's form coincides byte-exact).
+
+### S42-1 (the fix tree — the audit's findings + the L-2 matrix)
+
+M-1: `CLAUDE.md:116` "185-assertion" → "199-assertion". L-3: the CLAUDE
+Testing Strategy bullets refreshed to the current reality (20 seam specs +
+3 component specs; the 8 e2e spec files). L-2: `src/index.css` —
+`.marketing-directory-header` mobile 2px → 32px; the compact-gap family
+corrected 18/10 → 14/6 and the ≤734 block gains the explicit compact
+`margin-bottom: −2px` (the measured flush form). L-1: the watch smoke
+probe grows the full `wlinks` array pin (mirroring the iphone/home
+probes — the commit's own "five full group arrays" claim made true).
+A new smoke probe pins the corrected gap matrix at all three breakpoints
+(default 32px + compact −2px at 390; compact 14px at 1440) — CSS-level
+pins, per the L-1 lesson (model pins don't catch CSS wiring drift).
+
+### S42-2 (the feature tree — F-22, the home chapternav, RED first)
+
+The home page model's empty `chapternav: []` grows the 7 measured chips
+(labels byte-exact with the NBSP forms + the three isNew badges + the
+mapped hrefs); the renderer renders MarketingChapterNav only when
+`chips.length > 0` (the vision page ships NO empty nav — the reference's
+own shape, pinned); the tripwire pool re-measured on the landed tree
+(7 new labels join the walk; the alias coverage pre-verified: every NBSP
+form is already aliased through F-18/F-19/F-20, the composites can't fire);
+unit pins RED first (the home chapternav corpus + the vision absence), the
+e2e home test extended (the 7 chips' labels/hrefs/count), the smoke
+battery grows the home chapternav probe (199 → 200+).
+
+### S42-3..S42-6 (gate, screenshots, docs, commit, push)
+
+The full gate (lint · typecheck ×2 · unit · build · e2e · smoke · sitemap
+idempotence — 590/517 unchanged, no new route) → the mobile-nav standing
+verification re-run post-change → the F-22 surfaces verified live (the 7
+chips, the badges, the hrefs, the vision absence) → the 99 screenshots
+re-captured → `.env.example` re-verified → the docs lockstep sweep
+(README/AGENTS/CLAUDE/DEPLOYMENT/PAD/SKILL/reference-investigation D46
+row/worklog Task 154/session_72) → the atomic commits + the SSH-wrapper
+push to main.
