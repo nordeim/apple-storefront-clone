@@ -776,6 +776,55 @@ test.describe("store flow (desktop)", () => {
     await expect(page.locator("#accessories-panel-1 .accessories-curated-card")).toHaveCount(11);
   });
 
+  test("the accessories chapternav ships the reference's measured re-family column chips (F-24, live census 2026-12-02)", async ({ page }) => {
+    // The reference's /sg/shop/accessories/all re-chapternav: every chip is
+    // an icon (h 64) above the 14px/600 label in a grid layout — chip h 92,
+    // a-to-a gap 40, single row with the inner scroll container scrolling
+    // at mobile widths (scrollW 1137 at 390 on the reference).
+    await page.goto("/#/store/accessories");
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const chip = page.locator(".accessories-chapternav a.chapternav-chip-store").first();
+    await expect(chip).toHaveCSS("display", "grid");
+    await expect(chip).toHaveCSS("padding", "0px");
+    await expect(chip).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+    const icon = chip.locator(".chapternav-icon");
+    await expect(icon).toHaveCSS("height", "64px");
+    const label = chip.locator(".chapternav-label");
+    await expect(label).toHaveCSS("font-size", "14px");
+    await expect(label).toHaveCSS("font-weight", "600");
+    await expect(label).toHaveCSS("letter-spacing", "-0.224px");
+    await expect(label).toHaveCSS("color", "rgba(0, 0, 0, 0.8)");
+    expect(Math.round((await chip.boundingBox())!.height)).toBe(92);
+    // the a-to-a gap is a constant 40px, one row
+    const boxes = await page.locator(".accessories-chapternav a.chapternav-chip-store").evaluateAll((els) =>
+      els.map((el) => {
+        const r = el.getBoundingClientRect();
+        return { x: r.x, w: r.width, y: Math.round(r.y) };
+      }),
+    );
+    expect(boxes).toHaveLength(9);
+    for (let i = 1; i < boxes.length; i++) {
+      expect(boxes[i]!.y).toBe(boxes[0]!.y);
+      expect(boxes[i]!.x - (boxes[i - 1]!.x + boxes[i - 1]!.w)).toBe(40);
+    }
+    // the single-row scroll strip at mobile: the inner items container
+    // scrolls (the reference's re-chapternav-items, overflow scroll)
+    await page.setViewportSize({ width: 390, height: 844 });
+    const strip = await page.evaluate(() => {
+      const items = document.querySelector(".accessories-chapternav-items");
+      if (!items) return null;
+      const rows = new Set<number>();
+      for (const a of items.querySelectorAll("a")) rows.add(Math.round(a.getBoundingClientRect().y));
+      return { overflowX: getComputedStyle(items).overflowX, scrollable: items.scrollWidth > items.clientWidth + 2, rows: rows.size };
+    });
+    expect(strip?.overflowX).toBe("auto");
+    expect(strip?.scrollable).toBe(true);
+    expect(strip?.rows).toBe(1);
+    // the mobile chip grows to the 100px form (the reference's own 72px
+    // icon + label at 390)
+    expect(Math.round((await page.locator(".accessories-chapternav a.chapternav-chip-store").first().boundingBox())!.height)).toBe(100);
+  });
+
   test("per-category accessories grid renders the measured model (session-12 D16)", async ({ page }) => {
     // The reference's /sg/shop/mac/accessories — the same grid family with
     // per-category content: h1 → 9 chips → gallery → 4 tabs → value props →

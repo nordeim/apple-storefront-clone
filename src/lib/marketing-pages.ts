@@ -33,6 +33,7 @@
  * marketing-pages.test.ts — including the S14-3 text-fidelity guard.
  */
 import { routeHref } from "./router";
+import type { ChapterIconId } from "./chapter-icons";
 
 import type { MarketingCategoryId } from "./router";
 
@@ -41,6 +42,20 @@ export interface MarketingChapterChip {
   /** The reference's "New" / "New Colours" chip badge. */
   isNew: boolean;
   href: string;
+  /** The chip's silhouette glyph (F-24, live census 2026-12-02): the
+   *  reference ships an icon on every chapternav chip — the inventory id
+   *  (src/lib/chapter-icons.ts) aspect-matched to the reference's own
+   *  measured icon box. */
+  icon: ChapterIconId;
+  /** The reference's watch 2-line label family (<span>Apple
+   *  Watch<br>Series 12</span> — REGULAR spaces, measured live): when set,
+   *  the renderer breaks the label over two 18px lines; the single-line
+   *  `label` stays the space-joined concatenation (keys, tripwire pool). */
+  labelLines?: readonly [string, string];
+  /** The reference's badge text form (measured live on /sg/watch/): the
+   *  watch page's Nike + Straps chips ship "New Colours"; every other
+   *  badged chip ships "New" (the default when unset). */
+  badgeText?: string;
 }
 
 export interface MarketingLineupTile {
@@ -137,6 +152,16 @@ export interface MarketingPage {
    *  + 16/0/8px + the 48px mobile h1 (home). The reference's own coupling:
    *  the mobile h1 family tracks this field. Omitted on vision. */
   gap?: "default" | "tall" | "flush";
+  /** The chapternav's chip family (F-24): "chapter" — the ChapterNav column
+   *  chips (icon 64/66 above the label, the badge below) — or "overview" —
+   *  the home page's own family (centered 116px chips, the badge INSIDE
+   *  the label at 12px). Omitted on vision (no chapternav at all). */
+  chapternavFamily?: "chapter" | "overview";
+  /** The chapternav's uniform icon height (F-24, measured live): the
+   *  reference's iphone page ships a 66px icon family (every chip — its
+   *  own component generation); every other page ships 64. Omitted on
+   *  vision. */
+  chapternavIconHeight?: 64 | 66;
   sections: readonly MarketingSection[];
 }
 
@@ -145,23 +170,24 @@ const MAC_PAGE: MarketingPage = {
   title: "Mac",
   h1: "Mac",
   chapternavLabel: "Mac Family of products",
+  chapternavFamily: "chapter",
   top: "default",
   gap: "default",
   chapternav: [
     // F-6 (session 26): the seven new mac catalog products convert their
     // chips from generated info pages to the clone's own product routes
     // (the familyLink exact-name rule).
-    { label: "MacBook Neo", isNew: false, href: "#/product/macbook-neo" },
-    { label: "MacBook Air", isNew: false, href: "#/product/macbook-air" },
-    { label: "MacBook Pro", isNew: true, href: "#/product/macbook-pro-m6" },
-    { label: "iMac", isNew: true, href: "#/product/imac" },
-    { label: "Mac mini", isNew: true, href: "#/product/mac-mini" },
-    { label: "Mac Studio", isNew: true, href: "#/product/mac-studio" },
-    { label: "Compare", isNew: false, href: "#/info/compare" },
-    { label: "Displays", isNew: false, href: "#/info/displays" },
-    { label: "Accessories", isNew: false, href: "#/store/mac/accessories" },
-    { label: "Shop Mac", isNew: false, href: "#/store/mac" },
-    { label: "Golden Gate", isNew: false, href: "#/info/golden-gate" },
+    { label: "MacBook Neo", isNew: false, href: "#/product/macbook-neo", icon: "macbook" },
+    { label: "MacBook Air", isNew: false, href: "#/product/macbook-air", icon: "macbook" },
+    { label: "MacBook Pro", isNew: true, href: "#/product/macbook-pro-m6", icon: "macbook" },
+    { label: "iMac", isNew: true, href: "#/product/imac", icon: "imac" },
+    { label: "Mac mini", isNew: true, href: "#/product/mac-mini", icon: "mac-mini" },
+    { label: "Mac Studio", isNew: true, href: "#/product/mac-studio", icon: "mac-studio" },
+    { label: "Compare", isNew: false, href: "#/info/compare", icon: "compare" },
+    { label: "Displays", isNew: false, href: "#/info/displays", icon: "studio-display" },
+    { label: "Accessories", isNew: false, href: "#/store/mac/accessories", icon: "accessories" },
+    { label: "Shop Mac", isNew: false, href: "#/store/mac", icon: "shop-bag" },
+    { label: "Golden Gate", isNew: false, href: "#/info/golden-gate", icon: "golden-gate" },
   ],
   sections: [
     {
@@ -476,22 +502,23 @@ const IPAD_PAGE: MarketingPage = {
   title: "iPad",
   h1: "iPad",
   chapternavLabel: "iPad family of products",
+  chapternavFamily: "chapter",
   top: "default",
   gap: "default",
   chapternav: [
     // F-7 (session 27): the three new ipad catalog products convert their
     // chips from generated info pages to the clone's own product routes
     // (the familyLink exact-name rule).
-    { label: "iPad Pro", isNew: false, href: "#/product/ipad-pro" },
-    { label: "iPad Air", isNew: false, href: "#/product/ipad-air" },
-    { label: "iPad", isNew: false, href: "#/product/ipad" },
-    { label: "iPad mini", isNew: true, href: "#/product/ipad-mini" },
-    { label: "Compare", isNew: false, href: "#/info/compare" },
-    { label: "Apple Pencil", isNew: false, href: "#/info/apple-pencil" },
-    { label: "Keyboards", isNew: false, href: "#/info/keyboards" },
-    { label: "Accessories", isNew: false, href: "#/store/ipad/accessories" },
-    { label: "iPadOS 27", isNew: false, href: "#/info/ipados-27" },
-    { label: "Shop iPad", isNew: false, href: "#/store/ipad" },
+    { label: "iPad Pro", isNew: false, href: "#/product/ipad-pro", icon: "ipad" },
+    { label: "iPad Air", isNew: false, href: "#/product/ipad-air", icon: "ipad" },
+    { label: "iPad", isNew: false, href: "#/product/ipad", icon: "ipad" },
+    { label: "iPad mini", isNew: true, href: "#/product/ipad-mini", icon: "ipad-mini" },
+    { label: "Compare", isNew: false, href: "#/info/compare", icon: "compare" },
+    { label: "Apple Pencil", isNew: false, href: "#/info/apple-pencil", icon: "apple-pencil" },
+    { label: "Keyboards", isNew: false, href: "#/info/keyboards", icon: "keyboard" },
+    { label: "Accessories", isNew: false, href: "#/store/ipad/accessories", icon: "accessories" },
+    { label: "iPadOS 27", isNew: false, href: "#/info/ipados-27", icon: "os" },
+    { label: "Shop iPad", isNew: false, href: "#/store/ipad", icon: "shop-bag" },
   ],
   sections: [
     {
@@ -654,21 +681,23 @@ const IPHONE_PAGE: MarketingPage = {
   title: "iPhone",
   h1: "iPhone",
   chapternavLabel: "iPhone family",
+  chapternavFamily: "chapter",
+  chapternavIconHeight: 66,
   top: "tall",
   gap: "tall",
   chapternav: [
-    { label: "iPhone Duo", isNew: true, href: "#/product/iphone-duo" },
-    { label: "iPhone 18 Pro", isNew: true, href: "#/product/iphone-18-pro" },
+    { label: "iPhone Duo", isNew: true, href: "#/product/iphone-duo", icon: "iphone-duo" },
+    { label: "iPhone 18 Pro", isNew: true, href: "#/product/iphone-18-pro", icon: "iphone" },
     // F-8 (session 28): the four new iphone catalog products convert their
     // chips from generated info pages to the clone's own product routes
-    { label: "iPhone Air", isNew: false, href: "#/product/iphone-air" },
-    { label: "iPhone 17", isNew: false, href: "#/product/iphone-17" },
-    { label: "iPhone 17e", isNew: false, href: "#/product/iphone-17e" },
-    { label: "iPhone 16", isNew: false, href: "#/product/iphone-16" },
-    { label: "Compare", isNew: false, href: "#/info/compare" },
-    { label: "Accessories", isNew: false, href: "#/store/iphone/accessories" },
-    { label: "Shop iPhone", isNew: false, href: "#/store/iphone" },
-    { label: "iOS 27", isNew: false, href: "#/info/ios-27" },
+    { label: "iPhone Air", isNew: false, href: "#/product/iphone-air", icon: "iphone" },
+    { label: "iPhone 17", isNew: false, href: "#/product/iphone-17", icon: "iphone" },
+    { label: "iPhone 17e", isNew: false, href: "#/product/iphone-17e", icon: "iphone" },
+    { label: "iPhone 16", isNew: false, href: "#/product/iphone-16", icon: "iphone" },
+    { label: "Compare", isNew: false, href: "#/info/compare", icon: "compare" },
+    { label: "Accessories", isNew: false, href: "#/store/iphone/accessories", icon: "accessories" },
+    { label: "Shop iPhone", isNew: false, href: "#/store/iphone", icon: "shop-bag" },
+    { label: "iOS 27", isNew: false, href: "#/info/ios-27", icon: "os" },
   ],
   sections: [
     {
@@ -891,20 +920,21 @@ const WATCH_PAGE: MarketingPage = {
   title: "Apple Watch",
   h1: "Apple Watch",
   chapternavLabel: "Apple Watch family of products",
+  chapternavFamily: "chapter",
   top: "tall",
   gap: "default",
   chapternav: [
-    { label: "Apple Watch Series 12", isNew: true, href: "#/product/apple-watch-series-12" },
-    { label: "Apple Watch Ultra 4", isNew: true, href: "#/product/apple-watch-ultra-4" },
-    { label: "Apple Watch SE 3", isNew: false, href: "#/product/apple-watch-se-3" },
-    { label: "Apple Watch Nike", isNew: true, href: "#/info/apple-watch-nike" },
-    { label: "Apple Watch Hermès", isNew: true, href: "#/info/apple-watch-herm-s" },
-    { label: "Compare", isNew: false, href: "#/info/compare" },
-    { label: "Straps", isNew: true, href: "#/info/apple-watch-straps" },
-    { label: "Accessories", isNew: false, href: "#/store/watch/accessories" },
-    { label: "Apple Fitness+", isNew: false, href: routeHref.service("apple-fitness") },
-    { label: "Shop Watch", isNew: false, href: "#/store/watch" },
-    { label: "watchOS 27", isNew: false, href: "#/info/watchos-27" },
+    { label: "Apple Watch Series 12", isNew: true, href: "#/product/apple-watch-series-12", icon: "watch", labelLines: ["Apple Watch", "Series 12"] },
+    { label: "Apple Watch Ultra 4", isNew: true, href: "#/product/apple-watch-ultra-4", icon: "watch", labelLines: ["Apple Watch", "Ultra 4"] },
+    { label: "Apple Watch SE 3", isNew: false, href: "#/product/apple-watch-se-3", icon: "watch", labelLines: ["Apple Watch", "SE 3"] },
+    { label: "Apple Watch Nike", isNew: true, href: "#/info/apple-watch-nike", icon: "watch", labelLines: ["Apple Watch", "Nike"], badgeText: "New Colours" },
+    { label: "Apple Watch Hermès", isNew: true, href: "#/info/apple-watch-herm-s", icon: "watch", labelLines: ["Apple Watch", "Hermès"] },
+    { label: "Compare", isNew: false, href: "#/info/compare", icon: "compare" },
+    { label: "Straps", isNew: true, href: "#/info/apple-watch-straps", icon: "straps", badgeText: "New Colours" },
+    { label: "Accessories", isNew: false, href: "#/store/watch/accessories", icon: "accessories" },
+    { label: "Apple Fitness+", isNew: false, href: routeHref.service("apple-fitness"), icon: "fitness" },
+    { label: "Shop Watch", isNew: false, href: "#/store/watch", icon: "shop-bag" },
+    { label: "watchOS 27", isNew: false, href: "#/info/watchos-27", icon: "os" },
   ],
   sections: [
     {
@@ -1255,6 +1285,7 @@ const HOME_PAGE: MarketingPage = {
   title: "Home",
   h1: "Home",
   chapternavLabel: "Home family",
+  chapternavFamily: "overview",
   top: "flush",
   gap: "flush",
   // F-22 (s42, live census 2026-12-01): the reference's home page NOW ships a
@@ -1264,13 +1295,13 @@ const HOME_PAGE: MarketingPage = {
   // every href maps to the clone's existing home family routes (the Home app
   // info page is already seeded via the flyout seam — no new route).
   chapternav: [
-    { label: "Apple\u00A0HomeView", isNew: true, href: "#/product/apple-homeview" },
-    { label: "Apple\u00A0TV\u00A04K", isNew: true, href: "#/product/apple-tv-4k" },
-    { label: "HomePod\u00A0mini\u00A02", isNew: true, href: "#/product/homepod-mini-2" },
-    { label: "HomePod", isNew: false, href: "#/product/homepod" },
-    { label: "Accessories", isNew: false, href: "#/store/home/accessories" },
-    { label: "Shop\u00A0Home", isNew: false, href: "#/store/home" },
-    { label: "Home app", isNew: false, href: "#/info/home-app" },
+    { label: "Apple\u00A0HomeView", isNew: true, href: "#/product/apple-homeview", icon: "homeview" },
+    { label: "Apple\u00A0TV\u00A04K", isNew: true, href: "#/product/apple-tv-4k", icon: "tv" },
+    { label: "HomePod\u00A0mini\u00A02", isNew: true, href: "#/product/homepod-mini-2", icon: "homepod-mini" },
+    { label: "HomePod", isNew: false, href: "#/product/homepod", icon: "homepod" },
+    { label: "Accessories", isNew: false, href: "#/store/home/accessories", icon: "accessories" },
+    { label: "Shop\u00A0Home", isNew: false, href: "#/store/home", icon: "shop-bag" },
+    { label: "Home app", isNew: false, href: "#/info/home-app", icon: "home-app" },
   ],
   sections: [
     {

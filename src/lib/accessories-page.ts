@@ -1,4 +1,5 @@
 import { routeHref } from "./router";
+import type { ChapterIconId } from "./chapter-icons";
 import { slugify } from "./slug";
 import { railCardHref } from "./store-rails";
 
@@ -29,6 +30,10 @@ export interface AccessoriesChapterChip {
   /** The reference's accessible name carries " - Accessories" on every chip. */
   ariaLabel: string;
   href: string;
+  /** The chip's silhouette glyph (F-24, live census 2026-12-02): the
+   *  reference's re-chapternav ships an icon (h 64 desktop / 72 mobile)
+   *  above the 14px/600 label on every chip. */
+  icon: ChapterIconId;
 }
 
 export interface AccessoriesGalleryCta {
@@ -100,15 +105,15 @@ const info = (label: string): string => routeHref.info(slugify(label));
  * cycle, D16); AirTag and Beats have no clone category, so they route to
  * generated info pages (the flyout pattern). */
 export const ACCESSORIES_CHAPTERNAV: readonly AccessoriesChapterChip[] = [
-  { label: "iPhone", ariaLabel: "iPhone - Accessories", href: routeHref.storeAccessories("iphone") },
-  { label: "iPad", ariaLabel: "iPad - Accessories", href: routeHref.storeAccessories("ipad") },
-  { label: "Mac", ariaLabel: "Mac - Accessories", href: routeHref.storeAccessories("mac") },
-  { label: "Apple Watch", ariaLabel: "Apple Watch - Accessories", href: routeHref.storeAccessories("watch") },
-  { label: "Apple Vision Pro", ariaLabel: "Apple Vision Pro - Accessories", href: routeHref.storeAccessories("vision") },
-  { label: "AirPods", ariaLabel: "AirPods - Accessories", href: routeHref.storeAccessories("airpods") },
-  { label: "Home", ariaLabel: "Home - Accessories", href: routeHref.storeAccessories("home") },
-  { label: "AirTag", ariaLabel: "AirTag - Accessories", href: info("AirTag Accessories") },
-  { label: "Beats", ariaLabel: "Beats - Accessories", href: info("Beats Accessories") },
+  { label: "iPhone", ariaLabel: "iPhone - Accessories", href: routeHref.storeAccessories("iphone"), icon: "iphone" },
+  { label: "iPad", ariaLabel: "iPad - Accessories", href: routeHref.storeAccessories("ipad"), icon: "ipad" },
+  { label: "Mac", ariaLabel: "Mac - Accessories", href: routeHref.storeAccessories("mac"), icon: "macbook" },
+  { label: "Apple Watch", ariaLabel: "Apple Watch - Accessories", href: routeHref.storeAccessories("watch"), icon: "watch" },
+  { label: "Apple Vision Pro", ariaLabel: "Apple Vision Pro - Accessories", href: routeHref.storeAccessories("vision"), icon: "vision" },
+  { label: "AirPods", ariaLabel: "AirPods - Accessories", href: routeHref.storeAccessories("airpods"), icon: "airpods" },
+  { label: "Home", ariaLabel: "Home - Accessories", href: routeHref.storeAccessories("home"), icon: "homepod" },
+  { label: "AirTag", ariaLabel: "AirTag - Accessories", href: info("AirTag Accessories"), icon: "airtag" },
+  { label: "Beats", ariaLabel: "Beats - Accessories", href: info("Beats Accessories"), icon: "beats" },
 ];
 
 /** The measured media gallery \u2014 eight themed cards in the scroller family.

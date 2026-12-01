@@ -183,7 +183,7 @@ ok('store rail two-link cards (F-14)', (await p.locator('.rail-scroller').nth(5)
 {
   await p.goto(url+'#/iphone'); await p.reload(); await p.waitForTimeout(400);
   // the chips carry a "New" badge span — read the label's own text node
-  const ch = await p.evaluate(() => [...document.querySelectorAll('.accessories-chapternav .accessories-chip')].map((a) => a.childNodes[0].textContent));
+  const ch = await p.evaluate(() => [...document.querySelectorAll('nav.marketing-chapternav .chapternav-chip')].map((a) => a.querySelector('.chapternav-label')?.childNodes[0].textContent ?? ''));
   ok('iphone chapternav NBSP labels (F-20a)', JSON.stringify(ch)===JSON.stringify(['iPhone\u00A0Duo','iPhone\u00A018\u00A0Pro','iPhone\u00A0Air','iPhone\u00A017','iPhone\u00A017e','iPhone\u00A016','Compare','Accessories','Shop\u00A0iPhone','iOS\u00A027']));
   await p.goto(url+'#/watch'); await p.reload(); await p.waitForTimeout(400);
   // getByRole name matching normalizes NBSP, so these pins read the raw
@@ -244,15 +244,15 @@ ok('store rail two-link cards (F-14)', (await p.locator('.rail-scroller').nth(5)
   // /sg/vision/ — the renderer must not ship an empty nav either).
   {
     await p.goto(url+'#/home'); await p.reload(); await p.waitForTimeout(400);
-    const chips = await p.evaluate(() => [...document.querySelectorAll('nav.accessories-chapternav a')].map((a) => a.childNodes[0].textContent));
-    const hrefs = await p.evaluate(() => [...document.querySelectorAll('nav.accessories-chapternav a')].map((a) => a.getAttribute('href')));
-    const badges = await p.evaluate(() => [...document.querySelectorAll('nav.accessories-chapternav a')].map((a) => a.querySelector('.marketing-chip-badge')?.textContent ?? ''));
-    const homeAria = await p.evaluate(() => document.querySelector('nav.accessories-chapternav')?.getAttribute('aria-label') ?? '');
+    const chips = await p.evaluate(() => [...document.querySelectorAll('nav.marketing-chapternav a.chapternav-chip')].map((a) => a.querySelector('.chapternav-label')?.childNodes[0].textContent ?? ''));
+    const hrefs = await p.evaluate(() => [...document.querySelectorAll('nav.marketing-chapternav a.chapternav-chip')].map((a) => a.getAttribute('href')));
+    const badges = await p.evaluate(() => [...document.querySelectorAll('nav.marketing-chapternav a.chapternav-chip')].map((a) => a.querySelector('.chapternav-badge-overview')?.textContent ?? ''));
+    const homeAria = await p.evaluate(() => document.querySelector('nav.marketing-chapternav')?.getAttribute('aria-label') ?? '');
     ok('home chapternav 7 chips, byte-exact (F-22)', JSON.stringify(chips)===JSON.stringify(['Apple\u00A0HomeView','Apple\u00A0TV\u00A04K','HomePod\u00A0mini\u00A02','HomePod','Accessories','Shop\u00A0Home','Home app']) && JSON.stringify(hrefs)===JSON.stringify(['#/product/apple-homeview','#/product/apple-tv-4k','#/product/homepod-mini-2','#/product/homepod','#/store/home/accessories','#/store/home','#/info/home-app']) && JSON.stringify(badges)===JSON.stringify(['New','New','New','','','','']) && homeAria==='Home family');
     await p.goto(url+'#/vision'); await p.reload(); await p.waitForTimeout(400);
-    ok('vision ships NO chapternav nav (F-22)', (await p.locator('nav.accessories-chapternav').count())===0);
+    ok('vision ships NO chapternav nav (F-22)', (await p.locator('nav.marketing-chapternav').count())===0);
     await p.goto(url+'#/mac'); await p.reload(); await p.waitForTimeout(400);
-    ok('mac chapternav still 11 chips (F-22)', (await p.locator('nav.accessories-chapternav a').count())===11);
+    ok('mac chapternav still 11 chips (F-22)', (await p.locator('nav.marketing-chapternav a').count())===11);
   }
   // the measured item-level typography split (the second census pass): the
   // BIG "itemElevated" product rows (28px) vs the SMALL rows (17px) + the
@@ -332,7 +332,7 @@ ok('store rail two-link cards (F-14)', (await p.locator('.rail-scroller').nth(5)
     const m = await c.evaluate(() => {
       const gnav = document.querySelector('nav.globalnav-bar, [aria-label="Global"]');
       const h1 = document.querySelector('main h1');
-      const nav = document.querySelector('nav.accessories-chapternav');
+      const nav = document.querySelector('nav.marketing-chapternav');
       if (!gnav || !h1 || !nav) return null;
       return {
         aria: nav.getAttribute('aria-label') ?? '',
@@ -393,6 +393,139 @@ ok('store rail two-link cards (F-14)', (await p.locator('.rail-scroller').nth(5)
     macM && macM.size==='40px' && macM.lh==='44px' && macM.ls==='normal' &&
     iphM && iphM.size==='48px' && iphM.lh==='52.008px' && iphM.ls==='-0.144px',
     JSON.stringify({macD, macT, macM, iphM}));
+}
+// s44 F-24: the chapternav chip VISUAL family — the reference's column chips
+// (the icon h 64/66 above the 14px/600 ls -0.224px label, the New badge
+// BELOW the label at 10px rgb(182,68,0), the a-to-a gap 40, single-row
+// scroll at every breakpoint, the 4px ul optical bleed), the home overview
+// family (116/100px centered chips, the badge INSIDE the label at 12px)
+// and the store re-family (grid chips, h 92/100, the inner scroll
+// container) — CSS-level pins, per the L-1 lesson
+{
+  const SENT = { aDisp: '', aPad: '', iconH: '', labelFont: '', labelMT: '', badgeFont: '', chipH: -1, badgedH: -1, rows: -1, overflowX: '', wrap: '', scrollable: false, bleed: 0, hasBr: false, w: '' };
+  /** @param {import('playwright').ViewportSize} vp @param {string} route */
+  const chipAt = async (vp, route) => {
+    const c = await page(vp);
+    await c.goto(url+route); await c.reload(); await c.waitForTimeout(400);
+    const m = await c.evaluate(() => {
+      const nav = document.querySelector('nav.marketing-chapternav');
+      if (!nav) return null;
+      const ul = nav.querySelector('ul');
+      const a = nav.querySelector('a.chapternav-chip');
+      if (!ul || !a) return null;
+      const icon = a.querySelector('.chapternav-icon');
+      const label = a.querySelector('.chapternav-label');
+      const badged = [...nav.querySelectorAll('a.chapternav-chip')].find((el) => el.querySelector('.chapternav-new'));
+      const rows = new Set();
+      for (const el of nav.querySelectorAll('a')) rows.add(Math.round(el.getBoundingClientRect().y));
+      const cs = getComputedStyle(a);
+      const ics = icon ? getComputedStyle(icon) : null;
+      const lcs = label ? getComputedStyle(label) : null;
+      const bnew = badged ? badged.querySelector('.chapternav-new') : null;
+      const bcs = bnew ? getComputedStyle(bnew) : null;
+      return {
+        aDisp: cs.display, aPad: cs.padding, iconH: ics ? ics.height : '',
+        labelFont: lcs ? lcs.fontSize+'/'+lcs.fontWeight+'/'+lcs.letterSpacing+'/'+lcs.color : '',
+        labelMT: lcs ? lcs.marginTop : '',
+        badgeFont: bcs ? bcs.fontSize+'/'+bcs.color : '',
+        chipH: Math.round(a.getBoundingClientRect().height),
+        badgedH: badged ? Math.round(badged.getBoundingClientRect().height) : -1,
+        rows: rows.size, overflowX: getComputedStyle(ul).overflowX, wrap: getComputedStyle(ul).flexWrap,
+        scrollable: ul.scrollWidth > ul.clientWidth + 2,
+        bleed: (() => {
+          const content = nav.closest('.marketing-top-content');
+          if (!content) return 0;
+          const cr = content.getBoundingClientRect();
+          const cs2 = getComputedStyle(content);
+          const padL = Number.parseFloat(cs2.paddingLeft) || 0;
+          return Math.round(ul.getBoundingClientRect().x - (cr.x + padL));
+        })(),
+        hasBr: !!(label && label.querySelector('br')),
+        w: cs.width,
+      };
+    });
+    await c.close();
+    return m ?? SENT;
+  };
+  const D = {width:1440,height:900}, T = {width:834,height:1216}, M = {width:390,height:844};
+  const macD = await chipAt(D, '#/mac'), macT = await chipAt(T, '#/mac'), macM = await chipAt(M, '#/mac');
+  const iphD = await chipAt(D, '#/iphone'), watD = await chipAt(D, '#/watch');
+  ok('marketing chip family A anatomy + scroll (F-24)',
+    macD.aDisp==='block' && macD.aPad==='0px' && macD.iconH==='64px' &&
+    macD.labelFont==='14px/600/-0.224px/rgba(0, 0, 0, 0.8)' && macD.labelMT==='10px' &&
+    macD.badgeFont==='10px/rgb(182, 68, 0)' && macD.chipH===92 && macD.badgedH===108 &&
+    macD.rows===1 && macD.overflowX==='auto' && macD.wrap==='nowrap' && macD.scrollable===true && macD.bleed===-4 &&
+    macT.iconH==='64px' && macT.chipH===92 && macT.rows===1 && macT.scrollable===true &&
+    macM.iconH==='64px' && macM.chipH===92 && macM.rows===1 && macM.scrollable===true && macM.bleed===-4,
+    JSON.stringify({macD, macT, macM}));
+  ok('the iphone 66px icon + the watch 2-line labels (F-24)',
+    iphD.iconH==='66px' && iphD.chipH===110 && iphD.badgedH===110 && iphD.rows===1 &&
+    watD.iconH==='64px' && watD.chipH===126 && watD.hasBr===true && watD.rows===1 && watD.scrollable===true,
+    JSON.stringify({iphD, watD}));
+  // the home overview family (the badge INSIDE the label, 12px)
+  /** @param {import('playwright').ViewportSize} vp */
+  const homeChipAt = async (vp) => {
+    const c = await page(vp);
+    await c.goto(url+'#/home'); await c.reload(); await c.waitForTimeout(400);
+    const m = await c.evaluate(() => {
+      const nav = document.querySelector('nav.marketing-chapternav');
+      const a = nav ? nav.querySelector('a.chapternav-chip-overview') : null;
+      if (!a) return null;
+      const cs = getComputedStyle(a);
+      const badge = a.querySelector('.chapternav-label .chapternav-badge-overview');
+      const bcs = badge ? getComputedStyle(badge) : null;
+      const ul = nav ? nav.querySelector('ul') : null;
+      const rows = new Set();
+      for (const el of (nav ? nav.querySelectorAll('a') : [])) rows.add(Math.round(el.getBoundingClientRect().y));
+      return {
+        disp: cs.display, fd: cs.flexDirection, ai: cs.alignItems, w: cs.width,
+        h: Math.round(a.getBoundingClientRect().height), pb: cs.paddingBottom,
+        badge: bcs ? bcs.fontSize+'/'+bcs.color : '',
+        rows: rows.size,
+        scrollable: !!(ul && ul.scrollWidth > ul.clientWidth + 2),
+      };
+    });
+    await c.close();
+    return m ?? { disp: '', fd: '', ai: '', w: '', h: -1, pb: '', badge: '', rows: -1, scrollable: false };
+  };
+  const hmD = await homeChipAt(D), hmM = await homeChipAt(M);
+  ok('the home overview chip family B (F-24)',
+    hmD.disp==='flex' && hmD.fd==='column' && hmD.ai==='center' && hmD.w==='116px' && hmD.h===109 && hmD.pb==='15px' &&
+    hmD.badge==='12px/rgb(182, 68, 0)' && hmD.rows===1 &&
+    hmM.w==='100px' && hmM.h===103 && hmM.rows===1 && hmM.scrollable===true,
+    JSON.stringify({hmD, hmM}));
+  // the store re-family (grid chips + the inner scroll container)
+  /** @param {import('playwright').ViewportSize} vp */
+  const storeChipAt = async (vp) => {
+    const c = await page(vp);
+    await c.goto(url+'#/store/accessories'); await c.reload(); await c.waitForTimeout(400);
+    const m = await c.evaluate(() => {
+      const nav = document.querySelector('nav.accessories-chapternav');
+      const items = nav ? nav.querySelector('.accessories-chapternav-items') : null;
+      const a = nav ? nav.querySelector('a.chapternav-chip-store') : null;
+      if (!items || !a) return null;
+      const cs = getComputedStyle(a);
+      const icon = a.querySelector('.chapternav-icon');
+      const rows = new Set();
+      for (const el of items.querySelectorAll('a')) rows.add(Math.round(el.getBoundingClientRect().y));
+      return {
+        disp: cs.display, pad: cs.padding,
+        iconH: icon ? getComputedStyle(icon).height : '',
+        h: Math.round(a.getBoundingClientRect().height),
+        gap: items.querySelectorAll('a').length > 1 ? Math.round(items.querySelectorAll('a')[1].getBoundingClientRect().x - (items.querySelectorAll('a')[0].getBoundingClientRect().x + items.querySelectorAll('a')[0].getBoundingClientRect().width)) : -1,
+        rows: rows.size,
+        scrollable: items.scrollWidth > items.clientWidth + 2,
+        overflowX: getComputedStyle(items).overflowX,
+      };
+    });
+    await c.close();
+    return m ?? { disp: '', pad: '', iconH: '', h: -1, gap: -1, rows: -1, scrollable: false, overflowX: '' };
+  };
+  const stD = await storeChipAt(D), stM = await storeChipAt(M);
+  ok('the store re-chapternav family C (F-24)',
+    stD.disp==='grid' && stD.pad==='0px' && stD.iconH==='64px' && stD.h===92 && stD.gap===40 && stD.rows===1 &&
+    stM.iconH==='72px' && stM.h===100 && stM.rows===1 && stM.scrollable===true && stM.overflowX==='auto',
+    JSON.stringify({stD, stM}));
 }
   // back to the store page — the following F-14 block probes the store
   // page's top band in the flow position (no goto of its own)

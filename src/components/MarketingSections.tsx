@@ -2,6 +2,7 @@ import { memo, useState } from "react";
 import { getProduct } from "@/lib/catalog";
 import { productPriceLabel } from "@/lib/store-rails";
 import type { MarketingLineupTile, MarketingPage, MarketingSection } from "@/lib/marketing-pages";
+import { ChapterIcon } from "./ChapterIcon";
 
 /** The nav-main marketing pages' section family (session-13 D17; measured off
  * apple.com/sg/{mac,ipad,iphone,watch,apple-vision-pro,home}). Every section
@@ -18,29 +19,68 @@ const derivedPrice = (tile: { productId: string | null; measuredPrice: string | 
   return tile.measuredPrice;
 };
 
-/** The reference's chapter nav (F-23, live census 2026-12-01): product-family
- * chips with "New" badges BELOW the h1 — the reference's marketing pages ship
- * the chapternav under the h1 (h1 first on every chapternav-bearing page at
- * every breakpoint; the former above-the-h1 order is corrected). The chips
- * are LEFT-aligned (the reference's ul sits at the container's left edge —
- * the centered family belongs to the store accessories surface); the chips
- * wrap (the reference's own mobile shape — no horizontal scroll strip). */
+/** The reference's chapter nav (F-23 + F-24, live censuses 2026-12-01/02):
+ * the column-chip family BELOW the h1 — every chip carries an ICON (the
+ * reference ships one on every chip: h 64, iphone 66) above the 14px/600
+ * label, with the "New" badge below the label (10px rgb(182,68,0)); the
+ * watch page's five product chips ship the reference's own 2-line label
+ * family ("Apple Watch<br>Series 12"); the chips sit LEFT-aligned at the
+ * container's edge (the ul's own 4px optical bleed) in a SINGLE row that
+ * scrolls horizontally (re-measured live: the reference scrolls at every
+ * breakpoint — the s43-era wrap record was wrong). The home page ships the
+ * reference's own OVERVIEW family instead (family B — the centered 116px
+ * chips with the badge INSIDE the label at 12px). */
 export const MarketingChapterNav = memo(function MarketingChapterNav({
   chips,
   navLabel,
+  family = "chapter",
+  iconHeight = 64,
 }: {
   chips: MarketingPage["chapternav"];
   navLabel: string;
+  family?: NonNullable<MarketingPage["chapternavFamily"]>;
+  iconHeight?: NonNullable<MarketingPage["chapternavIconHeight"]>;
 }) {
+  const overview = family === "overview";
   return (
-    <nav aria-label={navLabel} className="accessories-chapternav marketing-chapternav">
-      <ul role="list" className="marketing-chapternav-list">
+    <nav aria-label={navLabel} className="marketing-chapternav">
+      <ul
+        role="list"
+        className={`marketing-chapternav-list${overview ? " marketing-chapternav-list-overview" : ""}${
+          iconHeight === 66 ? " marketing-chapternav-icon-66" : ""
+        }`}
+      >
         {chips.map((chip) => (
           <li key={chip.label} className="m-0 list-none">
-            <a href={chip.href} className="accessories-chip">
-              {chip.label}
-              {chip.isNew ? <span className="marketing-chip-badge">New</span> : null}
-            </a>
+            {overview ? (
+              <a href={chip.href} className="chapternav-chip chapternav-chip-overview">
+                <span className="chapternav-icon chapternav-icon-overview" aria-hidden="true">
+                  <ChapterIcon id={chip.icon} />
+                </span>
+                <span className="chapternav-label chapternav-label-overview">
+                  {chip.label}
+                  {chip.isNew ? <span className="chapternav-badge-overview">New</span> : null}
+                </span>
+              </a>
+            ) : (
+              <a href={chip.href} className="chapternav-chip">
+                <span className="chapternav-icon" aria-hidden="true">
+                  <ChapterIcon id={chip.icon} />
+                </span>
+                <span className="chapternav-label">
+                  {chip.labelLines ? (
+                    <>
+                      <span>{chip.labelLines[0]}</span>
+                      <br />
+                      <span>{chip.labelLines[1]}</span>
+                    </>
+                  ) : (
+                    chip.label
+                  )}
+                </span>
+                {chip.isNew ? <span className="chapternav-new">{chip.badgeText ?? "New"}</span> : null}
+              </a>
+            )}
           </li>
         ))}
       </ul>

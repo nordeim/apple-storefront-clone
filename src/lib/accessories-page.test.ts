@@ -35,6 +35,12 @@ describe("ACCESSORIES_* (the reference's measured /sg/shop/accessories/all grid 
       expect(chip.ariaLabel).toBe(`${chip.label} - Accessories`);
       expect(routeable(chip.href), chip.label).toBe(true);
     }
+    // F-24 (live census 2026-12-02): the reference's re-chapternav ships an
+    // icon on every chip (the silhouette above the 14px/600 label — the
+    // same column-chip anatomy the marketing chapternavs carry)
+    expect(ACCESSORIES_CHAPTERNAV.map((c) => c.icon)).toEqual([
+      "iphone", "ipad", "macbook", "watch", "vision", "airpods", "homepod", "airtag", "beats",
+    ]);
     // device chips route to the per-category accessories grids (the pages
     // that model their reference destinations — session-12 D16);
     // AirTag/Beats route to info pages (no clone category)

@@ -7,6 +7,7 @@ import {
   ACCESSORIES_GALLERY,
   ACCESSORIES_INDEX_NAV,
   ACCESSORIES_VALUE_PROPS,
+  type AccessoriesChapterChip,
   type AccessoriesCuratedItem,
   type AccessoriesCuratedTab,
   type AccessoriesGalleryCard,
@@ -14,6 +15,7 @@ import {
   type AccessoriesValueProp,
 } from "@/lib/accessories-page";
 import type { AccessoriesCategoryPage } from "@/lib/accessories-category-pages";
+import { ChapterIcon } from "./ChapterIcon";
 
 /** The Accessories filtered-grid page's section family (session-11; measured
  * off apple.com/sg/shop/accessories/all). The page renders above the clone's
@@ -24,26 +26,36 @@ import type { AccessoriesCategoryPage } from "@/lib/accessories-category-pages";
  * (#/store/{cat}/accessories, D16) render the same family from their own
  * measured models. */
 
-/** The reference's chapter nav: product chips ("iPhone - Accessories"
- * accessible names), a horizontal strip under the h1. */
+/** The reference's chapter nav (F-24, live census 2026-12-02): the
+ * re-family COLUMN chips — every chip carries an icon (h 64 desktop / 72
+ * mobile) above the 14px/600 label in a grid layout, left-aligned at the
+ * container edge (+3px), a-to-a gap 40, in a SINGLE row that scrolls
+ * horizontally inside the reference's own re-chapternav-items scroll
+ * container (scrollW 1137 at 390). The accessible name keeps the reference's
+ * " - Accessories" suffix form. */
 export const AccessoriesChapterNav = memo(function AccessoriesChapterNav({
   chips = ACCESSORIES_CHAPTERNAV,
   navLabel = "Accessories by product",
 }: {
-  chips?: readonly { label: string; ariaLabel: string; href: string }[];
+  chips?: readonly AccessoriesChapterChip[];
   navLabel?: string;
 }) {
   return (
     <nav aria-label={navLabel} className="accessories-chapternav">
-      <ul role="list" className="m-0 flex list-none flex-wrap items-center justify-center gap-2 p-0">
-        {chips.map((chip) => (
-          <li key={chip.label} className="m-0 list-none">
-            <a href={chip.href} aria-label={chip.ariaLabel} className="accessories-chip">
-              {chip.label}
-            </a>
-          </li>
-        ))}
-      </ul>
+      <div className="accessories-chapternav-items">
+        <ul role="list" className="accessories-chapternav-list">
+          {chips.map((chip) => (
+            <li key={chip.label} className="m-0 list-none">
+              <a href={chip.href} aria-label={chip.ariaLabel} className="chapternav-chip chapternav-chip-store">
+                <span className="chapternav-icon chapternav-icon-store" aria-hidden="true">
+                  <ChapterIcon id={chip.icon} />
+                </span>
+                <span className="chapternav-label">{chip.label}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
     </nav>
   );
 });

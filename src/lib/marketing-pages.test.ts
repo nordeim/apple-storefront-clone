@@ -131,13 +131,13 @@ describe("MARKETING_PAGES (the reference's measured /sg/{x}/ marketing pages)", 
     // clone's existing home family routes (no new route — the Home app info
     // page is already seeded via the flyout seam).
     expect(MARKETING_PAGES.home.chapternav).toEqual([
-      { label: "Apple\u00A0HomeView", isNew: true, href: "#/product/apple-homeview" },
-      { label: "Apple\u00A0TV\u00A04K", isNew: true, href: "#/product/apple-tv-4k" },
-      { label: "HomePod\u00A0mini\u00A02", isNew: true, href: "#/product/homepod-mini-2" },
-      { label: "HomePod", isNew: false, href: "#/product/homepod" },
-      { label: "Accessories", isNew: false, href: "#/store/home/accessories" },
-      { label: "Shop\u00A0Home", isNew: false, href: "#/store/home" },
-      { label: "Home app", isNew: false, href: "#/info/home-app" },
+      { label: "Apple\u00A0HomeView", isNew: true, href: "#/product/apple-homeview", icon: "homeview" },
+      { label: "Apple\u00A0TV\u00A04K", isNew: true, href: "#/product/apple-tv-4k", icon: "tv" },
+      { label: "HomePod\u00A0mini\u00A02", isNew: true, href: "#/product/homepod-mini-2", icon: "homepod-mini" },
+      { label: "HomePod", isNew: false, href: "#/product/homepod", icon: "homepod" },
+      { label: "Accessories", isNew: false, href: "#/store/home/accessories", icon: "accessories" },
+      { label: "Shop\u00A0Home", isNew: false, href: "#/store/home", icon: "shop-bag" },
+      { label: "Home app", isNew: false, href: "#/info/home-app", icon: "home-app" },
     ]);
   });
 
@@ -719,6 +719,68 @@ describe("MARKETING_PAGES F-20 name-form corpus (s40, live census 2026-12-01)", 
       expect(p.top !== undefined).toBe(p.chapternav.length > 0);
       expect(p.gap !== undefined).toBe(p.chapternav.length > 0);
     }
+  });
+
+  it("carries the measured chapternav chip visual family (F-24, live census 2026-12-02) — the icon corpus, the watch 2-line labels, the home overview family", () => {
+    // The reference ships an ICON on every chip (measured live on
+    // /sg/{x}/ at 1440/834/390 — the ChapterNav family's column chips: the
+    // icon (h 64, iphone 66) above the 14px/600 label, the "New" badge
+    // BELOW the label). The per-page icon corpus:
+    expect(MARKETING_PAGES.mac.chapternav.map((c) => c.icon)).toEqual([
+      "macbook", "macbook", "macbook", "imac", "mac-mini", "mac-studio",
+      "compare", "studio-display", "accessories", "shop-bag", "golden-gate",
+    ]);
+    expect(MARKETING_PAGES.ipad.chapternav.map((c) => c.icon)).toEqual([
+      "ipad", "ipad", "ipad", "ipad-mini",
+      "compare", "apple-pencil", "keyboard", "accessories", "os", "shop-bag",
+    ]);
+    expect(MARKETING_PAGES.iphone.chapternav.map((c) => c.icon)).toEqual([
+      "iphone-duo", "iphone", "iphone", "iphone", "iphone", "iphone",
+      "compare", "accessories", "shop-bag", "os",
+    ]);
+    expect(MARKETING_PAGES.watch.chapternav.map((c) => c.icon)).toEqual([
+      "watch", "watch", "watch", "watch", "watch",
+      "compare", "straps", "accessories", "fitness", "shop-bag", "os",
+    ]);
+    expect(MARKETING_PAGES.home.chapternav.map((c) => c.icon)).toEqual([
+      "homeview", "tv", "homepod-mini", "homepod", "accessories", "shop-bag", "home-app",
+    ]);
+    // The watch page's five product chips ship the reference's own 2-line
+    // label family (<span>Apple Watch<br>Series 12</span>, REGULAR spaces,
+    // measured live); every other chip ships none. The single-line `label`
+    // stays the concatenation (the tripwire pool + the keys ride it).
+    expect(MARKETING_PAGES.watch.chapternav.map((c) => c.labelLines ?? null)).toEqual([
+      ["Apple Watch", "Series 12"],
+      ["Apple Watch", "Ultra 4"],
+      ["Apple Watch", "SE 3"],
+      ["Apple Watch", "Nike"],
+      ["Apple Watch", "Hermès"],
+      null, null, null, null, null, null,
+    ]);
+    for (const p of PAGES) {
+      for (const c of p.chapternav) {
+        if (c.labelLines) expect(c.label).toBe(c.labelLines.join(" "));
+      }
+    }
+    // The home page ships the reference's own overview chip family (the a
+    // is a flex column of centered icon + label with the badge INSIDE the
+    // label — the reference's /sg/home/ overview family); every other
+    // chapternav page ships the ChapterNav family; vision ships no
+    // chapternav at all, so it carries no family.
+    expect(MARKETING_PAGES.home.chapternavFamily).toBe("overview");
+    for (const p of [MARKETING_PAGES.mac, MARKETING_PAGES.ipad, MARKETING_PAGES.iphone, MARKETING_PAGES.watch]) {
+      expect(p.chapternavFamily).toBe("chapter");
+    }
+    expect(MARKETING_PAGES.vision.chapternavFamily).toBeUndefined();
+    // The iphone page ships the reference's own 66px icon family (every chip
+    // on /sg/iphone/ — its own component generation); every other page 64.
+    expect(MARKETING_PAGES.iphone.chapternavIconHeight).toBe(66);
+    expect(MARKETING_PAGES.home.chapternavIconHeight).toBeUndefined();
+    // The reference's badge text forms (measured live on /sg/watch/): the
+    // Nike + Straps chips ship "New Colours"; every other badged chip "New".
+    expect(MARKETING_PAGES.watch.chapternav.map((c) => c.badgeText ?? (c.isNew ? "New" : null))).toEqual([
+      "New", "New", null, "New Colours", "New", null, "New Colours", null, null, null, null,
+    ]);
   });
 
   it("carries the vision statement's Revolutionary head + the home statement heads", () => {

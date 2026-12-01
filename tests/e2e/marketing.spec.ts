@@ -91,7 +91,7 @@ test("the Home page carries the reference's measured chapternav (F-22, live cens
   await expect(chapternav.getByRole("link", { name: "Shop\u00A0Home" })).toHaveAttribute("href", "#/store/home");
   await expect(chapternav.getByRole("link", { name: "Home app" })).toHaveAttribute("href", "#/info/home-app");
   // the three New badges (the reference's own chips 1-3)
-  await expect(chapternav.locator(".marketing-chip-badge")).toHaveCount(3);
+  await expect(chapternav.locator(".chapternav-badge-overview")).toHaveCount(3);
 });
 
 test("the Vision page renders its hero-led statement family", async ({ page }) => {
@@ -99,7 +99,7 @@ test("the Vision page renders its hero-led statement family", async ({ page }) =
   await expect(page).toHaveTitle("Apple Vision Pro - Apple (Singapore)");
   // F-22: the reference ships NO chapternav on /sg/vision/ (re-verified live:
   // no family nav) — the renderer must not ship an empty nav either
-  await expect(page.locator("nav.accessories-chapternav")).toHaveCount(0);
+  await expect(page.locator("nav.marketing-chapternav")).toHaveCount(0);
   await expect(page.getByRole("heading", { level: 1, name: "Apple\u00A0Vision\u00A0Pro" })).toBeVisible();
   // the hero statement + its CTAs
   await expect(page.getByRole("heading", { name: "New powerful M5\u00A0chip and comfortable\u00A0Dual\u00A0Knit\u00A0Band." })).toBeVisible();
@@ -236,7 +236,7 @@ test("the marketing pages ship the reference's measured top structure (F-23, liv
   }
   // vision ships no chapternav nav at all (the F-22 pin holds)
   await page.goto("#/vision");
-  await expect(page.locator("nav.accessories-chapternav")).toHaveCount(0);
+  await expect(page.locator("nav.marketing-chapternav")).toHaveCount(0);
 });
 
 test("the marketing h1 ships the reference's 80/64/40|48px type family (F-23)", async ({ page }) => {
@@ -270,4 +270,153 @@ test("the marketing h1 ships the reference's 80/64/40|48px type family (F-23)", 
   await expect(iphoneH1).toHaveCSS("font-size", "48px");
   await expect(iphoneH1).toHaveCSS("line-height", "52.008px");
   await expect(iphoneH1).toHaveCSS("letter-spacing", "-0.144px");
+});
+
+test("the chapternav ships the reference's measured COLUMN chip family (F-24, live census 2026-12-02)", async ({ page }) => {
+  // The reference's ChapterNav family: every chip is an ICON (h 64, iphone
+  // 66) above the 14px/600 label, the "New" badge BELOW the label (10px/600
+  // rgb(182,68,0)) — no pill (the former inline-pill family is corrected);
+  // chip heights 92/108 (mac), 94/110 (iphone), 110/126 (watch, 2-line
+  // labels); a-to-a gap 40px; single row with the ul's own horizontal
+  // scroll (the s43-era wrap record was re-measured: the reference scrolls).
+  await page.goto("#/mac");
+  const chip = page.locator("nav.marketing-chapternav a.chapternav-chip").first();
+  await expect(chip).toHaveCSS("display", "block");
+  await expect(chip).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  await expect(chip).toHaveCSS("border-radius", "0px");
+  await expect(chip).toHaveCSS("padding", "0px");
+  const icon = chip.locator(".chapternav-icon");
+  await expect(icon).toHaveCSS("display", "flex");
+  await expect(icon).toHaveCSS("height", "64px");
+  const label = chip.locator(".chapternav-label");
+  await expect(label).toHaveCSS("font-size", "14px");
+  await expect(label).toHaveCSS("font-weight", "600");
+  await expect(label).toHaveCSS("letter-spacing", "-0.224px");
+  await expect(label).toHaveCSS("color", "rgba(0, 0, 0, 0.8)");
+  await expect(label).toHaveCSS("margin-top", "10px");
+  // the icon→label gap: the label's top sits 10px under the 64px icon box
+  const iconBox = await icon.boundingBox();
+  const labelBox = await label.boundingBox();
+  expect(iconBox).not.toBeNull();
+  expect(labelBox).not.toBeNull();
+  expect(Math.round(labelBox!.y - (iconBox!.y + iconBox!.height))).toBe(10);
+  // the chip heights: 92 plain / 108 with the New badge below the label
+  const chipBox = await chip.boundingBox();
+  expect(chipBox).not.toBeNull();
+  expect(Math.round(chipBox!.height)).toBe(92);
+  const badgedChip = page.locator("nav.marketing-chapternav a.chapternav-chip").nth(2);
+  await expect(badgedChip.locator(".chapternav-new")).toHaveText("New");
+  await expect(badgedChip.locator(".chapternav-new")).toHaveCSS("font-size", "10px");
+  await expect(badgedChip.locator(".chapternav-new")).toHaveCSS("font-weight", "600");
+  await expect(badgedChip.locator(".chapternav-new")).toHaveCSS("letter-spacing", "-0.08px");
+  await expect(badgedChip.locator(".chapternav-new")).toHaveCSS("color", "rgb(182, 68, 0)");
+  const badgedBox = await badgedChip.boundingBox();
+  expect(Math.round(badgedBox!.height)).toBe(108);
+  // the a-to-a gap is a constant 40px
+  const boxes = await page.locator("nav.marketing-chapternav a.chapternav-chip").evaluateAll((els) =>
+    els.map((el) => {
+      const r = el.getBoundingClientRect();
+      return { x: r.x, w: r.width, y: Math.round(r.y) };
+    }),
+  );
+  for (let i = 1; i < boxes.length; i++) {
+    expect(boxes[i]!.y).toBe(boxes[0]!.y); // one row
+    expect(boxes[i]!.x - (boxes[i - 1]!.x + boxes[i - 1]!.w)).toBe(40);
+  }
+  // the ul's 4px optical bleed: the scroll area extends 4px past the
+  // 1260px container on both sides (chips land at the container edge)
+  const bleed = await page.evaluate(() => {
+    const nav = document.querySelector("nav.marketing-chapternav");
+    const ul = nav?.querySelector("ul") ?? null;
+    const content = nav?.closest(".marketing-top-content") ?? null;
+    if (!nav || !ul || !content) return null;
+    return {
+      navX: Math.round(nav.getBoundingClientRect().x),
+      ulX: Math.round(ul.getBoundingClientRect().x),
+      contentX: Math.round(content.getBoundingClientRect().x),
+    };
+  });
+  expect(bleed?.ulX).toBe((bleed?.contentX ?? 0) - 4);
+
+  // the iphone family: the 66px icon (chip heights 94/110)
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("#/iphone");
+  const iphoneChip = page.locator("nav.marketing-chapternav a.chapternav-chip").first();
+  await expect(iphoneChip.locator(".chapternav-icon")).toHaveCSS("height", "66px");
+  expect(Math.round((await iphoneChip.boundingBox())!.height)).toBe(110);
+  const iphonePlain = page.locator("nav.marketing-chapternav a.chapternav-chip").nth(2);
+  expect(Math.round((await iphonePlain.boundingBox())!.height)).toBe(94);
+
+  // the watch family: the 2-line labels ("Apple Watch<br>Series 12") —
+  // chip heights 110 plain / 126 badged (the label P is two 18px lines)
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("#/watch");
+  const watchChip = page.locator("nav.marketing-chapternav a.chapternav-chip").first();
+  const watchLabel = watchChip.locator(".chapternav-label");
+  await expect(watchLabel.locator("br")).toHaveCount(1);
+  await expect(watchLabel.locator("span")).toHaveCount(2);
+  await expect(watchLabel.locator("span").first()).toHaveText("Apple Watch");
+  await expect(watchLabel.locator("span").last()).toHaveText("Series 12");
+  expect(Math.round((await watchLabel.boundingBox())!.height)).toBe(36);
+  expect(Math.round((await watchChip.boundingBox())!.height)).toBe(126);
+
+  // the single-row scroll strip at mobile (re-measured: the reference
+  // SCROLLS — the s43-era wrap record was wrong)
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("#/mac");
+  const strip = await page.evaluate(() => {
+    const ul = document.querySelector("nav.marketing-chapternav ul");
+    if (!ul) return null;
+    const cs = getComputedStyle(ul);
+    const rows = new Set<number>();
+    for (const a of ul.querySelectorAll("a")) rows.add(Math.round(a.getBoundingClientRect().y));
+    return {
+      overflowX: cs.overflowX,
+      flexWrap: cs.flexWrap,
+      scrollable: ul.scrollWidth > ul.clientWidth + 2,
+      rows: rows.size,
+    };
+  });
+  expect(strip?.overflowX).toBe("auto");
+  expect(strip?.flexWrap).toBe("nowrap");
+  expect(strip?.scrollable).toBe(true);
+  expect(strip?.rows).toBe(1);
+});
+
+test("the home chapternav ships the reference's own OVERVIEW chip family (F-24)", async ({ page }) => {
+  // The reference's /sg/home/ family: the chip is a centered flex column
+  // (icon 64 + label) at a fixed 116px width, 15px bottom padding; the
+  // "New" badge sits INSIDE the label on its own line (12px/600
+  // rgb(182,68,0)); the ul scrolls horizontally (no wrap).
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("#/home");
+  const chip = page.locator("nav.marketing-chapternav a.chapternav-chip-overview").first();
+  await expect(chip).toHaveCSS("display", "flex");
+  await expect(chip).toHaveCSS("flex-direction", "column");
+  await expect(chip).toHaveCSS("align-items", "center");
+  await expect(chip).toHaveCSS("width", "116px");
+  await expect(chip).toHaveCSS("padding-bottom", "15px");
+  const box = await chip.boundingBox();
+  expect(box).not.toBeNull();
+  expect(Math.round(box!.height)).toBe(109);
+  // the badge is INSIDE the label, on its own line
+  const badge = chip.locator(".chapternav-badge-overview");
+  await expect(badge).toHaveText("New");
+  await expect(badge).toHaveCSS("font-size", "12px");
+  await expect(badge).toHaveCSS("font-weight", "600");
+  await expect(badge).toHaveCSS("letter-spacing", "-0.12px");
+  await expect(badge).toHaveCSS("color", "rgb(182, 68, 0)");
+  expect(chip.locator(".chapternav-label .chapternav-badge-overview")).toHaveCount(1);
+  // the single-row scroll strip at mobile (the reference's ul scrolls)
+  await page.setViewportSize({ width: 390, height: 844 });
+  const strip = await page.evaluate(() => {
+    const ul = document.querySelector("nav.marketing-chapternav ul");
+    if (!ul) return null;
+    const rows = new Set<number>();
+    for (const a of ul.querySelectorAll("a")) rows.add(Math.round(a.getBoundingClientRect().y));
+    return { overflowX: getComputedStyle(ul).overflowX, scrollable: ul.scrollWidth > ul.clientWidth + 2, rows: rows.size };
+  });
+  expect(strip?.overflowX).toBe("auto");
+  expect(strip?.scrollable).toBe(true);
+  expect(strip?.rows).toBe(1);
 });

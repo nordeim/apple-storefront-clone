@@ -29,7 +29,12 @@ export function MarketingPage({ category }: { category: MarketingCategoryId }) {
         >
           <div className="marketing-top-content">
             <h1 className="marketing-h1">{page.h1}</h1>
-            <MarketingChapterNav chips={page.chapternav} navLabel={chapternavLabel} />
+            <MarketingChapterNav
+              chips={page.chapternav}
+              navLabel={chapternavLabel}
+              family={page.chapternavFamily}
+              iconHeight={page.chapternavIconHeight}
+            />
           </div>
         </section>
       ) : (
