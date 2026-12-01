@@ -11,7 +11,8 @@ exit-code semantics of v3 are otherwise unchanged.
 Why this exists
 ---------------
 The repo's canonical remote for pushes is the SSH URL
-(`git@github.com:nordeim/ely-beauty.git`), but cloning happens over
+(`git@github.com:nordeim/apple-storefront-clone.git`), but cloning
+happens over
 HTTPS and sandbox/CI environments rarely have a resident `~/.ssh` identity.
 This wrapper lets an operator push without permanently installing a key:
 
@@ -41,7 +42,7 @@ Usage
 Options
 -------
   --remote <url>    SSH remote to push to
-                    (default git@github.com:nordeim/ely-beauty.git)
+                    (default git@github.com:nordeim/apple-storefront-clone.git)
   --branch <name>   Branch to push (default: main — the operator contract for
                     this repo is main-only, no feature branches)
   --set-url         Also persist the SSH URL as origin's push URL in .git/config
@@ -99,9 +100,14 @@ import subprocess
 import sys
 import tempfile
 
-# S77-5 (audit F3): the stale two-generations-old default (task-management,
-# then homenest-store-s) is retired — this repo's push target is ely-beauty.
-DEFAULT_REMOTE = "git@github.com:nordeim/ely-beauty.git"
+# S77-5 (audit F3, the ely-beauty repo): the stale two-generations-old
+# default (task-management, then homenest-store-s) is retired — that repo's
+# push target is ely-beauty. S45-4 (this repo, 2026-12-01): retired AGAIN —
+# the file came here from ely-beauty, so the inherited default was one
+# generation stale; sessions 14 + 50 each hit it and had to remember
+# --remote. AGENTS.md names this repo's push target, so the default is now
+# apple-storefront-clone.git (validated live by the S45-4 push itself).
+DEFAULT_REMOTE = "git@github.com:nordeim/apple-storefront-clone.git"
 DEFAULT_BRANCH = "main"
 OPENSSH_BEGIN = "-----BEGIN OPENSSH PRIVATE KEY-----"
 OPENSSH_END = "-----END OPENSSH PRIVATE KEY-----"
