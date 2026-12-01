@@ -8,12 +8,12 @@ description: >
   to it. Covers the architecture, design tokens, the Tailwind v4 trap log, the
   three-tier test suite, the build/SEO posture, and the hard lessons of the 2026-11
   remediation cycle.
-version: 2.33.0
-last_updated: 2026-12-02
+version: 2.34.0
+last_updated: 2026-12-01
 tags: [react, vite, tailwindcss-v4, typescript, spa, e-commerce-clone, e2e-testing, accessibility]
 ---
 
-# apple-storefront-clone — Engineering Skill (v2.33.0)
+# apple-storefront-clone — Engineering Skill (v2.34.0)
 
 > **What this is:** the distilled, codebase-verified engineering reference for
 > the remediated `apple-storefront-clone`. Every number below was measured in
@@ -48,8 +48,8 @@ entertainment/support pages. Philosophy:
 | TypeScript | 5.9.3 | `strict`, `noUnusedLocals/Parameters`, bundler resolution, `@/*` → `src/*` |
 | Vite | 7.3.7 | `react()` + `@tailwindcss/vite` + `viteSingleFile()`; dep scan pinned to `index.html` |
 | Tailwind CSS | 4.1.17 | CSS-first: `@theme` tokens in `src/index.css`; NO JS config; NO PostCSS config |
-| Vitest | 4.1.12 (jsdom 29.1.1) | 24 files / 467 tests (20 seam, 400 cases — incl. the goto-pages spec with its session-15 text-fidelity guard, the entertainment-page spec with its session-16 guard tier, the service-pages spec with its session-17..21 measured models + href round-trips + no-new-slugs guard + the D22-fidelity restoration tier, the store-rails, category-rails, airpods-page, accessories-page, accessories-category-pages and marketing-pages specs with their session-14 text-fidelity guards, the s39 product-display spec (12 tests: the F-19 buy-h1/shelf-label/title-override corpus + the anti-typo normalized-equality guards), the s41 F-21 closing-directory corpus pins (11 tests: the five 3-group shapes with the full byte-exact link arrays + the vision-absence pin + the five per-item big/sep splits with the iphone tall-separator form) + the s42 F-22 home-chapternav corpus pin + the s43 F-23 top-structure corpus pin (the per-page aria forms + the top/gap variant assignments + the coupling guards) + the s44 F-24 chip-family corpus pin (the per-page icon corpus + the watch 2-line label forms + the badge text forms + the home overview family + the iphone 66px icon family), and the s33-hardened nbsp-tripwire (10 tests: the NBSP/WJ/U+2011 self-checks + the s37 F-17 + s38 F-18 + s39 F-19 + s40 F-20 alias-coverage self-checks + the s38 blanket alias-value pin + the 3179-label exhaustive walk) — + 4 render-level component specs, 67 cases: the ErrorBoundary + the service sections render family incl. the localnav pills + the scroll interception + the session-30 ProductArt geometry-bounds spec (45 cases — 38 one-per-ArtId (the s36 seam-derived exhaustive set), the s36 coverage pin, the s31 own-transform strengthening + the 6 stroke-extent cases incl. the s33 SVG-default-1/garbage-unset pins) + the s44 ChapterIcon glyph spec (3 cases: the render contract (aria-hidden, intrinsic size, viewBox) + the exact-sampling bounds + the two-tone palette)) |
-| Playwright | 1.65.1 | 142 e2e over the production build (104 pins + 38 axe-core a11y scans); Chromium only (WebKit unavailable in the sandbox) |
+| Vitest | 4.1.12 (jsdom 29.1.1) | 24 files / 471 tests (20 seam, 400 cases — incl. the goto-pages spec with its session-15 text-fidelity guard, the entertainment-page spec with its session-16 guard tier, the service-pages spec with its session-17..21 measured models + href round-trips + no-new-slugs guard + the D22-fidelity restoration tier, the store-rails, category-rails, airpods-page, accessories-page, accessories-category-pages and marketing-pages specs with their session-14 text-fidelity guards, the s39 product-display spec (12 tests: the F-19 buy-h1/shelf-label/title-override corpus + the anti-typo normalized-equality guards), the s41 F-21 closing-directory corpus pins (11 tests: the five 3-group shapes with the full byte-exact link arrays + the vision-absence pin + the five per-item big/sep splits with the iphone tall-separator form) + the s42 F-22 home-chapternav corpus pin + the s43 F-23 top-structure corpus pin (the per-page aria forms + the top/gap variant assignments + the coupling guards) + the s44 F-24 chip-family corpus pin (the per-page icon corpus + the watch 2-line label forms + the badge text forms + the home overview family + the iphone 66px icon family), and the s33-hardened nbsp-tripwire (10 tests: the NBSP/WJ/U+2011 self-checks + the s37 F-17 + s38 F-18 + s39 F-19 + s40 F-20 alias-coverage self-checks + the s38 blanket alias-value pin + the 3179-label exhaustive walk) — + 4 render-level component specs, 67 cases: the ErrorBoundary + the service sections render family incl. the localnav pills + the scroll interception + the session-30 ProductArt geometry-bounds spec (45 cases — 38 one-per-ArtId (the s36 seam-derived exhaustive set), the s36 coverage pin, the s31 own-transform strengthening + the 6 stroke-extent cases incl. the s33 SVG-default-1/garbage-unset pins) + the s44 ChapterIcon glyph spec (3 cases: the render contract (aria-hidden, intrinsic size, viewBox) + the exact-sampling bounds + the two-tone palette)) |
+| Playwright | 1.65.1 | 145 e2e over the production build (107 pins + 38 axe-core a11y scans); Chromium only (WebKit unavailable in the sandbox) |
 | axe-core | @axe-core/playwright ^4.14.1 (devDep) | WCAG 2 A+AA scan tier (`tests/e2e/a11y.spec.ts`); nothing ships in the single-file artifact |
 | ESLint | 10.15.0 (typescript-eslint 8.74.0) | Flat config; `skills/**` and `docs/**` ignored |
 | (removed) | — | `clsx`/`tailwind-merge` and the dead `cn()` helper were dropped in session 3 (zero importers) |
@@ -246,10 +246,10 @@ real screen readers (documented Unknown).
 
 ```bash
 npm run lint && npm run typecheck && npm run typecheck:tests   # 0 / clean / clean
-npm run test                       # 24 files / 467 tests
-npm run build                      # dist/index.html ~810.98 kB (CSS 92.2 kB)
-npm run test:e2e                   # 142/142 (104 pins + 38 axe scans)
-npm run test:smoke                 # 214 assertions, 0 console errors
+npm run test                       # 24 files / 471 tests
+npm run build                      # dist/index.html ~813.20 kB (CSS 93.6 kB)
+npm run test:e2e                   # 145/145 (107 pins + 38 axe scans)
+npm run test:smoke                 # 218 assertions, 0 console errors
 npm run sitemap                    # if routes changed: regenerate + re-check the
                                    #   count (590 / 517 info) and idempotency
 ```
@@ -1002,6 +1002,32 @@ The session-31 additions (encoded this cycle):
   Lesson: a guard is code — audit it like code, and pin its coverage with
   sentinel assertions instead of prose that can silently overclaim.
 
+- **A pin's basis is part of its contract — pin the composed metric you
+  measured, and re-check the basis when a sibling arc shifts the ground.**
+  The s45 cycle: the I-1 comment fix changed the marketing ul's top margin
+  0 → −4 to "match the reference's all-four-sides bleed" — and silently
+  moved every marketing chapternav 4px up, breaking the F-23 gap matrix the
+  same file pins (the raw reference CSS was already netted into the MEASURED
+  matrix; the clone's `margin: 0 -4px` was the calibrated equivalent). The
+  smoke battery's CSS-level box probe caught what the e2e computed-style pin
+  could not see (margin-top still reads 52px through the collapse). Lessons:
+  a computed-style pin is not a geometry pin — pin boxes, not just property
+  values; and before "normalizing" a value toward the reference's raw CSS,
+  check which measured pin already absorbs the difference.
+- **A shared component's utility classes are load-bearing — check the
+  cascade before adding a wrapper class.** The F-25 aside shipped
+  `p-0` utilities alongside the component CSS's `padding-top: 13px` — the
+  utility silently won (the trap-#5 cascade rule, hit from the writing side:
+  component CSS owns the box; the utilities on a component-classed element
+  must not touch the same properties the component CSS sets).
+- **Measure the gap's decomposition before pinning it.** The reference's
+  mobile h1→chapternav distance (131px) decomposes as the 78px stacked
+  right-section + a 53px gap — pinning the raw 131 would have coupled the
+  pin to the aside's internal row structure. Pin each surface at the basis
+  the reference itself composes (the section bottom → the strip top), and
+  record the decomposition in the plan so the next census re-measures the
+  parts, not just the total.
+
 ## §13 Pitfalls to Avoid
 
 - Renaming `tests/e2e/smoke.mjs` away from `file://` (its whole point).
@@ -1127,9 +1153,9 @@ lockfiles, running app) → IMPLEMENT (small typed test-backed increments) →
 VERIFY (the full gate, browser-verified UI) → DELIVER (atomic conventional
 commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
 
-## Appendix B — project_state (measured 2026-12-02, session 44)
+## Appendix B — project_state (measured 2026-12-01, session 45)
 
-- Unit: **24 files / 467 tests** (20 seam files, 400 cases — cart (+ `bagLineSummary`),
+- Unit: **24 files / 471 tests** (20 seam files, 404 cases — cart (+ `bagLineSummary`),
   catalog, checkout, the per-category flyout content model, home tiles,
   money, router (+ `hasBuyParam` + the per-category accessories view + the six
   D17 marketing routes + the five D18 goto routes), route-title (+ the seven D16
@@ -1199,7 +1225,7 @@ commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
   standalone-cta guard — the service-pages spec grows the D24 model block:
   the plan-table/blocks/plantable/canvas pins, the marked-link pills, the
   10-row FAQ, the 13 footnotes and the de-seed expectation updates)
-- E2e: **142 tests** (home 10 (incl. the S16-1 no-dead-info-links class guard),
+- E2e: **145 tests** (home 10 (incl. the S16-1 no-dead-info-links class guard),
   entertainment 6 (the measured model, the rails, the marquee state machine),
   service-pages 25 (the per-service family: the TV promo/hero/statements, the
   featured 7 + both rails 2×20 with each rail's own first card, the play/pause
@@ -1239,7 +1265,7 @@ commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
   over `vite preview --host 127.0.0.1:4173`; the a11y tier =
   `tests/e2e/a11y.spec.ts` (axe-core WCAG 2 A+AA, two measured-reference
   exclusions documented in the spec header)
-- Smoke: **214 assertions**, `file://dist/index.html`, 0 console errors — the
+- Smoke: **218 assertions**, `file://dist/index.html`, 0 console errors — the
   battery is now JSDoc-typed and covered by `typecheck:tests`; the green
   check counts the FAIL lines too (the session-21 lesson: the fix tree
   shipped two latent smoke FAILs a count-only check missed)
@@ -1295,8 +1321,8 @@ commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
   promo) — 564 info pages, 612 unchanged again: +1 service −1 info);
   robots.txt rendered by the same seam + generator (one `VITE_SITE_URL` stamps
   both; the value resolves from the shell or a `.env` file via Vite `loadEnv`)
-- Build: `dist/index.html` **810.98 kB / 202.75 kB gzip**; CSS **92,199 characters (92,203 UTF-8 bytes) /
-  1,289 rules** (the s43 F-23 growth: the marketing top band's h1 family + the three variant matrices at the three breakpoints + the chapternav left-aligned wrap family; the s42 F-22 home chapternav chips + the directory gap-matrix correction; the s41 F-21 grouped large-type directory family replaced the flat strip; the session-17 `service-*` family added ~7.5 kB / 100 rules,
+- Build: `dist/index.html` **813.20 kB / 203.16 kB gzip**; CSS **93,561 characters (93,565 UTF-8 bytes) /
+  1,310 rules** (the s43 F-23 growth: the marketing top band's h1 family + the three variant matrices at the three breakpoints + the chapternav left-aligned wrap family; the s42 F-22 home chapternav chips + the directory gap-matrix correction; the s41 F-21 grouped large-type directory family replaced the flat strip; the session-17 `service-*` family added ~7.5 kB / 100 rules,
   the session-18 D22 block ~4 kB / 52 rules, the session-19 D23 families
   ~1.3 kB / 15 rules + the session-21 S21-1/D25 families ~6.3 kB / 84 rules,
   all inside `@layer components` — the smoke guard

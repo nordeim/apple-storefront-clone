@@ -19,10 +19,10 @@ Apple's proprietary assets were deliberately not copied or hot-linked.
 | Lint | `npm run lint` (ESLint 10 flat config — must exit 0) |
 | Typecheck (app) | `npm run typecheck` |
 | Typecheck (tests + configs) | `npm run typecheck:tests` |
-| Unit tests | `npm run test` (Vitest, jsdom — 24 files / 467 tests) |
+| Unit tests | `npm run test` (Vitest, jsdom — 24 files / 471 tests) |
 | Production build (single file → `dist/index.html`) | `npm run build` |
-| E2E suite (builds + serves `dist/` via `vite preview`) | `npm run test:e2e` (Playwright — 142 tests: 104 pins + 38 axe-core a11y scans) |
-| File-protocol smoke battery | `npm run test:smoke` (214 assertions over `dist/index.html`) |
+| E2E suite (builds + serves `dist/` via `vite preview`) | `npm run test:e2e` (Playwright — 145 tests: 107 pins + 38 axe-core a11y scans) |
+| File-protocol smoke battery | `npm run test:smoke` (218 assertions over `dist/index.html`) |
 | Regenerate `public/sitemap.xml` (590 routes) | `npm run sitemap` |
 | Clean gate order | `npm run lint && npm run typecheck && npm run typecheck:tests && npm run test && npm run build && npm run test:e2e && npm run test:smoke` |
 
@@ -43,9 +43,9 @@ npm run dev          # → http://localhost:5173
 
 ```bash
 npm run typecheck    # clean, no output
-npm run test         # 24 files / 467 tests passed
-npm run build        # dist/index.html (~810.98 kB single file)
-npm run test:e2e     # 142 passed (104 pins + 38 axe a11y scans)
+npm run test         # 24 files / 471 tests passed
+npm run build        # dist/index.html (~813.20 kB single file)
+npm run test:e2e     # 145 passed (107 pins + 38 axe a11y scans)
 ```
 
 Node.js ≥ 20 (verified on Node 24); npm is the package manager and `package-lock.json` is the lockfile.
@@ -171,6 +171,25 @@ measured h1, per-category chapter-nav chips, media gallery, curated tabbed grid 
 cards + 26 promos total), value props and index-nav directory — the nine catalog-matched items
 derive their prices from this clone's catalog where the reference's strings contradict it, the
 one video promo is modeled as a text promo with its caption — then the superset store below).
+The store accessories family's TOP structure (F-25, s45 — the D49 primary, live census 2026-12-01/02
+on the all-page plus all seven per-category pages): every accessories h1 now ships the reference's
+marcom-band header — the full-width top section carrying the measured top matrix (gnav bottom →
+h1 top 80/80/56) and the band content at the marcom width matrix (1260 @ x 90 / 730 @ x 52 /
+341 @ x 24), the h1 left-aligned at the band edge in the 80/64/48px family the marketing top ships
+(LH 84/68/52.0077 LS −1.2/−0.576/−0.144), the all-page's right-section (the two 17px/400 #06c
+specialist links — "Connect with a Specialist"/"Find an Apple Store", the shared SPECIALIST_CTAS
+constant that also feeds the store top band) beside the h1 at ≥835 and stacked below at mobile,
+and the measured h1→chapternav-strip gap matrices composed with the band's own top pad — the
+all-page's 65/65/53, the six per-category pages' 60/60/46, the vision page's own tighter
+51/51/37 (its h1 also wrapping at tablet); the vision h1 carries the reference's own NBSP join
+("Apple Vision\u00A0Pro Accessories" — the ariaLabels + info labels re-byted with it), and the
+chapternav bands' tablet/mobile widths joined the marcom matrix (730 @ x 52 / 341 @ x 24 —
+formerly the 1024 shell's full span). The s44-cycle audit findings paid with the arc: the store
+band escape's runtime pin (M-1 — the −140px escape on at ≥1300, off at 1299), the home overview
+chip band's tablet probe (L-5), the per-category 41-chip icon corpus pin (L-4), the overview
+branch honoring badgeText (L-2), the family-B side padding on the chip where it belongs (L-3),
+and the stale-comment corrections (L-1/I-1/I-3 — the ul's 4px optical bleed re-verified live on
+all four sides).
 The six marketing pages' name-form corpus (F-20, s40) carries the reference's own per-surface
 NBSP joins, byte-measured live: the watch/vision h1s ship "Apple\u00A0Watch"/"Apple\u00A0Vision\u00A0Pro"
 while their tab titles stay regular (the measured title/h1 split), the chapternav chips join with
