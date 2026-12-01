@@ -51,7 +51,7 @@ Nothing is here "because it's popular."
 - Gates: lint 0 (+3 accepted) · typecheck ×2 · unit **23 files / 445 tests**
   (20 seam / 381 + 3 component / 64 — the new product-display spec's 12 +
   the tripwire's F-19 self-check) · build **790.28 kB / 198.61 kB gzip**
-  (CSS 86,131 bytes / 1,194 rules — byte-identical to the s38 tree: the
+  (CSS 86,131 characters (86,135 UTF-8 bytes) / 1,194 rules — byte-identical to the s38 tree: the
   F-19 content is JS strings, no CSS growth) · e2e **135/135** · smoke
   **185/185** (173 + the twelve F-19 probes: 6 h1/title + 6 shelf) ·
   sitemap **590 routes / 517 info** (idempotent, zero delta — the
@@ -118,7 +118,7 @@ Nothing is here "because it's popular."
   routes / 519→517 info (MEASURED, the prediction held).
 - Gates: lint 0 (+3 accepted) · typecheck ×2 · unit **22 files / 432
   tests** (19 seam / 368 + 3 component / 64) · build **788.35 kB / 198.03
-  kB gzip** (CSS 86,131 bytes / 1,194 rules, measured as the inlined
+  kB gzip** (CSS 86,131 characters (86,135 UTF-8 bytes) / 1,194 rules, measured as the inlined
   `<style>` block — the F-18 growth: the store footnotes + the sup marker
   CSS) · e2e **135/135** (97 pins + 38 axe) · smoke **173/173** (163 + the
   ten new F-18 probes, byte-exact `textContent`/`JSON.stringify` pins)
@@ -2294,7 +2294,7 @@ credentials.
 `npm run build` → `vite build` with `react()`, `@tailwindcss/vite`, and
 `viteSingleFile()` → **one artifact: `dist/index.html`** (measured 790.28 kB /
 198.61 kB gzip this cycle — the F-19 growth over the s38 tree's 788.35 kB is
-JS string content; CSS 86,131 bytes / 1,194 rules, measured as the inlined
+JS string content; CSS 86,131 characters (86,135 UTF-8 bytes) / 1,194 rules, measured as the inlined
 <style> block — byte-identical to the s38 tree: the F-19 changes add no CSS;
 the session-36 record's 85,987 was the standalone-asset measurement). No
 server bundle, no image pipeline, no external requests.
@@ -2371,12 +2371,12 @@ The full remediation history of this cycle: `docs/REMEDIATION_PLAN.md`.
 | File | Lines | Purpose |
 |---|---|---|
 | `src/lib/router.ts` | 195 | The hash-route grammar; every href factory + `hasBuyParam` + the per-category accessories view + the six marketing routes (D16/D17) |
-| `src/lib/route-title.ts` | 112 | The tab-title seam (full-form store labels, matching the h1; airpods/accessories + the seven accessories views + the six marketing pages carry their reference's own titles — D14/D15/D16/D17) |
-| `src/lib/catalog.ts` | 946 | The typed catalog: 8 categories, 30 products, option matrices, search, the exported `DeviceCategoryId` |
+| `src/lib/route-title.ts` | 126 | The tab-title seam (full-form store labels, matching the h1; airpods/accessories + the seven accessories views + the six marketing pages carry their reference's own titles — D14/D15/D16/D17) |
+| `src/lib/catalog.ts` | 1054 | The typed catalog: 8 categories, 35 products, option matrices, search, the exported `DeviceCategoryId` |
 | `src/lib/cart.ts` | 103 | The bag reducer + price/line-key seam (`bagLineSummary`) |
 | `src/lib/checkout.ts` | 49 | Singapore checkout validation + order numbers |
-| `src/lib/sitemap.ts` | 90 | Route-set enumeration + sitemap.xml/robots.txt rendering (592 URLs — 4 bare + 16 store incl. the 7 accessories views + 6 marketing + 5 goto + 7 service + 35 product + 519 info) |
-| `src/lib/site-content.ts` | 517 | Nav links (the device categories route to the marketing pages), the per-category flyout content model, footer directory, info-page map |
+| `src/lib/sitemap.ts` | 90 | Route-set enumeration + sitemap.xml/robots.txt rendering (590 URLs — 4 bare + 16 store incl. the 7 accessories views + 6 marketing + 5 goto + 7 service + 35 product + 517 info) |
+| `src/lib/site-content.ts` | 574 | Nav links (the device categories route to the marketing pages), the per-category flyout content model, footer directory, info-page map |
 | `src/index.css` | 1203 | Tailwind v4 tokens + all component CSS (incl. the marketing-* family) + source scoping |
 | `src/components/GlobalNav.tsx` | 253 | Desktop flyouts, mobile accordion menu, bag popover, search trigger |
 | `src/components/ProductArt.tsx` | 1,115 | The original SVG art library (31 ArtId cases — type-enforced exhaustive) |
@@ -2384,10 +2384,10 @@ The full remediation history of this cycle: `docs/REMEDIATION_PLAN.md`.
 | `src/components/BagLineRow.tsx` | 31 | The shared bag-line summary row (popover + checkout aside) |
 | `src/components/ErrorBoundary.tsx` | 67 | Page-level render guard: graceful fallback, nav/bag state survive; `resetKey` re-arm |
 | `src/components/BagSummary.tsx` | 25 | The shared Subtotal/Delivery/GST/Total ledger (bag page + checkout) |
-| `src/lib/store-rails.ts` | 366 | The store index's seven measured editorial rails + the F-14 seasonal top band + bottom Quick Links (the rail content model, `railCardHref`, `productPriceLabel`, the exported `PRODUCT_ALIASES` + `findProductId`) |
-| `src/lib/category-rails.ts` | 404 | The six device category pages' measured shelf models (the D12 product cards, the F-5 re-measured content shelves, `CATEGORY_RAIL_INFO_LABELS`; airpods/accessories empty — their own seams below) |
-| `src/lib/airpods-page.ts` | 210 | The AirPods marketing page's measured model (chapternav, 3 heroes with the D10-derived Pro 3 price, compare, consider, music; `AIRPODS_INFO_LABELS` set-equality-pinned) |
-| `src/lib/accessories-page.ts` | 366 | The Accessories grid page's measured model (chapternav, 8-card gallery, 5-tab/53-item curated grid, value props, index nav; `ACCESSORIES_INFO_LABELS`) |
+| `src/lib/store-rails.ts` | 583 | The store index's seven measured editorial rails + the F-14 seasonal top band + bottom Quick Links (the rail content model, `railCardHref`, `productPriceLabel`, the exported `PRODUCT_ALIASES` + `findProductId`) |
+| `src/lib/category-rails.ts` | 433 | The six device category pages' measured shelf models (the D12 product cards, the F-5 re-measured content shelves, `CATEGORY_RAIL_INFO_LABELS`; airpods/accessories empty — their own seams below) |
+| `src/lib/airpods-page.ts` | 207 | The AirPods marketing page's measured model (chapternav, 3 heroes with the D10-derived Pro 3 price, compare, consider, music; `AIRPODS_INFO_LABELS` set-equality-pinned) |
+| `src/lib/accessories-page.ts` | 383 | The Accessories grid page's measured model (chapternav, 8-card gallery, 5-tab/53-item curated grid, value props, index nav; `ACCESSORIES_INFO_LABELS`) |
 | `src/lib/accessories-category-pages.ts` | 1,080 | The seven per-category accessories grids' measured models (D16 — 226 curated cards incl. 26 promos, chips, galleries, value props, index navs; `ACCESSORIES_CATEGORY_INFO_LABELS`; generated from the live captures by the session-12 converter) |
 | `src/components/AirPodsSections.tsx` | 161 | The marketing-page family rendering (the keyboard-focusable consider scroller) |
 | `src/components/AccessoriesSections.tsx` | 267 | The grid-page family rendering (the WAI-ARIA tabs over the curated grid; parameterized by an optional model prop — the all-page constants default, the per-category models render the same family, D16) |

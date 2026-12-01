@@ -446,7 +446,7 @@ test.describe("store flow (desktop)", () => {
     await miniCard.getByRole("link", { name: "Buy iPad mini" }).click();
     await expect(page).toHaveURL(/#\/product\/ipad-mini\?buy$/);
     await expect(page.locator("#configure-heading")).toBeFocused();
-    await expect(page.getByRole("heading", { level: 1, name: "iPad mini" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Buy iPad\u00A0mini" })).toBeVisible();
     // the flyout family links re-route to the new product pages (the
     // exact-name rule — the info placeholders de-list)
     await page.goto("/#/ipad");
@@ -488,7 +488,7 @@ test.describe("store flow (desktop)", () => {
     await eCard.getByRole("link", { name: "Buy iPhone 17e" }).click();
     await expect(page).toHaveURL(/#\/product\/iphone-17e\?buy$/);
     await expect(page.locator("#configure-heading")).toBeFocused();
-    await expect(page.getByRole("heading", { level: 1, name: "iPhone 17e" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Buy iPhone\u00A017e" })).toBeVisible();
     // the flyout family links re-route to the new product pages (the
     // exact-name rule — the info placeholders de-list)
     await page.goto("/#/iphone");
@@ -530,7 +530,7 @@ test.describe("store flow (desktop)", () => {
     await seCard.getByRole("link", { name: "Buy Apple Watch SE 3" }).click();
     await expect(page).toHaveURL(/#\/product\/apple-watch-se-3\?buy$/);
     await expect(page.locator("#configure-heading")).toBeFocused();
-    await expect(page.getByRole("heading", { level: 1, name: "Apple Watch SE 3" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Buy Apple Watch SE\u00A03" })).toBeVisible();
     // the measured option groups render: Finish / Case size / Strap (the
     // reference's measured configurator panel)
     await expect(page.locator("legend", { hasText: "Finish" })).toBeVisible();
@@ -581,7 +581,7 @@ test.describe("store flow (desktop)", () => {
     await miniCard.getByRole("link", { name: "Buy HomePod mini 2" }).click();
     await expect(page).toHaveURL(/#\/product\/homepod-mini-2\?buy$/);
     await expect(page.locator("#configure-heading")).toBeFocused();
-    await expect(page.getByRole("heading", { level: 1, name: "HomePod mini 2" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Buy HomePod\u00A0mini\u00A02" })).toBeVisible();
     // the measured option group renders: Colour — the reference's five
     // finishes (the reference's measured configurator panel)
     await expect(page.locator("legend", { hasText: "Colour" })).toBeVisible();
@@ -630,7 +630,7 @@ test.describe("store flow (desktop)", () => {
     await heroes.filter({ hasText: "AirPods Max 2" }).first().getByRole("link", { name: "Buy AirPods Max 2" }).click();
     await expect(page).toHaveURL(/#\/product\/airpods-max-2\?buy$/);
     await expect(page.locator("#configure-heading")).toBeFocused();
-    await expect(page.getByRole("heading", { level: 1, name: "AirPods Max 2" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Buy AirPods Max 2" })).toBeVisible();
     // the measured option group renders: Colour — the reference's five
     // finishes (the reference's measured configurator panel)
     await expect(page.locator("legend", { hasText: "Colour" })).toBeVisible();

@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { PRODUCTS, getProduct } from "./catalog";
 import { PRODUCT_ALIASES, STORE_PAGE_QUICK_LINKS, STORE_RAILS, STORE_TOP_BAND, findProductId } from "./store-rails";
 import { NAV_LINKS, flyoutSections, FOOTER_GROUPS, INFO_TITLES, LEGAL_LINKS, SEARCH_QUICK_LINKS, STORE_CATEGORY_LABELS, STORE_CHIPS } from "./site-content";
-import { CATEGORY_RAILS, CATEGORY_RAIL_INFO_LABELS, PRODUCT_SHELF_NAMES } from "./category-rails";
-import { PRODUCT_BUY_NAMES } from "./product-display";
+import { CATEGORY_RAILS, CATEGORY_RAIL_INFO_LABELS } from "./category-rails";
+import { PRODUCT_BUY_NAMES, PRODUCT_SHELF_NAMES } from "./product-display";
 import { ACCESSORIES_CHAPTERNAV, ACCESSORIES_GALLERY, ACCESSORIES_CURATED } from "./accessories-page";
 import { ACCESSORIES_CATEGORY_PAGES, ACCESSORIES_CATEGORY_INFO_LABELS } from "./accessories-category-pages";
 import { MARKETING_PAGES, MARKETING_INFO_LABELS } from "./marketing-pages";
@@ -191,6 +191,11 @@ describe("the NBSP/WJ/U+2011 product-spelling tripwire (the s32 audit's I-4, har
       "AirPods\u00A05 with Wireless Charging Case",
       "AirPods\u00A0Pro\u00A03",
       "iPhone\u00A018\u00A0Pro & iPhone\u00A018\u00A0Pro Max",
+      // s40 (the s39-cycle audit's I-1): the two full two-join buy-h1 forms
+      // the s39 list omitted — they were walk-covered but list-absent, so
+      // the "every F-19 spelling" claim slightly overstated its own list.
+      "Apple\u00A0Watch Ultra\u00A04",
+      "HomePod\u00A0mini\u00A02",
     ];
     for (const label of nbLabels) {
       expect(findProductId(label), `un-aliased: ${label}`).toBeDefined();

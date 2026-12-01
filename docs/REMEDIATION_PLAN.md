@@ -3891,3 +3891,218 @@ the reference-investigation D43 row).
   pushed via `docs/ssh_git_wrapper_v3.py --remote
   git@github.com:nordeim/apple-storefront-clone.git` (dry-run first, the
   key shredded after).
+
+## Session 40 — the marketing + goto/entertainment name-form corpus cycle (S40)
+
+The operator's standing review prompt (the 24th renewal): refresh (HEAD
+`bf62f2f` = the pushed session-39 tree + `docs/session_67.md`) → baseline
+gates re-verified GREEN byte-matching the docs (lint 0+3 · typecheck ×2 ·
+unit 23/445 · build 790.28/198.61 kB · e2e 135/135 · smoke 185/185 ·
+sitemap 590/517 idempotent zero-delta) → rootless PostgreSQL 17 verified
+via the idempotent `docs/setup_pg_z.sh` → audit the session-39 increment
+(read-only subagent, range `579e2ff..2db1b55`, skills/ excluded:
+**0C/0H/1M/3L/4I**) → mobile-nav standing verification (pre-change run:
+ALL PASS — geometry byte-equal, NBSP family rows byte-verified, 37 menu
+links, re-open trap clear, zero overflow on 25 routes, zero console
+errors) → the D44 census re-measured live (all forms re-verified 2026-12-01
++ the newly-measured extensions below) → this plan, validated against the
+codebase before execution.
+
+### The audit's findings (the s39-cycle audit, 0C/0H/1M/3L/4I)
+
+- **M-1** — PRODUCT_SHELF_NAMES is a duplicated seam: two byte-identical
+  10-entry maps, the consumed copy in `category-rails.ts:109-120`, a
+  production-dead copy in `product-display.ts:73-92` (imported only by its
+  own spec) — while README/PAD/SKILL present product-display.ts as THE
+  seam ("the shelf card labels … via the product-display seam"). Two
+  homes with no cross-copy identity pin = silent future divergence.
+- **L-1** — PAD §11's sitemap row still carries the pre-s38 figures
+  ("592 URLs … 519 info"; measured 590/517).
+- **L-2** — PAD §11's catalog row says "30 products" (measured 35) + the
+  same table's line counts are stale (route-title 112→126, store-rails
+  366→583, category-rails 404→444, catalog 946→1054, sitemap 90→current).
+- **L-3** — five of the seven product-page h1 e2e pins remain on the
+  pre-F-19 bare-name forms (store-flow.spec.ts:449/491/533/584/633 —
+  they pass via getByRole whitespace normalization but no longer express
+  the measured "Buy X" h1s).
+- **I-1** — the tripwire's F-19 alias self-check list omits the two
+  two-join forms ("Apple␣Watch Ultra␣4"/"HomePod␣mini␣2" — covered by the
+  exhaustive walk, not the list).
+- **I-2** — "CSS 86,131 bytes" is a character count (86,135 UTF-8 bytes)
+  at PAD:54/121/2297, DEPLOYMENT:9, SKILL:1162.
+- **I-3** — product-display.ts's header "Both maps are PARTIAL overrides"
+  is ambiguous over three exported maps (BUy/SHELF + TITLE_OVERRIDES).
+- **I-4** — positive assurance: no unguarded lookups, `??` fallbacks
+  everywhere, no crash paths (verified by the auditor — no action).
+
+### The F-20 corpus (the D44 candidates, byte-measured live 2026-12-01)
+
+The one-arc-per-cycle scope decision: **F-20 = the marketing + goto/
+entertainment NAME-FORM corpus** (the recorded D44 (1)+(2), plus the
+same-class extensions today's census measured on the same surfaces: the
+watch/home line-up tiles, the accordion heads, the Revolutionary head,
+the entertainment names/subheads). The content gaps ((RED) sections, the
+watch shelf's (RED) card, the Pro Max question), the closing-directory
+corpus, the row-copy corpus, and the <br> anatomies are recorded as D45
+below (the directories' full link lists beyond the first 10 are
+UNMEASURED — the next cycle measures the FULL surfaces before landing).
+
+**F-20a — the marketing name-form corpus (marketing-pages.ts, 40
+re-bytes; `title` fields stay REGULAR — the measured title/h1 split):**
+
+1. h1s (2): watch "Apple Watch"→"Apple␣Watch"; vision "Apple Vision
+   Pro"→"Apple␣Vision␣Pro" (the reference's titles "Apple Watch - Apple
+   (SG)"/"Apple Vision Pro - Apple (SG)" stay regular — the clone's
+   MARKETING_PAGE_TITLES match already).
+2. Section heads (14): mac "Unlock the world of␣Apple."; iphone
+   "Upgrade to␣iPhone."; watch "…best place to buy Apple␣Watch.", "Apple␣Watch
+   essentials.", "Made for each␣other." + the final directory heading
+   "Apple␣Watch"; vision "New powerful M5␣chip and comfortable␣Dual␣Knit␣Band.",
+   "Take a closer␣look.", "Explore Apple␣Vision␣Pro accessories.",
+   "An exciting new platform. A world of new opportunities for␣developers.",
+   "Revolutionary dual‑chip performance. Now␣powered by M5."; home
+   "…best place to shop Apple␣Home.", "Get to know Apple␣Home." (the
+   statement heading) + the statement's first paragraph "Get to know
+   Apple␣Home.".
+3. Chapternav labels (6, iphone): "iPhone␣Duo"/"iPhone␣18␣Pro"/
+   "iPhone␣Air"/"iPhone␣17"/"iPhone␣17e"/"iPhone␣16".
+4. Hero card headlines (2, iphone): "iPhone␣Duo"/"iPhone␣18␣Pro".
+5. Line-up tile names (12): iphone the same six NBSP forms; watch
+   "Apple␣Watch Series 12"/"Apple␣Watch Ultra 4"/"Apple␣Watch SE 3"
+   (Apple␣Watch joined, the model words REGULAR — measured); home
+   "Apple␣HomeView"/"Apple␣TV␣4K"/"HomePod␣mini␣2" ("HomePod" stays —
+   single word).
+6. Valueprops row titles (5): iphone "Apple␣Trade␣In" ×2 +
+   "Apple␣Store App" ×2; home "Apple␣Store App" (the reference's
+   mac/ipad/watch rows stay REGULAR — measured; the clone matches).
+7. Continuity accordion heads (5): mac "Mac and Apple␣Watch"; iphone
+   "iPhone and Apple␣Watch"; watch "Apple␣Watch and␣iPhone", "Apple␣Watch
+   and␣AirPods", "Apple␣Watch and Apple␣Fitness+" (the ipad/mac/iPhone
+   "and Mac/iPhone/AirPods" heads stay regular — measured).
+
+**F-20b — the goto/entertainment corpora (9 re-bytes + 1 restructure):**
+
+8. `route-title.ts` GOTO_PAGE_TITLES["trade-in"]: "Apple Trade
+   In"→"Apple␣Trade␣In" (the reference's title "Apple␣Trade␣In - Apple
+   (SG)" — measured; the INVERSE of F-19a's regular-title pattern).
+9. The trade-in hero restructure (goto-pages.ts + GotoSections.tsx): the
+   reference ships ONE second paragraph "Simply start with a visit to
+   our partner website for a trade-in estimate." + an INLINE sup
+   (`<sup><span class="visuallyhidden">␣Footnote␣</span>◊</sup>`) + " If
+   your device isn't eligible for credit, we'll recycle it for free.
+   It's a win-win for you and the planet." — vs the clone's separate
+   `footnote` paragraph. The model: intro (the "With Apple Trade In…"
+   paragraph, ending at "…precious resources.") + the structured hero
+   footnote { lead, label "\u00A0Footnote\u00A0", marker "◊", continuation
+   " If your device…" }; the GotoHero renders the second paragraph with
+   the inline sup (the F-18h RailCardFootnote pattern, the clone's
+   sr-only class standing in for visuallyhidden).
+10. Entertainment (7): the intro's "Spatial␣Audio"/"here␣—"/"on␣Apple";
+    the Fitness+ section name "Apple␣Fitness+" (the TV name
+    "Apple␣TV" is ALREADY NBSP — verified); music's subheadAfter "
+    Zero␣ads."; TV's subhead "Apple␣Originals"; arcade's subhead
+    "Apple␣Games app".
+
+### S40-1 (the fix tree — the audit's findings paid, TDD first)
+
+- **M-1**: category-rails.ts deletes its PRODUCT_SHELF_NAMES literal and
+  imports the map from product-display.ts (the single home the docs
+  already claim); the tripwire walk's import follows; a new identity
+  guard pins the consumed label set (the category-rails.test.ts label
+  pins already pin the rendered behavior — they stay).
+- **L-1/L-2**: PAD §11 refreshed (sitemap 590/517; products 35; the line
+  counts route-title 126 / store-rails 583 / category-rails 444 /
+  catalog 1054 / sitemap current — M-1's import changes category-rails'
+  count by −12: re-measure on the final tree).
+- **L-3**: the five store-flow.spec.ts h1 pins updated to the "Buy X"
+  forms (the measured h1s).
+- **I-1**: the tripwire self-check list grows the two two-join forms.
+- **I-2**: "86,131 bytes"→"86,131 characters" at PAD:54/121/2297,
+  DEPLOYMENT:9, SKILL:1162 (historical session logs stay as-is).
+- **I-3**: the product-display.ts header reworded ("Both partial-override
+  maps (BUY/SHELF)").
+
+### S40-2 (the feature tree — F-20, RED first)
+
+- The RED pins (unit): marketing-pages.test.ts (the 40 re-bytes — the
+  h1/head/chapternav/tile/row/accordion corpus pins, byte-exact
+  toEqual); route-title.test.ts (the goto trade-in title); goto-pages
+  .test.ts (the hero restructure: the intro split + the structured
+  footnote fields); entertainment-page.test.ts (the 7 re-bytes); the
+  tripwire pool re-measure + the walk's collected-field audit (the
+  collector reads label/name/title/headline — the `heading`/`h1` fields
+  are NOT collected: the pool delta comes from the tile `name`s + row
+  `title`s; re-measure and pin the new figure).
+- The RED pins (e2e/smoke): store-flow L-3 (paid in S40-1);
+  marketing.spec.ts the 7 form pins (vision h1, M5 chip, explore-acc,
+  developers, the accordion expander, the two home tiles); goto.spec.ts
+  the two title pins + the hero structure pins; entertainment.spec.ts
+  the names toEqual (Fitness+ NBSP) + the TV subhead + the music
+  subheadAfter pins; smoke.mjs the goto trade-in title pin (exact ===)
+  + the marketing/goto/entertainment probes re-checked (hasText
+  normalizes — only exact ===/toEqual pins are load-bearing).
+- The GREEN model changes: the 40 marketing re-bytes + the route-title
+  re-byte + the trade-in hero restructure (the model fields + the
+  GotoHero renderer + the .goto-hero-footnote CSS in @layer components
+  if needed) + the 7 entertainment re-bytes.
+- The slug-stability prediction: ZERO sitemap delta (no re-byted label
+  feeds slugify — the chapternav/tile/row/head fields are display-only;
+  the info-routed labels are untouched; verified by the
+  MARKETING_INFO_LABELS set-equality guard staying green + the sitemap
+  regeneration diff).
+
+### S40-3..S40-6 (gate, screenshots, docs, commit, push)
+
+- The full clean gate on the final tree (lint → typecheck ×2 → unit →
+  build → e2e → smoke → sitemap idempotence) + the mobile-nav standing
+  verification re-run AFTER the changes (fresh dev server).
+- Screenshots: the standing 99 re-captured over the final tree.
+- Docs lockstep: README (the F-20 narrative + the counts), AGENTS +
+  CLAUDE + DEPLOYMENT (the counts + build figures), PAD → v2.29 (the
+  revision block + §11 refresh + §8.1), SKILL → v2.29.0 (the figures +
+  the §12 s40 lesson + Appendix B project_state = session 40),
+  reference-investigation D44 (the F-20 drift record + the D45
+  candidates with ALL today's measured data), worklog Task 152,
+  `docs/session_68.md`, `.env.example` re-verified.
+- Atomic commits on main (fix tree → feat tree → docs → session log),
+  pushed via `docs/ssh_git_wrapper_v3.py --remote
+  git@github.com:nordeim/apple-storefront-clone.git` (dry-run first, the
+  key shredded after).
+
+### The D45 candidates (recorded with today's measured data)
+
+1. **The closing-directory corpus** (mac "MacBook␣Air"/"MacBook␣Pro"/
+   "Mac␣mini"/"Mac␣Studio"; ipad "iPad␣Pro"/"iPad␣Air"/"iPad␣mini"/
+   "Apple␣Pencil"/"Compare␣iPad"; watch "Explore All Apple␣Watch"/
+   "Apple␣Watch␣Nike"/"Apple␣Watch␣Hermès"/"Why Apple␣Watch"/"Shop
+   Apple␣Watch"; home "Apple␣TV␣4K"; the iphone directory ALL REGULAR —
+   the inverse of its own NBSP chapternav) — CAUTION: today's census cut
+   at the first 10 links per directory; the next cycle measures the FULL
+   directories before landing.
+2. **The valueprops row-copy corpus** (the reference ships two-sentence
+   copies — the clone's are first-sentence-only — with NBSP forms: mac
+   "and␣educators"/"Personal␣Setup"/"and␣more"/"and␣pickup"/"Apple␣Store";
+   ipad "Apple␣Trade␣In"/"for␣free"/"mix␣of"/"and␣numbers"/"around␣you";
+   iphone the full set incl. "up␣to 24␣months"/"Personal␣Setup"/
+   "Apple␣Store"/"␣to␣shop"; watch "Apple␣Watch¹"/"Apple␣Store"/
+   "new␣features"; home "Apple␣HomeView"/"a␣Specialist"/"Apple␣Store") — a
+   CONTENT extension + the NBSP corpus, measured per page.
+3. **The statement/essential-card copy corpus** (home's statement
+   paragraphs: "living␣space", "Apple␣Home devices", "HomePod␣mini␣2",
+   "Apple␣TV␣4K", "Apple␣HomeView", "Siri␣AI" ×2).
+4. **The <br> anatomies**: the "Why Apple is the best…" h2s (mac
+   `<span>Why Apple is the best<br>place to shop Mac.</span>`; watch
+   "best <br>place to buy Apple␣Watch."; home "best <br
+   class=\"large\"><br class=\"medium\"> place") + the entertainment
+   storage line's two `<br class=\"large\">` + the `*` footnote marker
+   (`<span class="footnote footnote-supglyph"><a href="#footnote-0"
+   aria-label="Footnote *">*</a></span>`).
+5. **The content gaps**: the iphone/watch/home "New (RED) collection."
+   sections (the clone lacks them entirely), the watch shelf's (RED)
+   card ("Apple Watch Series 12 with Sport Band (RED)" — the reference's
+   6-card shelf vs the clone's 5), the iPhone 18 Pro Max catalog
+   question (the reference sells both Pro models; the clone's shelf card
+   carries the combined label over its single product).
+6. **The visuallyhidden compare labels** (the reference's iphone
+   compare links carry REGULAR "iPhone Duo"/"iPhone 18 Pro" + NBSP
+   "iPhone␣Duo"/"iPhone␣18␣Pro" twins).

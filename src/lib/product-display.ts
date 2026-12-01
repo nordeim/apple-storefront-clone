@@ -20,7 +20,8 @@ import type { Product } from "./catalog";
  *   "MacBook\u00A0Pro PROLED\u00A0XDR\u00A0Display" on the shelf (no "with", NBSP
  *   joins) vs the product page's "with" form vs the catalog's canonical name.
  *
- * Both maps are PARTIAL overrides — the default is the catalog's canonical
+ * Both partial-override maps (BUY/SHELF — TITLE_OVERRIDES is total over its
+ * two structural exceptions) default to the catalog's canonical
  * (regular-spaced) name. Every product not listed measured REGULAR on that
  * surface, and a future catalog product ships the canonical form until
  * someone measures its reference counterpart. The three clone-only products
