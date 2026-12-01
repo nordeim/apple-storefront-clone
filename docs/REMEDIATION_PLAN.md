@@ -4106,3 +4106,229 @@ re-bytes; `title` fields stay REGULAR — the measured title/h1 split):**
 6. **The visuallyhidden compare labels** (the reference's iphone
    compare links carry REGULAR "iPhone Duo"/"iPhone 18 Pro" + NBSP
    "iPhone␣Duo"/"iPhone␣18␣Pro" twins).
+
+## Session 41 — the closing-directory re-model cycle (S41)
+
+The operator's standing review prompt (the 25th renewal): refresh (HEAD
+`6e25262` = the pushed session-40 tree + `docs/session_68.md` +
+`docs/session_69.md`, the S40 session log pair) → baseline gates re-verified
+GREEN byte-matching the docs (lint 0+3 · typecheck ×2 · unit 23/450 · build
+790.79/198.76 kB · e2e 135/135 · smoke 191/191 · sitemap 590/517 idempotent
+zero-delta) → rootless PostgreSQL 17 verified via the idempotent
+`docs/setup_pg_z.sh` → audit the session-40 increment (read-only subagent,
+range `bf62f2f..2e31b53`, skills/ excluded: **0C/0H/0M/1L/2I** — pure
+re-bytes verified byte-pure, the increment unusually disciplined) →
+mobile-nav standing verification (pre-change run: ALL PASS — bar geometry
+byte-equal at 48px, menu opens 11 rows/11 expanders, the Mac section expands
+26 links with the NBSP family rows byte-verified "MacBook␣Air"/"MacBook␣Pro",
+sub-nav works, the re-open trap CLEAR after both navigate and close, zero
+overflow on 25 routes, zero console errors) → the D45 census measured live
+per the caution note (the FULL directories, all 5 pages, char-code marking)
+→ this plan, validated against the codebase before execution.
+
+### The audit's findings (the s40-cycle audit, 0C/0H/0M/1L/2I)
+
+- **L-1** — the orphaned `.goto-footnote` CSS rule (`src/index.css:661`):
+  the F-20b trade-in hero restructure deleted the rule's only consumer (the
+  old footnote paragraph) — no `className="goto-footnote"` remains anywhere
+  in `src/`. Dead CSS that also inflates the lockstep-pinned CSS figure.
+- **I-1** — `src/lib/goto-pages.test.ts:57,59`: the F-20b test comments
+  describe the trade-in sup marker as "\u25C8" (◈) but the pinned data, the
+  model, the renderer, and the live DOM all carry **\u25CA** (◊) — \u25C8 is
+  the store footnotes family's marker. Comment-only, but a future-confusion
+  risk between the two measured diamond markers.
+- **I-2** — `src/lib/store-rails.ts:197-198`: the F-20 alias-entry comment
+  justifies the three watch-tile aliases with "the tile labels reach
+  findProductId through the search seam's label surface" — they don't
+  (MARKETING_PAGES tiles carry explicit hrefs; searchCatalog never matches
+  tile labels). The entries are required by the NBSP tripwire walk (the tile
+  names enter the walked label pool and fire the detector un-aliased).
+
+### The F-21 arc (the closing-directory re-model — the D45 candidate (1), FULL-measured)
+
+The scope decision: the D44 caution note ("the census cut at the first 10
+links per directory; the next cycle measures the FULL directories first") is
+now paid — the full-directory census (all 5 pages, three passes, char-code
+marking) reveals the surface is NOT a name-form-only re-byte: the reference
+ships a **grouped, large-type directory** the clone models as a flat
+small-type strip. All data below measured live 2026-12-01 (desktop 1440 /
+tablet 834+1024 / mobile 390; the responsive breakpoints pinned by scan:
+3-col ≥1069 · 1+2 at 734–1068 · stacked ≤733 — Apple's standard set).
+
+**The structural discovery (the dominant visual gap):** the reference's
+closing directory = a VISIBLE h2 (48px/600/#1d1d1f — the clone renders the
+h2 sr-only) + three group columns, each an `h3` (17px/400/#6e6e73, mb 14px)
++ a vertical stack of BIG links (28px/600/#333336/32px-lh, hover → #000 no
+underline; the clone renders 14px/400 links in a flat row-flow grid) inside
+`nav[display:table]` (column padding-right 88px desktop / 44px tablet);
+section bg **#fafafc** (clone: #f5f5f7) with the section CONTIGUOUS to the
+previous section (gap 0; the clone ships `margin-top: 72px`).
+
+**The group shapes (3 groups per page; headings measured with the
+iphone "Explore␣iPhone" NBSP; link lists byte-marked, ␣ = NBSP):**
+
+- **mac** — h2 "Mac": [Explore Mac] Explore All Mac / MacBook Neo /
+  MacBook␣Air / MacBook␣Pro / iMac / Mac␣mini / Mac␣Studio / Displays /
+  Compare Mac / Switch from PC to Mac · [Shop Mac] Shop Mac / Mac
+  Accessories / Apple Trade In / Financing / Personal Setup · [More from
+  Mac] Mac Support / AppleCare / macOS 27 / Apple Intelligence and Siri /
+  Apps by Apple / Apple Creator Studio / Better with iPhone / iCloud+ /
+  Mac for Business / Education / Apple at Work — 10/5/11 = 26 links.
+- **ipad** — h2 "iPad": [Explore iPad] Explore All iPad / iPad␣Pro /
+  iPad␣Air / iPad / iPad␣mini / Apple␣Pencil / Keyboards / Compare␣iPad ·
+  [Shop iPad] Shop iPad / iPad Accessories / Apple Trade In / Financing /
+  Personal Setup · [More from iPad] iPad Support / AppleCare / iPadOS 27 /
+  Apple Intelligence and Siri / Apps by Apple / Apple Creator Studio /
+  iCloud+ / Education / Apple at Work — 8/5/9 = 22 links.
+- **iphone** — h2 "iPhone": [Explore␣iPhone] Explore All iPhone / iPhone
+  Duo / iPhone 18 Pro / iPhone Air / iPhone 17 / iPhone 17e / iPhone 16 /
+  Compare iPhone / Switch from Android · [Shop iPhone] Shop iPhone / iPhone
+  Accessories / Apple Trade In / Financing / Personal Setup · [More from
+  iPhone] iPhone Support / AppleCare / iOS 27 / Apple Intelligence and
+  Siri / Apps by Apple / iPhone Privacy / Better with Mac / iCloud+ /
+  Wallet, Pay / Apple at Work — 9/5/10 = 24 links, ALL regular (the inverse
+  of its own NBSP chapternav), the NBSP lives in the group HEADING.
+- **watch** — h2 **"Apple␣Watch"** (NBSP — the clone ships "Apple Watch"):
+  [Explore Watch] Explore All Apple␣Watch / Apple Watch Series 12 / Apple
+  Watch Ultra 4 / Apple Watch SE 3 / Apple␣Watch␣Nike / Apple␣Watch␣Hermès /
+  Compare Watch / Why Apple␣Watch · [Shop Watch] Shop Apple␣Watch / Apple
+  Watch Straps / Apple Watch Accessories / Apple Trade In / Financing /
+  Personal Setup · [More from Watch] Apple␣Watch Support / AppleCare /
+  watchOS 27 / Apple Watch For Your Kids / Apps by Apple / Apple Fitness+ /
+  Education — 8/6/7 = 21 links (the family-name links stay REGULAR — the
+  inverse of the rail/join forms).
+- **home** — h2 "Home": [Explore Home] Explore Home / Apple HomeView /
+  Apple␣TV␣4K / HomePod / HomePod mini 2 · [Shop Home] Shop Home / Shop
+  Home Accessories / Personal Setup · [More from Home] Home Support /
+  AppleCare for Apple TV / AppleCare for HomePod / Apple␣TV app / Apple TV
+  / Home app / Apple Music / AirPlay — 5/3/8 = 16 links.
+- **vision** — the reference ships NO closing directory (verified: no
+  Index/index-groups nav on /sg/vision/) — the clone's vision page ships
+  none either: NO change.
+
+The clone's five flat link lists already match the reference's full lists
+1:1 in order and href routing (26/22/24/21/16) — only the group structure,
+the typographic scale, the bg, the padding, and the 17 NBSP link forms + 1
+NBSP h2 + 1 NBSP group heading differ (19 re-bytes total).
+
+**The responsive model (measured per breakpoint):**
+
+- Section padding (top=bottom): desktop ≥1069: 144px (mac/ipad/iphone/
+  watch), **112px (home)** · tablet 734–1068: 120px (four), **96px (home)**
+  · mobile ≤733: 112px (four), **56px (home)** — two variants, the home
+  page is the compact one on every breakpoint.
+- h2: 48px desktop / 40px tablet / 32px mobile (600 weight, #1d1d1f; ls
+  -0.144px desktop · normal tablet · 0.128px mobile; lh ≈1.0835em).
+- h2→groups gap: desktop 48px (mac/ipad/watch) / **18px (iphone/home)** ·
+  tablet 40px / **10px** · mobile ≈2px — the two header-structure variants
+  (the reference's own hgroup vs header-group structures), stable across
+  re-measures.
+- h3: 17px/mb 14px (desktop+tablet) / 14px/mb 11px (mobile), 400, #6e6e73.
+- Links: 28px/32px-lh/ls 0.196px desktop · 24px/28px/0.216px tablet ·
+  21px/25px/0.231px mobile (600, #333336, hover #000, NO underline).
+- li: mb 11px/mt -1px desktop · mb 9px tablet · mb 8px mobile.
+- Column layout: 3-col ≥1069 (groups auto-width, adjacent, padding-right
+  88px) · **1+2 at 734–1068** (group 1 full row; groups 2+3 side by side,
+  padding-right 44px) · stacked ≤733 (padding-right 0; the group-gap 35px
+  for mac/ipad/watch / **26px for iphone/home** — the same variant axis as
+  the h2 gap).
+
+**The re-model (TDD, RED first):**
+
+1. **Model** (`src/lib/marketing-pages.ts`): the `directory` section type
+   grows `groups: readonly { heading: string | null; links: readonly
+   { label: string; href: string }[] }[]` (replacing the flat `links`) +
+   the two measured variant fields `pad?: "default" | "compact"` (home:
+   compact — 112/96/56 vs 144/120/112) and `gap?: "default" | "compact"`
+   (iphone/home: compact — 18/10/26 vs 48/40/35); the 17 link re-bytes +
+   the h2 "Apple␣Watch" + the group heading "Explore␣iPhone" land in the
+   measured forms; every href stays byte-identical (26/22/24/21/16 —
+   the routing rows F-9/F-10 pin stay green through the re-shape).
+2. **Renderer** (`src/components/MarketingSections.tsx`): MarketingDirectory
+   renders the h2 VISIBLE + the groups as h3-headed columns (nav-free — a
+   plain flex-wrap container: groups auto-width, the wrap naturally
+   reproduces 1+2 at tablet when group 1 goes basis 100%, stacked block on
+   mobile), the variant classes `marketing-directory-pad-compact` /
+   `marketing-directory-gap-compact` from the model fields.
+3. **CSS** (`src/index.css`): the `.marketing-directory*` family re-write
+   to the measured scale (bg #fafafc, no margin-top, padding per variant,
+   h2 48/40/32, h3 17/17/14, links 28/24/21 at 600, li margins, column
+   padding-right 88/44/0, the mobile group-gap 35/26); the audit's L-1
+   deletion (`.goto-footnote`) lands in the same CSS tree — the CSS
+   figure re-measured for the lockstep sweep.
+4. **Unit RED pins** (`src/lib/marketing-pages.test.ts`): the `everyHref`
+   walker re-shapes (`section.groups → group.links`); the F-9/F-10 routing
+   pins re-shape (`directory.groups.flatMap(g => g.links)`); the NEW F-21
+   corpus block pins the group shapes (per page: the heading triplet, the
+   per-group link lists byte-exact incl. the NBSP forms, the variant
+   fields) + the h2 forms ("Apple␣Watch" NBSP pinned; the vision page's
+   directory ABSENCE pinned: zero `directory` sections on vision).
+5. **e2e** (`tests/e2e/marketing.spec.ts`): the directory pins extend —
+   the 26-listitem count stays (all groups render), the group headings
+   pin per page ("Explore Mac"/"Shop Mac"/"More from Mac"; iphone's
+   "Explore␣iPhone" byte-pinned), the watch h2 "Apple␣Watch" pinned.
+6. **Smoke** (`tests/e2e/smoke.mjs`): the F-21 byte-exact probes (the
+   F-19/F-20 probe pattern): the mac/ipad/watch/home directory group
+   arrays + the NBSP link forms + the iphone regular-inverse probe.
+7. **Tripwire** (`src/lib/nbsp-tripwire.test.ts`): the pool re-measured
+   (the 109 directory labels re-byted in place — count unchanged → 3171
+   predicted); the detector CANNOT fire on the composite forms ("Explore
+   All X"/"Compare X"/"Why X"/"Shop X"/"X Support" never match canonical
+   product names) and every family-name form already resolves through
+   PRODUCT_ALIASES (verified: "MacBook␣Air"/"MacBook␣Pro"/"Mac␣mini"/
+   "Mac␣Studio"/"iPad␣Pro"/"iPad␣Air"/"iPad␣mini"/"Apple␣TV␣4K"/
+   "HomePod␣mini␣2" — the F-18/F-19 alias map covers them; "Apple␣Pencil"
+   names no catalog product so it cannot fire); the F-21 alias self-check
+   joins the list only if the walk proves a missing alias (the F-19/F-20
+   precedent — let the detector speak first).
+8. **Sitemap stability**: slugify collapses NBSP (`[^a-z0-9]+` → "-") so
+   every re-byted label keeps its slug — predicted 590/517 ZERO delta
+   (the MARKETING_INFO_LABELS set-equality guard stays green: the guard
+   matches labels to slugs, NBSP-stable; the INFO_TITLES keep their
+   current forms — the info page titles are their own measured surface,
+   not this arc's).
+
+### Recorded next-cycle candidates (D46) — unchanged except the closing-directory entry is now PAID
+
+1. ~~The closing-directory corpus~~ **PAID by F-21** (the full measurement
+   + the re-model above). The vision-page directory ABSENCE verified
+   (the reference ships none — the clone matches).
+2. **The valueprops row-copy corpus** (unchanged from D45 (2)).
+3. **The statement/essential-card copy corpus** (unchanged from D45 (3)).
+4. **The <br> anatomies** (unchanged from D45 (4)).
+5. **The content gaps** (unchanged from D45 (5)) + **the home chapternav
+   structural gap, now FULLY MEASURED**: the reference's home chapternav
+   ships 7 chips — "Apple␣HomeView"+New · "Apple␣TV␣4K"+New ·
+   "HomePod␣mini␣2"+New · "HomePod" · "Accessories" · "Shop␣Home" ·
+   "Home app" (the badge structure mirrors the clone's existing
+   `isNew` chapternav chips; the hrefs map to the clone's home family
+   routes).
+6. **The visuallyhidden compare labels** (unchanged from D45 (6)).
+
+### S41-1 (the fix tree — the audit's findings)
+
+L-1: delete the orphaned `.goto-footnote` rule (`src/index.css:661`), then
+re-measure the CSS character/UTF-8-byte/rule figures for the lockstep
+sweep. I-1: the two `\u25C8` comment mentions → `\u25CA` (+ "visuallyhidden"
+→ "visually hidden") in `goto-pages.test.ts:57,59`. I-2: reword the
+F-20 alias-entry comment in `store-rails.ts:197-198` to cite the tripwire
+walk as the operative requirement.
+
+### S41-2 (the feature tree — the F-21 re-model, RED first)
+
+The RED pins (the walker + the routing pins + the corpus block) confirmed
+failing on the pre-change tree, then GREEN: the model re-shape + the
+re-bytes, the renderer, the CSS, the e2e/smoke pin updates, the tripwire
+pool re-measure, the sitemap idempotence check.
+
+### S41-3..S41-6 (gate, screenshots, docs, commit, push)
+
+The full gate (lint · typecheck ×2 · unit · build · e2e · smoke ·
+sitemap idempotence) → the mobile-nav standing verification re-run
+post-change → the F-21 surfaces verified live on the dev server (the
+grouped columns, the h2/h3/link scales, the responsive 3-col/1+2/stacked
+behavior, the NBSP forms char-code-verified) → the 99 screenshots
+re-captured → `.env.example` re-verified → the docs lockstep sweep
+(README/AGENTS/CLAUDE/DEPLOYMENT/PAD §8.1+§11/SKILL/reference-
+investigation D45 row/worklog Task 153/session_70) → the atomic commits
++ the SSH-wrapper push to main.

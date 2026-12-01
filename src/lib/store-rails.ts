@@ -194,8 +194,8 @@ export const PRODUCT_ALIASES: Readonly<Record<string, string>> = {
   // F-20a (s40, live census 2026-12-01): the marketing line-up TILE forms —
   // "Apple\u00A0Watch" joined, the model words REGULAR (the inverse of the
   // rail forms' "Series\u00A012" joins — the reference's own per-surface
-  // inconsistency; the tile labels reach findProductId through the search
-  // seam's label surface, so they join the alias map)
+  // inconsistency; the tile names enter the NBSP tripwire's walked label
+  // pool and fire the detector un-aliased, so they join the alias map)
   "Apple\u00A0Watch Series 12": "apple-watch-series-12",
   "Apple\u00A0Watch Ultra 4": "apple-watch-ultra-4",
   "Apple\u00A0Watch SE 3": "apple-watch-se-3",

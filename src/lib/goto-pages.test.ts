@@ -54,9 +54,9 @@ describe("GOTO_PAGES structure (the five /sg/shop goto destinations, S15-3)", ()
     if (page.id !== "trade-in") throw new Error("unreachable");
     expect(page.headline).toBe("Trade in. Upgrade. Save. Or recycle it for free.");
     // F-20b (s40, live census 2026-12-01): the trade-in hero's INLINE
-    // Footnote\u25C8 sup anatomy — the reference ships ONE second paragraph
+    // Footnote\u25CA sup anatomy — the reference ships ONE second paragraph
     // ("Simply start with a visit \u2026 estimate." + a sup carrying the
-    // visuallyhidden "\u00A0Footnote\u00A0" label + the \u25C8 marker + the
+    // visually hidden "\u00A0Footnote\u00A0" label + the \u25CA marker + the
     // continuation), not the clone's former separate footnote paragraph.
     expect(page.intro).toBe(
       "With Apple Trade In, you can get a great value for your current device and apply it toward a new one, online. If your device isn\u2019t eligible for credit, we\u2019ll recycle it \u2014 and other devices and accessories you no longer use \u2014 securely and for free. Either way, it\u2019s a great deal for you and a great way to protect the earth\u2019s precious resources.",
