@@ -19,10 +19,10 @@ Apple's proprietary assets were deliberately not copied or hot-linked.
 | Lint | `npm run lint` (ESLint 10 flat config — must exit 0) |
 | Typecheck (app) | `npm run typecheck` |
 | Typecheck (tests + configs) | `npm run typecheck:tests` |
-| Unit tests | `npm run test` (Vitest, jsdom — 22 files / 432 tests) |
+| Unit tests | `npm run test` (Vitest, jsdom — 23 files / 445 tests) |
 | Production build (single file → `dist/index.html`) | `npm run build` |
 | E2E suite (builds + serves `dist/` via `vite preview`) | `npm run test:e2e` (Playwright — 135 tests: 97 pins + 38 axe-core a11y scans) |
-| File-protocol smoke battery | `npm run test:smoke` (173 assertions over `dist/index.html`) |
+| File-protocol smoke battery | `npm run test:smoke` (185 assertions over `dist/index.html`) |
 | Regenerate `public/sitemap.xml` (590 routes) | `npm run sitemap` |
 | Clean gate order | `npm run lint && npm run typecheck && npm run typecheck:tests && npm run test && npm run build && npm run test:e2e && npm run test:smoke` |
 
@@ -43,8 +43,8 @@ npm run dev          # → http://localhost:5173
 
 ```bash
 npm run typecheck    # clean, no output
-npm run test         # 22 files / 432 tests passed
-npm run build        # dist/index.html (~788.35 kB single file)
+npm run test         # 23 files / 445 tests passed
+npm run build        # dist/index.html (~790.28 kB single file)
 npm run test:e2e     # 135 passed (97 pins + 38 axe a11y scans)
 ```
 
@@ -114,6 +114,14 @@ pages carry the reference's full-form h1 ("Shop Apple Watch") and their measured
 (session-10: mac 7 shelves · ipad 7 · iphone 6 · watch 8 · vision 7 · home 5 — the "All models."
 shelf renders the clone's catalog products in the reference's card anatomy with working Buy deep
 links into the configurator, and the content shelves carry the reference's measured editorial,
+F-19 (s39): the shelf card labels carry the reference's own per-product forms via the
+product-display seam — "MacBook Pro PROLED XDR Display" drops the product page's "with"
+and joins with NBSPs, the iphone shelf ships the reference's own COMBINED "iPhone 18 Pro &
+iPhone 18 Pro Max" card, and every product page's h1 now carries the reference's own
+"Buy <name>" form ("Buy iPhone 18 Pro" with NBSP joins, "Buy MacBook Neo" regular,
+"Buy Apple HomeView" regular — the inverse of its rail/shelf NBSP form) while the tab
+titles stay regular ("Shop iPhone 18 Pro and iPhone 18 Pro Max" / "Buy MacBook Pro with
+Liquid Retina XDR" — the two measured title exceptions), and the
 accessory and service cards — the seasonal content sets re-measured live per the session-25 F-5
 sweep: the four "Only at Apple." card sets carry the reference's current 5-6 cards (the
 pay-over-time and specialist-setup cards dropped this season), the Mac/iPad experience shelves

@@ -1,12 +1,71 @@
-# apple-storefront-clone — Master Project Architecture Document (PAD) v2.27
+# apple-storefront-clone — Master Project Architecture Document (PAD) v2.28
 
 **Classification:** Internal Engineering Reference
 **Status:** DEFINITIVE, PRODUCTION-LOCKED BLUEPRINT
 **Companion Document:** `README.md` (quick start), `AGENTS.md` (agent traps), `CLAUDE.md` (conventions), `docs/reference-investigation.md` (parity dossier)
-**Last Updated:** 2026-12-02 (session 38)
+**Last Updated:** 2026-12-01 (session 39)
 **Audience:** Senior Engineers, Tech Leads, DevOps, and Onboarding Engineers
 **Rule:** Every architectural decision in this document traces to a specific rationale.
 Nothing is here "because it's popular."
+
+#### Revision Block — v2.28 (the session-39 cycle — the per-product name-form corpus cycle: the F-19 product-page h1/title + buy-shelf label re-model + the s38-cycle audit findings paid)
+
+- `[FIX]` **The s38-cycle audit findings paid (0C/0H/1M/3L/4I):** M-1 the
+  three unpinned STORE_FOOTNOTES bodies (the § TV / ± Music / † Arcade
+  trial-offer texts — the destinations of the F-18h markers) joined the full
+  byte-exact pin class the other five bodies follow; I-3 the gstApprox
+  negative sweep extended to every card outside the measured four
+  (productId cards or not — a future flag on a non-product card rendered
+  nothing and escaped both sweeps); L-1 the docs-lockstep staleness swept
+  (SKILL Appendix B 163→173 + 592/519→590/517 — internally contradictory
+  with SKILL §11's own correct figures; SKILL §7 592→590 + the catalog
+  count 12→35; DEPLOYMENT §1/§29 592→590 + "5 per-service pages"→7 +
+  12 products→35 + 564 info→517; PAD §8.1's falsified "CSS unchanged since
+  session 36" clause → the measured F-18 growth statement); L-2 the F-18i
+  render-reach comments reworded (the rails/footnotes render on the store
+  index + the seven per-category accessories views ONLY — the plain
+  airpods/accessories routes take the if branch, no rails); L-3 the F-11-era
+  colour-suffix comment no longer contradicts the F-18d landing five lines
+  below it; I-1 README's Holiday-picks NBSP count five→six.
+- `[FEAT]` **The F-19 per-product name-form re-model (live census,
+  2026-12-01):** the D43 candidate's per-product corpus landed on its two
+  surfaces — the NEW seam `src/lib/product-display.ts`
+  (`PRODUCT_BUY_NAMES`: 20 measured/derived h1 name forms — the
+  reference's own product-page h1s ship "Buy " + per-product NBSP joins
+  while their TAB TITLES ship regular forms, the buy-watch title/h1 split
+  extended to every product; `PRODUCT_SHELF_NAMES`: 10 shelf card label
+  forms — a THIRD surface with its own bytes, incl. the shelf's no-"with"
+  "MacBook\u00A0Pro PROLED\u00A0XDR\u00A0Display" name form and the reference's own
+  COMBINED "iPhone\u00A018\u00A0Pro & iPhone\u00A018\u00A0Pro Max" card; and
+  `PRODUCT_TITLE_OVERRIDES`: 2 structural exceptions — the 18 Pro's combined
+  two-model title with the SHOP prefix, the MacBook Pro M6's Liquid Retina
+  XDR suffix). The ProductPage h1 renders "Buy {buyDisplayName}"; the tab
+  titles derive from `productPageTitleBase`; the shelf cards' labels route
+  through `PRODUCT_SHELF_NAMES ?? product.name` (display-only — the
+  href/productId/buyHref/price derivations unchanged, D12, so no slug or
+  sitemap moves, verified idempotent 590/517). PRODUCT_ALIASES grew 37→50
+  raw-byte keys (the buy-h1 forms + the full "Apple\u00A0Watch Ultra\u00A04"/
+  "HomePod\u00A0mini\u00A02" two-join forms); the tripwire walk joined the new
+  seams (pool 3140→3170) + the F-19 alias self-check. The blanket
+  alias-value pin caught a wrong WCC id mid-landing exactly as designed.
+- Gates: lint 0 (+3 accepted) · typecheck ×2 · unit **23 files / 445 tests**
+  (20 seam / 381 + 3 component / 64 — the new product-display spec's 12 +
+  the tripwire's F-19 self-check) · build **790.28 kB / 198.61 kB gzip**
+  (CSS 86,131 bytes / 1,194 rules — byte-identical to the s38 tree: the
+  F-19 content is JS strings, no CSS growth) · e2e **135/135** · smoke
+  **185/185** (173 + the twelve F-19 probes: 6 h1/title + 6 shelf) ·
+  sitemap **590 routes / 517 info** (idempotent, zero delta — the
+  prediction held). 99 screenshots re-captured over the final tree.
+- **Recorded next-cycle candidates (D44):** the marketing section-head
+  corpus (the watch/vision NBSP h1s, mac's "Unlock the world of\u00A0Apple.",
+  the iphone hero/line-up tile NBSP names, "Upgrade to\u00A0iPhone.", the
+  feature-card labels, the watch/vision/home section heads — with the
+  MARKETING_INFO_LABELS slug-stability cascade), the goto/entertainment
+  corpora (the trade-in hero's inline Footnote◊ sup anatomy, the
+  entertainment hero's 3 NBSPs + the section subhead NBSPs), and the
+  content gaps (the marketing pages' "New (RED) collection." sections,
+  the watch shelf's (RED) card, the iPhone 18 Pro Max catalog question).
+  All measured data preserved in the reference-investigation D43 row.
 
 #### Revision Block — v2.27 (the session-38 cycle — the store-rails NBSP + footnote-marker corpus cycle: the F-18 re-model + the s37-cycle audit findings paid)
 
@@ -2193,7 +2252,7 @@ credentials.
 
 | Category | Files | Tests | Location | Framework |
 |---|---|---|---|---|
-| Unit (seam) | 19 | 364 | `src/lib/*.test.ts` | Vitest 4 + jsdom (the s37 F-17 NBSP-corpus pins + the footer service-label pins; the s37-hardened tripwire walks 3142 labels) |
+| Unit (seam) | 20 | 381 | `src/lib/*.test.ts` | Vitest 4 + jsdom (the s39 F-19 per-product name-form pins in product-display.test.ts — the buy-h1/shelf-label/title-override corpus + the anti-typo guards; the s37-hardened tripwire walks 3170 labels incl. the s39 seams) |
 | Unit (component) | 3 | 64 | `src/components/{ErrorBoundary,ServiceSections,ProductArt}.test.tsx` | Vitest 4 + jsdom (React `act`; the art bounds spec — 45 cases incl. the coverage pin + the 6 stroke-extent cases) |
 | E2E — desktop | 1 | 10 | `tests/e2e/home.spec.ts` | Playwright (1440×900; the (RED) ribbon pin, F-16c) |
 | E2E — mobile nav | 1 | 11 | `tests/e2e/mobile-navigation.spec.ts` | Playwright (iPhone 13 viewport, touch) |
@@ -2203,7 +2262,7 @@ credentials.
 | E2E — entertainment | 1 | 6 | `tests/e2e/entertainment.spec.ts` | Playwright (1440×900; the services family pins + the marquee state machine) |
 | E2E — service pages | 1 | 25 | `tests/e2e/service-pages.spec.ts` | Playwright (1440×900; the per-service family pins + the rail state machine, sessions 17–21 blocks) |
 | E2E — a11y scans | 1 | 38 | `tests/e2e/a11y.spec.ts` | Playwright + @axe-core/playwright (WCAG 2 A+AA) |
-| File:// smoke battery | 1 | 173 assertions | `tests/e2e/smoke.mjs` | Playwright library |
+| File:// smoke battery | 1 | 185 assertions | `tests/e2e/smoke.mjs` | Playwright library |
 
 ### 7.2 Test Patterns
 
@@ -2220,10 +2279,10 @@ credentials.
 
 - [ ] `npm run lint` exit 0
 - [ ] `npm run typecheck` && `npm run typecheck:tests` clean
-- [ ] `npm run test` — 22 files / 432 tests
-- [ ] `npm run build` — single-file `dist/index.html` (788.35 kB / 198.03 kB gzip)
+- [ ] `npm run test` — 23 files / 445 tests
+- [ ] `npm run build` — single-file `dist/index.html` (790.28 kB / 198.61 kB gzip)
 - [ ] `npm run test:e2e` — 135 passed (97 pins + 38 axe scans)
-- [ ] `npm run test:smoke` — 173 assertions, zero FAIL lines, zero console errors
+- [ ] `npm run test:smoke` — 185 assertions, zero FAIL lines, zero console errors
 - [ ] Docs touched in the same commit; counts in lockstep
 
 ---
@@ -2233,12 +2292,12 @@ credentials.
 ### 8.1 Production Build
 
 `npm run build` → `vite build` with `react()`, `@tailwindcss/vite`, and
-`viteSingleFile()` → **one artifact: `dist/index.html`** (measured 788.35 kB /
-198.03 kB gzip this cycle; CSS 86,131 bytes / 1,194 rules, measured as the inlined
-<style> block — the F-18 growth over the s37 tree's 85,943 bytes: the store
-footnotes section + the sup marker CSS; the session-36 record's 85,987 was the
-standalone-asset measurement). No server bundle, no image
-pipeline, no external requests.
+`viteSingleFile()` → **one artifact: `dist/index.html`** (measured 790.28 kB /
+198.61 kB gzip this cycle — the F-19 growth over the s38 tree's 788.35 kB is
+JS string content; CSS 86,131 bytes / 1,194 rules, measured as the inlined
+<style> block — byte-identical to the s38 tree: the F-19 changes add no CSS;
+the session-36 record's 85,987 was the standalone-asset measurement). No
+server bundle, no image pipeline, no external requests.
 
 ### 8.2 Environment Variables
 

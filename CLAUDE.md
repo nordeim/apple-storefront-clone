@@ -111,9 +111,9 @@ connect to it): `bash docs/setup_pg_z.sh` — see `docs/DEPLOYMENT.md` §4.
 | `npm run preview` | Serve `dist/` (bind `--host 127.0.0.1`) |
 | `npm run lint` | ESLint 10 flat config — must exit 0 |
 | `npm run typecheck` / `npm run typecheck:tests` | `tsc --noEmit` (app / tests+configs) |
-| `npm run test` | Vitest run (22 files / 432 tests) |
+| `npm run test` | Vitest run (23 files / 445 tests) |
 | `npm run test:e2e` | Playwright (135 tests: 97 pins + 38 axe-core a11y scans; builds + serves the artifact) |
-| `npm run test:smoke` | 173-assertion file:// battery over `dist/` |
+| `npm run test:smoke` | 185-assertion file:// battery over `dist/` |
 | `npm run sitemap` | Regenerate `public/sitemap.xml` + `public/robots.txt` (590 routes / 517 info) |
 
 ## Testing Strategy
