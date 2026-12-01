@@ -222,7 +222,13 @@ ok('store rail two-link cards (F-14)', (await p.locator('.rail-scroller').nth(5)
   const wh2 = await p.locator('.marketing-directory-header').textContent();
   const wh3 = await p.evaluate(() => [...document.querySelectorAll('.marketing-directory-group-heading')].map((h) => h.textContent));
   const wfit = await p.evaluate(() => [...document.querySelectorAll('.marketing-directory-group a')].find((a) => a.textContent==='Apple Fitness+')?.getAttribute('href'));
+  // L-1 (the s41-cycle audit): the watch directory's FULL link corpus joins
+  // the byte-exact pin class the other four pages already carry (the commit's
+  // own "five full group arrays" claim, made true) — a model+pin co-drift on
+  // the watch rows (incl. the six NBSP forms) now has a DOM-level net.
+  const wlinks = await p.evaluate(() => [...document.querySelectorAll('.marketing-directory-group')].map((g) => [...g.querySelectorAll('a')].map((a) => a.textContent)));
   ok('watch directory h2 NBSP + Fitness+ row (F-21)', wh2==='Apple\u00A0Watch' && JSON.stringify(wh3)===JSON.stringify(['Explore Watch','Shop Watch','More from Watch']) && wfit==='#/apple-fitness');
+  ok('watch directory full group arrays (F-21 + the s41-cycle audit L-1)', JSON.stringify(wlinks)===JSON.stringify([['Explore All Apple\u00A0Watch','Apple Watch Series 12','Apple Watch Ultra 4','Apple Watch SE 3','Apple\u00A0Watch\u00A0Nike','Apple\u00A0Watch\u00A0Hermès','Compare Watch','Why Apple\u00A0Watch'],['Shop Apple\u00A0Watch','Apple Watch Straps','Apple Watch Accessories','Apple Trade In','Financing','Personal Setup'],['Apple\u00A0Watch Support','AppleCare','watchOS 27','Apple Watch For Your Kids','Apps by Apple','Apple Fitness+','Education']]));
   await p.goto(url+'#/home'); await p.reload(); await p.waitForTimeout(400);
   const hvariant = await p.evaluate(() => document.querySelector('.marketing-directory')?.className ?? '');
   const hlinks = await p.evaluate(() => [...document.querySelectorAll('.marketing-directory-group')].map((g) => [...g.querySelectorAll('a')].map((a) => a.textContent)));
@@ -259,6 +265,38 @@ ok('store rail two-link cards (F-14)', (await p.locator('.rail-scroller').nth(5)
     return sep && prev ? Math.round(sep.getBoundingClientRect().top - prev.getBoundingClientRect().bottom) : null;
   });
   ok('iphone directory tall 31px separator (F-21)', pt===31);
+}
+// s42 L-2 (the s41-cycle audit, the full measurement): the directory
+// header-gap matrix, measured box-to-box (h2.bottom → first-h3.top — the
+// clone's own margin convention) on the reference at all three breakpoints:
+// DEFAULT (mac/ipad/watch) 48/40/32px — the s41 values 48/40 were right but
+// the mobile rule was modeled from the COMPACT observation (2px text-gap
+// written as the default's box margin); COMPACT (iphone/home) 14/6/−2px —
+// the s41 18/10 values were text-to-text measurements written as box
+// margins (a +4px systematic error) and the mobile value was left
+// inheriting the tablet 10px (the reference ships the FLUSH −2px form).
+{
+  /** @param {import('playwright').ViewportSize} vp @param {string} route */
+  const gapAt = async (vp, route) => {
+    const c = await page(vp);
+    await c.goto(url+route); await c.reload(); await c.waitForTimeout(400);
+    const g = await c.evaluate(() => {
+      const h2 = document.querySelector('.marketing-directory-header');
+      const h3 = document.querySelector('.marketing-directory-group-heading');
+      return h2 && h3 ? Math.round(h3.getBoundingClientRect().top - h2.getBoundingClientRect().bottom) : null;
+    });
+    await c.close();
+    return g;
+  };
+  const macD = await gapAt({width:1440,height:900}, '#/mac');
+  const homeD = await gapAt({width:1440,height:900}, '#/home');
+  const macT = await gapAt({width:834,height:1216}, '#/mac');
+  const homeT = await gapAt({width:834,height:1216}, '#/home');
+  const macM = await gapAt({width:390,height:844}, '#/mac');
+  const homeM = await gapAt({width:390,height:844}, '#/home');
+  ok('directory header-gap matrix desktop (L-2 fix)', macD===48 && homeD===14, `mac=${macD} home=${homeD}`);
+  ok('directory header-gap matrix tablet (L-2 fix)', macT===40 && homeT===6, `mac=${macT} home=${homeT}`);
+  ok('directory header-gap matrix mobile (L-2 fix)', macM===32 && homeM===-2, `mac=${macM} home=${homeM}`);
 }
   // back to the store page — the following F-14 block probes the store
   // page's top band in the flow position (no goto of its own)

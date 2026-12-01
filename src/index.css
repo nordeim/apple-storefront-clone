@@ -639,7 +639,13 @@ body {
 .marketing-directory { background: #fafafc; padding: 144px 0; }
 .marketing-directory-pad-compact { padding: 112px 0; }
 .marketing-directory-header { margin: 0 0 48px; font: 600 48px/52px var(--font-display); letter-spacing: -0.144px; color: #1d1d1f; }
-.marketing-directory-gap-compact .marketing-directory-header { margin-bottom: 18px; }
+/* F-22 (s42, the s41-cycle audit L-2, the full box-to-box matrix measured on
+   the reference at 1440/834/390): the compact-gap family 14/6/-2px — the s41
+   18/10 values were text-to-text measurements written as box margins (a
+   +4px systematic error: the h2's 52px line box carries 4px of leading), and
+   the reference's mobile compact form is the FLUSH -2px box gap (the h2's
+   text bottom touches the first group heading's top edge) */
+.marketing-directory-gap-compact .marketing-directory-header { margin-bottom: 14px; }
 .marketing-directory-groups { display: flex; flex-wrap: wrap; }
 .marketing-directory-group { flex: 0 0 auto; padding-right: 88px; }
 /* the h3's measured 1px quirk: the Explore group's heading sits 14px above
@@ -666,7 +672,7 @@ body {
   .marketing-directory { padding: 120px 0; }
   .marketing-directory-pad-compact { padding: 96px 0; }
   .marketing-directory-header { margin-bottom: 40px; font-size: 40px; }
-  .marketing-directory-gap-compact .marketing-directory-header { margin-bottom: 10px; }
+  .marketing-directory-gap-compact .marketing-directory-header { margin-bottom: 6px; }
   .marketing-directory-group { padding-right: 44px; }
   .marketing-directory-group:first-child { flex-basis: 100%; padding-right: 0; }
   .marketing-directory-item { margin: 0 0 14px; }
@@ -675,13 +681,18 @@ body {
   .marketing-directory-link { font-size: 17px; line-height: 21px; letter-spacing: -0.374px; }
   .marketing-directory-link-big { font-size: 24px; line-height: 28px; letter-spacing: 0.216px; }
 }
-/* mobile ≤734: the measured stacked column — 32px h2 flush to the groups,
-   14px small rows + 21px big rows, 11px item gaps, 19px separator, the
-   measured group separation (35px, or the 26px compact-gap variant) */
+/* mobile ≤734: the measured stacked column — 32px h2 with the measured
+   DEFAULT 32px header gap (the reference's default pages carry the gap
+   inside the nav structure at every breakpoint — 48/40/32px, tracking the
+   h2's own font size; the former 2px was the compact observation's text
+   gap written into the default rule), 14px small rows + 21px big rows,
+   11px item gaps, 19px separator, the measured group separation (35px, or
+   the 26px compact-gap variant), the compact family's FLUSH -2px form */
 @media (max-width: 734px) {
   .marketing-directory { padding: 112px 0; }
   .marketing-directory-pad-compact { padding: 56px 0; }
-  .marketing-directory-header { margin-bottom: 2px; font-size: 32px; line-height: 36px; letter-spacing: 0.128px; }
+  .marketing-directory-header { margin-bottom: 32px; font-size: 32px; line-height: 36px; letter-spacing: 0.128px; }
+  .marketing-directory-gap-compact .marketing-directory-header { margin-bottom: -2px; }
   .marketing-directory-groups { display: block; }
   .marketing-directory-group { padding-right: 0; }
   .marketing-directory-group + .marketing-directory-group { margin-top: 35px; }

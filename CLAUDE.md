@@ -111,27 +111,31 @@ connect to it): `bash docs/setup_pg_z.sh` — see `docs/DEPLOYMENT.md` §4.
 | `npm run preview` | Serve `dist/` (bind `--host 127.0.0.1`) |
 | `npm run lint` | ESLint 10 flat config — must exit 0 |
 | `npm run typecheck` / `npm run typecheck:tests` | `tsc --noEmit` (app / tests+configs) |
-| `npm run test` | Vitest run (23 files / 461 tests) |
-| `npm run test:e2e` | Playwright (136 tests: 98 pins + 38 axe-core a11y scans; builds + serves the artifact) |
-| `npm run test:smoke` | 185-assertion file:// battery over `dist/` |
+| `npm run test` | Vitest run (23 files / 462 tests) |
+| `npm run test:e2e` | Playwright (137 tests: 99 pins + 38 axe-core a11y scans; builds + serves the artifact) |
+| `npm run test:smoke` | 206-assertion file:// battery over `dist/` |
 | `npm run sitemap` | Regenerate `public/sitemap.xml` + `public/robots.txt` (590 routes / 517 info) |
 
 ## Testing Strategy
 
-- **Unit (Vitest, jsdom)** — the pure seam `src/lib/*` (plus the one component-level
-  spec, `ErrorBoundary.test.tsx`): catalog, cart
+- **Unit (Vitest, jsdom)** — the pure seam `src/lib/*` (20 spec files) plus
+  three component specs (`ErrorBoundary`, `ServiceSections`, `ProductArt`):
+  catalog, cart
   reducer, router parsing (incl. malformed inputs and the 130-char slug boundary),
   money/GST, checkout validation, flyout content model, the store editorial-rail
   content model, the category shelf content model (incl. the parseHash
   round-trip drift guard), sitemap route enumeration.
-- **E2E (Playwright, production build)** — `home.spec.ts` (tokens, the
+- **E2E (Playwright, production build)** — eight spec files: `home.spec.ts` (tokens, the
   per-category flyout content model, gallery state machine, zero console errors),
   `mobile-navigation.spec.ts` (390×844 touch: the reference's bar layout,
   accordion menu open/expand/sub-link navigation/close, geometry, no
   horizontal overflow), `store-flow.spec.ts` (search → configurator → bag →
   checkout validation → confirmation → order lookup → hostile routes, plus the
-  store index's seven measured editorial rails and quick-links strip), and
-  `a11y.spec.ts` (axe-core WCAG 2 A+AA scans — 36 routes plus mobile resting
+  store index's seven measured editorial rails and quick-links strip),
+  `marketing.spec.ts` (the six marketing pages' measured models),
+  `goto.spec.ts` (the goto family), `entertainment.spec.ts` +
+  `service-pages.spec.ts` (the services family), and `a11y.spec.ts`
+  (axe-core WCAG 2 A+AA scans — 36 routes plus mobile resting
   and menu-open states; two measured-reference exclusions documented in the
   spec header).
 - **Smoke** — `tests/e2e/smoke.mjs`, the exhaustive file:// parity battery.
