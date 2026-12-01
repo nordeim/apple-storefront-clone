@@ -91,9 +91,10 @@ export type MarketingSection =
        * mac/ipad/iphone/watch pages); "compact" = 112/96/56px (home). */
       pad?: "default" | "compact";
       /** The measured header-gap variant (the reference's own two section
-       * header structures): "default" = 48/40px h2→groups gap + 35px mobile
-       * group gap (mac/ipad/watch); "compact" = 18/10px + 26px
-       * (iphone/home). */
+       * header structures): "default" = 48/40/32px h2→groups gap across
+       * desktop/tablet/mobile (mac/ipad/watch); "compact" = 14/6/−2px
+       * (iphone/home) — the s41 18/10 values were text-to-text measurements
+       * written as box margins (the L-2 fix's corrected box-to-box matrix). */
       gap?: "default" | "compact";
       /** The measured three h3-headed group columns (F-21): "Explore X" /
        * "Shop X" / "More from X" — every list byte-measured live, the NBSP
@@ -806,7 +807,7 @@ const IPHONE_PAGE: MarketingPage = {
       // the reference's own inverse: every iphone link stays REGULAR (the
       // inverse of its own NBSP chapternav) — the NBSP lives in the group
       // heading below, and the page ships the COMPACT header-gap variant
-      // (the 18/10px h2→groups gap + the 26px mobile group gap)
+      // (the 14/6/−2px h2→groups gap + the 26px mobile group gap)
       heading: "iPhone",
       gap: "compact",
       groups: [
@@ -1348,7 +1349,7 @@ const HOME_PAGE: MarketingPage = {
     {
       kind: "directory",
       // the home page ships BOTH measured compact variants (the 112/96/56px
-      // section padding + the 18/10px header gap + the 26px mobile group gap
+      // section padding + the 14/6/−2px header gap + the 26px mobile group gap
       // — the reference's own two section-header structures)
       heading: "Home",
       pad: "compact",

@@ -298,7 +298,7 @@ describe("MARKETING_PAGES (the reference's measured /sg/{x}/ marketing pages)", 
       ["Home Support", "AppleCare for Apple TV", "AppleCare for HomePod", "Apple\u00A0TV app", "Apple TV", "Home app", "Apple Music", "AirPlay"],
     ]);
     // the home page ships BOTH measured compact variants (the 112/96/56px
-    // section padding + the 18/10px header gap + the 26px mobile group gap)
+    // section padding + the 14/6/−2px header gap + the 26px mobile group gap)
     expect(directory.pad).toBe("compact");
     expect(directory.gap).toBe("compact");
   });

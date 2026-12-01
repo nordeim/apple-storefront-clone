@@ -48,8 +48,8 @@ entertainment/support pages. Philosophy:
 | TypeScript | 5.9.3 | `strict`, `noUnusedLocals/Parameters`, bundler resolution, `@/*` → `src/*` |
 | Vite | 7.3.7 | `react()` + `@tailwindcss/vite` + `viteSingleFile()`; dep scan pinned to `index.html` |
 | Tailwind CSS | 4.1.17 | CSS-first: `@theme` tokens in `src/index.css`; NO JS config; NO PostCSS config |
-| Vitest | 4.1.12 (jsdom 29.1.1) | 23 files / 461 tests (20 seam, 397 cases — incl. the goto-pages spec with its session-15 text-fidelity guard, the entertainment-page spec with its session-16 guard tier, the service-pages spec with its session-17..21 measured models + href round-trips + no-new-slugs guard + the D22-fidelity restoration tier, the store-rails, category-rails, airpods-page, accessories-page, accessories-category-pages and marketing-pages specs with their session-14 text-fidelity guards, the s39 product-display spec (12 tests: the F-19 buy-h1/shelf-label/title-override corpus + the anti-typo normalized-equality guards), the s41 F-21 closing-directory corpus pins (11 tests: the five 3-group shapes with the full byte-exact link arrays + the vision-absence pin + the five per-item big/sep splits with the iphone tall-separator form), and the s33-hardened nbsp-tripwire (10 tests: the NBSP/WJ/U+2011 self-checks + the s37 F-17 + s38 F-18 + s39 F-19 + s40 F-20 alias-coverage self-checks + the s38 blanket alias-value pin + the 3172-label exhaustive walk) — + 3 render-level component specs, 64 cases: the ErrorBoundary + the service sections render family incl. the localnav pills + the scroll interception + the session-30 ProductArt geometry-bounds spec (45 cases — 38 one-per-ArtId (the s36 seam-derived exhaustive set), the s36 coverage pin, the s31 own-transform strengthening + the 6 stroke-extent cases incl. the s33 SVG-default-1/garbage-unset pins)) |
-| Playwright | 1.65.1 | 136 e2e over the production build (98 pins + 38 axe-core a11y scans); Chromium only (WebKit unavailable in the sandbox) |
+| Vitest | 4.1.12 (jsdom 29.1.1) | 23 files / 462 tests (20 seam, 398 cases — incl. the goto-pages spec with its session-15 text-fidelity guard, the entertainment-page spec with its session-16 guard tier, the service-pages spec with its session-17..21 measured models + href round-trips + no-new-slugs guard + the D22-fidelity restoration tier, the store-rails, category-rails, airpods-page, accessories-page, accessories-category-pages and marketing-pages specs with their session-14 text-fidelity guards, the s39 product-display spec (12 tests: the F-19 buy-h1/shelf-label/title-override corpus + the anti-typo normalized-equality guards), the s41 F-21 closing-directory corpus pins (11 tests: the five 3-group shapes with the full byte-exact link arrays + the vision-absence pin + the five per-item big/sep splits with the iphone tall-separator form) + the s42 F-22 home-chapternav corpus pin, and the s33-hardened nbsp-tripwire (10 tests: the NBSP/WJ/U+2011 self-checks + the s37 F-17 + s38 F-18 + s39 F-19 + s40 F-20 alias-coverage self-checks + the s38 blanket alias-value pin + the 3179-label exhaustive walk) — + 3 render-level component specs, 64 cases: the ErrorBoundary + the service sections render family incl. the localnav pills + the scroll interception + the session-30 ProductArt geometry-bounds spec (45 cases — 38 one-per-ArtId (the s36 seam-derived exhaustive set), the s36 coverage pin, the s31 own-transform strengthening + the 6 stroke-extent cases incl. the s33 SVG-default-1/garbage-unset pins)) |
+| Playwright | 1.65.1 | 137 e2e over the production build (99 pins + 38 axe-core a11y scans); Chromium only (WebKit unavailable in the sandbox) |
 | axe-core | @axe-core/playwright ^4.14.1 (devDep) | WCAG 2 A+AA scan tier (`tests/e2e/a11y.spec.ts`); nothing ships in the single-file artifact |
 | ESLint | 10.15.0 (typescript-eslint 8.74.0) | Flat config; `skills/**` and `docs/**` ignored |
 | (removed) | — | `clsx`/`tailwind-merge` and the dead `cn()` helper were dropped in session 3 (zero importers) |
@@ -1100,7 +1100,7 @@ commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
   product pages with catalog-derived prices per D10, the AirTag-with-key-ring
   measured-price card, the editorial promo's shared (RED) info destination),
   the s24 F-4 re-measured card order + the Only at Apple. 7-card set — plus
-  the parseHash round-trip guard with the goto grammar), category-rails (16 tests: the six device pages'
+  the parseHash round-trip guard with the goto grammar), category-rails (20 tests: the six device pages'
   measured shelf counts/subheads, the D12 catalog-derived product cards with
   Buy deep links, the trailing editorial cards, the content shelves' card
   sets, the round-trip + info-labels derivation, the session-11 dead-key +
@@ -1129,12 +1129,12 @@ commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
   guard, the service-factory round-trip, the session-17..19 text-fidelity tier,
   the D22-fidelity restoration tier (M-1..M-3) + the Explicit/inline-digit guard
   classes), the s33-hardened nbsp-tripwire (10 tests: the NBSP fires/aliased pair,
-  the U+2011 fires/direction/aliased triple, the s37 F-17 + s38 F-18 + s39 F-19 + s40 F-20 alias-coverage self-checks, the s38 blanket alias-value pin, and the exhaustive 3172-label walk
+  the U+2011 fires/direction/aliased triple, the s37 F-17 + s38 F-18 + s39 F-19 + s40 F-20 alias-coverage self-checks, the s38 blanket alias-value pin, and the exhaustive 3179-label walk
   over every routing-label seam incl. the s34 store-rails home seam — the
   sentinels pin the marketing WJ name, the TV gallery title, the goto cta,
   the aliased rail card and the F-14 band/section labels), sitemap + robots — plus the render-level
   component specs (`ErrorBoundary.test.tsx` with 4 cases incl. the resetKey
-  re-arm/re-latch pair; `ProductArt.test.tsx` with 42 cases — 36 one-per-ArtId
+  re-arm/re-latch pair; `ProductArt.test.tsx` with 45 cases — 38 one-per-ArtId
   viewBox-floor pins + the 6 stroke-extent cases (the s32 sw/2 padding family +
   the s33 SVG-faithful pair: an unparseable stroke-width counts as unset and a
   painted stroke with no declared width falls back to the default 1);
@@ -1169,7 +1169,7 @@ commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
   goto 9 — the session-15 goto pins: the five pages' measured models, the FAQ
   accordion state machine (filter + expand/aria-expanded/mount), the topic
   tabs, the D10/D12 featured-grid derivation, the footer/mobile-menu
-  re-routing, the 390px no-overflow — a11y 33: the routes incl.
+  re-routing, the 390px no-overflow — a11y 38: the routes incl.
   `#/store/mac`, `#/store/airpods`,
   `#/store/accessories`, `#/store/mac/accessories`, `#/mac` + `#/vision` +
   the five goto routes + mobile resting/menu-open states — the session-26
