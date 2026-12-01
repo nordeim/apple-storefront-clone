@@ -19,11 +19,11 @@ Apple's proprietary assets were deliberately not copied or hot-linked.
 | Lint | `npm run lint` (ESLint 10 flat config — must exit 0) |
 | Typecheck (app) | `npm run typecheck` |
 | Typecheck (tests + configs) | `npm run typecheck:tests` |
-| Unit tests | `npm run test` (Vitest, jsdom — 22 files / 428 tests) |
+| Unit tests | `npm run test` (Vitest, jsdom — 22 files / 432 tests) |
 | Production build (single file → `dist/index.html`) | `npm run build` |
 | E2E suite (builds + serves `dist/` via `vite preview`) | `npm run test:e2e` (Playwright — 135 tests: 97 pins + 38 axe-core a11y scans) |
-| File-protocol smoke battery | `npm run test:smoke` (163 assertions over `dist/index.html`) |
-| Regenerate `public/sitemap.xml` (592 routes) | `npm run sitemap` |
+| File-protocol smoke battery | `npm run test:smoke` (173 assertions over `dist/index.html`) |
+| Regenerate `public/sitemap.xml` (590 routes) | `npm run sitemap` |
 | Clean gate order | `npm run lint && npm run typecheck && npm run typecheck:tests && npm run test && npm run build && npm run test:e2e && npm run test:smoke` |
 
 The Playwright E2E suite boots the production build (`npm run build` then `vite preview --host 127.0.0.1 --port 4173`),
@@ -43,8 +43,8 @@ npm run dev          # → http://localhost:5173
 
 ```bash
 npm run typecheck    # clean, no output
-npm run test         # 22 files / 428 tests passed
-npm run build        # dist/index.html (~780.60 kB single file)
+npm run test         # 22 files / 432 tests passed
+npm run build        # dist/index.html (~788.35 kB single file)
 npm run test:e2e     # 135 passed (97 pins + 38 axe a11y scans)
 ```
 
@@ -88,7 +88,20 @@ finds." rail in the measured slot 2 — its four product-naming (RED) labels rou
 configurators via the alias map with catalog-derived prices (D10), the AirTag-with-key-ring card
 carries the measured S$89.00 and the editorial promo routes to the one (RED) info page the home
 tile's Learn more also routes to (F-17f, s37: the fifth card's title carries the reference's own
-NBSP no-wrap join, "AirPods Pro 3 with Wrist Strap (RED)"); the seasonal card placement re-measured live per the session-24 F-4 sweep —
+NBSP no-wrap join, "AirPods Pro 3 with Wrist Strap (RED)"; F-18, s38: the rails' product-name corpus
+carries the reference's own NBSP no-wrap joins, byte-measured per card — "The latest." seven titles
+incl. "iPhone 18 Pro"/"Apple Watch Series 12"/"MacBook Pro PROLED XDR Display" + the NBSP eyebrow
+"NEW 14” WITH M6" (the buy-mac shelf card measures the same form), "MacBook Neo" on
+Personalisation., the five NBSP-joined Holiday picks labels incl. "iPhone 17" and the three-NBSP
+"Smart Folio for iPad mini (A20 Pro) - Taupe - New", the HomePod mini 2 Green and AirPods Max 2
+Orange cards on Home essentials. — both of which RE-ROUTE to working configurators (the reference's
+own cards route to product pages — measured); the rails carry the reference's footnote-marker
+system: the trade-in card's ‡, the trial-offer ± / § / † markers on the Music/TV/Arcade editorial
+cards, the education card's mid-text ※ + trailing # (the label renders as parts so the routing slug
+is untouched), the "one-year" refurb card's measured soft hyphens, and the "Includes GST of approx.
+S$X.∆" lines on exactly four cards (the amounts derive from this clone's catalog — D10); the
+store family closes with the reference's own eight-text footnotes section — ◊ ∆ § ± † ‡ ※ # —
+after the bottom Quick Links, on every route that renders the rails); the seasonal card placement re-measured live per the session-24 F-4 sweep —
 the editorial cards interleave with the accessory cards in Personalisation./Home essentials., the
 ALL ACCESSORIES card closes Holiday picks., and Only at Apple. carries the reference's current seven
 cards; catalog-matched cards route to the clone's product pages, the service-editorial
@@ -328,7 +341,7 @@ The app reads **no** environment variables. One optional variable drives the sit
 
 ## SEO
 
-`public/sitemap.xml` (592 routes) is generated from the tested `src/lib/sitemap.ts` seam — never a
+`public/sitemap.xml` (590 routes) is generated from the tested `src/lib/sitemap.ts` seam — never a
 hand-maintained list. `public/robots.txt` and `index.html` (OG/Twitter meta, JSON-LD WebSite+Organization)
 are part of the same deliverable — one `VITE_SITE_URL` value stamps both the sitemap's base and the
 robots.txt `Sitemap:` directive. Honest limitation: hash routing means search engines collapse every

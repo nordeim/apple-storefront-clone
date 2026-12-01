@@ -1,12 +1,83 @@
-# apple-storefront-clone — Master Project Architecture Document (PAD) v2.26
+# apple-storefront-clone — Master Project Architecture Document (PAD) v2.27
 
 **Classification:** Internal Engineering Reference
 **Status:** DEFINITIVE, PRODUCTION-LOCKED BLUEPRINT
 **Companion Document:** `README.md` (quick start), `AGENTS.md` (agent traps), `CLAUDE.md` (conventions), `docs/reference-investigation.md` (parity dossier)
-**Last Updated:** 2026-12-01 (session 37)
+**Last Updated:** 2026-12-02 (session 38)
 **Audience:** Senior Engineers, Tech Leads, DevOps, and Onboarding Engineers
 **Rule:** Every architectural decision in this document traces to a specific rationale.
 Nothing is here "because it's popular."
+
+#### Revision Block — v2.27 (the session-38 cycle — the store-rails NBSP + footnote-marker corpus cycle: the F-18 re-model + the s37-cycle audit findings paid)
+
+- `[FIX]` **The s37-cycle audit findings paid (0C/0H/1M/2L/3I):** M1 the
+  `STORE_CATEGORY_LABELS.watch` enumeration names its FIFTH consumer (the
+  marketing watch page's closing superset band — "Shop Apple\u00A0Watch.")
+  and the band carries its first BYTE-EXACT pin (`textContent()` + `toBe` —
+  `hasText`/`getByRole` normalize NBSP→space on both sides, empirically
+  verified, so byte parity cannot live in those matchers); L1 the
+  route-title header comment states the deliberate title/h1 byte split
+  (the reference's own /sg/shop/buy-watch ships a regular `<title>` + an
+  NBSP h1 — both measured; the clone mirrors the split, so NO code change
+  — the payment is the comment reword + the stale test comment quote fix);
+  L2 the four e2e NBSP pin comments reworded to their actual contract
+  (reachability pins over a whitespace-normalizing matcher; the byte
+  guarantee lives in the unit `toEqual` pins + the byte-exact
+  `allTextContents`/`JSON.stringify` probes); I1 `CATEGORIES` joins the
+  tripwire's documented exclusions (its labels feed `NAV_LINKS`'
+  explicit-href rows — transitively safe, undocumented until now); I2 the
+  blanket alias-value pin (every `PRODUCT_ALIASES` VALUE resolves through
+  `getProduct` — a typo'd VALUE on a regular-spaced key silently
+  info-routes with no detector fire); I3 the pool-size comment re-measured
+  (3140 on the final s38 tree — the two F-18d de-listed labels dropped it
+  from the s37 tree's 3142).
+- `[FEAT]` **The F-18 store-rails NBSP + footnote-marker re-model (live
+  census, 2026-12-02):** the D41 candidate's store-rails surface landed —
+  the reference's own NBSP product-name corpus on the rail labels
+  (byte-measured per card: "The latest." seven NBSP titles + the NBSP
+  eyebrow "NEW 14” WITH\u00A0M6" re-byted in BOTH the rail literal and
+  `PRODUCT_ALIASES`-adjacent `PRODUCT_EYEBROWS["macbook-pro-m6"]`,
+  Personalisation's "MacBook\u00A0Neo", Holiday picks' five NBSP-joined
+  labels incl. the three-NBSP "Smart\u00A0Folio for iPad\u00A0mini
+  (A20\u00A0Pro) - Taupe - New", Home essentials' Green/Orange cards),
+  the footnote-marker system the rails carry (the trade-in card's ‡
+  end-of-label sup, the trial-offer ± / § / † markers, the education
+  card's mid-text ※ + end-of-label # — modeled as `labelParts`, the
+  service-pages ServiceTextPart pattern; `label` stays the routing/plain
+  key so every slug and the sitemap derivation stay untouched), the
+  GST-approximation lines (∆, exactly FOUR cards, the amounts derive from
+  THIS clone's catalog via `gstIncluded` — D10: 899→S$74.23,
+  1799→S$148.54, 1349→S$111.39, 449→S$37.07), the refurb card's measured
+  U+00AD soft hyphens ("one\u00AD-\u00ADyear" — slug-stable), and the
+  STORE FOOTNOTES SECTION (a NEW surface: eight marker+text pairs — ◊ ∆ §
+  ± † ‡ ※ # — rendered after the bottom Quick Links on every route that
+  renders the rails, the ServiceFootnotes anatomy; the ◊ text carries the
+  reference's NBSP joins, the ‡ text carries 9 U+2011s). Eleven raw-byte
+  alias keys joined `PRODUCT_ALIASES`, and the Green/Orange cards RE-ROUTE
+  to the product pages (the reference's own measured hrefs — the (RED)
+  card 1/3 precedent), de-listing their two info slugs: sitemap 592→590
+  routes / 519→517 info (MEASURED, the prediction held).
+- Gates: lint 0 (+3 accepted) · typecheck ×2 · unit **22 files / 432
+  tests** (19 seam / 368 + 3 component / 64) · build **788.35 kB / 198.03
+  kB gzip** (CSS 86,131 bytes / 1,194 rules, measured as the inlined
+  `<style>` block — the F-18 growth: the store footnotes + the sup marker
+  CSS) · e2e **135/135** (97 pins + 38 axe) · smoke **173/173** (163 + the
+  ten new F-18 probes, byte-exact `textContent`/`JSON.stringify` pins)
+  · sitemap **590 routes / 517 info** (idempotent, MEASURED). 99
+  screenshots re-captured over the final tree.
+- **Recorded next-cycle candidates (D42):** the buy-shelf product-name
+  corpus (buy-mac measured today: "MacBook\u00A0Pro PROLED\u00A0XDR\u00A0Display",
+  "Studio\u00A0Display XDR", the eyebrow "WITH\u00A0M6" — the five other buy
+  pages unmeasured), the marketing pages' section heads ("Why Apple is the
+  best place to buy Apple\u00A0Watch.", "Apple\u00A0Watch essentials.", "All
+  Apple\u00A0Watch accessories"), the product-page h1 forms (the reference's
+  per-product buy h1s: "Buy iPhone\u00A018\u00A0Pro" NBSP vs "Buy MacBook Neo"
+  regular vs "Buy MacBook Pro with PROLED XDR Display" a different NAME
+  form), and the goto/entertainment page corpora. The reference's
+  per-surface inconsistency is TOTAL — the same product NBSP-joined on one
+  surface, regular on the next — so every surface keeps its own measured
+  bytes, never a canonical form (the s37 lesson, re-confirmed at every
+  measurement this cycle).
 
 #### Revision Block — v2.26 (the session-37 cycle — the NBSP typography cycle: the F-17 nav-family label corpus re-model + the s36 audit findings paid)
 
@@ -2149,10 +2220,10 @@ credentials.
 
 - [ ] `npm run lint` exit 0
 - [ ] `npm run typecheck` && `npm run typecheck:tests` clean
-- [ ] `npm run test` — 22 files / 428 tests
-- [ ] `npm run build` — single-file `dist/index.html` (782.60 kB / 196.66 kB gzip)
+- [ ] `npm run test` — 22 files / 432 tests
+- [ ] `npm run build` — single-file `dist/index.html` (788.35 kB / 198.03 kB gzip)
 - [ ] `npm run test:e2e` — 135 passed (97 pins + 38 axe scans)
-- [ ] `npm run test:smoke` — 163 assertions, zero FAIL lines, zero console errors
+- [ ] `npm run test:smoke` — 173 assertions, zero FAIL lines, zero console errors
 - [ ] Docs touched in the same commit; counts in lockstep
 
 ---
@@ -2162,8 +2233,8 @@ credentials.
 ### 8.1 Production Build
 
 `npm run build` → `vite build` with `react()`, `@tailwindcss/vite`, and
-`viteSingleFile()` → **one artifact: `dist/index.html`** (measured 782.60 kB /
-196.66 kB gzip this cycle; CSS 85,943 bytes / 1,190 rules, measured as the inlined
+`viteSingleFile()` → **one artifact: `dist/index.html`** (measured 788.35 kB /
+198.03 kB gzip this cycle; CSS 86,131 bytes / 1,194 rules, measured as the inlined
 <style> block — the session-36 record's 85,987 was the standalone-asset
 measurement; the CSS source is unchanged since session 36 and hash-identical
 across the S37 trees). No server bundle, no image
