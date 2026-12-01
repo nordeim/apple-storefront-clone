@@ -108,17 +108,37 @@ describe("MARKETING_PAGES (the reference's measured /sg/{x}/ marketing pages)", 
     ]);
   });
 
-  it("carries the measured chapternav chips (mac 11, ipad 10, iphone 10, watch 11; vision/home have none)", () => {
+  it("carries the measured chapternav chips (mac 11, ipad 10, iphone 10, watch 11, home 7; vision has none)", () => {
     expect(MARKETING_PAGES.mac.chapternav).toHaveLength(11);
     expect(MARKETING_PAGES.ipad.chapternav).toHaveLength(10);
     expect(MARKETING_PAGES.iphone.chapternav).toHaveLength(10);
     expect(MARKETING_PAGES.watch.chapternav).toHaveLength(11);
+    // F-22 (s42, live census 2026-12-01): the reference's home page NOW
+    // ships a 7-chip chapternav (nav[aria-label="Home family"]) — the D17-era
+    // "home carries none" record was stale; vision stays none (re-verified).
+    expect(MARKETING_PAGES.home.chapternav).toHaveLength(7);
     expect(MARKETING_PAGES.vision.chapternav).toHaveLength(0);
-    expect(MARKETING_PAGES.home.chapternav).toHaveLength(0);
     // badge extraction: the reference's "New" chips
     expect(MARKETING_PAGES.mac.chapternav.find((c) => c.label === "MacBook\u00A0Pro")?.isNew).toBe(true);
     expect(MARKETING_PAGES.watch.chapternav.find((c) => c.label === "Apple Watch Nike")?.isNew).toBe(true);
     expect(MARKETING_PAGES.mac.chapternav.find((c) => c.label === "Compare")?.isNew).toBe(false);
+  });
+
+  it("F-22: the home chapternav carries the measured 7 chips (the NBSP forms + the three New badges + the mapped hrefs)", () => {
+    // measured live on /sg/home/ (nav[aria-label="Home family"]): the first
+    // three chips carry the reference's "New" badges; "Home app" ships a
+    // REGULAR space (the reference's own inverse); every href maps to the
+    // clone's existing home family routes (no new route — the Home app info
+    // page is already seeded via the flyout seam).
+    expect(MARKETING_PAGES.home.chapternav).toEqual([
+      { label: "Apple\u00A0HomeView", isNew: true, href: "#/product/apple-homeview" },
+      { label: "Apple\u00A0TV\u00A04K", isNew: true, href: "#/product/apple-tv-4k" },
+      { label: "HomePod\u00A0mini\u00A02", isNew: true, href: "#/product/homepod-mini-2" },
+      { label: "HomePod", isNew: false, href: "#/product/homepod" },
+      { label: "Accessories", isNew: false, href: "#/store/home/accessories" },
+      { label: "Shop\u00A0Home", isNew: false, href: "#/store/home" },
+      { label: "Home app", isNew: false, href: "#/info/home-app" },
+    ]);
   });
 
   it("routes the chapternav's special families (Accessories -> the grid, Shop X -> the store, catalog names -> products)", () => {

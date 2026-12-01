@@ -1220,8 +1220,20 @@ const HOME_PAGE: MarketingPage = {
   id: "home",
   title: "Home",
   h1: "Home",
+  // F-22 (s42, live census 2026-12-01): the reference's home page NOW ships a
+  // 7-chip chapternav (nav[aria-label="Home family"]) — the D17-era "home
+  // carries none" record was stale. The first three chips carry the New
+  // badges; "Home app" ships a REGULAR space (the reference's own inverse);
+  // every href maps to the clone's existing home family routes (the Home app
+  // info page is already seeded via the flyout seam — no new route).
   chapternav: [
-
+    { label: "Apple\u00A0HomeView", isNew: true, href: "#/product/apple-homeview" },
+    { label: "Apple\u00A0TV\u00A04K", isNew: true, href: "#/product/apple-tv-4k" },
+    { label: "HomePod\u00A0mini\u00A02", isNew: true, href: "#/product/homepod-mini-2" },
+    { label: "HomePod", isNew: false, href: "#/product/homepod" },
+    { label: "Accessories", isNew: false, href: "#/store/home/accessories" },
+    { label: "Shop\u00A0Home", isNew: false, href: "#/store/home" },
+    { label: "Home app", isNew: false, href: "#/info/home-app" },
   ],
   sections: [
     {

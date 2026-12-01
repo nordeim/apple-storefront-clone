@@ -236,6 +236,24 @@ ok('store rail two-link cards (F-14)', (await p.locator('.rail-scroller').nth(5)
   // the vision page ships NO closing directory (the reference's own shape)
   await p.goto(url+'#/vision'); await p.reload(); await p.waitForTimeout(400);
   ok('vision has no closing directory (F-21)', (await p.locator('.marketing-directory').count())===0);
+  // F-22 (s42): the reference's home page NOW ships a 7-chip chapternav
+  // (nav[aria-label="Home family"], measured live 2026-12-01) — the first
+  // three chips carry New badges, "Home app" ships a REGULAR space, and
+  // every href maps to the clone's existing home family routes. The vision
+  // page ships NO chapternav nav at all (verified live: no family nav on
+  // /sg/vision/ — the renderer must not ship an empty nav either).
+  {
+    await p.goto(url+'#/home'); await p.reload(); await p.waitForTimeout(400);
+    const chips = await p.evaluate(() => [...document.querySelectorAll('nav.accessories-chapternav a')].map((a) => a.childNodes[0].textContent));
+    const hrefs = await p.evaluate(() => [...document.querySelectorAll('nav.accessories-chapternav a')].map((a) => a.getAttribute('href')));
+    const badges = await p.evaluate(() => [...document.querySelectorAll('nav.accessories-chapternav a')].map((a) => a.querySelector('.marketing-chip-badge')?.textContent ?? ''));
+    const homeAria = await p.evaluate(() => document.querySelector('nav.accessories-chapternav')?.getAttribute('aria-label') ?? '');
+    ok('home chapternav 7 chips, byte-exact (F-22)', JSON.stringify(chips)===JSON.stringify(['Apple\u00A0HomeView','Apple\u00A0TV\u00A04K','HomePod\u00A0mini\u00A02','HomePod','Accessories','Shop\u00A0Home','Home app']) && JSON.stringify(hrefs)===JSON.stringify(['#/product/apple-homeview','#/product/apple-tv-4k','#/product/homepod-mini-2','#/product/homepod','#/store/home/accessories','#/store/home','#/info/home-app']) && JSON.stringify(badges)===JSON.stringify(['New','New','New','','','','']) && homeAria==='Home family');
+    await p.goto(url+'#/vision'); await p.reload(); await p.waitForTimeout(400);
+    ok('vision ships NO chapternav nav (F-22)', (await p.locator('nav.accessories-chapternav').count())===0);
+    await p.goto(url+'#/mac'); await p.reload(); await p.waitForTimeout(400);
+    ok('mac chapternav still 11 chips (F-22)', (await p.locator('nav.accessories-chapternav a').count())===11);
+  }
   // the measured item-level typography split (the second census pass): the
   // BIG "itemElevated" product rows (28px) vs the SMALL rows (17px) + the
   // separator gap above the Compare row (30px; iphone's own 31px tall form)

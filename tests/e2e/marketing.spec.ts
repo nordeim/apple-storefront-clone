@@ -74,9 +74,31 @@ test("the Home page's line-up derives catalog prices (D10) and deep-links the co
   await expect(hvTile).toContainText("From S$449");
 });
 
+test("the Home page carries the reference's measured chapternav (F-22, live census 2026-12-01)", async ({ page }) => {
+  await page.goto("/#/home");
+  // the reference's /sg/home/ NOW ships nav[aria-label="Home family"] with 7
+  // chips — the D17-era "home carries none" record was stale. NBSP joins on
+  // the product-name chips; "Home app" ships a REGULAR space (the reference's
+  // own inverse); the first three chips carry the New badges.
+  const chapternav = page.getByRole("navigation", { name: "Home family" });
+  await expect(chapternav.getByRole("list").getByRole("link")).toHaveCount(7);
+  await expect(chapternav.getByRole("link", { name: "Apple\u00A0HomeView" })).toHaveAttribute("href", "#/product/apple-homeview");
+  await expect(chapternav.getByRole("link", { name: "Apple\u00A0TV\u00A04K" })).toHaveAttribute("href", "#/product/apple-tv-4k");
+  await expect(chapternav.getByRole("link", { name: "HomePod\u00A0mini\u00A02" })).toHaveAttribute("href", "#/product/homepod-mini-2");
+  await expect(chapternav.getByRole("link", { name: "HomePod", exact: true })).toHaveAttribute("href", "#/product/homepod");
+  await expect(chapternav.getByRole("link", { name: "Accessories" })).toHaveAttribute("href", "#/store/home/accessories");
+  await expect(chapternav.getByRole("link", { name: "Shop\u00A0Home" })).toHaveAttribute("href", "#/store/home");
+  await expect(chapternav.getByRole("link", { name: "Home app" })).toHaveAttribute("href", "#/info/home-app");
+  // the three New badges (the reference's own chips 1-3)
+  await expect(chapternav.locator(".marketing-chip-badge")).toHaveCount(3);
+});
+
 test("the Vision page renders its hero-led statement family", async ({ page }) => {
   await page.goto("/#/vision");
   await expect(page).toHaveTitle("Apple Vision Pro - Apple (Singapore)");
+  // F-22: the reference ships NO chapternav on /sg/vision/ (re-verified live:
+  // no family nav) — the renderer must not ship an empty nav either
+  await expect(page.locator("nav.accessories-chapternav")).toHaveCount(0);
   await expect(page.getByRole("heading", { level: 1, name: "Apple\u00A0Vision\u00A0Pro" })).toBeVisible();
   // the hero statement + its CTAs
   await expect(page.getByRole("heading", { name: "New powerful M5\u00A0chip and comfortable\u00A0Dual\u00A0Knit\u00A0Band." })).toBeVisible();

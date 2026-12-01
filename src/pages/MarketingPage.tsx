@@ -14,7 +14,12 @@ export function MarketingPage({ category }: { category: MarketingCategoryId }) {
   const storeLabel = STORE_CATEGORY_LABELS[category];
   return (
     <>
-      <MarketingChapterNav chips={page.chapternav} navLabel={`${page.h1} family`} />
+      {/* F-22 (s42): the reference ships NO chapternav on vision (verified
+          live — no family nav on /sg/vision/); an empty nav element is not
+          shipped, the chapternav mounts only when chips exist. */}
+      {page.chapternav.length > 0 ? (
+        <MarketingChapterNav chips={page.chapternav} navLabel={`${page.h1} family`} />
+      ) : null}
       <PageShell>
         <PageTitle>{page.h1}</PageTitle>
       </PageShell>
