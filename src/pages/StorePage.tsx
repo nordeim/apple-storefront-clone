@@ -1,11 +1,12 @@
 import { useMemo, useState } from "react";
-import { AccessoriesCategoryPageSections, AccessoriesPageSections } from "@/components/AccessoriesSections";
+import { AccessoriesCategoryPageSections, AccessoriesHeader, AccessoriesPageSections } from "@/components/AccessoriesSections";
 import { AirPodsPageSections } from "@/components/AirPodsSections";
 import { PageShell, PageTitle } from "@/components/PageShell";
 import { ProductCard } from "@/components/ProductCard";
 import { CategoryShelves, StoreFootnotes, StorePageQuickLinks, StoreRails, StoreTopBand } from "@/components/StoreRails";
 import { PRODUCTS, getCategory, productsByCategory, type CategoryId, type Product } from "@/lib/catalog";
 import { ACCESSORIES_CATEGORY_PAGES } from "@/lib/accessories-category-pages";
+import { ACCESSORIES_HEADER } from "@/lib/accessories-page";
 import { STORE_CATEGORY_LABELS, STORE_CHIPS } from "@/lib/site-content";
 
 type SortKey = "featured" | "price-asc" | "price-desc" | "name";
@@ -79,7 +80,20 @@ export function StorePage({ category, view }: { category?: CategoryId; view?: "a
   }, [accessories, accessoriesView, category, sort]);
 
   return (
-    <PageShell>
+    <>
+      {/* F-25 (live census 2026-12-01/02): the store accessories TOP structure
+          — the reference's marcom-band header renders OUTSIDE the 1024 shell
+          (the full-width section carries the top matrix + the 1260/730/341
+          band). The all-page ships the right-section (the two specialist
+          links); the per-category pages ship the h1 alone with their own gap
+          variants (category 60/60/46, vision tight 51/51/37). */}
+      {accessories && (
+        <AccessoriesHeader h1="Accessories" gap={ACCESSORIES_HEADER.gap} rightSection={ACCESSORIES_HEADER.rightSection} />
+      )}
+      {accessoriesView && categoryAccessories ? (
+        <AccessoriesHeader h1={categoryAccessories.h1} gap={categoryAccessories.topGap} />
+      ) : null}
+      <PageShell flushTop={accessories || accessoriesView}>
       {/* The AirPods page is the reference's marketing family: an sr-only h1
           (the reference's 1px pagetitle pattern — the same family as the home
           page's h1) over the measured chapternav → heroes → compare →
@@ -96,16 +110,10 @@ export function StorePage({ category, view }: { category?: CategoryId; view?: "a
           device category pages carry their measured shelves (session-10);
           the airpods/accessories pages carry their own measured page families
           (session-11). */}
-      {!airpods && (
-        <div className={current || accessories ? "" : "flex flex-wrap items-start justify-between gap-4"}>
+      {!airpods && !accessories && !accessoriesView && (
+        <div className={current ? "" : "flex flex-wrap items-start justify-between gap-4"}>
           <PageTitle sub={current?.blurb ?? "The best way to buy the products you love."}>
-            {accessoriesView && categoryAccessories
-              ? categoryAccessories.h1
-              : accessories
-                ? "Accessories"
-                : current
-                  ? `Shop ${STORE_CATEGORY_LABELS[current.id]}`
-                  : "Store"}
+            {current ? `Shop ${STORE_CATEGORY_LABELS[current.id]}` : "Store"}
           </PageTitle>
           {/* F-14 (s34): the seasonal top band sits right-aligned beside the
               h1 on the store index (the reference's measured layout); the
@@ -183,6 +191,7 @@ export function StorePage({ category, view }: { category?: CategoryId; view?: "a
           </section>
         </>
       )}
-    </PageShell>
+      </PageShell>
+    </>
   );
 }

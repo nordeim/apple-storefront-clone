@@ -825,6 +825,127 @@ test.describe("store flow (desktop)", () => {
     expect(Math.round((await page.locator(".accessories-chapternav a.chapternav-chip-store").first().boundingBox())!.height)).toBe(100);
   });
 
+  test("the store accessories top structure ships the reference's measured marcom header (F-25, live census 2026-12-01/02)", async ({ page }) => {
+    // The reference's /sg/shop/accessories/all header, measured live at
+    // 1440/834/390: the h1 at the marcom band's left edge in the 80/64/48px
+    // family (the marketing top's own type scale, the tall/flush mobile form),
+    // the top matrix gnav-bottom→h1-top 80/80/56, the right-section (the two
+    // specialist links, 17px/400 #06c) beside the h1 at ≥835 and stacked
+    // below at mobile, the composed gap to the chapternav strip 65/65/53,
+    // and the header band's own width matrix 1260 @ x 90 / 730 @ x 52 /
+    // 341 @ x 24.
+    await page.goto("/#/store/accessories");
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const h1 = page.locator(".accessories-h1");
+    await expect(h1).toHaveText("Accessories");
+    await expect(h1).toHaveCSS("font-size", "80px");
+    await expect(h1).toHaveCSS("font-weight", "600");
+    await expect(h1).toHaveCSS("line-height", "84px");
+    await expect(h1).toHaveCSS("letter-spacing", "-1.2px");
+    const band = page.locator(".accessories-top-content");
+    const bandBox = await band.boundingBox();
+    expect(Math.round(bandBox!.x)).toBe(90);
+    expect(Math.round(bandBox!.width)).toBe(1260);
+    const h1Box = await h1.boundingBox();
+    expect(Math.round(h1Box!.x)).toBe(90);
+    expect(Math.round(h1Box!.y)).toBe(124); // the top matrix: gnav 44 + 80
+    // the right-section: the two specialist links beside the h1, first row
+    // 13px below the h1's top, right-aligned at the band's right side
+    const aside = page.locator(".accessories-header-aside");
+    const chat = aside.getByRole("link", { name: "Connect with a Specialist" });
+    await expect(chat).toHaveAttribute("href", "#/info/connect-with-a-specialist");
+    await expect(aside.getByRole("link", { name: "Find an Apple Store" })).toHaveAttribute("href", "#/info/find-an-apple-store");
+    await expect(chat).toHaveCSS("font-size", "17px");
+    await expect(chat).toHaveCSS("font-weight", "400");
+    await expect(chat).toHaveCSS("color", "rgb(0, 102, 204)");
+    const chatBox = await chat.boundingBox();
+    expect(Math.round(chatBox!.y - h1Box!.y)).toBe(13);
+    // the composed gap: the h1 bottom → the chapternav strip top 65
+    const chip = page.locator(".accessories-chapternav a.chapternav-chip-store").first();
+    const chipBox = await chip.boundingBox();
+    expect(Math.round(chipBox!.y - (h1Box!.y + h1Box!.height))).toBe(65);
+    // the chapternav band at tablet: the marcom 730px band @ x 52
+    await page.setViewportSize({ width: 834, height: 1216 });
+    await expect(h1).toHaveCSS("font-size", "64px");
+    await expect(h1).toHaveCSS("line-height", "68px");
+    await expect(h1).toHaveCSS("letter-spacing", "-0.576px");
+    const nav = page.locator("nav.accessories-chapternav");
+    const navBoxT = await nav.boundingBox();
+    expect(Math.round(navBoxT!.x)).toBe(52);
+    expect(Math.round(navBoxT!.width)).toBe(730);
+    // mobile: the 48px h1 family, the aside stacked below (18px under the h1),
+    // the 24px band gutters, the composed gap 53
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(h1).toHaveCSS("font-size", "48px");
+    await expect(h1).toHaveCSS("line-height", "52.0077px");
+    await expect(h1).toHaveCSS("letter-spacing", "-0.144px");
+    const h1BoxM = await h1.boundingBox();
+    expect(Math.round(h1BoxM!.x)).toBe(24);
+    // the stacked right-section: the first link's box sits 18px under the h1
+    // (the aside's own padding lives inside its border box)
+    const chatBoxM = await chat.boundingBox();
+    expect(Math.round(chatBoxM!.y - (h1BoxM!.y + h1BoxM!.height))).toBe(18);
+    const navBoxM = await nav.boundingBox();
+    expect(Math.round(navBoxM!.x)).toBe(24);
+    const chipBoxM = await chip.boundingBox();
+    // the second row lands 37px under the first (the reference's row pitch)
+    expect(Math.round(chatBoxM!.y) + 37 + 20 < chipBoxM!.y).toBe(true);
+    const asideBoxM = await aside.boundingBox();
+    expect(Math.round(chipBoxM!.y - (asideBoxM!.y + asideBoxM!.height))).toBe(53);
+  });
+
+  test("the per-category accessories pages carry the measured top structure + the vision tight variant (F-25)", async ({ page }) => {
+    // The reference's /sg/shop/{cat}/accessories headers: the same h1 family
+    // at the band edge with NO right-section, and the per-page gap matrices —
+    // six pages at 60/60/46, the vision page's own tighter 51/51/37 (its h1
+    // also wraps at tablet). The vision h1 carries the reference's NBSP join.
+    await page.goto("/#/store/mac/accessories");
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const h1 = page.locator(".accessories-h1");
+    await expect(h1).toHaveText("Mac Accessories");
+    await expect(h1).toHaveCSS("font-size", "80px");
+    await expect(h1).toHaveCSS("line-height", "84px");
+    const h1Box = await h1.boundingBox();
+    expect(Math.round(h1Box!.x)).toBe(90);
+    expect(Math.round(h1Box!.y)).toBe(124);
+    expect(await page.locator(".accessories-header-aside").count()).toBe(0);
+    const chip = page.locator(".accessories-chapternav a.chapternav-chip-store").first();
+    const chipBox = await chip.boundingBox();
+    expect(Math.round(chipBox!.y - (h1Box!.y + h1Box!.height))).toBe(60);
+    // vision: the tighter gap 51 + the NBSP h1 form
+    await page.goto("/#/store/vision/accessories");
+    const vH1 = page.locator(".accessories-h1");
+    await expect(vH1).toHaveText("Apple Vision\u00A0Pro Accessories");
+    const vBox = await vH1.boundingBox();
+    const vChip = page.locator(".accessories-chapternav a.chapternav-chip-store").first();
+    expect(Math.round((await vChip.boundingBox())!.y - (vBox!.y + vBox!.height))).toBe(51);
+    // mobile: the mac gap 46 + the 2-line h1 wrap
+    await page.goto("/#/store/mac/accessories");
+    await page.setViewportSize({ width: 390, height: 844 });
+    const h1BoxM = await h1.boundingBox();
+    expect(Math.round(h1BoxM!.height)).toBe(104); // the 2-line wrap (2 × 52)
+    expect(Math.round((await chip.boundingBox())!.y - (h1BoxM!.y + h1BoxM!.height))).toBe(46);
+  });
+
+  test("the store chapternav band escape is pinned at the ≥1300 guard (the s44 audit's M-1)", async ({ page }) => {
+    // F-24's band escape: the store band is the marcom 1260px width @ x 90 at
+    // wide viewports (a constant −140px at the shell's 1024), guarded to
+    // ≥1300 so the escaped band never exceeds the viewport. The M-1 audit
+    // pin: the escape's own runtime behavior (on at 1440, OFF at 1299).
+    await page.goto("/#/store/accessories");
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const nav = page.locator("nav.accessories-chapternav");
+    await expect(nav).toHaveCSS("margin-left", "-140px");
+    const box = await nav.boundingBox();
+    expect(Math.round(box!.x)).toBe(90);
+    expect(Math.round(box!.width)).toBe(1260);
+    // just under the guard: the escape is off, the band rides the shell
+    await page.setViewportSize({ width: 1299, height: 900 });
+    await expect(nav).toHaveCSS("margin-left", "0px");
+    const boxNarrow = await nav.boundingBox();
+    expect(Math.round(boxNarrow!.width)).toBeLessThan(1000);
+  });
+
   test("per-category accessories grid renders the measured model (session-12 D16)", async ({ page }) => {
     // The reference's /sg/shop/mac/accessories — the same grid family with
     // per-category content: h1 → 9 chips → gallery → 4 tabs → value props →

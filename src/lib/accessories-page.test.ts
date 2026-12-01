@@ -1,11 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { getProduct } from "./catalog";
 import { parseHash } from "./router";
-import { railCardHref } from "./store-rails";
+import { railCardHref, SPECIALIST_CTAS } from "./store-rails";
+import { routeHref } from "./router";
+import { slugify } from "./slug";
 import {
   ACCESSORIES_CHAPTERNAV,
   ACCESSORIES_CURATED,
   ACCESSORIES_GALLERY,
+  ACCESSORIES_HEADER,
   ACCESSORIES_INDEX_NAV,
   ACCESSORIES_INFO_LABELS,
   ACCESSORIES_VALUE_PROPS,
@@ -191,5 +194,19 @@ describe("ACCESSORIES_* (the reference's measured /sg/shop/accessories/all grid 
       ...ACCESSORIES_CHAPTERNAV.map((c) => c.href),
     ].filter((h) => h.startsWith("#/info/")));
     expect(exported).toEqual(pageHrefs);
+  });
+
+  it("models the F-25 store accessories top header (the marcom band + the specialist CTAs)", () => {
+    // F-25 (live census 2026-12-01/02): the reference's /sg/shop/accessories/all
+    // header — the h1 at the marcom band's left edge, the right-section (the
+    // two specialist links) beside it, the gap variant composing with the
+    // chapternav band's own top pad to land the measured 65/65/53 strip gap.
+    expect(ACCESSORIES_HEADER.gap).toBe("default");
+    expect(ACCESSORIES_HEADER.rightSection).toBe(SPECIALIST_CTAS);
+    expect(SPECIALIST_CTAS.map((c) => c.label)).toEqual(["Connect with a Specialist", "Find an Apple Store"]);
+    for (const cta of SPECIALIST_CTAS) {
+      expect(cta.href, cta.label).toBe(routeHref.info(slugify(cta.label)));
+      expect(parseHash(cta.href).name, cta.label).not.toBe("not-found");
+    }
   });
 });

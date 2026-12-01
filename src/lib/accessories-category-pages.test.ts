@@ -6,6 +6,7 @@ import {
   DEVICE_CATEGORY_IDS,
   type AccessoriesCategoryPage,
 } from "./accessories-category-pages";
+import type { DeviceCategoryId } from "./catalog";
 import { findProductId } from "./store-rails";
 import type { AccessoriesCuratedCard } from "./accessories-page";
 
@@ -27,7 +28,7 @@ describe("ACCESSORIES_CATEGORY_PAGES (the reference's measured /sg/shop/{cat}/ac
       "iPad Accessories",
       "iPhone Accessories",
       "Apple Watch Accessories",
-      "Apple Vision Pro Accessories",
+      "Apple Vision\u00A0Pro Accessories",
       "AirPods & Accessories",
       "Home Accessories",
     ]);
@@ -332,5 +333,34 @@ describe("ACCESSORIES_CATEGORY_PAGES text fidelity (the S14-9 guard)", () => {
     ];
     const offenders = texts.filter((t) => joins.some((j) => t.includes(j)));
     expect(offenders).toEqual([]);
+  });
+  it("carries the F-25 top gap variants (the measured h1→nav strip gaps)", () => {
+    // F-25 (live census 2026-12-01/02): the per-category header's gap matrix —
+    // six pages at 60/60/46, the vision page's own tighter 51/51/37.
+    const categoryIds: readonly DeviceCategoryId[] = ["mac", "ipad", "iphone", "watch", "airpods", "home"];
+    for (const id of categoryIds) {
+      expect(ACCESSORIES_CATEGORY_PAGES[id].topGap, id).toBe("category");
+    }
+    expect(ACCESSORIES_CATEGORY_PAGES.vision.topGap).toBe("tight");
+  });
+
+  it("carries the reference's NBSP forms on the F-25 vision h1 (the byte-exact join)", () => {
+    expect(ACCESSORIES_CATEGORY_PAGES.vision.h1).toBe("Apple Vision\u00A0Pro Accessories");
+  });
+
+  it("pins the 41 per-category chapternav chip icons (the s44 audit's L-4)", () => {
+    // The superset surfaces' own icon assignments — clone design decisions on
+    // the reference-404 chips, so the corpus pin is the only guard against
+    // silent swaps (the s44-cycle audit's L-4, paid here).
+    const iconCorpus = DEVICE_CATEGORY_IDS.map((id) => ACCESSORIES_CATEGORY_PAGES[id].chapternav.map((c) => c.icon));
+    expect(iconCorpus).toEqual([
+      ["accessories", "keyboard", "accessories", "accessories", "mac-mini", "os", "apple-pencil", "compare", "beats"],
+      ["apple-pencil", "keyboard", "accessories", "accessories", "studio-display", "beats", "apple-pencil"],
+      ["accessories", "accessories", "accessories", "beats", "apple-pencil", "compare", "fitness"],
+      ["straps", "accessories", "fitness", "beats"],
+      ["vision", "accessories", "accessories", "keyboard", "beats"],
+      ["airpods", "airpods", "accessories"],
+      ["tv", "beats", "home-app", "homeview", "home-app", "homeview"],
+    ]);
   });
 });

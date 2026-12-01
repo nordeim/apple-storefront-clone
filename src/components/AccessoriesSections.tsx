@@ -13,8 +13,10 @@ import {
   type AccessoriesGalleryCard,
   type AccessoriesIndexGroup,
   type AccessoriesValueProp,
+  type AccessoriesTopGap,
 } from "@/lib/accessories-page";
 import type { AccessoriesCategoryPage } from "@/lib/accessories-category-pages";
+import type { StoreTopBandCta } from "@/lib/store-rails";
 import { ChapterIcon } from "./ChapterIcon";
 
 /** The Accessories filtered-grid page's section family (session-11; measured
@@ -248,6 +250,49 @@ export const AccessoriesIndexNav = memo(function AccessoriesIndexNav({
     </section>
   );
 });
+
+/** F-25 (live census 2026-12-01/02): the store accessories TOP structure —
+ *  the reference's marcom-band header. The full-width section carries the top
+ *  matrix (gnav bottom → h1 top: 80/80/56) and the band content at the marcom
+ *  width matrix (1260 @ x 90 / 730 @ x 52 / 341 @ x 24); the h1 ships the
+ *  marketing top's own 80/64/48px family (the tall/flush mobile form,
+ *  LH 84/68/52.0077 LS −1.2/−0.576/−0.144) left-aligned at the band edge.
+ *  The right-section (the two specialist links, 17px/400 #06c) sits beside
+ *  the h1 at ≥835 and stacks below it at mobile (18px under the h1 bottom —
+ *  the reference's .rs-accessories-header-right-section). The gap variant
+ *  composes with the chapternav band's own top pad to land the measured
+ *  strip gap (default 65/65/53 · category 60/60/46 · tight 51/51/37). The
+ *  reference's chat/store links open new windows on its own site; this
+ *  clone routes them to the same info pages the store top band ships (the
+ *  internal-routing deviation, shared with STORE_TOP_BAND). */
+export function AccessoriesHeader({
+  h1,
+  gap,
+  rightSection,
+}: {
+  h1: string;
+  gap: AccessoriesTopGap;
+  rightSection?: readonly StoreTopBandCta[];
+}) {
+  return (
+    <section className={`accessories-top accessories-top-gap-${gap}`}>
+      <div className="accessories-top-content">
+        <h1 className="accessories-h1">{h1}</h1>
+        {rightSection ? (
+          <ul role="list" className="accessories-header-aside m-0 list-none">
+            {rightSection.map((cta) => (
+              <li key={cta.label} className="m-0 list-none">
+                <a href={cta.href} className="accessories-header-aside-link">
+                  {cta.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </div>
+    </section>
+  );
+}
 
 /** The full measured grid-page sequence (chapternav → gallery → curated tabs
  * → value props → index nav). The page's h1 lives in StorePage. */

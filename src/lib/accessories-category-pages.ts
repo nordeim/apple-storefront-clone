@@ -6,6 +6,7 @@ import type {
   AccessoriesGalleryCard,
   AccessoriesIndexGroup,
   AccessoriesValueProp,
+  AccessoriesTopGap,
 } from "./accessories-page";
 
 /**
@@ -47,8 +48,13 @@ export type { AccessoriesChapterChip } from "./accessories-page";
 export interface AccessoriesCategoryPage {
   /** The category whose accessories grid this page models. */
   id: (typeof DEVICE_CATEGORY_IDS)[number];
-  /** The measured h1 ("Mac Accessories"). */
+  /** The measured h1 ("Mac Accessories"; the vision page's own form carries
+   *  the reference's NBSP join — "Apple Vision\u00A0Pro Accessories"). */
   h1: string;
+  /** F-25 (live census 2026-12-01/02): the header's gap variant — the six
+   *  non-vision pages ship "category" (the 60/60/46 h1→strip matrix), the
+   *  vision page its own "tight" (51/51/37). */
+  topGap: AccessoriesTopGap;
   chapternav: readonly AccessoriesChapterChip[];
   gallery: { headline: string; cards: readonly AccessoriesGalleryCard[] };
   curated: { headline: string; tabs: readonly AccessoriesCuratedTab[] };
@@ -67,6 +73,7 @@ const info = (label: string): string => routeHref.info(slugify(label));
 const MAC_PAGE: AccessoriesCategoryPage = {
   id: "mac",
   h1: "Mac Accessories",
+  topGap: "category",
   chapternav: [
     { label: "Cases & Protection", ariaLabel: "Cases & Protection - Mac Accessories", href: "#/info/cases-protection-mac-accessories", icon: "accessories" },
     { label: "Mice & Keyboards", ariaLabel: "Mice & Keyboards - Mac Accessories", href: "#/info/mice-keyboards-mac-accessories", icon: "keyboard" },
@@ -191,6 +198,7 @@ const MAC_PAGE: AccessoriesCategoryPage = {
 const IPAD_PAGE: AccessoriesCategoryPage = {
   id: "ipad",
   h1: "iPad Accessories",
+  topGap: "category",
   chapternav: [
     { label: "Apple Pencil", ariaLabel: "Apple Pencil - iPad Accessories", href: "#/info/apple-pencil-ipad-accessories", icon: "apple-pencil" },
     { label: "Keyboards", ariaLabel: "Keyboards - iPad Accessories", href: "#/info/keyboards-ipad-accessories", icon: "keyboard" },
@@ -319,6 +327,7 @@ const IPAD_PAGE: AccessoriesCategoryPage = {
 const IPHONE_PAGE: AccessoriesCategoryPage = {
   id: "iphone",
   h1: "iPhone Accessories",
+  topGap: "category",
   chapternav: [
     { label: "Cases & Protection", ariaLabel: "Cases & Protection - iPhone Accessories", href: "#/info/cases-protection-iphone-accessories", icon: "accessories" },
     { label: "Chargers & Adapters", ariaLabel: "Chargers & Adapters - iPhone Accessories", href: "#/info/chargers-adapters-iphone-accessories", icon: "accessories" },
@@ -462,6 +471,7 @@ const IPHONE_PAGE: AccessoriesCategoryPage = {
 const WATCH_PAGE: AccessoriesCategoryPage = {
   id: "watch",
   h1: "Apple Watch Accessories",
+  topGap: "category",
   chapternav: [
     { label: "Apple Watch Straps", ariaLabel: "Apple Watch Straps - Apple Watch Accessories", href: "#/info/apple-watch-straps-apple-watch-accessories", icon: "straps" },
     { label: "Chargers & Adapters", ariaLabel: "Chargers & Adapters - Apple Watch Accessories", href: "#/info/chargers-adapters-apple-watch-accessories", icon: "accessories" },
@@ -562,13 +572,14 @@ const WATCH_PAGE: AccessoriesCategoryPage = {
 
 const VISION_PAGE: AccessoriesCategoryPage = {
   id: "vision",
-  h1: "Apple Vision Pro Accessories",
+  h1: "Apple Vision\u00A0Pro Accessories",
+  topGap: "tight",
   chapternav: [
-    { label: "Apple Vision Pro Essentials", ariaLabel: "Apple Vision Pro Essentials - Apple Vision Pro Accessories", href: "#/info/apple-vision-pro-essentials-apple-vision-pro-accessories", icon: "vision" },
-    { label: "Cases & Protection", ariaLabel: "Cases & Protection - Apple Vision Pro Accessories", href: "#/info/cases-protection-apple-vision-pro-accessories", icon: "accessories" },
-    { label: "Chargers & Adapters", ariaLabel: "Chargers & Adapters - Apple Vision Pro Accessories", href: "#/info/chargers-adapters-apple-vision-pro-accessories", icon: "accessories" },
-    { label: "Controllers, Keyboards & Trackpads", ariaLabel: "Controllers, Keyboards & Trackpads - Apple Vision Pro Accessories", href: "#/info/controllers-keyboards-trackpads-apple-vision-pro-accessories", icon: "keyboard" },
-    { label: "Headphones", ariaLabel: "Headphones - Apple Vision Pro Accessories", href: "#/info/headphones-apple-vision-pro-accessories", icon: "beats" },
+    { label: "Apple Vision Pro Essentials", ariaLabel: "Apple Vision Pro Essentials - Apple Vision Pro Accessories", href: "#/info/apple-vision-pro-essentials-apple-vision-pro-accessories", icon: "vision" },
+    { label: "Cases & Protection", ariaLabel: "Cases & Protection - Apple Vision Pro Accessories", href: "#/info/cases-protection-apple-vision-pro-accessories", icon: "accessories" },
+    { label: "Chargers & Adapters", ariaLabel: "Chargers & Adapters - Apple Vision Pro Accessories", href: "#/info/chargers-adapters-apple-vision-pro-accessories", icon: "accessories" },
+    { label: "Controllers, Keyboards & Trackpads", ariaLabel: "Controllers, Keyboards & Trackpads - Apple Vision Pro Accessories", href: "#/info/controllers-keyboards-trackpads-apple-vision-pro-accessories", icon: "keyboard" },
+    { label: "Headphones", ariaLabel: "Headphones - Apple Vision Pro Accessories", href: "#/info/headphones-apple-vision-pro-accessories", icon: "beats" },
   ],
   gallery: {
     headline: "In the spotlight.",
@@ -650,6 +661,7 @@ const VISION_PAGE: AccessoriesCategoryPage = {
 const AIRPODS_PAGE: AccessoriesCategoryPage = {
   id: "airpods",
   h1: "AirPods & Accessories",
+  topGap: "category",
   chapternav: [
     { label: "AirPods", ariaLabel: "AirPods - AirPods & Accessories", href: "#/info/airpods-airpods-accessories", icon: "airpods" },
     { label: "AirPods Essentials", ariaLabel: "AirPods Essentials - AirPods & Accessories", href: "#/info/airpods-essentials-airpods-accessories", icon: "airpods" },
@@ -740,6 +752,7 @@ const AIRPODS_PAGE: AccessoriesCategoryPage = {
 const HOME_PAGE: AccessoriesCategoryPage = {
   id: "home",
   h1: "Home Accessories",
+  topGap: "category",
   chapternav: [
     { label: "Apple TV Essentials", ariaLabel: "Apple TV Essentials - Home Accessories", href: "#/info/apple-tv-essentials-home-accessories", icon: "tv" },
     { label: "Headphones & Speakers", ariaLabel: "Headphones & Speakers - Home Accessories", href: "#/info/headphones-speakers-home-accessories", icon: "beats" },
@@ -1021,11 +1034,11 @@ const INFO_LABELS: readonly string[] = [
   "Apple Watch Magnetic Fast Charger to USB-C Cable (1 m)",
   "Belkin BoostCharge Dual Wall Charger (42W)",
   "Anker Charger (50W, 2 Port)",
-  "Apple Vision Pro Essentials - Apple Vision Pro Accessories",
-  "Cases & Protection - Apple Vision Pro Accessories",
-  "Chargers & Adapters - Apple Vision Pro Accessories",
-  "Controllers, Keyboards & Trackpads - Apple Vision Pro Accessories",
-  "Headphones - Apple Vision Pro Accessories",
+  "Apple Vision Pro Essentials - Apple Vision Pro Accessories",
+  "Cases & Protection - Apple Vision Pro Accessories",
+  "Chargers & Adapters - Apple Vision Pro Accessories",
+  "Controllers, Keyboards & Trackpads - Apple Vision Pro Accessories",
+  "Headphones - Apple Vision Pro Accessories",
   "Logitech Muse",
   "ZEISS Optical Inserts",
   "Designed for comfort and stability.",

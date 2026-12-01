@@ -551,12 +551,19 @@ export interface StoreTopBandCta {
   href: string;
 }
 
+/** F-25 (live census 2026-12-01/02): the reference ships these two links on
+ *  BOTH the store index's seasonal top band AND the accessories header's
+ *  right-section (measured 17px/400 #06c beside the accessories h1) — one
+ *  shared constant keeps the two surfaces from drifting apart. The labels
+ *  already join the INFO_TITLES derivation (the sitemap stays untouched). */
+export const SPECIALIST_CTAS: readonly StoreTopBandCta[] = [
+  { label: "Connect with a Specialist", href: routeHref.info(slugify("Connect with a Specialist")) },
+  { label: "Find an Apple Store", href: routeHref.info(slugify("Find an Apple Store")) },
+];
+
 export const STORE_TOP_BAND: { subhead: string; ctas: readonly StoreTopBandCta[] } = {
   subhead: "Find gifts they\u2019ll love this\u00A0holiday.",
-  ctas: [
-    { label: "Connect with a Specialist", href: routeHref.info(slugify("Connect with a Specialist")) },
-    { label: "Find an Apple Store", href: routeHref.info(slugify("Find an Apple Store")) },
-  ],
+  ctas: SPECIALIST_CTAS,
 };
 
 /** The reference's measured bottom Quick Links section (F-14, live capture

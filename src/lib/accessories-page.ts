@@ -1,7 +1,7 @@
 import { routeHref } from "./router";
 import type { ChapterIconId } from "./chapter-icons";
 import { slugify } from "./slug";
-import { railCardHref } from "./store-rails";
+import { railCardHref, SPECIALIST_CTAS, type StoreTopBandCta } from "./store-rails";
 
 /**
  * The Accessories filtered-grid page's measured content model \u2014 the
@@ -119,6 +119,24 @@ export const ACCESSORIES_CHAPTERNAV: readonly AccessoriesChapterChip[] = [
 /** The measured media gallery \u2014 eight themed cards in the scroller family.
  * The Beats 360 card's body is the reference's video caption (the video itself
  * is not reproduced, D1). */
+/** F-25 (live census 2026-12-01/02): the store accessories TOP structure's
+ *  gap variant — which measured h1→chapternav-strip matrix the header ships.
+ *  The strip gap composes with the chapternav band's own top pad (26px at
+ *  ≥735, 18px at ≤734 — the band's own treatment, unchanged by F-25):
+ *  "default" lands the all-page's 65/65/53 matrix, "category" the six
+ *  per-category pages' 60/60/46, "tight" the vision page's own 51/51/37. */
+export type AccessoriesTopGap = "default" | "category" | "tight";
+
+/** The all-accessories page's measured header model: the h1 sits left-aligned
+ *  at the marcom band edge (x 90/52/24) in the 80/64/48px family the marketing
+ *  top ships, with the right-section (the two specialist links) beside it at
+ *  ≥835 and stacked below at mobile (the reference's
+ *  .rs-accessories-header-right-section, 17px/400 #06c links). */
+export const ACCESSORIES_HEADER: { gap: "default"; rightSection: readonly StoreTopBandCta[] } = {
+  gap: "default",
+  rightSection: SPECIALIST_CTAS,
+};
+
 export const ACCESSORIES_GALLERY: { headline: string; cards: readonly AccessoriesGalleryCard[] } = {
   headline: "Say hello to what\u2019s new.",
   cards: [

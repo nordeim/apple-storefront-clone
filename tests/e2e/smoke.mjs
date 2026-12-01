@@ -521,6 +521,103 @@ ok('store rail two-link cards (F-14)', (await p.locator('.rail-scroller').nth(5)
     await c.close();
     return m ?? { disp: '', pad: '', iconH: '', h: -1, gap: -1, rows: -1, scrollable: false, overflowX: '' };
   };
+  // F-25 (live census 2026-12-01/02): the store accessories TOP structure — the
+  // h1 in the reference's 80/64/48px family at the marcom band edge, the top
+  // matrix 80/80/56, the right-section beside the h1 at ≥835 / stacked below at
+  // mobile, the composed gap to the chapternav strip 65/65/53, and the band's
+  // own width matrix 1260/730/341. CSS-level pins at all three breakpoints.
+  /** @param {import('playwright').ViewportSize} vp @param {string} hash */
+  const storeTopAt = async (vp, hash) => {
+    const c = await page(vp);
+    await c.goto(url + hash); await c.reload(); await c.waitForTimeout(400);
+    const m = await c.evaluate(() => {
+      const top = document.querySelector('.accessories-top');
+      const h1 = document.querySelector('.accessories-h1');
+      const aside = document.querySelector('.accessories-header-aside');
+      const nav = document.querySelector('nav.accessories-chapternav');
+      if (!top || !h1 || !nav) return null;
+      const cs = getComputedStyle(h1);
+      const band = h1.parentElement;
+      const bandBox = band ? band.getBoundingClientRect() : null;
+      const chip = nav.querySelector('a.chapternav-chip-store');
+      const h1r = h1.getBoundingClientRect();
+      const asideBox = aside ? aside.getBoundingClientRect() : null;
+      return {
+        fs: cs.fontSize, lh: cs.lineHeight, ls: cs.letterSpacing, fw: cs.fontWeight,
+        hx: Math.round(h1r.x), hy: Math.round(h1r.y),
+        bandX: bandBox ? Math.round(bandBox.x) : -1, bandW: bandBox ? Math.round(bandBox.width) : -1,
+        navX: Math.round(nav.getBoundingClientRect().x), navW: Math.round(nav.getBoundingClientRect().width),
+        asideCount: aside ? aside.querySelectorAll('a').length : 0,
+        gapFromH1: chip ? Math.round(chip.getBoundingClientRect().y - h1r.bottom) : -1,
+        gapFromAside: asideBox && chip ? Math.round(chip.getBoundingClientRect().y - asideBox.bottom) : -1,
+      };
+    });
+    await c.close();
+    return m ?? { fs: '', lh: '', ls: '', fw: '', hx: -1, hy: -1, bandX: -1, bandW: -1, navX: -1, navW: -1, asideCount: -1, gapFromH1: -1, gapFromAside: -1 };
+  };
+  const accD = await storeTopAt(D, '#/store/accessories');
+  const accT = await storeTopAt(T, '#/store/accessories');
+  const accM = await storeTopAt(M, '#/store/accessories');
+  ok('the store accessories top structure (F-25, D/T/M)',
+    accD.fs==='80px' && accD.lh==='84px' && accD.ls==='-1.2px' && accD.fw==='600' &&
+    accD.bandX===90 && accD.bandW===1260 && accD.hx===90 && accD.hy===124 &&
+    accD.asideCount===2 && accD.gapFromH1===65 &&
+    accT.fs==='64px' && accT.lh==='68px' && accT.ls==='-0.576px' &&
+    accT.bandX===52 && accT.bandW===730 && accT.navX===52 && accT.navW===730 && accT.gapFromH1===65 &&
+    accM.fs==='48px' && accM.lh==='52.0077px' && accM.ls==='-0.144px' &&
+    accM.hx===24 && accM.navX===24 && accM.asideCount===2 && accM.gapFromAside===53,
+    JSON.stringify({accD, accT, accM}));
+  // the per-category variant (mac 60/60/46) + the vision tight variant (51/51/37)
+  const accMacD = await storeTopAt(D, '#/store/mac/accessories');
+  const accMacM = await storeTopAt(M, '#/store/mac/accessories');
+  const accVisD = await storeTopAt(D, '#/store/vision/accessories');
+  const accVisM = await storeTopAt(M, '#/store/vision/accessories');
+  ok('the per-category top gaps + the vision tight variant (F-25)',
+    accMacD.gapFromH1===60 && accMacD.asideCount===0 && accMacD.fs==='80px' &&
+    accMacM.gapFromH1===46 && accMacM.hy===104 &&
+    accVisD.gapFromH1===51 && accVisM.gapFromH1===37,
+    JSON.stringify({accMacD, accMacM, accVisD, accVisM}));
+  // the M-1 audit pin: the ≥1300 band escape's runtime behavior
+  {
+    const c = await page({ width: 1440, height: 900 });
+    await c.goto(url+'#/store/accessories'); await c.reload(); await c.waitForTimeout(400);
+    const m = await c.evaluate(() => {
+      const nav = document.querySelector('nav.accessories-chapternav');
+      if (!nav) return null;
+      const cs = getComputedStyle(nav);
+      const r = nav.getBoundingClientRect();
+      return { ml: cs.marginLeft, x: Math.round(r.x), w: Math.round(r.width) };
+    });
+    await c.close();
+    const m1 = m ?? { ml: '', x: -1, w: -1 };
+    const c2 = await page({ width: 1299, height: 900 });
+    await c2.goto(url+'#/store/accessories'); await c2.reload(); await c2.waitForTimeout(400);
+    const off = await c2.evaluate(() => {
+      const nav = document.querySelector('nav.accessories-chapternav');
+      if (!nav) return null;
+      return { ml: getComputedStyle(nav).marginLeft, w: Math.round(nav.getBoundingClientRect().width) };
+    });
+    await c2.close();
+    const m2 = off ?? { ml: '', w: -1 };
+    ok('the store band escape on at 1440, OFF at 1299 (the s44 audit M-1)',
+      m1.ml==='-140px' && m1.x===90 && m1.w===1260 && m2.ml==='0px' && m2.w<1000,
+      JSON.stringify({m1, m2}));
+  }
+  // the L-5 audit pin: the home overview chip band at tablet (family B)
+  {
+    const c = await page({ width: 834, height: 1216 });
+    await c.goto(url+'#/home'); await c.reload(); await c.waitForTimeout(400);
+    const hm = await c.evaluate(() => {
+      const ul = document.querySelector('.marketing-chapternav-list-overview');
+      if (!ul) return null;
+      const cs = getComputedStyle(ul);
+      return { gap: cs.gap, padTop: cs.paddingTop, disp: cs.display };
+    });
+    await c.close();
+    const hT = hm ?? { gap: '', padTop: '', disp: '' };
+    ok('the home overview chip band at tablet (the s44 audit L-5)',
+      hT.disp==='flex' && hT.gap==='10px' && hT.padTop==='40px', JSON.stringify(hT));
+  }
   const stD = await storeChipAt(D), stM = await storeChipAt(M);
   ok('the store re-chapternav family C (F-24)',
     stD.disp==='grid' && stD.pad==='0px' && stD.iconH==='64px' && stD.h===92 && stD.gap===40 && stD.rows===1 &&

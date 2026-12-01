@@ -59,7 +59,7 @@ export const MarketingChapterNav = memo(function MarketingChapterNav({
                 </span>
                 <span className="chapternav-label chapternav-label-overview">
                   {chip.label}
-                  {chip.isNew ? <span className="chapternav-badge-overview">New</span> : null}
+                  {chip.isNew ? <span className="chapternav-badge-overview">{chip.badgeText ?? "New"}</span> : null}
                 </span>
               </a>
             ) : (
