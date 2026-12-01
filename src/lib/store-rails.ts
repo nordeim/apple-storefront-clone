@@ -463,8 +463,10 @@ export const STORE_RAILS: readonly StoreRail[] = [
  * reference's own NBSP joins (the same forms as the home footnotes' fn0);
  * the ‡ text carries U+2011 non-breaking hyphens ("Trade\u2011in" ×3,
  * "third\u2011party" ×6). Rendered by StoreFootnotes after the bottom
- * Quick Links section, on every route that renders the rails (the store
- * index + airpods/accessories + the seven per-category accessories views).
+ * Quick Links section, on every route that renders the rails — the store
+ * index + the seven per-category accessories views (StorePage's else
+ * branch; the plain airpods/accessories routes take the if branch and
+ * render their own page families, no rails — the s38-cycle audit's L-2).
  * The ◊ marker's footnote has no rail-card marker on the store index — the
  * reference ships it for its /sg/red/ family; the clone renders the set
  * verbatim (measured). */

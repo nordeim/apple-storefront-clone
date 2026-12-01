@@ -141,7 +141,7 @@ JS-toggled Tailwind display utilities (§9 trap #2).
 
 ## §7 Catalog & Content Model
 
-Typed constants, not a CMS: `src/lib/catalog.ts` (8 categories, 12 products,
+Typed constants, not a CMS: `src/lib/catalog.ts` (8 categories, 35 products,
 option matrices with SGD deltas + colour hex swatches, id→product index,
 token-substring AND-match search), `src/lib/site-content.ts` (nav links, the
 `flyoutSections()` content model — the reference's measured per-category structures
@@ -173,7 +173,7 @@ with the reference's own measured artwork base colour as its art (D1), the
 marquee play/pause state machine, the light Apple One section and the four
 measured footnotes; `ENTERTAINMENT_INFO_LABELS` joins the derivation).
 The
-sitemap seam (`src/lib/sitemap.ts`) enumerates 592 routes from exactly
+sitemap seam (`src/lib/sitemap.ts`) enumerates 590 routes from exactly
 these sources — the route set can never drift from the catalog.
 
 ## §8 Accessibility Implementation
@@ -251,7 +251,7 @@ npm run build                      # dist/index.html ~788.35 kB (CSS 86.1 kB)
 npm run test:e2e                   # 135/135 (97 pins + 38 axe scans)
 npm run test:smoke                 # 173 assertions, 0 console errors
 npm run sitemap                    # if routes changed: regenerate + re-check the
-                                   #   count (592 / 519 info) and idempotency
+                                   #   count (590 / 517 info) and idempotency
 ```
 
 Plus: counts swept in README/PAD/SKILL; no `TODO`/placeholder text; docs and
@@ -1082,11 +1082,11 @@ commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
   over `vite preview --host 127.0.0.1:4173`; the a11y tier =
   `tests/e2e/a11y.spec.ts` (axe-core WCAG 2 A+AA, two measured-reference
   exclusions documented in the spec header)
-- Smoke: **163 assertions**, `file://dist/index.html`, 0 console errors — the
+- Smoke: **173 assertions**, `file://dist/index.html`, 0 console errors — the
   battery is now JSDoc-typed and covered by `typecheck:tests`; the green
   check counts the FAIL lines too (the session-21 lesson: the fix tree
   shipped two latent smoke FAILs a count-only check missed)
-- Sitemap: **592 routes / 519 info pages** generated from the seam (session 31: the F-11
+- Sitemap: **590 routes / 517 info pages** generated from the seam (session 31: the F-11
   watch line-up expansion is NOT net-zero — the four new product routes join and only
   the two abandoned watch info routes de-list (−2), because the two Hermès models
   carry no dedicated info slugs to abandon — their family label "Apple Watch Hermès"

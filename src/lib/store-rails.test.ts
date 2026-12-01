@@ -424,9 +424,9 @@ describe("STORE_RAILS (the reference's measured store editorial rails)", () => {
     }
     // F-11 (session 31): "AirPods 5 - New" joins the alias class — the rail
     // card converts to the product route and its measured price arg drops
-    // (the Apple HomeView - New pattern; the colour-suffixed Max 2 card
-    // stays info-routed with its measured price — the colour-suffix
-    // convention)
+    // (the Apple HomeView - New pattern). The colour-suffixed Max 2 card
+    // was believed to stay info-routed until F-18d re-measured it — see
+    // the re-route block below.
     const airpods5 = byHeader("Home essentials.")?.cards.find((c) => c.label === "AirPods 5 - New");
     expect(airpods5?.productId).toBe("airpods-5");
     expect(airpods5?.desc).toBeUndefined();
@@ -540,7 +540,12 @@ describe("STORE_RAILS (the reference's measured store editorial rails)", () => {
     ];
     for (const rail of STORE_RAILS) {
       for (const card of rail.cards) {
-        if (card.productId && !GST_CARDS.includes(card.label)) {
+        // The s38 audit's I-3: the negative sweep covered productId cards
+        // only — a future gstApprox on a non-product card would render
+        // nothing (the renderer guards on product) and escape both sweeps.
+        // Every card outside the measured four now asserts false, product
+        // card or not.
+        if (!GST_CARDS.includes(card.label)) {
           expect(card.gstApprox ?? false, card.label).toBe(false);
         }
       }
@@ -557,6 +562,12 @@ describe("STORE_RAILS (the reference's measured store editorial rails)", () => {
     const diamond = STORE_FOOTNOTES[0];
     expect(diamond?.text).toBe("From now until 4\u00A0December\u00A02026, Apple will donate US$5 for every purchase made with Apple\u00A0Pay at an Apple Store, in the Apple Store app or on apple.com. Donations are limited to a maximum of three million US dollars (US$3,000,000). The donation goes to Fund for the Global Fund, a US charity, to fight AIDS and help fund critical health\u00A0programmes.");
     expect(STORE_FOOTNOTES[1]?.text).toBe("An approximation. Fees may vary over time.");
+    // The s38 audit's M-1: the §/±/† trial-offer bodies (the destinations of
+    // the F-18h markers) were the three unpinned texts — every other body
+    // carries a full byte-exact pin, so these three join the same class.
+    expect(STORE_FOOTNOTES[2]?.text).toBe("New and qualified returning subscribers only. S$13.98/month after free trial. Apple TV subscription does not include third-party branded subscription services or content available for rental or purchase in the Apple TV app. Only one offer per Apple Account and only one offer per family if you\u2019re part of a Family Sharing group, regardless of the number of devices that you or your family purchase. This offer is not available if you or your family have previously accepted an Apple TV subscription three-months-free or one-year-free offer. Offer valid for three months after eligible device has been activated. Plan automatically renews until cancelled. Restrictions and other terms apply.");
+    expect(STORE_FOOTNOTES[3]?.text).toBe("New subscribers only. S$11.98/month after trial. Offer is available for new Apple Music subscribers with a new eligible device for a limited time only. Offer redemption for eligible audio devices requires connecting or pairing to an Apple device running the latest iOS or iPadOS. Offer redemption for Apple Watch requires connecting or pairing to an iPhone running the latest iOS. Offer good for three months after eligible device activation. Only one offer per Apple Account, regardless of the number of eligible devices you purchase. Plan automatically renews until cancelled. Restrictions and other terms apply.");
+    expect(STORE_FOOTNOTES[4]?.text).toBe("New and qualified returning subscribers only. S$9.98/month after free trial. Only one offer per Apple Account and only one offer per family if you\u2019re part of a Family Sharing group, regardless of the number of devices that you or your family purchase. This offer is not available if you or your family have previously accepted an Apple Arcade three-months-free offer. Offer valid for three months after eligible device activation. Plan automatically renews until cancelled. Restrictions and other terms apply. Game availability for the hundreds of titles across devices varies based on hardware and software compatibility. Some content may not be available in all areas.");
     // the ‡ text: 9 measured U+2011s ("Trade\u2011in" ×3, "third\u2011party" ×6)
     const tradeInFootnote = STORE_FOOTNOTES[5]?.text ?? "";
     expect(tradeInFootnote.startsWith("Trade\u2011in values determined by Apple\u2019s approved third\u2011party partner")).toBe(true);

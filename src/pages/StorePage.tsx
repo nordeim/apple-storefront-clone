@@ -170,8 +170,10 @@ export function StorePage({ category, view }: { category?: CategoryId; view?: "a
           {/* F-18i (s38): the reference's own store-page footnotes block — the
               destination of the rail cards' inline footnote markers
               (∆ ± § † ‡ ※ #), rendered on every route that renders the
-              rails (the store index + airpods/accessories + the seven
-              per-category accessories views — the else branch). */}
+              rails — the store index + the seven per-category accessories
+              views (this else branch; the plain airpods/accessories routes
+              take the if branch and render their own page families, no
+              rails). */}
           <StoreFootnotes />
           <section aria-labelledby="store-all-products" className="mt-16">
             <h2 id="store-all-products" className="m-0 mb-8 font-display text-[28px] leading-tight font-semibold tracking-[-0.012em]">

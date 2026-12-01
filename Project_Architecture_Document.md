@@ -2203,7 +2203,7 @@ credentials.
 | E2E — entertainment | 1 | 6 | `tests/e2e/entertainment.spec.ts` | Playwright (1440×900; the services family pins + the marquee state machine) |
 | E2E — service pages | 1 | 25 | `tests/e2e/service-pages.spec.ts` | Playwright (1440×900; the per-service family pins + the rail state machine, sessions 17–21 blocks) |
 | E2E — a11y scans | 1 | 38 | `tests/e2e/a11y.spec.ts` | Playwright + @axe-core/playwright (WCAG 2 A+AA) |
-| File:// smoke battery | 1 | 163 assertions | `tests/e2e/smoke.mjs` | Playwright library |
+| File:// smoke battery | 1 | 173 assertions | `tests/e2e/smoke.mjs` | Playwright library |
 
 ### 7.2 Test Patterns
 
@@ -2235,9 +2235,9 @@ credentials.
 `npm run build` → `vite build` with `react()`, `@tailwindcss/vite`, and
 `viteSingleFile()` → **one artifact: `dist/index.html`** (measured 788.35 kB /
 198.03 kB gzip this cycle; CSS 86,131 bytes / 1,194 rules, measured as the inlined
-<style> block — the session-36 record's 85,987 was the standalone-asset
-measurement; the CSS source is unchanged since session 36 and hash-identical
-across the S37 trees). No server bundle, no image
+<style> block — the F-18 growth over the s37 tree's 85,943 bytes: the store
+footnotes section + the sup marker CSS; the session-36 record's 85,987 was the
+standalone-asset measurement). No server bundle, no image
 pipeline, no external requests.
 
 ### 8.2 Environment Variables

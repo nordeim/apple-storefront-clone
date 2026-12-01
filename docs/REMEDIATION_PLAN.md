@@ -3651,3 +3651,243 @@ canonical form (the s37 lesson, re-confirmed).
   pushed via `docs/ssh_git_wrapper_v3.py --remote
   git@github.com:nordeim/apple-storefront-clone.git` (dry-run first, the
   key shredded after).
+
+## Session 39 (S39) — the per-product name-form corpus cycle (the F-19 product-page h1/title + buy-shelf label re-model + the s38-cycle audit findings paid)
+
+Workspace at HEAD `579e2ff` (the pushed S38 tree + `docs/session_65.md`, the
+operator's S38 chat-log paste). Baseline gates re-verified first, all
+byte-matching the docs: lint 0 (+3 accepted) · typecheck ×2 · unit 22/432 ·
+build 788.35/198.03 kB · e2e 135/135 · smoke 173/173 · sitemap 590/517
+(idempotent, zero-delta regeneration). PostgreSQL 17 verified via the
+idempotent `docs/setup_pg_z.sh` (postgres@app_db @ 127.0.0.1:5432).
+
+### The audit (read-only subagent, range 9658123..579e2ff): 0C/0H/1M/3L/4I
+
+- **M-1** — three of the eight new STORE_FOOTNOTES bodies (the § TV index 2,
+  the ± Music index 3, the † Arcade index 4 — the trial-offer legalese, each
+  ~500-700 chars) are pinned NOWHERE: the corpus test pins the markers + the
+  texts of indices 0/1/5/6/7 only, and smoke pins footCount===8 + the ◊ text.
+  A mis-transcription in the ±/§/† destinations ships with zero detector
+  fire — against the pin-the-measured-bytes discipline the other five bodies
+  follow.
+- **L-1** — the s38 docs sweep left stale CURRENT-STATE figures in contract
+  lockstep locations: SKILL Appendix B "Smoke: 163 assertions" (173 — §11 of
+  the same file says 173, an internal contradiction) + "Sitemap: 592/519"
+  (590/517), SKILL §7 "enumerates 592 routes" (590), SKILL §11 gate comment
+  "592/519" (590/517), DEPLOYMENT §1 "592 enumerated routes" (590) + the
+  pre-existing "5 per-service pages" (7-item list), "12 products" (35),
+  "564 info pages" (517), DEPLOYMENT §29 "592 URLs" (590), and PAD §8.1's
+  s37 explanation "the CSS source is unchanged since session 36" — falsified
+  by this increment's own +4 CSS rules (`.store-fn` etc.).
+- **L-2** — the new F-18i comments in store-rails.ts + StorePage.tsx claim
+  the footnotes render on "airpods/accessories" routes: the rails (and the
+  footnotes) render ONLY in StorePage's else-branch — the store index + the
+  7 per-category accessories views; plain `#/store/airpods` and
+  `#/store/accessories` take the if-branch (their own page families) and
+  render neither.
+- **L-3** — the F-11-era comment on store-rails.test.ts's AirPods-5 card
+  still says the Max 2 card "stays info-routed with its measured price — the
+  colour-suffix convention": the F-18d landing five lines below re-routed
+  that exact card to a product page and dropped its measured price.
+- **I-1** — README + the feat commit message say Holiday picks carries
+  "five NBSP labels"; the actual count is six (the diff itself is right).
+- **I-2** — the sup markers enter the rail-card accessible names — parity
+  behavior (the service-pages precedent), no action.
+- **I-3** — the gstApprox negative sweep only covers productId cards; a
+  future gstApprox on a non-product card would render nothing and escape.
+  Cheap hardening: extend the negative sweep to every non-flagged card of
+  every rail (all render no GST line).
+- **I-4** — StoreFootnotes adds aria-label="Footnotes" (the cited anatomy
+  has none) — a small positive deviation, kept.
+
+### The mobile-nav standing verification (390×844, run before the changes)
+
+ALL PASS — the bar geometry byte-equal (logo x=0 w=48, Search@246, Bag@294,
+Menu@342, all 48×48 flush right); the menu mounts 11 rows + 11 expanders
+(display=block, visibility=visible, top=48); the Mac expansion renders its 3
+sections (37 links in the open menu — the 11-row top links + the 26 section
+links; the NBSP family rows byte-verified: "MacBook\u00A0Air"/"MacBook\u00A0Pro"/
+"Mac\u00A0mini"/"Mac\u00A0Studio" NBSP, "MacBook Neo" regular, measured); a
+sub-link navigates (#/product/macbook-air, title updates, menu unmounts);
+the re-open trap check PASSES (React-state remount, no Tailwind v4
+display-toggling defect); zero horizontal overflow on the 25 standing
+routes; zero console errors/warnings.
+
+### The F-19 drift re-measurement (live census, apple.com/sg, 2026-12-01)
+
+The D43 candidates measured live (fresh captures, 1440×900): the six buy
+pages' "All models." shelf card labels byte-extracted, all 32 measurable
+product configurator pages' h1s + tab titles extracted, the six marketing
+pages' h1s + content section heads extracted, and the goto/entertainment
+corpora re-measured. THE SCOPE DECISION (the one-arc-per-cycle rule): this
+cycle lands the PER-PRODUCT NAME-FORM corpus — the product-page h1/title
+forms + the buy-shelf labels (the D43's primary framing); the marketing
+section-head corpus + the goto/entertainment corpus + the content gaps are
+recorded as the D44 next-cycle candidates (all measured data preserved in
+the reference-investigation D43 row).
+
+1. **F-19a — the product-page h1 + tab-title forms (24 pages measured):**
+   the reference's own h1s carry "Buy " + per-product NBSP joins; its tab
+   titles carry REGULAR forms (the buy-watch title/h1 split precedent,
+   extended to every product): "Buy iPhone\u00A018\u00A0Pro" (h1) vs "Shop
+   iPhone 18 Pro and iPhone 18 Pro Max" (title); "Buy MacBook Neo" (both
+   regular); "Buy MacBook Pro" (h1) vs "Buy MacBook Pro with Liquid Retina
+   XDR" (title); "Buy MacBook Pro with PROLED XDR Display" (both regular —
+   the catalog name); "Buy Studio\u00A0Display" / "Buy Studio\u00A0Display XDR";
+   "Buy iPad\u00A0Air" / "Buy iPad\u00A0mini" (iPad Pro/iPad regular); "Buy
+   iPhone\u00A0Duo" / "Buy iPhone\u00A0Air" / "Buy iPhone\u00A017" / "Buy
+   iPhone\u00A017e" / "Buy iPhone\u00A016"; "Buy Apple\u00A0Watch Series\u00A012" /
+   "Buy Apple\u00A0Watch Ultra\u00A04" / "Buy Apple\u00A0Watch SE\u00A03" / "Buy
+   Apple Watch Hermès Series\u00A012" (NBSP ONLY on Series\u00A012) / "Buy Apple
+   Watch Hermès Ultra 4" (ALL regular — measured); "Buy Apple\u00A0Vision\u00A0Pro";
+   "Buy Apple HomeView" (REGULAR h1 — the inverse of the rail/shelf NBSP
+   forms); "Buy Apple\u00A0TV\u00A04K"; "Buy HomePod\u00A0mini\u00A02"; "Buy
+   HomePod" (regular); "Buy AirPods\u00A05" / "Buy AirPods\u00A0Pro\u00A03" /
+   "Buy AirPods Max 2" (regular). The three clone-only products (WCC,
+   AirTag 4-Pack, MagSafe Charger — the reference 404s) carry DERIVED forms
+   ("Buy AirPods\u00A05 with Wireless Charging Case" — the family NBSP join;
+   the two accessories regular), documented as derived.
+2. **F-19b — the buy-shelf product-name corpus (six "All models." shelves):**
+   buy-mac: "MacBook\u00A0Pro PROLED\u00A0XDR\u00A0Display" (3 NBSPs, NO "with" —
+   a different NAME form than the product page) + "Studio\u00A0Display XDR"
+   (1 NBSP); "MacBook Neo"/"MacBook Air"/"MacBook Pro"/"iMac"/"Mac mini"/
+   "Mac Studio"/"Studio Display" stay REGULAR (measured). buy-ipad: ALL
+   REGULAR — zero drift. buy-iphone: "iPhone\u00A0Duo", "iPhone\u00A018\u00A0Pro &
+   iPhone\u00A018\u00A0Pro Max" (the COMBINED card — the reference's own shelf
+   label for its two-Pro family; the clone's single 18 Pro product keeps
+   the reference's measured label, the card routes/buys iphone-18-pro),
+   "iPhone\u00A017", "iPhone\u00A017e", "iPhone\u00A016"; "iPhone Air" stays
+   REGULAR (the inverse of its own h1 NBSP form). buy-watch: "Apple\u00A0Watch
+   Series\u00A012" (2 NBSPs); Ultra 4/SE 3/Hermès×2 stay REGULAR. buy-vision:
+   "Apple Vision\u00A0Pro" (1 NBSP — Vision REGULAR, only Pro joined). buy-home:
+   "Apple\u00A0HomeView" (1 NBSP — the inverse of its regular h1); TV 4K/
+   HomePod mini 2/HomePod stay REGULAR. The eyebrows re-measured: ZERO
+   drift (every PRODUCT_EYEBROWS entry matches the live shelf tags).
+3. **D44 next-cycle candidates (measured, recorded in the D43 row):** the
+   marketing section-head corpus (watch h1 "Apple\u00A0Watch", vision h1
+   "Apple\u00A0Vision\u00A0Pro", mac "Unlock the world of\u00A0Apple.", iphone's
+   hero tile heads "iPhone\u00A0Duo"/"iPhone\u00A018\u00A0Pro" + line-up tile names
+   "iPhone\u00A0Air"/"iPhone\u00A017"/"iPhone\u00A017e"/"iPhone\u00A016" + "Upgrade
+   to\u00A0iPhone." + the feature-card labels "Apple\u00A0Trade\u00A0In"/"Apple\u00A0Store
+   App", watch's "Why Apple is the best place to buy Apple\u00A0Watch."/
+   "Apple\u00A0Watch essentials."/"Made for each\u00A0other."/"Apple\u00A0Watch" band,
+   vision's "New powerful M5\u00A0chip and comfortable\u00A0Dual\u00A0Knit\u00A0Band."/
+   "Take a closer\u00A0look."/"Explore Apple\u00A0Vision\u00A0Pro accessories."/"…for\u00A0developers.",
+   home's "Why Apple is the best place to shop Apple\u00A0Home."/"Get to know
+   Apple\u00A0Home." — with the MARKETING_INFO_LABELS slug-stability cascade
+   verified first: slugify folds NBSP and regular space to the same "-"); the
+   goto/entertainment corpora (the trade-in hero's INLINE Footnote◊ sup
+   anatomy — one paragraph, visuallyhidden "\u00A0Footnote\u00A0" + the ◊ sup —
+   vs the clone's separate footnote paragraph; the entertainment hero's 3
+   NBSPs "Spatial\u00A0Audio"/"here\u00A0—"/"on\u00A0Apple"; the section name "Apple\u00A0TV";
+   the music subheadAfter " Zero\u00A0ads."; the TV/arcade subhead NBSPs;
+   "Apple\u00A0Fitness+" H2); the content gaps (the iphone/watch/home marketing
+   pages' "New (RED) collection." sections; the watch shelf's (RED) card —
+   a 6-card shelf vs the clone's 5; the iPhone 18 Pro Max catalog question).
+
+### The clone-side model decisions (validated before the plan)
+
+- NEW seam `src/lib/product-display.ts`: `PRODUCT_BUY_NAMES` (the
+  Partial<Record<id, name-form>> overrides — 20 entries: the 19 measured
+  NBSP/different forms + the derived WCC form; every value's
+  NBSP-normalized form equals its product's catalog name — the anti-typo
+  guard) + `buyDisplayName(product)` (default: the catalog name);
+  `PRODUCT_TITLE_OVERRIDES` (2 entries: iphone-18-pro "Shop iPhone 18 Pro
+  and iPhone 18 Pro Max", macbook-pro "Buy MacBook Pro with Liquid Retina
+  XDR") + `productPageTitleBase(product)` (default: `Buy ${product.name}`).
+  The h1 renders `Buy {buyDisplayName(product)}`; the tab title derives
+  from `productPageTitleBase` — the reference's own title/h1 byte split
+  (titles regular, h1s NBSP) mirrored per product, the buy-watch precedent
+  extended and documented in the route-title comment.
+- `src/lib/category-rails.ts`: `PRODUCT_SHELF_NAMES` (the Partial overrides
+  — 10 entries, PRODUCT_EYEBROWS' pattern beside it) consumed by
+  `categoryProductCards` — `label: PRODUCT_SHELF_NAMES[product.id] ??
+  product.name`; the href/productId/buyHref/price derivations unchanged
+  (the label is display-only; the aria name carries the NBSP form, as the
+  reference's own shelf does).
+- `PRODUCT_ALIASES` gains 13 raw-byte keys: "iPhone\u00A017e", "iPhone\u00A016",
+  "Studio\u00A0Display XDR", "iPhone\u00A0Air", "Studio\u00A0Display", "iPad\u00A0Air",
+  "iPad\u00A0mini", "Apple\u00A0Watch SE\u00A03", "Apple Watch Hermès Series\u00A012",
+  "Apple\u00A0Vision\u00A0Pro" (distinct from the chip's "Apple Vision\u00A0Pro"),
+  "AirPods\u00A05 with Wireless Charging Case", "AirPods\u00A0Pro\u00A03" + the
+  combined "iPhone\u00A018\u00A0Pro & iPhone\u00A018\u00A0Pro Max" (its normalized
+  form is not a canonical name so the detector cannot fire on it, but the
+  alias keeps findProductId resolving + the blanket value pin covering it).
+  The tripwire walk grows the new seam (Object.values(PRODUCT_BUY_NAMES) —
+  the CATEGORY_RAILS walk already carries the shelf labels) + the F-19
+  alias self-check; the pool re-measured after the landing.
+- The ProductPage's other name surfaces stay REGULAR (the clone's own
+  surfaces, no reference counterpart measured): "Choose your X" h2, the
+  "Added X to your Bag" status, the bag rows, the search results — the
+  catalog canonical names (documented in the plan + the seam comment).
+- L-1's docs corrections are one-line edits at the seven stale locations
+  (+ DEPLOYMENT §1's pre-existing "5 per-service"/"12 products"/"564 info"
+  staleness, paid while there); L-2/L-3 are comment rewords; M-1 is the
+  three missing byte-exact body pins; I-1 is the README count fix; I-3 is
+  the cheap negative-sweep extension.
+
+### S39-1 (the fix tree — the audit's findings paid, TDD RED first)
+
+- **M-1**: store-rails.test.ts gains the three byte-exact body pins
+  (STORE_FOOTNOTES[2]/[3]/[4] `.text` — `toEqual` on the full measured
+  strings, the diamond-text pin class).
+- **L-1**: SKILL Appendix B 163→173 + 592/519→590/517; SKILL §7 592→590;
+  SKILL §11 gate comment 592/519→590/517; DEPLOYMENT §1 592→590 + "5
+  per-service pages"→the 7-item reality + "12 products"→35 + "564 info
+  pages"→517; DEPLOYMENT §29 592→590; PAD §8.1's stale "unchanged since
+  session 36" clause → the s38 F-18 growth statement.
+- **L-2**: the store-rails.ts + StorePage.tsx F-18i comments reworded to
+  "the store index + the seven per-category accessories views" (drop the
+  "airpods/accessories" claim).
+- **L-3**: the store-rails.test.ts F-11-era parenthetical reworded to the
+  F-18d re-measurement ("the colour-suffix info-routing was re-measured as
+  drift at F-18d — see below").
+- **I-1**: README's "five NBSP labels" → six.
+- **I-3**: the gstApprox negative sweep extends to every non-flagged card
+  of every rail (no GST line renders).
+
+### S39-2 (the feature tree — the F-19 re-model, RED first)
+
+- `src/lib/product-display.ts` (NEW): the 20 buy-name overrides + the 2
+  title overrides + the two derivation helpers (the header comment carries
+  the full measured corpus + the derived-forms documentation).
+- `src/lib/route-title.ts`: the product case routes through
+  `productPageTitleBase` + the comment block documents the measured
+  title/h1 byte split per product.
+- `src/pages/ProductPage.tsx`: the h1 renders `Buy {buyDisplayName(product)}`.
+- `src/lib/category-rails.ts`: `PRODUCT_SHELF_NAMES` (10 entries) consumed
+  by `categoryProductCards`.
+- `src/lib/store-rails.ts`: the 13 new PRODUCT_ALIASES keys.
+- Unit pins RED-first: product-display.test.ts (NEW — the SHAPE pins on
+  both maps, the byte-exact forms, the dead-key guards, the
+  normalized-equals-catalog-name anti-typo guards with the combined-label
+  exception documented, the title-base derivation), route-title.test.ts
+  (the product titles incl. the two overrides + the byte-split comment),
+  category-rails.test.ts (the shelf label byte pins + the negative pins —
+  the regular labels stay catalog forms), nbsp-tripwire.test.ts (the new
+  seam's walk call + the F-19 alias self-check + the pool re-measure).
+- E2E/smoke re-pins: store-flow.spec.ts's two product h1 pins updated to
+  the "Buy X" accessible-name forms; smoke.mjs's 8 product-heading pins
+  updated to the "Buy X" forms + the F-19 byte-exact probes (the h1 corpus
+  + the shelf label corpus via JSON.stringify, the F-18a probe class).
+
+### S39-3..S39-6 (gate, screenshots, docs, commit, push)
+
+- The full clean gate on the final tree (lint → typecheck ×2 → unit →
+  build → e2e → smoke → sitemap — the sitemap delta predicted ZERO: no
+  label-derived slug changes (the shelf/buy labels never feed slugify;
+  slugify folds NBSP anyway), verified by regeneration diff).
+- The mobile-nav standing verification re-run AFTER the changes (the
+  re-open trap check + the route overflow scan + the console check).
+- Screenshots: the standing 99 re-captured over the final tree.
+- Docs lockstep: README (the F-19 narrative + any count changes), AGENTS +
+  CLAUDE + DEPLOYMENT (the counts + build figures), PAD → v2.28 (the
+  revision block + §7.1 + §8.1), SKILL → v2.28.0 (the figures + the §12
+  s39 lesson + Appendix B project_state = session 39),
+  reference-investigation D43 (the F-19 drift record + the D44 next-cycle
+  candidates with ALL the measured marketing/goto/entertainment data),
+  worklog Task 151, `docs/session_66.md`, `.env.example` re-verified.
+- Atomic commits on main (fix tree → feat tree → docs → session log),
+  pushed via `docs/ssh_git_wrapper_v3.py --remote
+  git@github.com:nordeim/apple-storefront-clone.git` (dry-run first, the
+  key shredded after).

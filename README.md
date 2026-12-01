@@ -92,7 +92,7 @@ NBSP no-wrap join, "AirPods Pro 3 with Wrist Strap (RED)"; F-18, s38: the rails'
 carries the reference's own NBSP no-wrap joins, byte-measured per card — "The latest." seven titles
 incl. "iPhone 18 Pro"/"Apple Watch Series 12"/"MacBook Pro PROLED XDR Display" + the NBSP eyebrow
 "NEW 14” WITH M6" (the buy-mac shelf card measures the same form), "MacBook Neo" on
-Personalisation., the five NBSP-joined Holiday picks labels incl. "iPhone 17" and the three-NBSP
+Personalisation., the six NBSP-joined Holiday picks labels incl. "iPhone 17" and the three-NBSP
 "Smart Folio for iPad mini (A20 Pro) - Taupe - New", the HomePod mini 2 Green and AirPods Max 2
 Orange cards on Home essentials. — both of which RE-ROUTE to working configurators (the reference's
 own cards route to product pages — measured); the rails carry the reference's footnote-marker
