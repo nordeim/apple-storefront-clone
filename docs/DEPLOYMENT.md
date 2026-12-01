@@ -6,7 +6,7 @@ re-verified against this codebase** — the prior guide on this branch was
 written for the previous Next.js application and none of its facts (Drizzle,
 7 tables, 13 API routes, standalone server) applied. Verified truths this guide
 is built on: `npm run build` emits exactly one artifact — `dist/index.html`
-(782.26 kB, 196.51 kB gzip; CSS 85,987 bytes / 1,190 rules) — the application makes no
+(782.60 kB, 196.66 kB gzip; CSS 85,943 bytes / 1,190 rules, measured as the inlined <style> block — byte-identical to the session-36 build, verified by hash across the S37 trees) — the application makes no
 network requests and reads no environment variables at runtime, and the
 optional local PostgreSQL 17 is installed rootless by `docs/setup_pg_z.sh`
 (Verified accepting connections at `postgresql://postgres:postgres@127.0.0.1:5432/app_db`).
@@ -136,8 +136,8 @@ this automatically).
 
 ```bash
 npm run lint && npm run typecheck && npm run typecheck:tests
-npm run test                 # 22 files / 425 tests
-npm run build                # single file, ~782.26 kB
+npm run test                 # 22 files / 428 tests
+npm run build                # single file, ~782.60 kB
 npm run test:e2e             # 135 Playwright tests against the artifact (97 pins + 38 axe a11y scans)
 npm run test:smoke           # 163 assertions, zero console errors
 ```

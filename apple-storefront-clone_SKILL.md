@@ -8,12 +8,12 @@ description: >
   to it. Covers the architecture, design tokens, the Tailwind v4 trap log, the
   three-tier test suite, the build/SEO posture, and the hard lessons of the 2026-11
   remediation cycle.
-version: 2.25.0
+version: 2.26.0
 last_updated: 2026-11-30
 tags: [react, vite, tailwindcss-v4, typescript, spa, e-commerce-clone, e2e-testing, accessibility]
 ---
 
-# apple-storefront-clone — Engineering Skill (v2.25.0)
+# apple-storefront-clone — Engineering Skill (v2.26.0)
 
 > **What this is:** the distilled, codebase-verified engineering reference for
 > the remediated `apple-storefront-clone`. Every number below was measured in
@@ -48,7 +48,7 @@ entertainment/support pages. Philosophy:
 | TypeScript | 5.9.3 | `strict`, `noUnusedLocals/Parameters`, bundler resolution, `@/*` → `src/*` |
 | Vite | 7.3.7 | `react()` + `@tailwindcss/vite` + `viteSingleFile()`; dep scan pinned to `index.html` |
 | Tailwind CSS | 4.1.17 | CSS-first: `@theme` tokens in `src/index.css`; NO JS config; NO PostCSS config |
-| Vitest | 4.1.12 (jsdom 29.1.1) | 22 files / 425 tests (19 seam, 361 cases — incl. the goto-pages spec with its session-15 text-fidelity guard, the entertainment-page spec with its session-16 guard tier, the service-pages spec with its session-17..21 measured models + href round-trips + no-new-slugs guard + the D22-fidelity restoration tier, the store-rails, category-rails, airpods-page, accessories-page, accessories-category-pages and marketing-pages specs with their session-14 text-fidelity guards, and the s33-hardened nbsp-tripwire (6 tests: the NBSP/WJ/U+2011 self-checks + the 3136-label exhaustive walk) — + 3 render-level component specs, 64 cases: the ErrorBoundary + the service sections render family incl. the localnav pills + the scroll interception + the session-30 ProductArt geometry-bounds spec (45 cases — 38 one-per-ArtId (the s36 seam-derived exhaustive set), the s36 coverage pin, the s31 own-transform strengthening + the 6 stroke-extent cases incl. the s33 SVG-default-1/garbage-unset pins)) |
+| Vitest | 4.1.12 (jsdom 29.1.1) | 22 files / 428 tests (19 seam, 364 cases — incl. the goto-pages spec with its session-15 text-fidelity guard, the entertainment-page spec with its session-16 guard tier, the service-pages spec with its session-17..21 measured models + href round-trips + no-new-slugs guard + the D22-fidelity restoration tier, the store-rails, category-rails, airpods-page, accessories-page, accessories-category-pages and marketing-pages specs with their session-14 text-fidelity guards, and the s33-hardened nbsp-tripwire (7 tests: the NBSP/WJ/U+2011 self-checks + the s37 F-17 alias-coverage self-check + the 3142-label exhaustive walk) — + 3 render-level component specs, 64 cases: the ErrorBoundary + the service sections render family incl. the localnav pills + the scroll interception + the session-30 ProductArt geometry-bounds spec (45 cases — 38 one-per-ArtId (the s36 seam-derived exhaustive set), the s36 coverage pin, the s31 own-transform strengthening + the 6 stroke-extent cases incl. the s33 SVG-default-1/garbage-unset pins)) |
 | Playwright | 1.65.1 | 135 e2e over the production build (97 pins + 38 axe-core a11y scans); Chromium only (WebKit unavailable in the sandbox) |
 | axe-core | @axe-core/playwright ^4.14.1 (devDep) | WCAG 2 A+AA scan tier (`tests/e2e/a11y.spec.ts`); nothing ships in the single-file artifact |
 | ESLint | 10.15.0 (typescript-eslint 8.74.0) | Flat config; `skills/**` and `docs/**` ignored |
@@ -246,8 +246,8 @@ real screen readers (documented Unknown).
 
 ```bash
 npm run lint && npm run typecheck && npm run typecheck:tests   # 0 / clean / clean
-npm run test                       # 22 files / 425 tests
-npm run build                      # dist/index.html ~782.26 kB (CSS 86.0 kB)
+npm run test                       # 22 files / 428 tests
+npm run build                      # dist/index.html ~782.60 kB (CSS 86.0 kB)
 npm run test:e2e                   # 135/135 (97 pins + 38 axe scans)
 npm run test:smoke                 # 163 assertions, 0 console errors
 npm run sitemap                    # if routes changed: regenerate + re-check the
@@ -258,6 +258,28 @@ Plus: counts swept in README/PAD/SKILL; no `TODO`/placeholder text; docs and
 code in the same commit; `git status` clean before the SSH-wrapper push.
 
 ## §12 Lessons Learnt (the 2026-11 remediation cycle)
+
+The session-37 additions (encoded this cycle):
+
+- **A diff harness's normalization is a blind spot — pin the raw bytes of
+  every surface the harness normalizes.** The flyout diff's `norm`
+  collapsed NBSP→space, so the reference's own NBSP no-wrap typography was
+  invisible to every standing harness for 36 sessions while the label
+  corpus shipped regular spaces. The F-16 cycle started byte-pinning hero
+  subheads; this cycle's census found the same typography class across
+  ~45 labels (flyouts, footer, search overlay, chip row, footnotes, the
+  (RED) card title) — and the reference's NBSP usage is PER-SURFACE
+  inconsistent ("Apple Podcasts" NBSP-joined in the flyout but regular in
+  the footer; the flyout's "Apple Trade In" regular while the footer's is
+  doubly joined), so every surface must be byte-measured and modeled with
+  its own bytes, never normalized to a canonical form. slugify mapping
+  \u00A0 → "-" keeps every derived slug stable — the sitemap delta was
+  ZERO — but the product-naming NBSP spellings need raw-byte alias
+  entries or familyLink-style resolvers silently info-route (the tripwire
+  detector caught the chip label exactly this way). Lesson: wherever a
+  harness normalizes, add a byte-exact pin for the same surface — the
+  normalization that makes the diff pass is the same normalization that
+  hides the drift.
 
 The session-36 additions (encoded this cycle):
 
@@ -924,9 +946,9 @@ lockfiles, running app) → IMPLEMENT (small typed test-backed increments) →
 VERIFY (the full gate, browser-verified UI) → DELIVER (atomic conventional
 commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
 
-## Appendix B — project_state (measured 2026-12-01, session 36)
+## Appendix B — project_state (measured 2026-12-01, session 37)
 
-- Unit: **22 files / 425 tests** (19 seam files, 361 cases — cart (+ `bagLineSummary`),
+- Unit: **22 files / 428 tests** (19 seam files, 364 cases — cart (+ `bagLineSummary`),
   catalog, checkout, the per-category flyout content model, home tiles,
   money, router (+ `hasBuyParam` + the per-category accessories view + the six
   D17 marketing routes + the five D18 goto routes), route-title (+ the seven D16
@@ -975,8 +997,8 @@ commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
   tracking-stripped external links (the strip list grew `cid`), the no-new-slugs
   guard, the service-factory round-trip, the session-17..19 text-fidelity tier,
   the D22-fidelity restoration tier (M-1..M-3) + the Explicit/inline-digit guard
-  classes), the s33-hardened nbsp-tripwire (6 tests: the NBSP fires/aliased pair,
-  the U+2011 fires/direction/aliased triple, and the exhaustive 3139-label walk
+  classes), the s33-hardened nbsp-tripwire (7 tests: the NBSP fires/aliased pair,
+  the U+2011 fires/direction/aliased triple, the s37 F-17 alias-coverage self-check, and the exhaustive 3142-label walk
   over every routing-label seam incl. the s34 store-rails home seam — the
   sentinels pin the marketing WJ name, the TV gallery title, the goto cta,
   the aliased rail card and the F-14 band/section labels), sitemap + robots — plus the render-level
@@ -1085,7 +1107,7 @@ commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
   promo) — 564 info pages, 612 unchanged again: +1 service −1 info);
   robots.txt rendered by the same seam + generator (one `VITE_SITE_URL` stamps
   both; the value resolves from the shell or a `.env` file via Vite `loadEnv`)
-- Build: `dist/index.html` **782.26 kB / 196.51 kB gzip**; CSS **85,987 bytes /
+- Build: `dist/index.html` **782.60 kB / 196.66 kB gzip**; CSS **85,943 bytes /
   1,190 rules** (the session-17 `service-*` family added ~7.5 kB / 100 rules,
   the session-18 D22 block ~4 kB / 52 rules, the session-19 D23 families
   ~1.3 kB / 15 rules + the session-21 S21-1/D25 families ~6.3 kB / 84 rules,

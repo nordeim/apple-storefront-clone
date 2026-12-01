@@ -19,7 +19,7 @@ Apple's proprietary assets were deliberately not copied or hot-linked.
 | Lint | `npm run lint` (ESLint 10 flat config — must exit 0) |
 | Typecheck (app) | `npm run typecheck` |
 | Typecheck (tests + configs) | `npm run typecheck:tests` |
-| Unit tests | `npm run test` (Vitest, jsdom — 22 files / 425 tests) |
+| Unit tests | `npm run test` (Vitest, jsdom — 22 files / 428 tests) |
 | Production build (single file → `dist/index.html`) | `npm run build` |
 | E2E suite (builds + serves `dist/` via `vite preview`) | `npm run test:e2e` (Playwright — 135 tests: 97 pins + 38 axe-core a11y scans) |
 | File-protocol smoke battery | `npm run test:smoke` (163 assertions over `dist/index.html`) |
@@ -43,7 +43,7 @@ npm run dev          # → http://localhost:5173
 
 ```bash
 npm run typecheck    # clean, no output
-npm run test         # 22 files / 425 tests passed
+npm run test         # 22 files / 428 tests passed
 npm run build        # dist/index.html (~780.60 kB single file)
 npm run test:e2e     # 135 passed (97 pins + 38 axe a11y scans)
 ```
@@ -54,11 +54,17 @@ Node.js ≥ 20 (verified on Node 24); npm is the package manager and `package-lo
 
 **Parity with the reference home page:** the (RED) Apple Pay donation ribbon (F-16c, s36: the measured
 "Until 4 December.*" sentence with the reference's own NBSP typography, the "*" footnote marker that
-jumps to the home footnotes, and the Shop link → the store index), translucent global nav with hover flyouts (the
+jumps to the home footnotes, and the Shop link → the store index; F-17e, s37: the home footnotes carry
+the reference's own NBSP joins — "4 December 2026", "Apple Pay", "August 2026",
+"visit apple.com/HRAccuracy", "Apple TV", "all languages"), translucent global nav with hover flyouts (the
 reference's measured per-category content model — Mac/iPad/iPhone/Watch/AirPods/Vision carry the
 Explore/Shop/More-from structure with the reference's full product-family rows in Explore; Home carries
 the reference's restructured Explore/Shop/More-from model; Entertainment and Accessories carry
-two-section flyouts; Store and Support carry their captured three-section models), 3 hero tiles +
+two-section flyouts; Store and Support carry their captured three-section models; F-17a, s37: the label
+corpus carries the reference's own NBSP no-wrap joins — byte-measured per surface, e.g.
+"MacBook Air"/"Mac mini" in the Mac rows, "Apple Watch Nike" in the Watch rows, the iphone flyout's
+"Explore iPhone" heading, the entertainment flyout's "Apple Music" while its own "Apple TV" and
+"Apple Fitness+" stay regular), 3 hero tiles +
 6 promo tiles (2-column grid ≥735px; F-15, s35: the (RED) Collection seasonal tile with its NBSP
 subhead and footnote marker + the MERGED "iPhone" line-up tile with the reference's own U+2060 word-joiner
 subhead — the iPhone Duo "Hello, hello." reveal went with the tile it named; F-16a/b, s36: all three
@@ -81,7 +87,8 @@ prices and card themes; F-15, s35: the "(RED)." World AIDS Day rail replaced the
 finds." rail in the measured slot 2 — its four product-naming (RED) labels route to working
 configurators via the alias map with catalog-derived prices (D10), the AirTag-with-key-ring card
 carries the measured S$89.00 and the editorial promo routes to the one (RED) info page the home
-tile's Learn more also routes to; the seasonal card placement re-measured live per the session-24 F-4 sweep —
+tile's Learn more also routes to (F-17f, s37: the fifth card's title carries the reference's own
+NBSP no-wrap join, "AirPods Pro 3 with Wrist Strap (RED)"); the seasonal card placement re-measured live per the session-24 F-4 sweep —
 the editorial cards interleave with the accessory cards in Personalisation./Home essentials., the
 ALL ACCESSORIES card closes Holiday picks., and Only at Apple. carries the reference's current seven
 cards; catalog-matched cards route to the clone's product pages, the service-editorial
@@ -257,7 +264,8 @@ price), an in-memory bag with a nav popover, GST-inclusive totals (9%), validate
 (6-digit postal code, 8-digit +65 numbers), order confirmation, order-status lookup, live search
 (overlay + results page; the empty-query overlay carries the reference's measured five-label Quick
 Links set, F-16d — Shop Gifts / Find a Store / AirPods / Apple Intelligence / Apple Trade In, modeled
-in the site-content seam so the labels join the sitemap derivation), entertainment and support pages,
+in the site-content seam so the labels join the sitemap derivation; F-17c, s37: the "Apple Trade In"
+label carries the reference's own one-NBSP join), entertainment and support pages,
 404 handling, skip link, focus management on
 navigation, `prefers-reduced-motion` support, a page-level error boundary that keeps the shell usable after
 a render crash (and recovers on the next navigation), and an axe-core WCAG 2 A+AA e2e scan tier.

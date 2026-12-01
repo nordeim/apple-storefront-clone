@@ -1,12 +1,69 @@
-# apple-storefront-clone — Master Project Architecture Document (PAD) v2.25
+# apple-storefront-clone — Master Project Architecture Document (PAD) v2.26
 
 **Classification:** Internal Engineering Reference
 **Status:** DEFINITIVE, PRODUCTION-LOCKED BLUEPRINT
 **Companion Document:** `README.md` (quick start), `AGENTS.md` (agent traps), `CLAUDE.md` (conventions), `docs/reference-investigation.md` (parity dossier)
-**Last Updated:** 2026-12-01 (session 35)
+**Last Updated:** 2026-12-01 (session 37)
 **Audience:** Senior Engineers, Tech Leads, DevOps, and Onboarding Engineers
 **Rule:** Every architectural decision in this document traces to a specific rationale.
 Nothing is here "because it's popular."
+
+#### Revision Block — v2.26 (the session-37 cycle — the NBSP typography cycle: the F-17 nav-family label corpus re-model + the s36 audit findings paid)
+
+- `[FIX]` **The s36 audit findings paid (0C/0H/0M/3L/2I):** L-1 the ART_IDS
+  coverage pin's comment now states its actual contract (the derivation IS
+  the coverage — a tile art joins the bounds loop by construction; the pin
+  fails only if ART_IDS ever reverts to a literal list, mutation-verified;
+  a new seam naming an ArtId escapes both, noted for the next guard
+  extension); L-2 the NBSP/WJ tripwire walk grows SEARCH_QUICK_LINKS (its
+  labels all reach the pool via other seams, so the payment is the walk
+  call + a seam-SHAPE pin, the s35 M-1 precedent; the RIBBON seam joins
+  HOME_FOOTNOTES in the documented exclusions — its
+  sentence/shopLabel/footnoteMarker fields are prose the collector never
+  reads); L-3 the dead `ribbon-chevron` class dropped (no such rule ever
+  shipped; the bare span stays as the .ribbon-link gap's flex item); I-1
+  the `#home-footnotes` e2e pin upgraded toBeAttached → toBeVisible.
+- `[FEAT]` **The F-17 NBSP typography re-model (live census, 2026-12-01):**
+  the reference's own NBSP no-wrap joins — invisible to every standing
+  harness (the flyout diff's `norm` collapses NBSP→space) — byte-measured
+  on every nav-family surface and re-modeled per surface: F-17a the flyout
+  label corpus (28 labels + the iphone Explore heading —
+  `STORE_CATEGORY_LABELS.watch` = "Apple\u00A0Watch" feeding the store
+  flyout's category row, the watch flyout's Explore-All/Shop template
+  links, the accessories flyout's row and the buy-watch h1; the mac/ipad
+  family rows; the watch Nike/Hermès family rows; the vision Explore row;
+  the home flyout's Apple TV 4K + Apple TV app; the entertainment flyout's
+  five service labels + its two support rows — its own "Apple TV" and
+  "Apple Fitness+" stay regular, measured; the support flyout's Apple
+  Account and Password; the watch shop branch's accessories row ships as
+  an explicit regular-space literal — the template would render the NBSP
+  form the reference does not ship there); F-17b the footer's nine labels
+  (Apple Pay, Manage Your Apple Account, the Entertainment column's six
+  — "Apple Podcasts" stays regular, measured — and Apple Trade In with
+  both NBSPs); F-17c the search overlay's "Apple Trade\u00A0In" (one NBSP —
+  a different form than the footer's); F-17d the chip row's "Apple
+  Vision\u00A0Pro"; F-17e the home footnotes' sentence joins; F-17f the
+  (RED) rail's fifth card title. `familyLink` delegates to the alias-aware
+  `railCardHref` (the s13-4 one-routing-rule) and `PRODUCT_ALIASES` gains
+  the ten raw-byte keys (the nine product-naming NBSP spellings + the
+  chip's — the tripwire detector itself fired on the chip label and
+  caught the missing alias, exactly as designed).
+- Gates: lint 0 (+3 accepted) · typecheck ×2 · unit **22 files / 428
+  tests** (19 seam / 364 + 3 component / 64) · build **782.60 kB / 196.66
+  kB gzip** (CSS 85,943 bytes / 1,190 rules, measured as the inlined
+  <style> block — byte-identical to the session-36 build, hash-verified
+  across the S37 trees) · e2e **135/135** (97 pins + 38 axe) · smoke
+  **163/163** zero FAIL lines, zero console errors · sitemap **592 routes /
+  519 info** (the ZERO-delta prediction held — slugify maps \u00A0 to
+  "-", so every info slug is byte-stable; MEASURED idempotent). 99
+  screenshots re-captured over the final tree.
+- **Recorded next-cycle candidate (D41):** the store/marketing-family
+  product-name NBSP corpus (the reference NBSP-joins catalog names on the
+  store rails and buy shelves — "iPhone 18 Pro", "Apple Watch Series
+  12", "MacBook Neo", incl. a measured U+2011 in an accessory card name)
+  moves catalog.ts product names and every surface rendering them; the
+  reference's /sg/store stale-cached footer variant documented (older
+  labels, no NBSPs — the clone models the current build's footer).
 
 #### Revision Block — v2.25 (the session-36 cycle — the (RED) ribbon cycle: the F-16 NBSP/ribbon/search re-model + the s35 audit findings paid)
 
@@ -2065,7 +2122,7 @@ credentials.
 
 | Category | Files | Tests | Location | Framework |
 |---|---|---|---|---|
-| Unit (seam) | 19 | 361 | `src/lib/*.test.ts` | Vitest 4 + jsdom (the s36 F-16 NBSP/ribbon/search pins; the s35-hardened tripwire walks 3136 labels) |
+| Unit (seam) | 19 | 364 | `src/lib/*.test.ts` | Vitest 4 + jsdom (the s37 F-17 NBSP-corpus pins + the footer service-label pins; the s37-hardened tripwire walks 3142 labels) |
 | Unit (component) | 3 | 64 | `src/components/{ErrorBoundary,ServiceSections,ProductArt}.test.tsx` | Vitest 4 + jsdom (React `act`; the art bounds spec — 45 cases incl. the coverage pin + the 6 stroke-extent cases) |
 | E2E — desktop | 1 | 10 | `tests/e2e/home.spec.ts` | Playwright (1440×900; the (RED) ribbon pin, F-16c) |
 | E2E — mobile nav | 1 | 11 | `tests/e2e/mobile-navigation.spec.ts` | Playwright (iPhone 13 viewport, touch) |
@@ -2092,8 +2149,8 @@ credentials.
 
 - [ ] `npm run lint` exit 0
 - [ ] `npm run typecheck` && `npm run typecheck:tests` clean
-- [ ] `npm run test` — 22 files / 425 tests
-- [ ] `npm run build` — single-file `dist/index.html` (780.60 kB / 196.12 kB gzip)
+- [ ] `npm run test` — 22 files / 428 tests
+- [ ] `npm run build` — single-file `dist/index.html` (782.60 kB / 196.66 kB gzip)
 - [ ] `npm run test:e2e` — 135 passed (97 pins + 38 axe scans)
 - [ ] `npm run test:smoke` — 163 assertions, zero FAIL lines, zero console errors
 - [ ] Docs touched in the same commit; counts in lockstep
@@ -2105,8 +2162,11 @@ credentials.
 ### 8.1 Production Build
 
 `npm run build` → `vite build` with `react()`, `@tailwindcss/vite`, and
-`viteSingleFile()` → **one artifact: `dist/index.html`** (measured 782.26 kB /
-196.51 kB gzip this cycle; CSS 85,987 bytes / 1,190 rules). No server bundle, no image
+`viteSingleFile()` → **one artifact: `dist/index.html`** (measured 782.60 kB /
+196.66 kB gzip this cycle; CSS 85,943 bytes / 1,190 rules, measured as the inlined
+<style> block — the session-36 record's 85,987 was the standalone-asset
+measurement; the CSS source is unchanged since session 36 and hash-identical
+across the S37 trees). No server bundle, no image
 pipeline, no external requests.
 
 ### 8.2 Environment Variables
