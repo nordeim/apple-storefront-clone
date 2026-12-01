@@ -1,0 +1,41 @@
+I'll work through this standing task systematically — the twenty-first renewal of the review prompt. Setting up the TODO plan and refreshing the workspace first.
+Workspace refreshed (pulled e7cb0c2 — the session-36 tree + the session_60 chat-log paste). Reviewing the doc set: AGENTS, CLAUDE, README, the PAD v2.25, SKILL v2.25.0, session_59/60, the REMEDIATION_PLAN tail, worklog Task 148.
+Docs reviewed. Running the baseline gates — all must byte-match the recorded figures before anything else.
+Baseline gates GREEN and byte-matching: lint 0 (+3) · typecheck ×2 · unit 22/425 · build 782.26/196.51 · e2e 135/135 · smoke 163/163 · sitemap 592/519 idempotent. Now the PostgreSQL contract.
+PostgreSQL 17 verified (postgres@app_db @ 127.0.0.1:5432). Now the audit — the session-36 increment is e870c23..1880c4d (15 code files). Launching the read-only audit subagent and starting the dev server in parallel.
+The audit returned **0C/0H/0M/3L/2I** — a functionally clean increment with hygiene-level findings: L-1 the tautological ART_IDS coverage pin comment, L-2 the tripwire walk missing SEARCH_QUICK_LINKS/RIBBON, L-3 the dead ribbon-chevron class, I-1 the toBeAttached weakness, I-2 the interface duplication. Now the mobile-nav standing verification at 390×844.
+Mobile-nav verification: ALL PASS — bar geometry byte-equal, 11 rows + 11 expanders, the Mac expansion's 3 sections, sub-link navigation, the re-open trap check CLEAR (no Tailwind v4 display-toggling defect). Now the F-17 drift re-measurement — the flyout diff first.
+The reference nav DOM re-wrapped (the 11 category LIs are now DIVs inside one menu container; the heading element renamed) — but the extraction fixed, all 11 flyout CONTENT models match. Now the home surfaces — hero row, ribbon, footnotes.
+The hero row, promo grid, ribbon, top band, rails, (RED) cards, bottom Quick Links, buy-page h1s all byte-stable. But wait — byte-checking the search overlay's Quick Links, the reference's "Apple Trade In" carries an NBSP. Let me census every surface for variant bytes.
+**REAL DRIFT FOUND (F-17)** — the NBSP census found the reference's own no-wrap typography across ~45 labels: the flyout corpus (28 labels + the iphone Explore heading), the footer's nine labels, the search overlay's one-NBSP form, the chip row's "Apple Vision~Pro", the footnote sentences, and the (RED) rail's fifth card title. The standing harnesses never saw this class — the flyout diff's norm collapses NBSP→space. Let me verify the per-surface inconsistency carefully (the footer vs the flyouts vs the search use DIFFERENT forms of the same label).
+The census is complete and per-surface verified across two loads. The scope decision: the nav-family surfaces land this cycle (flyouts + footer + search + chip + footnotes + the (RED) card — all byte-measured today); the store/marketing-family product-name corpus (catalog names on rails/shelves — a much bigger arc) records as the D41 next-cycle candidate. Also documented: the reference's /sg/store serves a stale cached footer variant — not a parity target.
+Writing the S37 remediation plan (appended to REMEDIATION_PLAN.md), then validating it against the codebase.
+The plan-validation pass caught a draft error: FOOTER_GROUPS/LEGAL_LINKS are ALREADY walked — only SEARCH_QUICK_LINKS is missing (the auditor was right; my draft's walk list was wrong). Corrected. Also validated: slugify maps NBSP→"-" so every info slug is stable (zero sitemap delta predicted), familyLink can delegate to the alias-aware railCardHref (no import cycle), and the watch shop branch's accessories row needs an explicit literal.
+Executing S37-1 (the fix tree) — TDD RED first: the mutation check (revert ART_IDS to a literal list → the coverage pin fails ✓), then the walk growth + the seam-SHAPE pin, the dead class dropped, the visibility pin upgraded. Unit 22/425 GREEN. Committing the fix tree.
+Now S37-2 (the feature tree) — writing the 18 RED pins (flyout labels/heading, footer, search, chips, footnotes, the (RED) card, the tripwire alias self-checks).
+**RED confirmed — 18 failing tests across 4 files.** Now GREEN: the seam changes (site-content, home-content, store-rails) with the measured bytes.
+GREEN on the fast gates — unit 428 (the tripwire detector itself FIRED on the chip label mid-landing and caught the missing "Apple Vision~Pro" alias — the guard working exactly as designed; alias added). Now the e2e/smoke pins, then the full gate.
+Full gate GREEN: lint 0 · unit 22/428 · build 782.60/196.66 · e2e 135/135 · smoke 163/163 · sitemap 592/519 ZERO-delta (the prediction held — slugify keeps every slug stable). Now the mobile-nav verification re-run on the final tree (fresh dev server first).
+Mobile-nav verification ALL PASS on the final tree — the NBSP family rows now render in the mobile drawer ("MacBook~Air" etc.), byte-matching the reference's own mobile Mac expansion. The re-open trap check clear, zero overflow on 25 routes, zero console errors.
+The CSS figure question: the measured 85,943 B differs from the recorded 85,987 — hash-comparing the fix-tree and feature-tree builds proves the CSS byte-identical (same sha256); the s36 figure was the standalone-asset measurement. Recording the method note. Screenshots: 99/99 re-captured, all valid, known density profiles.
+Now the docs lockstep sweep — the counts (425→428, 782.60/196.66), PAD v2.26 (the revision block + §7.1 + the 3142-label walk + §8.1), SKILL v2.26.0 (the §12 s37 lesson: a diff harness's normalization is a blind spot), D41, worklog Task 149, the session log.
+Docs swept, the final full clean gate GREEN on the complete tree. Committing the feature tree, then the docs sweep.
+Now the push — the SSH wrapper runbook: the operator key to /tmp (0600, never in the repo), the paramiko shim on PATH, the dry-run first.
+Dry-run passed (fast-forward e7cb0c2..b3a903d). Executing the real push.
+Push complete and verified — remote main @ b3a903d == local HEAD, key shredded, tree clean. Writing the closing session log and finishing.
+
+Session 37 (S37) is complete and pushed. Summary:
+
+**Baseline validation (Verified)**: workspace at e7cb0c2; all gates byte-matched the docs (lint 0+3 · typecheck ×2 · unit 22/425 · build 782.26/196.51 kB · e2e 135/135 · smoke 163/163 · sitemap 592/519 idempotent); PostgreSQL 17 verified (postgres@app_db @ 127.0.0.1:5432).
+
+**Audit** (read-only subagent): **0C/0H/0M/3L/2I** — L-1 the tautological coverage pin comment, L-2 the tripwire walk gap, L-3 the dead class, I-1/I-2 hygiene. All paid TDD-first.
+
+**Mobile-nav standing verification** (390×844, before and after): **ALL PASS** — geometry byte-equal, 11 rows/expanders, re-open trap clear (no Tailwind v4 defect), zero overflow on 25 routes, zero console errors, and the NBSP family rows now render byte-equal to the reference's own mobile drawer.
+
+**F-17 drift** (live census, 2026-12-01): zero CONTENT drift on every standing surface (all 11 flyouts re-diffed — MATCH), but the byte-level census found the reference's own NBSP no-wrap typography corpus — invisible to every standing harness (the flyout diff's norm collapses NBSP→space). Six drifts modeled per-surface TDD-first (RED confirmed: 18 pins): the flyout label corpus, the footer's nine labels, the search overlay's one-NBSP form, the chip row, the footnote sentences, the (RED) card title. The tripwire detector fired mid-landing on a real missing alias — the guard working as designed. The store/marketing product-name corpus recorded as the D41 next-cycle candidate.
+
+**Final gate (Verified)**: lint 0 · unit **22/428** · build **782.60 kB / 196.66 kB gzip** (CSS hash-verified byte-identical to s36) · e2e **135/135** · smoke **163/163** · sitemap **592/519** zero-delta idempotent; 99 screenshots re-captured; docs swept in lockstep (PAD v2.26, SKILL v2.26.0, D41, worklog Task 149, session_61.md).
+
+**Pushed (Verified)**: 3 atomic commits (fix → feat → docs) to main via the SSH wrapper — remote `main @ b3a903d` == local HEAD, key shredded, tree clean.
+
+Standing deferred debt (unchanged): Safari/WebKit + Firefox real-device verification, real-device touch, real screen-reader output. Next cycle: the D41 candidate — the store/marketing-family product-name NBSP corpus (moves catalog.ts product names and every surface rendering them).
