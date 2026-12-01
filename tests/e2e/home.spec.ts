@@ -49,8 +49,10 @@ test.describe("home (desktop)", () => {
     for (const heading of ["Explore Entertainment", "Support"]) {
       await expect(ent.locator("p", { hasText: heading })).toBeVisible();
     }
-    await expect(ent.locator("a", { hasText: "Apple Music" }).first()).toBeVisible();
-    await expect(ent.locator("a", { hasText: "Apple TV Support" })).toBeVisible();
+    // F-17a: the flyout's service labels carry the reference's NBSP no-wrap
+    // joins (hasText does substring matching — the raw form must be quoted)
+    await expect(ent.locator("a", { hasText: "Apple\u00A0Music" }).first()).toBeVisible();
+    await expect(ent.locator("a", { hasText: "Apple\u00A0TV Support" })).toBeVisible();
     await page.mouse.move(700, 850);
     await expect(page.locator("#flyout-entertainment")).toHaveCount(0);
     // Home: the reference restructured this flyout again (session-4 capture) —

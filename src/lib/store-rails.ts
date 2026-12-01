@@ -100,6 +100,25 @@ export const PRODUCT_ALIASES: Readonly<Record<string, string>> = {
   "Apple Watch Series 12 with Sport Band (RED) - New": "apple-watch-series-12",
   "AirPods Max 2 - Silver (RED) - New": "airpods-max-2",
   "AirPods Pro 3 with Wrist Strap (RED) - New": "airpods-pro-3",
+  // F-17f (s37, live capture 2026-12-01): the reference's own NBSP join on
+  // the fifth card's title — the other four cards measured regular.
+  "AirPods\u00A0Pro\u00A03\u00A0with Wrist\u00A0Strap\u00A0(RED) - New": "airpods-pro-3",
+  // F-17a (s37): the flyout family rows carry the reference's NBSP no-wrap
+  // joins (byte-measured per surface) — the raw-byte spellings join the
+  // alias map so familyLink/railCardHref keep routing them to the catalog
+  // products (the "AirPods\u00A05" s31 precedent).
+  "MacBook\u00A0Air": "macbook-air",
+  "MacBook\u00A0Pro": "macbook-pro-m6",
+  "Mac\u00A0mini": "mac-mini",
+  "Mac\u00A0Studio": "mac-studio",
+  "iPad\u00A0Pro": "ipad-pro",
+  "iPad\u00A0Air": "ipad-air",
+  "iPad\u00A0mini": "ipad-mini",
+  "Apple\u00A0TV\u00A04K": "apple-tv-4k",
+  // F-17d: the chip row's own NBSP form (the chip is explicitly store-routed,
+  // but the detector's rule is name-based — the alias documents the raw
+  // spelling and keeps the walk's detector quiet, exactly as designed)
+  "Apple Vision\u00A0Pro": "apple-vision-pro",
   // the marketing line-up quotes the two MacBook Pros with their display sizes
   // (session-13 D17) — the M6 card carries double primes U+2033, the PROLED
   // card right double quotes U+201D (the reference's own distinction), both
@@ -245,7 +264,7 @@ export const STORE_RAILS: readonly StoreRail[] = [
       redCard("Apple Watch Series 12 with Sport Band (RED) - New", "From S$1,049"),
       redCard("AirPods Max 2 - Silver (RED) - New", "S$749.00"),
       redCard("AirTag with AirTag FineWoven Key Ring (RED) - New", "S$89.00"),
-      redCard("AirPods Pro 3 with Wrist Strap (RED) - New", "S$379.00"),
+      redCard("AirPods\u00A0Pro\u00A03\u00A0with Wrist\u00A0Strap\u00A0(RED) - New", "S$379.00"),
       editorialCard(undefined, "Join us in the fight to end AIDS.", undefined, INK),
     ],
   },

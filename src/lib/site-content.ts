@@ -1,4 +1,4 @@
-import { CATEGORIES, PRODUCTS, type CategoryId } from "./catalog";
+import { CATEGORIES, type CategoryId } from "./catalog";
 import { routeHref, MARKETING_ROUTE_CATEGORIES, type MarketingCategoryId } from "./router";
 import { ENTERTAINMENT_INFO_LABELS } from "./entertainment-page";
 import { SERVICE_INFO_LABELS } from "./service-pages";
@@ -8,7 +8,7 @@ import { AIRPODS_INFO_LABELS } from "./airpods-page";
 import { CATEGORY_RAIL_INFO_LABELS } from "./category-rails";
 import { GOTO_INFO_LABELS } from "./goto-pages";
 import { MARKETING_INFO_LABELS } from "./marketing-pages";
-import { RAIL_INFO_LABELS } from "./store-rails";
+import { RAIL_INFO_LABELS, railCardHref } from "./store-rails";
 import { slugify } from "./slug";
 
 export { slugify } from "./slug";
@@ -37,18 +37,20 @@ export interface FlyoutSection {
  * informational page (deviation D6, revised session 4: the flyout models the
  * reference's family rows — catalog-only products stay reachable via the store).
  */
-const familyLink = (label: string): FlyoutLink => {
-  const product = PRODUCTS.find((p) => p.name === label);
-  return product ? { label, href: routeHref.product(product.id) } : infoLink(label);
-};
+const familyLink = (label: string): FlyoutLink => ({ label, href: railCardHref(label) });
 
 /** The reference's measured Explore product-family rows per category
- * (session-4 live capture, docs/REMEDIATION_PLAN.md). */
+ * (session-4 live capture, docs/REMEDIATION_PLAN.md). F-17a (s37, live
+ * capture 2026-12-01): the product-name rows carry the reference's own
+ * NBSP no-wrap joins (byte-measured per surface — the iPhone and AirPods
+ * family rows measured regular and keep regular spaces). The NBSP forms
+ * that name catalog products resolve through PRODUCT_ALIASES via
+ * railCardHref (the alias-aware one-routing-rule). */
 const EXPLORE_FAMILY: Readonly<Partial<Record<CategoryId, readonly string[]>>> = {
-  mac: ["MacBook Neo", "MacBook Air", "MacBook Pro", "iMac", "Mac mini", "Mac Studio", "Displays"],
-  ipad: ["iPad Pro", "iPad Air", "iPad", "iPad mini", "Apple Pencil", "Keyboards"],
+  mac: ["MacBook Neo", "MacBook\u00A0Air", "MacBook\u00A0Pro", "iMac", "Mac\u00A0mini", "Mac\u00A0Studio", "Displays"],
+  ipad: ["iPad\u00A0Pro", "iPad\u00A0Air", "iPad", "iPad\u00A0mini", "Apple\u00A0Pencil", "Keyboards"],
   iphone: ["iPhone Duo", "iPhone 18 Pro", "iPhone Air", "iPhone 17", "iPhone 17e", "iPhone 16"],
-  watch: ["Apple Watch Series 12", "Apple Watch Ultra 4", "Apple Watch SE 3", "Apple Watch Nike", "Apple Watch Hermès"],
+  watch: ["Apple Watch Series 12", "Apple Watch Ultra 4", "Apple Watch SE 3", "Apple\u00A0Watch\u00A0Nike", "Apple\u00A0Watch\u00A0Hermès"],
   airpods: ["AirPods 5", "AirPods Pro 3", "AirPods Max 2"],
 };
 
@@ -70,7 +72,9 @@ export const STORE_CHIPS: readonly StoreChip[] = [
   { label: "iPhone", href: routeHref.store("iphone"), category: "iphone" },
   { label: "iPad", href: routeHref.store("ipad"), category: "ipad" },
   { label: "Apple Watch", href: routeHref.store("watch"), category: "watch" },
-  { label: "Apple Vision Pro", href: routeHref.store("vision"), category: "vision" },
+  // F-17d (s37): the vision chip carries the reference's own NBSP join
+  // (measured — a different form than the vision flyout's Explore row).
+  { label: "Apple Vision\u00A0Pro", href: routeHref.store("vision"), category: "vision" },
   { label: "Home", href: routeHref.store("home"), category: "home" },
   { label: "AirPods", href: routeHref.store("airpods"), category: "airpods" },
   { label: "AirTag", href: routeHref.info("airtag") },
@@ -86,12 +90,17 @@ export const STORE_CHIPS: readonly StoreChip[] = [
 const infoLink = (label: string): FlyoutLink => ({ label, href: routeHref.info(slugify(label)) });
 
 /** The reference's full-label forms for the store flyout's category rows — and
- * for the store page's category h1 ("Shop Apple Watch", measured live). */
+ * for the store page's category h1 ("Shop Apple Watch", measured live).
+ * F-17a (s37): the watch label carries the reference's own NBSP join — it
+ * feeds the store flyout's category row, the watch flyout's "Explore All/Shop
+ * Apple Watch" template links, the accessories flyout's row and the store
+ * page h1, all measured NBSP-joined; the chip row is a separate literal
+ * (measured regular) and the support flyout uses the short "Watch". */
 export const STORE_CATEGORY_LABELS: Readonly<Record<CategoryId, string>> = {
   mac: "Mac",
   ipad: "iPad",
   iphone: "iPhone",
-  watch: "Apple Watch",
+  watch: "Apple\u00A0Watch",
   vision: "Apple Vision Pro",
   airpods: "AirPods",
   home: "Home",
@@ -143,7 +152,9 @@ export const SEARCH_QUICK_LINKS: readonly SearchQuickLink[] = [
   { label: "Find a Store", href: routeHref.info(slugify("Find a Store")) },
   { label: "AirPods", href: routeHref.store("airpods") },
   { label: "Apple Intelligence", href: routeHref.info(slugify("Apple Intelligence")) },
-  { label: "Apple Trade In", href: routeHref.goto("trade-in") },
+  // F-17c (s37): the reference's own NBSP — between Trade and In only
+  // (the footer's label joins all three words — measured per surface).
+  { label: "Apple Trade\u00A0In", href: routeHref.goto("trade-in") },
 ];
 
 
@@ -211,7 +222,9 @@ export function flyoutSections(link: NavLinkSpec): FlyoutSection[] {
         },
         {
           heading: "Helpful Topics",
-          links: ["Get AppleCare", "Apple Account and Password", "Billing & Subscriptions", "Accessibility"].map(infoLink),
+          // F-17a (s37): the reference's own NBSP join (slug-stable —
+          // slugify maps \u00A0 to "-", so the info route keeps its slug)
+          links: ["Get AppleCare", "Apple\u00A0Account and Password", "Billing & Subscriptions", "Accessibility"].map(infoLink),
         },
       ];
     case "home":
@@ -222,7 +235,7 @@ export function flyoutSections(link: NavLinkSpec): FlyoutSection[] {
           heading: "Explore Home",
           links: [
             { label: "Explore Home", href: routeHref.store("home") },
-            ...["Apple HomeView", "Apple TV 4K", "HomePod", "HomePod mini 2"].map(familyLink),
+            ...["Apple HomeView", "Apple\u00A0TV\u00A04K", "HomePod", "HomePod mini 2"].map(familyLink),
           ],
         },
         {
@@ -238,7 +251,7 @@ export function flyoutSections(link: NavLinkSpec): FlyoutSection[] {
         {
           heading: "More from Home",
           links: [
-            ...["Home Support", "AppleCare for Apple TV", "AppleCare for HomePod", "Apple TV app"].map(infoLink),
+            ...["Home Support", "AppleCare for Apple TV", "AppleCare for HomePod", "Apple\u00A0TV app"].map(infoLink),
             // session-17 D21: Apple TV is a per-service page now (the
             // reference's own /sg/apple-tv/ destination)
             { label: "Apple TV", href: routeHref.service("apple-tv") },
@@ -253,19 +266,22 @@ export function flyoutSections(link: NavLinkSpec): FlyoutSection[] {
           links: [
             { label: "Explore Entertainment", href: routeHref.entertainment },
             // session-17 D21: Apple TV + Apple Books are per-service pages now;
-            // session-18 D22: Apple Arcade + Apple Podcasts join them
+            // session-18 D22: Apple Arcade + Apple Podcasts join them.
+            // F-17a (s37): the reference NBSP-joins five of the seven service
+            // labels — "Apple TV" and "Apple Fitness+" measured REGULAR
+            // (the reference's own per-surface inconsistency).
             { label: "Apple TV", href: routeHref.service("apple-tv") },
-            { label: "Apple Music", href: routeHref.service("apple-music") },
-            { label: "Apple Arcade", href: routeHref.service("apple-arcade") },
+            { label: "Apple\u00A0Music", href: routeHref.service("apple-music") },
+            { label: "Apple\u00A0Arcade", href: routeHref.service("apple-arcade") },
             { label: "Apple Fitness+", href: routeHref.service("apple-fitness") },
-            { label: "Apple Podcasts", href: routeHref.service("apple-podcasts") },
-            { label: "Apple Books", href: routeHref.service("apple-books") },
-            infoLink("App Store"),
+            { label: "Apple\u00A0Podcasts", href: routeHref.service("apple-podcasts") },
+            { label: "Apple\u00A0Books", href: routeHref.service("apple-books") },
+            infoLink("App\u00A0Store"),
           ],
         },
         {
           heading: "Support",
-          links: ["Apple TV Support", "Apple Music Support"].map(infoLink),
+          links: ["Apple\u00A0TV Support", "Apple\u00A0Music\u00A0Support"].map(infoLink),
         },
       ];
     case "accessories":
@@ -280,7 +296,7 @@ export function flyoutSections(link: NavLinkSpec): FlyoutSection[] {
             { label: "Mac", href: routeHref.storeAccessories("mac") },
             { label: "iPad", href: routeHref.storeAccessories("ipad") },
             { label: "iPhone", href: routeHref.storeAccessories("iphone") },
-            { label: "Apple Watch", href: routeHref.storeAccessories("watch") },
+            { label: "Apple\u00A0Watch", href: routeHref.storeAccessories("watch") },
             { label: "Apple Vision Pro", href: routeHref.storeAccessories("vision") },
             { label: "AirPods", href: routeHref.storeAccessories("airpods") },
             { label: "Home", href: routeHref.storeAccessories("home") },
@@ -306,15 +322,15 @@ export function flyoutSections(link: NavLinkSpec): FlyoutSection[] {
       : c === "iphone"
         ? [infoLink("Compare iPhone"), infoLink("Switch from Android")]
         : c === "watch"
-          ? [infoLink("Compare Watch"), infoLink("Why Apple Watch")]
+          ? [infoLink("Compare Watch"), infoLink("Why Apple\u00A0Watch")]
           : c === "airpods"
             ? [infoLink("Compare AirPods")]
             : c === "ipad"
-              ? [infoLink("Compare iPad")]
+              ? [infoLink("Compare\u00A0iPad")]
               : [infoLink("Tech Specs")]; // vision — the reference's 2-row Explore
   const explore: FlyoutLink[] =
     c === "vision"
-      ? [{ label: "Explore Apple Vision Pro", href: routeHref.store(c) }, ...exploreExtras]
+      ? [{ label: "Explore Apple\u00A0Vision\u00A0Pro", href: routeHref.store(c) }, ...exploreExtras]
       : [{ label: `Explore All ${label}`, href: routeHref.store(c) }, ...(EXPLORE_FAMILY[c] ?? []).map(familyLink), ...exploreExtras];
 
   const shop: FlyoutLink[] =
@@ -322,7 +338,10 @@ export function flyoutSections(link: NavLinkSpec): FlyoutSection[] {
       ? [
           { label: `Shop ${label}`, href: routeHref.store(c) },
           infoLink("Apple Watch Straps"),
-          { label: `${label} Accessories`, href: routeHref.storeAccessories(c) },
+          // F-17a: the template `${label} Accessories` would render the
+          // NBSP-joined "Apple\u00A0Watch Accessories", but the reference
+          // ships this row REGULAR (measured) — an explicit literal.
+          { label: "Apple Watch Accessories", href: routeHref.storeAccessories(c) },
           { label: "Apple Trade In", href: routeHref.goto("trade-in") },
           { label: "Financing", href: routeHref.goto("financing") },
           { label: "Personal Setup", href: routeHref.goto("personal-setup") },
@@ -398,7 +417,7 @@ export function flyoutSections(link: NavLinkSpec): FlyoutSection[] {
             ].map((l) => (l === "iCloud+" ? { label: l, href: routeHref.service("icloud") } : infoLink(l)))
           : c === "watch"
             ? [
-                "Apple Watch Support",
+                "Apple\u00A0Watch Support",
                 "AppleCare",
                 "watchOS 27",
                 "Apple Watch For Your Kids",
@@ -409,8 +428,11 @@ export function flyoutSections(link: NavLinkSpec): FlyoutSection[] {
             : c === "vision"
               ? ["Apple Vision Pro Support", "AppleCare", "visionOS 27", "Apple Vision Pro for Enterprise"].map(infoLink)
               : ["AirPods Support", "AppleCare", "Hearing Health", "Apple Music", "Apple Fitness+"].map((l) => (l === "Apple Fitness+" ? { label: l, href: routeHref.service("apple-fitness") } : l === "Apple Music" ? { label: l, href: routeHref.service("apple-music") } : infoLink(l)));
+  // F-17a (s37): the reference NBSP-joins the iphone Explore heading (the
+  // only variant-byte heading — measured); the other headings stay regular.
+  const exploreHeading = link.id === "iphone" ? `Explore\u00A0${link.label}` : `Explore ${link.label}`;
   return [
-    { heading: `Explore ${link.label}`, links: explore },
+    { heading: exploreHeading, links: explore },
     { heading: `Shop ${link.label}`, links: shop },
     { heading: `More from ${link.label}`, links: more },
   ];
@@ -454,20 +476,24 @@ export const FOOTER_GROUPS: readonly (readonly FooterSection[])[] = [
     },
   ],
   [
-    { title: "Apple Wallet", links: [info("Wallet"), info("Apple Pay")] },
-    { title: "Account", links: [info("Manage Your Apple Account"), info("Apple Store Account"), info("iCloud.com")] },
+    { title: "Apple Wallet", links: [info("Wallet"), info("Apple\u00A0Pay")] },
+    // F-17b (s37): the reference's footer NBSP-joins the Account and
+    // Entertainment labels (slug-stable — slugify maps \u00A0 to "-");
+    // "Apple Podcasts" measured REGULAR (the inverse of the entertainment
+    // flyout's own label — the reference's per-surface inconsistency).
+    { title: "Account", links: [info("Manage Your Apple\u00A0Account"), info("Apple Store Account"), info("iCloud.com")] },
     {
       title: "Entertainment",
       // session-17 D21: Apple TV + Apple Books are per-service pages now;
       // session-18 D22: Apple Arcade + Apple Podcasts join them
       links: [
-        { label: "Apple TV", href: routeHref.service("apple-tv") },
-        { label: "Apple Music", href: routeHref.service("apple-music") },
-        { label: "Apple Arcade", href: routeHref.service("apple-arcade") },
-        { label: "Apple Fitness+", href: routeHref.service("apple-fitness") },
+        { label: "Apple\u00A0TV", href: routeHref.service("apple-tv") },
+        { label: "Apple\u00A0Music", href: routeHref.service("apple-music") },
+        { label: "Apple\u00A0Arcade", href: routeHref.service("apple-arcade") },
+        { label: "Apple\u00A0Fitness+", href: routeHref.service("apple-fitness") },
         { label: "Apple Podcasts", href: routeHref.service("apple-podcasts") },
-        { label: "Apple Books", href: routeHref.service("apple-books") },
-        info("App Store"),
+        { label: "Apple\u00A0Books", href: routeHref.service("apple-books") },
+        info("App\u00A0Store"),
       ],
     },
   ],
@@ -481,9 +507,11 @@ export const FOOTER_GROUPS: readonly (readonly FooterSection[])[] = [
         info("Group Reservations"),
         info("Apple Camp"),
         info("Apple Store App"),
-        // the reference's goto destinations (session-15 D18)
+        // the reference's goto destinations (session-15 D18). F-17b: the
+        // footer's own label joins all three words (both NBSPs — a different
+        // form than the flyouts' regular label and the search overlay's one).
         { label: "Certified Refurbished", href: routeHref.goto("refurbished") },
-        { label: "Apple Trade In", href: routeHref.goto("trade-in") },
+        { label: "Apple\u00A0Trade\u00A0In", href: routeHref.goto("trade-in") },
         { label: "Financing", href: routeHref.goto("financing") },
         { label: "Order Status", href: routeHref.support },
         { label: "Shopping Help", href: routeHref.goto("shopping-help") },

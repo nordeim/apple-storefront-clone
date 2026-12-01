@@ -80,7 +80,8 @@ test.describe("mobile navigation (390×844, touch)", () => {
     await expect(page.locator("#mac-menu-section p", { hasText: "Shop Mac" })).toBeVisible();
     await expect(page.locator("#mac-menu-section p", { hasText: "More from Mac" })).toBeVisible();
     await expect(page.locator("#mac-menu-section a", { hasText: "Explore All Mac" })).toBeVisible();
-    await expect(page.locator("#mac-menu-section a", { hasText: "MacBook Pro" }).first()).toBeVisible();
+    // F-17a: the family rows carry the reference's NBSP no-wrap joins
+    await expect(page.locator("#mac-menu-section a", { hasText: "MacBook\u00A0Pro" }).first()).toBeVisible();
     // sub-links keep a touch-sized hit area (session-3 audit LOW-3 fix)
     const subLink = page.locator("#mac-menu-section a", { hasText: "Mac Support" });
     await expect(subLink).toBeVisible();

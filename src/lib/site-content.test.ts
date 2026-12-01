@@ -19,15 +19,21 @@ const ROUTE_RE = /^#\/(store(\/[a-z0-9-]+)?(\/accessories)?|product\/[a-z0-9-]+|
 
 describe("flyoutSections", () => {
   it("gives the device categories the reference's three-section structure", () => {
+    // F-17a (s37, live capture 2026-12-01): the reference NBSP-joins the
+    // iphone flyout's Explore heading ("Explore\u00A0iPhone" — the only
+    // variant-byte heading); the other headings are regular.
+    const exploreHead = (id: string) => (id === "iphone" ? "Explore\u00A0iPhone" : `Explore ${nav(id).label}`);
     for (const id of ["mac", "ipad", "iphone", "watch", "vision", "airpods"]) {
-      expect(headings(flyoutSections(nav(id)))).toEqual([`Explore ${nav(id).label}`, `Shop ${nav(id).label}`, `More from ${nav(id).label}`]);
+      expect(headings(flyoutSections(nav(id)))).toEqual([exploreHead(id), `Shop ${nav(id).label}`, `More from ${nav(id).label}`]);
     }
   });
 
   it("models the Store flyout on the captured live sections", () => {
     expect(headings(flyoutSections(nav("store")))).toEqual(["Shop", "Quick Links", "Shop Special Stores"]);
     const shop = flyoutSections(nav("store"))[0].links.map((l) => l.label);
-    expect(shop).toEqual(["Shop Gifts", "Mac", "iPad", "iPhone", "Apple Watch", "Apple Vision Pro", "AirPods", "Home", "Accessories"]);
+    // F-17a: the watch row carries the reference's own NBSP join; the
+    // vision row stays regular (measured).
+    expect(shop).toEqual(["Shop Gifts", "Mac", "iPad", "iPhone", "Apple\u00A0Watch", "Apple Vision Pro", "AirPods", "Home", "Accessories"]);
     const quick = flyoutSections(nav("store"))[1].links.map((l) => l.label);
     expect(quick).toEqual(["Find a Store", "Order Status", "Apple Trade In", "Financing", "Personal Setup"]);
     const special = flyoutSections(nav("store"))[2].links.map((l) => l.label);
@@ -41,7 +47,7 @@ describe("flyoutSections", () => {
     const getHelp = flyoutSections(nav("support"))[1].links.map((l) => l.label);
     expect(getHelp).toEqual(["Community", "Check Coverage", "Genius Bar", "Repair"]);
     const topics = flyoutSections(nav("support"))[2].links.map((l) => l.label);
-    expect(topics).toEqual(["Get AppleCare", "Apple Account and Password", "Billing & Subscriptions", "Accessibility"]);
+    expect(topics).toEqual(["Get AppleCare", "Apple\u00A0Account and Password", "Billing & Subscriptions", "Accessibility"]);
   });
 
   it("models the Home flyout on the reference's measured three-section structure", () => {
@@ -49,10 +55,10 @@ describe("flyoutSections", () => {
     // Quick-Links row (session 3) to the full category model.
     expect(headings(flyoutSections(nav("home")))).toEqual(["Explore Home", "Shop Home", "More from Home"]);
     const [explore, shop, more] = flyoutSections(nav("home"));
-    expect(explore.links.map((l) => l.label)).toEqual(["Explore Home", "Apple HomeView", "Apple TV 4K", "HomePod", "HomePod mini 2"]);
+    expect(explore.links.map((l) => l.label)).toEqual(["Explore Home", "Apple HomeView", "Apple\u00A0TV\u00A04K", "HomePod", "HomePod mini 2"]);
     expect(explore.links[0]).toEqual({ label: "Explore Home", href: "#/store/home" });
     expect(explore.links[1]).toEqual({ label: "Apple HomeView", href: "#/product/apple-homeview" });
-    expect(explore.links[2]).toEqual({ label: "Apple TV 4K", href: "#/product/apple-tv-4k" });
+    expect(explore.links[2]).toEqual({ label: "Apple\u00A0TV\u00A04K", href: "#/product/apple-tv-4k" });
     // F-10 (session 30): the two new home catalog products re-route their
     // flyout family links from generated info pages to the product pages
     // (the familyLink exact-name rule)
@@ -65,7 +71,7 @@ describe("flyoutSections", () => {
       "Home Support",
       "AppleCare for Apple TV",
       "AppleCare for HomePod",
-      "Apple TV app",
+      "Apple\u00A0TV app",
       "Apple TV",
       "Home app",
       "Apple Music",
@@ -76,19 +82,21 @@ describe("flyoutSections", () => {
   it("models the Entertainment flyout (Explore Entertainment + Support)", () => {
     expect(headings(flyoutSections(nav("entertainment")))).toEqual(["Explore Entertainment", "Support"]);
     const explore = flyoutSections(nav("entertainment"))[0].links;
+    // F-17a: the reference NBSP-joins five of the seven service labels —
+    // "Apple TV" and "Apple Fitness+" stay regular (measured, per-surface).
     expect(explore.map((l) => l.label)).toEqual([
       "Explore Entertainment",
       "Apple TV",
-      "Apple Music",
-      "Apple Arcade",
+      "Apple\u00A0Music",
+      "Apple\u00A0Arcade",
       "Apple Fitness+",
-      "Apple Podcasts",
-      "Apple Books",
-      "App Store",
+      "Apple\u00A0Podcasts",
+      "Apple\u00A0Books",
+      "App\u00A0Store",
     ]);
     expect(explore[0]).toEqual({ label: "Explore Entertainment", href: "#/entertainment" });
     const support = flyoutSections(nav("entertainment"))[1].links.map((l) => l.label);
-    expect(support).toEqual(["Apple TV Support", "Apple Music Support"]);
+    expect(support).toEqual(["Apple\u00A0TV Support", "Apple\u00A0Music\u00A0Support"]);
   });
 
   it("models the Accessories flyout (Shop Accessories + Explore Accessories)", () => {
@@ -99,7 +107,7 @@ describe("flyoutSections", () => {
       "Mac",
       "iPad",
       "iPhone",
-      "Apple Watch",
+      "Apple\u00A0Watch",
       "Apple Vision Pro",
       "AirPods",
       "Home",
@@ -115,39 +123,39 @@ describe("flyoutSections", () => {
     expect(explore.map((l) => l.label)).toEqual([
       "Explore All Mac",
       "MacBook Neo",
-      "MacBook Air",
-      "MacBook Pro",
+      "MacBook\u00A0Air",
+      "MacBook\u00A0Pro",
       "iMac",
-      "Mac mini",
-      "Mac Studio",
+      "Mac\u00A0mini",
+      "Mac\u00A0Studio",
       "Displays",
       "Compare Mac",
       "Switch from PC to Mac",
     ]);
     // the label that matches a catalog product routes to its product page
-    expect(explore.find((l) => l.label === "MacBook Pro")).toEqual({ label: "MacBook Pro", href: "#/product/macbook-pro-m6" });
+    expect(explore.find((l) => l.label === "MacBook\u00A0Pro")).toEqual({ label: "MacBook\u00A0Pro", href: "#/product/macbook-pro-m6" });
   });
 
   it("carries the reference's measured family rows for iPad", () => {
     const explore = flyoutSections(nav("ipad"))[0].links;
     expect(explore.map((l) => l.label)).toEqual([
       "Explore All iPad",
-      "iPad Pro",
-      "iPad Air",
+      "iPad\u00A0Pro",
+      "iPad\u00A0Air",
       "iPad",
-      "iPad mini",
-      "Apple Pencil",
+      "iPad\u00A0mini",
+      "Apple\u00A0Pencil",
       "Keyboards",
-      "Compare iPad",
+      "Compare\u00A0iPad",
     ]);
     expect(explore.find((l) => l.label === "iPad")).toEqual({ label: "iPad", href: "#/product/ipad" });
     // F-7 (session 27): the three new ipad catalog products re-route their
     // flyout family links from generated info pages to the product pages
     // (the familyLink exact-name rule); Apple Pencil/Keyboards stay info
-    expect(explore.find((l) => l.label === "iPad Pro")).toEqual({ label: "iPad Pro", href: "#/product/ipad-pro" });
-    expect(explore.find((l) => l.label === "iPad Air")).toEqual({ label: "iPad Air", href: "#/product/ipad-air" });
-    expect(explore.find((l) => l.label === "iPad mini")).toEqual({ label: "iPad mini", href: "#/product/ipad-mini" });
-    expect(explore.find((l) => l.label === "Apple Pencil")).toEqual({ label: "Apple Pencil", href: "#/info/apple-pencil" });
+    expect(explore.find((l) => l.label === "iPad\u00A0Pro")).toEqual({ label: "iPad\u00A0Pro", href: "#/product/ipad-pro" });
+    expect(explore.find((l) => l.label === "iPad\u00A0Air")).toEqual({ label: "iPad\u00A0Air", href: "#/product/ipad-air" });
+    expect(explore.find((l) => l.label === "iPad\u00A0mini")).toEqual({ label: "iPad\u00A0mini", href: "#/product/ipad-mini" });
+    expect(explore.find((l) => l.label === "Apple\u00A0Pencil")).toEqual({ label: "Apple\u00A0Pencil", href: "#/info/apple-pencil" });
     expect(explore.find((l) => l.label === "Keyboards")).toEqual({ label: "Keyboards", href: "#/info/keyboards" });
   });
 
@@ -178,15 +186,18 @@ describe("flyoutSections", () => {
 
   it("carries the reference's measured family rows for Watch", () => {
     const explore = flyoutSections(nav("watch"))[0].links;
+    // F-17a: "Explore All Apple Watch" and the Nike/Hermès family rows
+    // carry the reference's NBSP joins; Series 12/Ultra 4/SE 3 stay regular
+    // (measured, per-surface).
     expect(explore.map((l) => l.label)).toEqual([
-      "Explore All Apple Watch",
+      "Explore All Apple\u00A0Watch",
       "Apple Watch Series 12",
       "Apple Watch Ultra 4",
       "Apple Watch SE 3",
-      "Apple Watch Nike",
-      "Apple Watch Hermès",
+      "Apple\u00A0Watch\u00A0Nike",
+      "Apple\u00A0Watch\u00A0Hermès",
       "Compare Watch",
-      "Why Apple Watch",
+      "Why Apple\u00A0Watch",
     ]);
     expect(explore.find((l) => l.label === "Apple Watch Series 12")).toEqual({ label: "Apple Watch Series 12", href: "#/product/apple-watch-series-12" });
     // F-9 (session 29): the two new watch catalog products re-route their
@@ -195,8 +206,8 @@ describe("flyoutSections", () => {
     // reference's own family labels — no exact catalog names)
     expect(explore.find((l) => l.label === "Apple Watch Ultra 4")).toEqual({ label: "Apple Watch Ultra 4", href: "#/product/apple-watch-ultra-4" });
     expect(explore.find((l) => l.label === "Apple Watch SE 3")).toEqual({ label: "Apple Watch SE 3", href: "#/product/apple-watch-se-3" });
-    expect(explore.find((l) => l.label === "Apple Watch Nike")).toEqual({ label: "Apple Watch Nike", href: "#/info/apple-watch-nike" });
-    expect(explore.find((l) => l.label === "Apple Watch Hermès")).toEqual({ label: "Apple Watch Hermès", href: "#/info/apple-watch-herm-s" });
+    expect(explore.find((l) => l.label === "Apple\u00A0Watch\u00A0Nike")).toEqual({ label: "Apple\u00A0Watch\u00A0Nike", href: "#/info/apple-watch-nike" });
+    expect(explore.find((l) => l.label === "Apple\u00A0Watch\u00A0Hermès")).toEqual({ label: "Apple\u00A0Watch\u00A0Hermès", href: "#/info/apple-watch-herm-s" });
   });
 
   it("carries the captured More-from labels for Mac", () => {
@@ -249,10 +260,15 @@ describe("flyoutSections", () => {
 
   it("carries the captured Watch sections (Straps, Why Apple Watch, watchOS 27)", () => {
     const [explore, shop, more] = flyoutSections(nav("watch"));
-    expect(explore.links.map((l) => l.label)).toContain("Why Apple Watch");
+    expect(explore.links.map((l) => l.label)).toContain("Why Apple\u00A0Watch");
     expect(explore.links.map((l) => l.label)).toContain("Compare Watch");
+    // F-17a: the Shop section's template rows — "Shop Apple Watch" gains
+    // the reference's NBSP (STORE_CATEGORY_LABELS.watch feeds the template);
+    // "Apple Watch Straps"/"Apple Watch Accessories"/"Apple Watch For Your
+    // Kids" stay REGULAR (measured) — the watch shop branch ships the
+    // accessories row as an explicit literal for exactly that reason.
     expect(shop.links.map((l) => l.label)).toEqual([
-      "Shop Apple Watch",
+      "Shop Apple\u00A0Watch",
       "Apple Watch Straps",
       "Apple Watch Accessories",
       "Apple Trade In",
@@ -260,7 +276,7 @@ describe("flyoutSections", () => {
       "Personal Setup",
     ]);
     expect(more.links.map((l) => l.label)).toEqual([
-      "Apple Watch Support",
+      "Apple\u00A0Watch Support",
       "AppleCare",
       "watchOS 27",
       "Apple Watch For Your Kids",
@@ -272,7 +288,7 @@ describe("flyoutSections", () => {
 
   it("carries the captured Vision sections (Tech Specs, Book a Demo, visionOS 27)", () => {
     const [explore, shop, more] = flyoutSections(nav("vision"));
-    expect(explore.links.map((l) => l.label)).toEqual(["Explore Apple Vision Pro", "Tech Specs"]);
+    expect(explore.links.map((l) => l.label)).toEqual(["Explore Apple\u00A0Vision\u00A0Pro", "Tech Specs"]);
     expect(shop.links.map((l) => l.label)).toEqual([
       "Shop Apple Vision Pro",
       "Apple Vision Pro Accessories",
@@ -340,7 +356,7 @@ describe("flyoutSections", () => {
       const found = flyoutSections(nav(category))[0].links.find((l) => l.label === label);
       expect(found, `${category} / ${label}`).toEqual({ label, href: `#/product/${id}` });
     };
-    expectProductRoute("mac", "MacBook Pro", "macbook-pro-m6");
+    expectProductRoute("mac", "MacBook\u00A0Pro", "macbook-pro-m6");
     expectProductRoute("ipad", "iPad", "ipad");
     expectProductRoute("iphone", "iPhone Duo", "iphone-duo");
     expectProductRoute("watch", "Apple Watch Series 12", "apple-watch-series-12");
@@ -349,10 +365,10 @@ describe("flyoutSections", () => {
     // flyout family labels from generated info pages to the product routes
     // (the familyLink exact-name rule).
     expectProductRoute("mac", "MacBook Neo", "macbook-neo");
-    expectProductRoute("mac", "MacBook Air", "macbook-air");
+    expectProductRoute("mac", "MacBook\u00A0Air", "macbook-air");
     expectProductRoute("mac", "iMac", "imac");
-    expectProductRoute("mac", "Mac mini", "mac-mini");
-    expectProductRoute("mac", "Mac Studio", "mac-studio");
+    expectProductRoute("mac", "Mac\u00A0mini", "mac-mini");
+    expectProductRoute("mac", "Mac\u00A0Studio", "mac-studio");
     // family labels without a clone catalog counterpart route to info pages
     expect(flyoutSections(nav("mac"))[0].links.find((l) => l.label === "Displays")?.href).toBe("#/info/displays");
     // F-10 (session 30): HomePod IS a clone catalog product now — its family
@@ -403,7 +419,41 @@ describe("INFO_TITLES derivation", () => {
   it("keeps every footer/legal info label reachable as a title", () => {
     expect(INFO_TITLES.get("privacy-policy")).toBe("Privacy Policy");
     expect(INFO_TITLES.get("site-map")).toBe("Site Map");
-    expect(INFO_TITLES.get("apple-account-and-password")).toBe("Apple Account and Password");
+    // F-17a: the support flyout's label carries the reference's NBSP —
+    // the slug is NBSP-stable (slugify maps \u00A0 to "-"), the seeded
+    // title carries the label's own bytes.
+    expect(INFO_TITLES.get("apple-account-and-password")).toBe("Apple\u00A0Account and Password");
+  });
+
+  it("seeds the footer's F-17b info titles with the reference's own NBSP bytes", () => {
+    // F-17b (s37, live capture 2026-12-01): the reference's footer NBSP-joins
+    // the info-routed labels — slug-stable, title byte-measured.
+    expect(INFO_TITLES.get("apple-pay")).toBe("Apple\u00A0Pay");
+    expect(INFO_TITLES.get("manage-your-apple-account")).toBe("Manage Your Apple\u00A0Account");
+    expect(INFO_TITLES.get("app-store")).toBe("App\u00A0Store");
+  });
+
+  it("carries the footer's measured NBSP service labels (F-17b, per-surface bytes)", () => {
+    // The service-routed Entertainment labels carry explicit hrefs — they
+    // never seed INFO_TITLES, so the bytes are pinned here, off the footer
+    // model itself. "Apple Podcasts" stays REGULAR (measured — the
+    // reference's own per-surface inconsistency, the inverse of the
+    // entertainment flyout's).
+    const entertainment = FOOTER_GROUPS.flat().find((s) => s.title === "Entertainment");
+    expect(entertainment?.links.map((l) => l.label)).toEqual([
+      "Apple\u00A0TV",
+      "Apple\u00A0Music",
+      "Apple\u00A0Arcade",
+      "Apple\u00A0Fitness+",
+      "Apple Podcasts",
+      "Apple\u00A0Books",
+      "App\u00A0Store",
+    ]);
+    const appleStore = FOOTER_GROUPS.flat().find((s) => s.title === "Apple Store");
+    expect(appleStore?.links.map((l) => l.label)).toContain("Apple\u00A0Trade\u00A0In");
+    // the flyouts' own "Apple Trade In" shop-section labels stay REGULAR
+    // (measured) — only the footer's and the search overlay's carry NBSPs.
+    expect(flyoutSections(nav("watch"))[1].links.map((l) => l.label)).toContain("Apple Trade In");
   });
 });
 
@@ -415,7 +465,10 @@ describe("store chip row (the reference's measured model)", () => {
       "iPhone",
       "iPad",
       "Apple Watch",
-      "Apple Vision Pro",
+      // F-17d: the chip row's own "Apple Vision Pro" carries one NBSP
+      // (measured) — a different form than the vision flyout's Explore row
+      // (two NBSPs) and the store flyout's category row (regular).
+      "Apple Vision\u00A0Pro",
       "Home",
       "AirPods",
       "AirTag",
@@ -516,12 +569,14 @@ describe("SEARCH_QUICK_LINKS (the search overlay's measured Quick Links, F-16d)"
     // Store / AirPods / Apple Intelligence / Apple Trade In. The clone's
     // initial-build set (Shop iPhone / Shop Mac / Shop AirPods /
     // Entertainment / Support) was never measured; this pin replaces it.
+    // F-17c (s37): the "Apple Trade In" label carries the reference's ONE
+    // NBSP (between Trade/In — a different form than the footer's two).
     expect(SEARCH_QUICK_LINKS.map((l) => l.label)).toEqual([
       "Shop Gifts",
       "Find a Store",
       "AirPods",
       "Apple Intelligence",
-      "Apple Trade In",
+      "Apple Trade\u00A0In",
     ]);
   });
 

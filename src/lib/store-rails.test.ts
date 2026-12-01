@@ -303,13 +303,16 @@ describe("STORE_RAILS (the reference's measured store editorial rails)", () => {
     // editorial promo routes to the (RED) info page (the reference's /sg/red/
     // has no clone equivalent — the placeholder convention, the same
     // destination as the home (RED) tile's Learn more).
+    // F-17f (s37, live capture 2026-12-01): the fifth card's title carries
+    // the reference's own NBSP joins ("AirPods\u00A0Pro\u00A03\u00A0with
+    // Wrist\u00A0Strap\u00A0(RED)" — the other four cards measured regular).
     const red = STORE_RAILS.find((r) => r.header === "(RED).");
     expect(red?.cards.map((c) => c.label)).toEqual([
       "HomePod mini 2 (RED) - Red - New",
       "Apple Watch Series 12 with Sport Band (RED) - New",
       "AirPods Max 2 - Silver (RED) - New",
       "AirTag with AirTag FineWoven Key Ring (RED) - New",
-      "AirPods Pro 3 with Wrist Strap (RED) - New",
+      "AirPods\u00A0Pro\u00A03\u00A0with Wrist\u00A0Strap\u00A0(RED) - New",
       "Join us in the fight to end AIDS.",
     ]);
     expect(red?.cards.map((c) => c.eyebrow)).toEqual(["New", "New", "New", "New", "New", undefined]);

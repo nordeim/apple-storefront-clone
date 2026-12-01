@@ -99,19 +99,26 @@ describe("home tiles", () => {
     // footnote (1) + the heart-rate study footnote (now "2", and it gained
     // the apple.com/HRAccuracy tail) + the TV/Features pair. The Watch
     // tile's subhead marker follows ("wearable.2").
+    // F-17e (s37, live capture 2026-12-01): the sentences carry the
+    // reference's own NBSP joins — fn0 "4\u00A0December\u00A02026" +
+    // "Apple\u00A0Pay" + "Apple\u00A0Store" x2 + "health\u00A0programmes",
+    // fn2 "August\u00A02026" + "June\u00A02026" +
+    // "visit\u00A0apple.com/HRAccuracy", fn3 "Apple\u00A0TV", fn4
+    // "all\u00A0languages" (fn1 measured NBSP-free).
     expect(HOME_FOOTNOTES).toHaveLength(5);
-    expect(HOME_FOOTNOTES[0].startsWith("* Until 4 December 2026, Apple will donate US$5")).toBe(true);
+    expect(HOME_FOOTNOTES[0].startsWith("* Until 4\u00A0December\u00A02026, Apple will donate US$5")).toBe(true);
+    expect(HOME_FOOTNOTES[0].includes("with Apple\u00A0Pay at an Apple\u00A0Store, in the Apple\u00A0Store app")).toBe(true);
     expect(HOME_FOOTNOTES[0].endsWith(
-      "The donation goes to the Fund for the Global Fund, a US charity, to fight AIDS and help fund critical health programmes.",
+      "The donation goes to the Fund for the Global Fund, a US charity, to fight AIDS and help fund critical health\u00A0programmes.",
     )).toBe(true);
     expect(HOME_FOOTNOTES[1]).toBe(
       "1 A portion of the proceeds from every (RED) purchase goes to the Fund for the Global Fund, a US charity, to fight AIDS and help fund critical health programmes.",
     );
     expect(HOME_FOOTNOTES[2].startsWith("2 Based on data from an Apple-conducted study")).toBe(true);
-    expect(HOME_FOOTNOTES[2].endsWith("For more information, visit apple.com/HRAccuracy.")).toBe(true);
-    expect(HOME_FOOTNOTES[3]).toBe("A subscription is required for Apple TV.");
+    expect(HOME_FOOTNOTES[2].endsWith("during July and August\u00A02026, utilising commercially available best-selling wearables available as of June\u00A02026. For more information, visit\u00A0apple.com/HRAccuracy.")).toBe(true);
+    expect(HOME_FOOTNOTES[3]).toBe("A subscription is required for Apple\u00A0TV.");
     expect(HOME_FOOTNOTES[4]).toBe(
-      "Features are subject to change. Some features, applications and services may not be available in all regions or all languages.",
+      "Features are subject to change. Some features, applications and services may not be available in all regions or all\u00A0languages.",
     );
     const watch = PROMO_TILES.find((t) => t.id === "apple-watch-series-12");
     expect(watch?.subhead).toBe("The most accurate heart rate sensing in a wearable.2");

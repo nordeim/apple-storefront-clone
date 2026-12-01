@@ -128,6 +128,28 @@ describe("the NBSP/WJ/U+2011 product-spelling tripwire (the s32 audit's I-4, har
     expect(ok).toEqual([]);
   });
 
+  it("detector self-check: every F-17 flyout family NBSP spelling is aliased (the s37 re-model)", () => {
+    // F-17a/f: the NBSP-joined family labels that name catalog products
+    // (mac, ipad, the home flyout's Apple TV 4K, the (RED) rail's fifth
+    // card) each carry a raw-byte alias — the walk's detector proof that
+    // none of them silently info-routes.
+    const nbLabels = [
+      "MacBook\u00A0Air",
+      "MacBook\u00A0Pro",
+      "Mac\u00A0mini",
+      "Mac\u00A0Studio",
+      "iPad\u00A0Pro",
+      "iPad\u00A0Air",
+      "iPad\u00A0mini",
+      "Apple\u00A0TV\u00A04K",
+      "AirPods\u00A0Pro\u00A03\u00A0with Wrist\u00A0Strap\u00A0(RED) - New",
+    ];
+    for (const label of nbLabels) {
+      expect(findProductId(label), `un-aliased: ${label}`).toBeDefined();
+    }
+    expect(unAliasedProductSpellings(nbLabels)).toEqual([]);
+  });
+
   it("detector self-check: an un-aliased U+2011 (non-breaking hyphen) product spelling fires it", () => {
     // "AirPods 5 \u2011 New" names the aliased "AirPods 5 - New" label modulo
     // the hyphen variant but (deliberately) has no raw-byte alias covering it.
@@ -222,13 +244,14 @@ describe("the NBSP/WJ/U+2011 product-spelling tripwire (the s32 audit's I-4, har
     // every label reaches the pool via other seams, so a label sentinel
     // would be vacuous; the shape at least fails a refactor that drops or
     // renames the export, and the walk call above keeps the detector's
-    // reach over the seam.
+    // reach over the seam. F-17c: the label set carries the reference's
+    // own NBSP bytes.
     expect(SEARCH_QUICK_LINKS.map((link) => link.label)).toEqual([
       "Shop Gifts",
       "Find a Store",
       "AirPods",
       "Apple Intelligence",
-      "Apple Trade In",
+      "Apple Trade\u00A0In",
     ]);
     expect(labels.length).toBeGreaterThan(3000); // the walk reached every seam incl. the s33/s34/s35 extensions (measured 3136 on the s35 tree; the s34 comment's 3139 never reproduced — the s35 audit's L-2)
     // S33 (the s33 audit's L-1): the walk's reach is pinned by sentinels that

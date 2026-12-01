@@ -14,12 +14,14 @@ test.describe("store flow (desktop)", () => {
     // (session-11 D14); Apple Trade In to the working goto page; the info
     // links round-trip the router.
     const quick = page.locator("#search-panel ul a");
+    // F-17c: the last label carries the reference's own NBSP (raw
+    // textContent — allTextContents preserves the byte)
     expect(await quick.allTextContents()).toEqual([
       "Shop Gifts",
       "Find a Store",
       "AirPods",
       "Apple Intelligence",
-      "Apple Trade In",
+      "Apple Trade\u00A0In",
     ]);
     await expect(quick.nth(2)).toHaveAttribute("href", "#/store/airpods");
     await expect(quick.nth(4)).toHaveAttribute("href", "#/trade-in");
@@ -157,7 +159,7 @@ test.describe("store flow (desktop)", () => {
       "href",
       "#/info/airtag-with-airtag-finewoven-key-ring-red-new",
     );
-    await expect(redRail.locator("a", { hasText: "AirPods Pro 3 with Wrist Strap (RED) - New" })).toHaveAttribute(
+    await expect(redRail.locator("a", { hasText: "AirPods\u00A0Pro\u00A03\u00A0with Wrist\u00A0Strap\u00A0(RED) - New" })).toHaveAttribute(
       "href",
       "#/product/airpods-pro-3",
     );

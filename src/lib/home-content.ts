@@ -221,9 +221,14 @@ export const HOME_FOOTNOTES: readonly string[] = [
   // takes marker 1 (the (RED) tile's subhead), the heart-rate study footnote
   // moves to marker 2 (the Watch tile's subhead) and gains the
   // apple.com/HRAccuracy tail.
-  "* Until 4 December 2026, Apple will donate US$5 for every purchase made with Apple Pay at an Apple Store, in the Apple Store app or on apple.com. Donations are limited to a maximum of three million US dollars (US$3,000,000). The donation goes to the Fund for the Global Fund, a US charity, to fight AIDS and help fund critical health programmes.",
+  // F-17e (s37, live capture 2026-12-01): the sentences carry the
+  // reference's own NBSP joins (byte-measured: fn0 "4\u00A0December\u00A02026"
+  // + "Apple\u00A0Pay" + "Apple\u00A0Store" x2 + "health\u00A0programmes",
+  // fn2 "August\u00A02026" + "June\u00A02026" + "visit\u00A0apple.com/HRAccuracy",
+  // fn3 "Apple\u00A0TV", fn4 "all\u00A0languages"; fn1 measured NBSP-free).
+  "* Until 4\u00A0December\u00A02026, Apple will donate US$5 for every purchase made with Apple\u00A0Pay at an Apple\u00A0Store, in the Apple\u00A0Store app or on apple.com. Donations are limited to a maximum of three million US dollars (US$3,000,000). The donation goes to the Fund for the Global Fund, a US charity, to fight AIDS and help fund critical health\u00A0programmes.",
   "1 A portion of the proceeds from every (RED) purchase goes to the Fund for the Global Fund, a US charity, to fight AIDS and help fund critical health programmes.",
-  "2 Based on data from an Apple-conducted study of heart rate accuracy, during July and August 2026, utilising commercially available best-selling wearables available as of June 2026. For more information, visit apple.com/HRAccuracy.",
-  "A subscription is required for Apple TV.",
-  "Features are subject to change. Some features, applications and services may not be available in all regions or all languages.",
+  "2 Based on data from an Apple-conducted study of heart rate accuracy, during July and August\u00A02026, utilising commercially available best-selling wearables available as of June\u00A02026. For more information, visit\u00A0apple.com/HRAccuracy.",
+  "A subscription is required for Apple\u00A0TV.",
+  "Features are subject to change. Some features, applications and services may not be available in all regions or all\u00A0languages.",
 ];
