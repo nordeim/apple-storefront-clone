@@ -1,4 +1,4 @@
-# apple-storefront-clone — Master Project Architecture Document (PAD) v2.28
+# apple-storefront-clone — Master Project Architecture Document (PAD) v2.29
 
 **Classification:** Internal Engineering Reference
 **Status:** DEFINITIVE, PRODUCTION-LOCKED BLUEPRINT
@@ -7,6 +7,49 @@
 **Audience:** Senior Engineers, Tech Leads, DevOps, and Onboarding Engineers
 **Rule:** Every architectural decision in this document traces to a specific rationale.
 Nothing is here "because it's popular."
+
+#### Revision Block — v2.29 (the session-40 cycle — the marketing + goto/entertainment name-form corpus cycle: the F-20 re-model + the s39-cycle audit findings paid)
+
+- `[FIX]` **The s39-cycle audit findings paid (0C/0H/1M/3L/4I):** M-1 the
+  PRODUCT_SHELF_NAMES duplicated seam single-homed (category-rails.ts
+  deleted its byte-identical literal and imports the map from
+  product-display.ts — the single home the docs already claimed; the
+  tripwire's flat-push import follows); L-1/L-2 PAD §11's stale figures
+  refreshed (sitemap 590/517, catalog 35 products, the line counts); L-3
+  the five bare-name product h1 e2e pins updated to the measured
+  "Buy X" forms; I-1 the tripwire self-check list grew the two two-join
+  forms it omitted; I-2 the CSS figure relabeled characters; I-3 the
+  product-display header's ambiguous "Both maps" reworded.
+- `[FEAT]` **F-20a — the marketing name-form corpus (62 re-bytes, live
+  census 2026-12-01):** the watch/vision h1s ship "Apple\u00A0Watch"/
+  "Apple\u00A0Vision\u00A0Pro" while their titles stay regular (the measured
+  title/h1 split); 22 chapternav chips join with NBSPs across the four
+  chapternav-bearing pages (mac 6 incl. "Golden\u00A0Gate", ipad 6 incl.
+  "Shop\u00A0iPad", iphone 8 incl. "Shop\u00A0iPhone"/"iOS\u00A027", watch 2 —
+  "Apple\u00A0Fitness+"/"watchOS\u00A027" while the watch family chips stay
+  regular, the reference's own inverse); the iphone hero headlines + six
+  line-up tile names, the watch three ("Apple\u00A0Watch Series 12" — the
+  join on Apple\u00A0Watch only, the model words regular) and the home three
+  ("Apple\u00A0HomeView"/"Apple\u00A0TV\u00A04K"/"HomePod\u00A0mini\u00A02"); the 14
+  NBSP-bearing section heads ("Unlock the world of\u00A0Apple.",
+  "Upgrade to\u00A0iPhone.", "Made for each\u00A0other.", "New powerful
+  M5\u00A0chip and comfortable\u00A0Dual\u00A0Knit\u00A0Band.", "Take a closer\u00A0look.",
+  "…for\u00A0developers.", "Now\u00A0powered by M5.", "Get to know Apple\u00A0Home."
+  and the trailing product-name joins); the iphone valueprops rows ship
+  "Apple\u00A0Trade\u00A0In"/"Apple\u00A0Store App" (the inverse of the
+  watch/ipad/mac regular rows); the continuity accordion heads join the
+  product names — every surface byte-pinned, no label feeds a slug.
+- `[FEAT]` **F-20b — the goto/entertainment corpora:** the trade-in hero
+  restructured to the reference's INLINE Footnote sup anatomy (one second
+  paragraph: lead + a real <sup> with the sr-only "\u00A0Footnote\u00A0" label
+  + the \u25CA marker + the continuation — the F-18h pattern, the
+  .goto-hero-sup CSS) and its tab title ships the NBSP
+  "Apple\u00A0Trade\u00A0In" (the inverse of the regular-title pattern); the
+  entertainment hero's three NBSP joins ("Spatial\u00A0Audio",
+  "here\u00A0\u2014", "on\u00A0Apple"), the section names
+  "Apple\u00A0TV"/"Apple\u00A0Fitness+" and the subheads
+  "Apple\u00A0Originals"/"Apple\u00A0Games app"/"Zero\u00A0ads.". The alias map
+  grew 50→53 (the watch tile forms), the tripwire pool 3170→3171.
 
 #### Revision Block — v2.28 (the session-39 cycle — the per-product name-form corpus cycle: the F-19 product-page h1/title + buy-shelf label re-model + the s38-cycle audit findings paid)
 
@@ -48,10 +91,10 @@ Nothing is here "because it's popular."
   "HomePod\u00A0mini\u00A02" two-join forms); the tripwire walk joined the new
   seams (pool 3140→3170) + the F-19 alias self-check. The blanket
   alias-value pin caught a wrong WCC id mid-landing exactly as designed.
-- Gates: lint 0 (+3 accepted) · typecheck ×2 · unit **23 files / 445 tests**
+- Gates: lint 0 (+3 accepted) · typecheck ×2 · unit **23 files / 450 tests**
   (20 seam / 381 + 3 component / 64 — the new product-display spec's 12 +
-  the tripwire's F-19 self-check) · build **790.28 kB / 198.61 kB gzip**
-  (CSS 86,131 characters (86,135 UTF-8 bytes) / 1,194 rules — byte-identical to the s38 tree: the
+  the tripwire's F-19 self-check) · build **790.79 kB / 198.76 kB gzip**
+  (CSS 86,226 characters (86,230 UTF-8 bytes) / 1,196 rules — the F-20b growth over the s38 tree:
   F-19 content is JS strings, no CSS growth) · e2e **135/135** · smoke
   **185/185** (173 + the twelve F-19 probes: 6 h1/title + 6 shelf) ·
   sitemap **590 routes / 517 info** (idempotent, zero delta — the
@@ -118,7 +161,7 @@ Nothing is here "because it's popular."
   routes / 519→517 info (MEASURED, the prediction held).
 - Gates: lint 0 (+3 accepted) · typecheck ×2 · unit **22 files / 432
   tests** (19 seam / 368 + 3 component / 64) · build **788.35 kB / 198.03
-  kB gzip** (CSS 86,131 characters (86,135 UTF-8 bytes) / 1,194 rules, measured as the inlined
+  kB gzip** (CSS 86,226 characters (86,230 UTF-8 bytes) / 1,196 rules, measured as the inlined
   `<style>` block — the F-18 growth: the store footnotes + the sup marker
   CSS) · e2e **135/135** (97 pins + 38 axe) · smoke **173/173** (163 + the
   ten new F-18 probes, byte-exact `textContent`/`JSON.stringify` pins)
@@ -2252,7 +2295,7 @@ credentials.
 
 | Category | Files | Tests | Location | Framework |
 |---|---|---|---|---|
-| Unit (seam) | 20 | 381 | `src/lib/*.test.ts` | Vitest 4 + jsdom (the s39 F-19 per-product name-form pins in product-display.test.ts — the buy-h1/shelf-label/title-override corpus + the anti-typo guards; the s37-hardened tripwire walks 3170 labels incl. the s39 seams) |
+| Unit (seam) | 20 | 386 | `src/lib/*.test.ts` | Vitest 4 + jsdom (the s39 F-19 per-product name-form pins in product-display.test.ts — the buy-h1/shelf-label/title-override corpus + the anti-typo guards; the s40 F-20 corpus pins in marketing-pages.test.ts — the chapternav/h1/section-head/tile/row/accordion forms; the s37-hardened tripwire walks 3171 labels incl. the s39/s40 seams) |
 | Unit (component) | 3 | 64 | `src/components/{ErrorBoundary,ServiceSections,ProductArt}.test.tsx` | Vitest 4 + jsdom (React `act`; the art bounds spec — 45 cases incl. the coverage pin + the 6 stroke-extent cases) |
 | E2E — desktop | 1 | 10 | `tests/e2e/home.spec.ts` | Playwright (1440×900; the (RED) ribbon pin, F-16c) |
 | E2E — mobile nav | 1 | 11 | `tests/e2e/mobile-navigation.spec.ts` | Playwright (iPhone 13 viewport, touch) |
@@ -2262,7 +2305,7 @@ credentials.
 | E2E — entertainment | 1 | 6 | `tests/e2e/entertainment.spec.ts` | Playwright (1440×900; the services family pins + the marquee state machine) |
 | E2E — service pages | 1 | 25 | `tests/e2e/service-pages.spec.ts` | Playwright (1440×900; the per-service family pins + the rail state machine, sessions 17–21 blocks) |
 | E2E — a11y scans | 1 | 38 | `tests/e2e/a11y.spec.ts` | Playwright + @axe-core/playwright (WCAG 2 A+AA) |
-| File:// smoke battery | 1 | 185 assertions | `tests/e2e/smoke.mjs` | Playwright library |
+| File:// smoke battery | 1 | 191 assertions | `tests/e2e/smoke.mjs` | Playwright library |
 
 ### 7.2 Test Patterns
 
@@ -2279,10 +2322,10 @@ credentials.
 
 - [ ] `npm run lint` exit 0
 - [ ] `npm run typecheck` && `npm run typecheck:tests` clean
-- [ ] `npm run test` — 23 files / 445 tests
-- [ ] `npm run build` — single-file `dist/index.html` (790.28 kB / 198.61 kB gzip)
+- [ ] `npm run test` — 23 files / 450 tests
+- [ ] `npm run build` — single-file `dist/index.html` (790.79 kB / 198.76 kB gzip)
 - [ ] `npm run test:e2e` — 135 passed (97 pins + 38 axe scans)
-- [ ] `npm run test:smoke` — 185 assertions, zero FAIL lines, zero console errors
+- [ ] `npm run test:smoke` — 191 assertions, zero FAIL lines, zero console errors
 - [ ] Docs touched in the same commit; counts in lockstep
 
 ---
@@ -2292,11 +2335,13 @@ credentials.
 ### 8.1 Production Build
 
 `npm run build` → `vite build` with `react()`, `@tailwindcss/vite`, and
-`viteSingleFile()` → **one artifact: `dist/index.html`** (measured 790.28 kB /
-198.61 kB gzip this cycle — the F-19 growth over the s38 tree's 788.35 kB is
-JS string content; CSS 86,131 characters (86,135 UTF-8 bytes) / 1,194 rules, measured as the inlined
-<style> block — byte-identical to the s38 tree: the F-19 changes add no CSS;
-the session-36 record's 85,987 was the standalone-asset measurement). No
+`viteSingleFile()` → **one artifact: `dist/index.html`** (measured 790.79 kB /
+198.76 kB gzip this cycle — the F-20 growth over the s39 tree's 790.28 kB is
+JS string content; CSS 86,226 characters (86,230 UTF-8 bytes) / 1,196 rules, measured as the inlined
+<style> block — the F-20 growth over the s38/s39 trees' 86,131 characters is
+the F-20b goto-hero sup CSS (the .goto-hero-intro sibling rule + the
+.goto-hero-sup glyph sizing); the session-36 record's 85,987 was the
+standalone-asset measurement). No
 server bundle, no image pipeline, no external requests.
 
 ### 8.2 Environment Variables
@@ -2371,20 +2416,20 @@ The full remediation history of this cycle: `docs/REMEDIATION_PLAN.md`.
 | File | Lines | Purpose |
 |---|---|---|
 | `src/lib/router.ts` | 195 | The hash-route grammar; every href factory + `hasBuyParam` + the per-category accessories view + the six marketing routes (D16/D17) |
-| `src/lib/route-title.ts` | 126 | The tab-title seam (full-form store labels, matching the h1; airpods/accessories + the seven accessories views + the six marketing pages carry their reference's own titles — D14/D15/D16/D17) |
+| `src/lib/route-title.ts` | 129 | The tab-title seam (full-form store labels, matching the h1; airpods/accessories + the seven accessories views + the six marketing pages carry their reference's own titles — D14/D15/D16/D17) |
 | `src/lib/catalog.ts` | 1054 | The typed catalog: 8 categories, 35 products, option matrices, search, the exported `DeviceCategoryId` |
 | `src/lib/cart.ts` | 103 | The bag reducer + price/line-key seam (`bagLineSummary`) |
 | `src/lib/checkout.ts` | 49 | Singapore checkout validation + order numbers |
 | `src/lib/sitemap.ts` | 90 | Route-set enumeration + sitemap.xml/robots.txt rendering (590 URLs — 4 bare + 16 store incl. the 7 accessories views + 6 marketing + 5 goto + 7 service + 35 product + 517 info) |
 | `src/lib/site-content.ts` | 574 | Nav links (the device categories route to the marketing pages), the per-category flyout content model, footer directory, info-page map |
-| `src/index.css` | 1203 | Tailwind v4 tokens + all component CSS (incl. the marketing-* family) + source scoping |
+| `src/index.css` | 1244 | Tailwind v4 tokens + all component CSS (incl. the marketing-* family) + source scoping |
 | `src/components/GlobalNav.tsx` | 253 | Desktop flyouts, mobile accordion menu, bag popover, search trigger |
 | `src/components/ProductArt.tsx` | 1,115 | The original SVG art library (31 ArtId cases — type-enforced exhaustive) |
 | `src/components/EntertainmentGallery.tsx` | 153 | The TV+ gallery state machine (dwell, pause, keys) |
 | `src/components/BagLineRow.tsx` | 31 | The shared bag-line summary row (popover + checkout aside) |
 | `src/components/ErrorBoundary.tsx` | 67 | Page-level render guard: graceful fallback, nav/bag state survive; `resetKey` re-arm |
 | `src/components/BagSummary.tsx` | 25 | The shared Subtotal/Delivery/GST/Total ledger (bag page + checkout) |
-| `src/lib/store-rails.ts` | 583 | The store index's seven measured editorial rails + the F-14 seasonal top band + bottom Quick Links (the rail content model, `railCardHref`, `productPriceLabel`, the exported `PRODUCT_ALIASES` + `findProductId`) |
+| `src/lib/store-rails.ts` | 591 | The store index's seven measured editorial rails + the F-14 seasonal top band + bottom Quick Links (the rail content model, `railCardHref`, `productPriceLabel`, the exported `PRODUCT_ALIASES` + `findProductId`) |
 | `src/lib/category-rails.ts` | 433 | The six device category pages' measured shelf models (the D12 product cards, the F-5 re-measured content shelves, `CATEGORY_RAIL_INFO_LABELS`; airpods/accessories empty — their own seams below) |
 | `src/lib/airpods-page.ts` | 207 | The AirPods marketing page's measured model (chapternav, 3 heroes with the D10-derived Pro 3 price, compare, consider, music; `AIRPODS_INFO_LABELS` set-equality-pinned) |
 | `src/lib/accessories-page.ts` | 383 | The Accessories grid page's measured model (chapternav, 8-card gallery, 5-tab/53-item curated grid, value props, index nav; `ACCESSORIES_INFO_LABELS`) |

@@ -19,10 +19,10 @@ Apple's proprietary assets were deliberately not copied or hot-linked.
 | Lint | `npm run lint` (ESLint 10 flat config — must exit 0) |
 | Typecheck (app) | `npm run typecheck` |
 | Typecheck (tests + configs) | `npm run typecheck:tests` |
-| Unit tests | `npm run test` (Vitest, jsdom — 23 files / 445 tests) |
+| Unit tests | `npm run test` (Vitest, jsdom — 23 files / 450 tests) |
 | Production build (single file → `dist/index.html`) | `npm run build` |
 | E2E suite (builds + serves `dist/` via `vite preview`) | `npm run test:e2e` (Playwright — 135 tests: 97 pins + 38 axe-core a11y scans) |
-| File-protocol smoke battery | `npm run test:smoke` (185 assertions over `dist/index.html`) |
+| File-protocol smoke battery | `npm run test:smoke` (191 assertions over `dist/index.html`) |
 | Regenerate `public/sitemap.xml` (590 routes) | `npm run sitemap` |
 | Clean gate order | `npm run lint && npm run typecheck && npm run typecheck:tests && npm run test && npm run build && npm run test:e2e && npm run test:smoke` |
 
@@ -43,8 +43,8 @@ npm run dev          # → http://localhost:5173
 
 ```bash
 npm run typecheck    # clean, no output
-npm run test         # 23 files / 445 tests passed
-npm run build        # dist/index.html (~790.28 kB single file)
+npm run test         # 23 files / 450 tests passed
+npm run build        # dist/index.html (~790.79 kB single file)
 npm run test:e2e     # 135 passed (97 pins + 38 axe a11y scans)
 ```
 
@@ -171,12 +171,30 @@ measured h1, per-category chapter-nav chips, media gallery, curated tabbed grid 
 cards + 26 promos total), value props and index-nav directory — the nine catalog-matched items
 derive their prices from this clone's catalog where the reference's strings contradict it, the
 one video promo is modeled as a text promo with its caption — then the superset store below).
+The six marketing pages' name-form corpus (F-20, s40) carries the reference's own per-surface
+NBSP joins, byte-measured live: the watch/vision h1s ship "Apple\u00A0Watch"/"Apple\u00A0Vision\u00A0Pro"
+while their tab titles stay regular (the measured title/h1 split), the chapternav chips join with
+NBSPs ("iPhone\u00A0Duo", "MacBook\u00A0Neo", "iPad\u00A0Pro", "Shop\u00A0iPhone", "iOS\u00A027",
+"Apple\u00A0Fitness+", "Golden\u00A0Gate" — 22 chips across the four chapternav-bearing pages; the
+watch family chips stay regular, the iphone closing directory stays ALL regular — the reference's
+own inverses), the line-up tiles join per family ("Apple\u00A0Watch Series 12" with regular model
+words, "Apple\u00A0HomeView", "HomePod\u00A0mini\u00A02"), the section heads carry the reference's
+own forms ("Unlock the world of\u00A0Apple.", "Upgrade to\u00A0iPhone.", "Made for each\u00A0other.",
+"New powerful M5\u00A0chip and comfortable\u00A0Dual\u00A0Knit\u00A0Band.", "Take a closer\u00A0look.",
+"Get to know Apple\u00A0Home." and the trailing product-name joins), the iphone valueprops rows ship
+"Apple\u00A0Trade\u00A0In"/"Apple\u00A0Store App" (the inverse of watch/ipad/mac's regular rows) and
+the continuity accordion heads join the product names — every surface pinned byte-exact, the
+titles stay regular, no label feeds a slug (sitemap verified idempotent, zero delta).
 
 The goto marketing family (session-15, D18) renders the reference's `/sg/shop/{...}` destinations
 the footer and the flyouts link to: `#/trade-in` (the Apple Trade In page — hero + the five
 device-type chips + the three-step bank-transfer process + the six-card quick-answers gallery +
 the five value cards incl. the two environment cards + the measured FAQ accordion: seven filter
-chips, six category groups, thirteen Q&A pairs with full answers), `#/financing` (h1 "Get 0%
+chips, six category groups, thirteen Q&A pairs with full answers — F-20b, s40: the hero's second
+paragraph carries the reference's own INLINE Footnote sup anatomy ("Simply start with a visit …
+estimate." + a real <sup> with the sr-only "\u00A0Footnote\u00A0" label + the \u25CA marker + the
+continuation, one paragraph — not a separate footnote block) and the tab title ships the NBSP
+"Apple\u00A0Trade\u00A0In - Apple (Singapore)", the inverse of the regular-title pattern), `#/financing` (h1 "Get 0%
 instalments for up to 24 months." + the six partner-bank cards + the important-information list
 + the Ready-Set-Shop CTAs + the two T&C footnotes), `#/personal-setup` (the two session-topic
 tabs — Setup Focus and Feature Focus, seven cards each + the already-purchased CTAs + the perks
@@ -194,7 +212,11 @@ Podcasts — each with its measured h3 statement, a white-pill primary CTA and t
 Learn more) each carrying its auto-scrolling marquee rail of measured cards (20 TV shows with genres,
 7 Apple Music playlists, 30 Arcade games, 27 Fitness+ workouts, 26 podcasts incl. the four
 Chinese-language shows — 110 cards, each carrying the reference's own measured artwork base colour as
-its art), the light Apple One section and the four measured footnotes with real superscript markers.
+its art), the light Apple One section and the four measured footnotes with real superscript markers —
+F-20b, s40: the intro carries the reference's three measured NBSP joins ("Spatial\u00A0Audio",
+"here\u00A0\u2014", "on\u00A0Apple"), the section names join "Apple\u00A0TV"/"Apple\u00A0Fitness+"
+(Music/Arcade/Podcasts stay regular) and the TV/arcade/music subheads join
+"Apple\u00A0Originals"/"Apple\u00A0Games app"/"Zero\u00A0ads.".
 Every rail is a CSS-keyframe marquee over the reference's own duplicated track, play/pausable per
 section (and on hover/keyboard focus — a superset affordance over the reference's `tabindex="-1"`
 cards), honouring `prefers-reduced-motion`; the document title is the reference's measured

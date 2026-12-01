@@ -8,12 +8,12 @@ description: >
   to it. Covers the architecture, design tokens, the Tailwind v4 trap log, the
   three-tier test suite, the build/SEO posture, and the hard lessons of the 2026-11
   remediation cycle.
-version: 2.26.0
-last_updated: 2026-11-30
+version: 2.29.0
+last_updated: 2026-12-01
 tags: [react, vite, tailwindcss-v4, typescript, spa, e-commerce-clone, e2e-testing, accessibility]
 ---
 
-# apple-storefront-clone — Engineering Skill (v2.28.0)
+# apple-storefront-clone — Engineering Skill (v2.29.0)
 
 > **What this is:** the distilled, codebase-verified engineering reference for
 > the remediated `apple-storefront-clone`. Every number below was measured in
@@ -48,7 +48,7 @@ entertainment/support pages. Philosophy:
 | TypeScript | 5.9.3 | `strict`, `noUnusedLocals/Parameters`, bundler resolution, `@/*` → `src/*` |
 | Vite | 7.3.7 | `react()` + `@tailwindcss/vite` + `viteSingleFile()`; dep scan pinned to `index.html` |
 | Tailwind CSS | 4.1.17 | CSS-first: `@theme` tokens in `src/index.css`; NO JS config; NO PostCSS config |
-| Vitest | 4.1.12 (jsdom 29.1.1) | 23 files / 445 tests (20 seam, 381 cases — incl. the goto-pages spec with its session-15 text-fidelity guard, the entertainment-page spec with its session-16 guard tier, the service-pages spec with its session-17..21 measured models + href round-trips + no-new-slugs guard + the D22-fidelity restoration tier, the store-rails, category-rails, airpods-page, accessories-page, accessories-category-pages and marketing-pages specs with their session-14 text-fidelity guards, the s39 product-display spec (12 tests: the F-19 buy-h1/shelf-label/title-override corpus + the anti-typo normalized-equality guards), and the s33-hardened nbsp-tripwire (10 tests: the NBSP/WJ/U+2011 self-checks + the s37 F-17 + s38 F-18 + s39 F-19 alias-coverage self-checks + the s38 blanket alias-value pin + the 3170-label exhaustive walk) — + 3 render-level component specs, 64 cases: the ErrorBoundary + the service sections render family incl. the localnav pills + the scroll interception + the session-30 ProductArt geometry-bounds spec (45 cases — 38 one-per-ArtId (the s36 seam-derived exhaustive set), the s36 coverage pin, the s31 own-transform strengthening + the 6 stroke-extent cases incl. the s33 SVG-default-1/garbage-unset pins)) |
+| Vitest | 4.1.12 (jsdom 29.1.1) | 23 files / 450 tests (20 seam, 386 cases — incl. the goto-pages spec with its session-15 text-fidelity guard, the entertainment-page spec with its session-16 guard tier, the service-pages spec with its session-17..21 measured models + href round-trips + no-new-slugs guard + the D22-fidelity restoration tier, the store-rails, category-rails, airpods-page, accessories-page, accessories-category-pages and marketing-pages specs with their session-14 text-fidelity guards, the s39 product-display spec (12 tests: the F-19 buy-h1/shelf-label/title-override corpus + the anti-typo normalized-equality guards), and the s33-hardened nbsp-tripwire (10 tests: the NBSP/WJ/U+2011 self-checks + the s37 F-17 + s38 F-18 + s39 F-19 alias-coverage self-checks + the s38 blanket alias-value pin + the 3171-label exhaustive walk) — + 3 render-level component specs, 64 cases: the ErrorBoundary + the service sections render family incl. the localnav pills + the scroll interception + the session-30 ProductArt geometry-bounds spec (45 cases — 38 one-per-ArtId (the s36 seam-derived exhaustive set), the s36 coverage pin, the s31 own-transform strengthening + the 6 stroke-extent cases incl. the s33 SVG-default-1/garbage-unset pins)) |
 | Playwright | 1.65.1 | 135 e2e over the production build (97 pins + 38 axe-core a11y scans); Chromium only (WebKit unavailable in the sandbox) |
 | axe-core | @axe-core/playwright ^4.14.1 (devDep) | WCAG 2 A+AA scan tier (`tests/e2e/a11y.spec.ts`); nothing ships in the single-file artifact |
 | ESLint | 10.15.0 (typescript-eslint 8.74.0) | Flat config; `skills/**` and `docs/**` ignored |
@@ -246,10 +246,10 @@ real screen readers (documented Unknown).
 
 ```bash
 npm run lint && npm run typecheck && npm run typecheck:tests   # 0 / clean / clean
-npm run test                       # 23 files / 445 tests
-npm run build                      # dist/index.html ~790.28 kB (CSS 86.1 kB)
+npm run test                       # 23 files / 450 tests
+npm run build                      # dist/index.html ~790.79 kB (CSS 86.1 kB)
 npm run test:e2e                   # 135/135 (97 pins + 38 axe scans)
-npm run test:smoke                 # 185 assertions, 0 console errors
+npm run test:smoke                 # 191 assertions, 0 console errors
 npm run sitemap                    # if routes changed: regenerate + re-check the
                                    #   count (590 / 517 info) and idempotency
 ```
@@ -259,7 +259,36 @@ code in the same commit; `git status` clean before the SSH-wrapper push.
 
 ## §12 Lessons Learnt (the 2026-11 remediation cycle)
 
-The session-39 additions (encoded this cycle):
+The session-40 additions (encoded this cycle):
+
+- **The reference's per-surface inconsistency is TOTAL — and it inverts
+  across ADJACENT surfaces of the same page.** The F-20 census measured the
+  same product names on four surfaces of one page and every surface carries
+  its own bytes: the iphone page ships "iPhone\u00A0Duo" on its chapternav
+  and its line-up tiles but REGULAR "iPhone Duo" on its closing directory;
+  the watch page ships REGULAR "Apple Watch" on its chapternav family chips
+  but "Apple\u00A0Watch Series 12" on its line-up tiles (the join on the
+  family word only); the home page joins every family on its tiles
+  ("HomePod\u00A0mini\u00A02") but regular on its directory. The goto
+  trade-in TITLE ships the NBSP form (the inverse of the regular-title
+  pattern every product page follows). The guard consequence: pin every
+  surface byte-exactly against its OWN measurement — never promote one
+  surface's form to a canonical form, and never assume a pattern (like
+  "titles stay regular") holds beyond the pages it was measured on —
+  re-measure the adjacent surface, it may be the inverse.
+- **Array.includes is element equality — a heading that embeds its CTA is
+  never "included".** The F-20 smoke probes first pinned
+  `wheads.includes('Why Apple is the best place to buy Apple\u00A0Watch.')`
+  and it failed on a page where the heading WAS correct — because the h2
+  embeds the section CTA ("… buy Apple\u00A0Watch. Shop Apple Watch"), so
+  no array ELEMENT equals the bare heading. Element-equality pins only work
+  on headings that are the whole element; for composite headings use
+  `some((t) => t.startsWith(...))` (or a substring pin). The same class:
+  JS `\u00A0` escapes in smoke pins are runtime-equal to the raw bytes —
+  write them as escapes, not pasted characters, so the pin source stays
+  reviewable.
+
+The session-39 additions (encoded in the prior cycle):
 
 - **A partial-override map is a measured surface — pin its SHAPE, its
   bytes, AND its normalized equality to the catalog.** The F-19 per-product
@@ -995,9 +1024,9 @@ lockfiles, running app) → IMPLEMENT (small typed test-backed increments) →
 VERIFY (the full gate, browser-verified UI) → DELIVER (atomic conventional
 commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
 
-## Appendix B — project_state (measured 2026-12-01, session 39)
+## Appendix B — project_state (measured 2026-12-01, session 40)
 
-- Unit: **23 files / 445 tests** (20 seam files, 381 cases — cart (+ `bagLineSummary`),
+- Unit: **23 files / 450 tests** (20 seam files, 386 cases — cart (+ `bagLineSummary`),
   catalog, checkout, the per-category flyout content model, home tiles,
   money, router (+ `hasBuyParam` + the per-category accessories view + the six
   D17 marketing routes + the five D18 goto routes), route-title (+ the seven D16
@@ -1050,7 +1079,7 @@ commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
   guard, the service-factory round-trip, the session-17..19 text-fidelity tier,
   the D22-fidelity restoration tier (M-1..M-3) + the Explicit/inline-digit guard
   classes), the s33-hardened nbsp-tripwire (10 tests: the NBSP fires/aliased pair,
-  the U+2011 fires/direction/aliased triple, the s37 F-17 + s38 F-18 + s39 F-19 alias-coverage self-checks, the s38 blanket alias-value pin, and the exhaustive 3170-label walk
+  the U+2011 fires/direction/aliased triple, the s37 F-17 + s38 F-18 + s39 F-19 + s40 F-20 alias-coverage self-checks, the s38 blanket alias-value pin, and the exhaustive 3171-label walk
   over every routing-label seam incl. the s34 store-rails home seam — the
   sentinels pin the marketing WJ name, the TV gallery title, the goto cta,
   the aliased rail card and the F-14 band/section labels), sitemap + robots — plus the render-level
@@ -1103,7 +1132,7 @@ commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
   over `vite preview --host 127.0.0.1:4173`; the a11y tier =
   `tests/e2e/a11y.spec.ts` (axe-core WCAG 2 A+AA, two measured-reference
   exclusions documented in the spec header)
-- Smoke: **185 assertions**, `file://dist/index.html`, 0 console errors — the
+- Smoke: **191 assertions**, `file://dist/index.html`, 0 console errors — the
   battery is now JSDoc-typed and covered by `typecheck:tests`; the green
   check counts the FAIL lines too (the session-21 lesson: the fix tree
   shipped two latent smoke FAILs a count-only check missed)
@@ -1159,7 +1188,7 @@ commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
   promo) — 564 info pages, 612 unchanged again: +1 service −1 info);
   robots.txt rendered by the same seam + generator (one `VITE_SITE_URL` stamps
   both; the value resolves from the shell or a `.env` file via Vite `loadEnv`)
-- Build: `dist/index.html` **790.28 kB / 198.61 kB gzip**; CSS **86,131 characters (86,135 UTF-8 bytes) /
+- Build: `dist/index.html` **790.79 kB / 198.76 kB gzip**; CSS **86,131 characters (86,135 UTF-8 bytes) /
   1,194 rules** (the session-17 `service-*` family added ~7.5 kB / 100 rules,
   the session-18 D22 block ~4 kB / 52 rules, the session-19 D23 families
   ~1.3 kB / 15 rules + the session-21 S21-1/D25 families ~6.3 kB / 84 rules,
