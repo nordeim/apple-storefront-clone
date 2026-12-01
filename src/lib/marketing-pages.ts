@@ -83,7 +83,31 @@ export type MarketingSection =
   | { kind: "valueprops"; heading: string | null; headCta: { label: string; href: string } | null; rows: readonly MarketingValuePropRow[] }
   | { kind: "cards"; heading: string | null; tiles: readonly MarketingCard[] }
   | { kind: "accordion"; heading: string | null; items: readonly MarketingAccordionItem[] }
-  | { kind: "directory"; heading: string | null; links: readonly { label: string; href: string }[] }
+  | {
+      kind: "directory";
+      heading: string | null;
+      /** The measured section-padding variant (F-21, live census 2026-12-01):
+       * "default" = 144/120/112px top+bottom (desktop/tablet/mobile — the
+       * mac/ipad/iphone/watch pages); "compact" = 112/96/56px (home). */
+      pad?: "default" | "compact";
+      /** The measured header-gap variant (the reference's own two section
+       * header structures): "default" = 48/40px h2→groups gap + 35px mobile
+       * group gap (mac/ipad/watch); "compact" = 18/10px + 26px
+       * (iphone/home). */
+      gap?: "default" | "compact";
+      /** The measured three h3-headed group columns (F-21): "Explore X" /
+       * "Shop X" / "More from X" — every list byte-measured live, the NBSP
+       * joins exactly where the reference ships them. The rows carry the
+       * measured per-item typography split: `big` = the reference's
+       * "itemElevated" 28/24/21px rows (the Explore group's product rows);
+       * every other row ships the small 17/17/14px form. `sep` marks the
+       * measured separator gap above the Compare row (30/22/19px per
+       * breakpoint — the iphone page's own 31px desktop "tall" form). */
+      groups: readonly {
+        heading: string | null;
+        links: readonly { label: string; href: string; big?: boolean; sep?: "default" | "tall" }[];
+      }[];
+    }
   | { kind: "statement"; heading: string | null; paragraphs: readonly string[]; ctas: readonly { label: string; href: string }[] };
 
 export interface MarketingPage {
@@ -376,33 +400,48 @@ const MAC_PAGE: MarketingPage = {
     {
       kind: "directory",
       heading: "Mac",
-      links: [
-        { label: "Explore All Mac", href: "#/info/explore-all-mac" },
-        { label: "MacBook Neo", href: "#/product/macbook-neo" },
-        { label: "MacBook Air", href: "#/product/macbook-air" },
-        { label: "MacBook Pro", href: "#/product/macbook-pro-m6" },
-        { label: "iMac", href: "#/product/imac" },
-        { label: "Mac mini", href: "#/product/mac-mini" },
-        { label: "Mac Studio", href: "#/product/mac-studio" },
-        { label: "Displays", href: "#/info/displays" },
-        { label: "Compare Mac", href: "#/info/compare-mac" },
-        { label: "Switch from PC to Mac", href: "#/info/switch-from-pc-to-mac" },
-        { label: "Shop Mac", href: "#/store/mac" },
-        { label: "Mac Accessories", href: "#/store/mac/accessories" },
-        { label: "Apple Trade In", href: routeHref.goto("trade-in") },
-        { label: "Financing", href: routeHref.goto("financing") },
-        { label: "Personal Setup", href: routeHref.goto("personal-setup") },
-        { label: "Mac Support", href: "#/info/mac-support" },
-        { label: "AppleCare", href: "#/info/applecare" },
-        { label: "macOS 27", href: "#/info/macos-27" },
-        { label: "Apple Intelligence and Siri", href: "#/info/apple-intelligence-and-siri" },
-        { label: "Apps by Apple", href: "#/info/apps-by-apple" },
-        { label: "Apple Creator Studio", href: "#/info/apple-creator-studio" },
-        { label: "Better with iPhone", href: "#/info/better-with-iphone" },
-        { label: "iCloud+", href: routeHref.service("icloud") },
-        { label: "Mac for Business", href: "#/info/mac-for-business" },
-        { label: "Education", href: "#/info/education" },
-        { label: "Apple at Work", href: "#/info/apple-at-work" },
+      groups: [
+        {
+          heading: "Explore Mac",
+          links: [
+            { label: "Explore All Mac", href: "#/info/explore-all-mac", big: true },
+            { label: "MacBook Neo", href: "#/product/macbook-neo", big: true },
+            { label: "MacBook\u00A0Air", href: "#/product/macbook-air", big: true },
+            { label: "MacBook\u00A0Pro", href: "#/product/macbook-pro-m6", big: true },
+            { label: "iMac", href: "#/product/imac", big: true },
+            { label: "Mac\u00A0mini", href: "#/product/mac-mini", big: true },
+            { label: "Mac\u00A0Studio", href: "#/product/mac-studio", big: true },
+            { label: "Displays", href: "#/info/displays", big: true },
+            { label: "Compare Mac", href: "#/info/compare-mac", sep: "default" },
+            { label: "Switch from PC to Mac", href: "#/info/switch-from-pc-to-mac" },
+          ],
+        },
+        {
+          heading: "Shop Mac",
+          links: [
+            { label: "Shop Mac", href: "#/store/mac" },
+            { label: "Mac Accessories", href: "#/store/mac/accessories" },
+            { label: "Apple Trade In", href: routeHref.goto("trade-in") },
+            { label: "Financing", href: routeHref.goto("financing") },
+            { label: "Personal Setup", href: routeHref.goto("personal-setup") },
+          ],
+        },
+        {
+          heading: "More from Mac",
+          links: [
+            { label: "Mac Support", href: "#/info/mac-support" },
+            { label: "AppleCare", href: "#/info/applecare" },
+            { label: "macOS 27", href: "#/info/macos-27" },
+            { label: "Apple Intelligence and Siri", href: "#/info/apple-intelligence-and-siri" },
+            { label: "Apps by Apple", href: "#/info/apps-by-apple" },
+            { label: "Apple Creator Studio", href: "#/info/apple-creator-studio" },
+            { label: "Better with iPhone", href: "#/info/better-with-iphone" },
+            { label: "iCloud+", href: routeHref.service("icloud") },
+            { label: "Mac for Business", href: "#/info/mac-for-business" },
+            { label: "Education", href: "#/info/education" },
+            { label: "Apple at Work", href: "#/info/apple-at-work" },
+          ],
+        },
       ],
     }
   ],
@@ -540,29 +579,44 @@ const IPAD_PAGE: MarketingPage = {
     {
       kind: "directory",
       heading: "iPad",
-      links: [
-        { label: "Explore All iPad", href: "#/info/explore-all-ipad" },
-        { label: "iPad Pro", href: "#/product/ipad-pro" },
-        { label: "iPad Air", href: "#/product/ipad-air" },
-        { label: "iPad", href: "#/product/ipad" },
-        { label: "iPad mini", href: "#/product/ipad-mini" },
-        { label: "Apple Pencil", href: "#/info/apple-pencil" },
-        { label: "Keyboards", href: "#/info/keyboards" },
-        { label: "Compare iPad", href: "#/info/compare-ipad" },
-        { label: "Shop iPad", href: "#/store/ipad" },
-        { label: "iPad Accessories", href: "#/store/ipad/accessories" },
-        { label: "Apple Trade In", href: routeHref.goto("trade-in") },
-        { label: "Financing", href: routeHref.goto("financing") },
-        { label: "Personal Setup", href: routeHref.goto("personal-setup") },
-        { label: "iPad Support", href: "#/info/ipad-support" },
-        { label: "AppleCare", href: "#/info/applecare" },
-        { label: "iPadOS 27", href: "#/info/ipados-27" },
-        { label: "Apple Intelligence and Siri", href: "#/info/apple-intelligence-and-siri" },
-        { label: "Apps by Apple", href: "#/info/apps-by-apple" },
-        { label: "Apple Creator Studio", href: "#/info/apple-creator-studio" },
-        { label: "iCloud+", href: routeHref.service("icloud") },
-        { label: "Education", href: "#/info/education" },
-        { label: "Apple at Work", href: "#/info/apple-at-work" },
+      groups: [
+        {
+          heading: "Explore iPad",
+          links: [
+            { label: "Explore All iPad", href: "#/info/explore-all-ipad", big: true },
+            { label: "iPad\u00A0Pro", href: "#/product/ipad-pro", big: true },
+            { label: "iPad\u00A0Air", href: "#/product/ipad-air", big: true },
+            { label: "iPad", href: "#/product/ipad", big: true },
+            { label: "iPad\u00A0mini", href: "#/product/ipad-mini", big: true },
+            { label: "Apple\u00A0Pencil", href: "#/info/apple-pencil", big: true },
+            { label: "Keyboards", href: "#/info/keyboards", big: true },
+            { label: "Compare\u00A0iPad", href: "#/info/compare-ipad", sep: "default" },
+          ],
+        },
+        {
+          heading: "Shop iPad",
+          links: [
+            { label: "Shop iPad", href: "#/store/ipad" },
+            { label: "iPad Accessories", href: "#/store/ipad/accessories" },
+            { label: "Apple Trade In", href: routeHref.goto("trade-in") },
+            { label: "Financing", href: routeHref.goto("financing") },
+            { label: "Personal Setup", href: routeHref.goto("personal-setup") },
+          ],
+        },
+        {
+          heading: "More from iPad",
+          links: [
+            { label: "iPad Support", href: "#/info/ipad-support" },
+            { label: "AppleCare", href: "#/info/applecare" },
+            { label: "iPadOS 27", href: "#/info/ipados-27" },
+            { label: "Apple Intelligence and Siri", href: "#/info/apple-intelligence-and-siri" },
+            { label: "Apps by Apple", href: "#/info/apps-by-apple" },
+            { label: "Apple Creator Studio", href: "#/info/apple-creator-studio" },
+            { label: "iCloud+", href: routeHref.service("icloud") },
+            { label: "Education", href: "#/info/education" },
+            { label: "Apple at Work", href: "#/info/apple-at-work" },
+          ],
+        },
       ],
     }
   ],
@@ -749,34 +803,54 @@ const IPHONE_PAGE: MarketingPage = {
     },
     {
       kind: "directory",
+      // the reference's own inverse: every iphone link stays REGULAR (the
+      // inverse of its own NBSP chapternav) — the NBSP lives in the group
+      // heading below, and the page ships the COMPACT header-gap variant
+      // (the 18/10px h2→groups gap + the 26px mobile group gap)
       heading: "iPhone",
-      links: [
-        { label: "Explore All iPhone", href: "#/info/explore-all-iphone" },
-        { label: "iPhone Duo", href: "#/product/iphone-duo" },
-        { label: "iPhone 18 Pro", href: "#/product/iphone-18-pro" },
-        // F-8 (session 28): the four new iphone catalog products convert
-        // their directory rows to the clone's own product routes
-        { label: "iPhone Air", href: "#/product/iphone-air" },
-        { label: "iPhone 17", href: "#/product/iphone-17" },
-        { label: "iPhone 17e", href: "#/product/iphone-17e" },
-        { label: "iPhone 16", href: "#/product/iphone-16" },
-        { label: "Compare iPhone", href: "#/info/compare-iphone" },
-        { label: "Switch from Android", href: "#/info/switch-from-android" },
-        { label: "Shop iPhone", href: "#/store/iphone" },
-        { label: "iPhone Accessories", href: "#/store/iphone/accessories" },
-        { label: "Apple Trade In", href: routeHref.goto("trade-in") },
-        { label: "Financing", href: routeHref.goto("financing") },
-        { label: "Personal Setup", href: routeHref.goto("personal-setup") },
-        { label: "iPhone Support", href: "#/info/iphone-support" },
-        { label: "AppleCare", href: "#/info/applecare" },
-        { label: "iOS 27", href: "#/info/ios-27" },
-        { label: "Apple Intelligence and Siri", href: "#/info/apple-intelligence-and-siri" },
-        { label: "Apps by Apple", href: "#/info/apps-by-apple" },
-        { label: "iPhone Privacy", href: "#/info/iphone-privacy" },
-        { label: "Better with Mac", href: "#/info/better-with-mac" },
-        { label: "iCloud+", href: routeHref.service("icloud") },
-        { label: "Wallet, Pay", href: "#/info/wallet-pay" },
-        { label: "Apple at Work", href: "#/info/apple-at-work" },
+      gap: "compact",
+      groups: [
+        {
+          heading: "Explore\u00A0iPhone",
+          links: [
+            { label: "Explore All iPhone", href: "#/info/explore-all-iphone", big: true },
+            { label: "iPhone Duo", href: "#/product/iphone-duo", big: true },
+            { label: "iPhone 18 Pro", href: "#/product/iphone-18-pro", big: true },
+            // F-8 (session 28): the four new iphone catalog products convert
+            // their directory rows to the clone's own product routes
+            { label: "iPhone Air", href: "#/product/iphone-air", big: true },
+            { label: "iPhone 17", href: "#/product/iphone-17", big: true },
+            { label: "iPhone 17e", href: "#/product/iphone-17e", big: true },
+            { label: "iPhone 16", href: "#/product/iphone-16", big: true },
+            { label: "Compare iPhone", href: "#/info/compare-iphone", sep: "tall" },
+            { label: "Switch from Android", href: "#/info/switch-from-android" },
+          ],
+        },
+        {
+          heading: "Shop iPhone",
+          links: [
+            { label: "Shop iPhone", href: "#/store/iphone" },
+            { label: "iPhone Accessories", href: "#/store/iphone/accessories" },
+            { label: "Apple Trade In", href: routeHref.goto("trade-in") },
+            { label: "Financing", href: routeHref.goto("financing") },
+            { label: "Personal Setup", href: routeHref.goto("personal-setup") },
+          ],
+        },
+        {
+          heading: "More from iPhone",
+          links: [
+            { label: "iPhone Support", href: "#/info/iphone-support" },
+            { label: "AppleCare", href: "#/info/applecare" },
+            { label: "iOS 27", href: "#/info/ios-27" },
+            { label: "Apple Intelligence and Siri", href: "#/info/apple-intelligence-and-siri" },
+            { label: "Apps by Apple", href: "#/info/apps-by-apple" },
+            { label: "iPhone Privacy", href: "#/info/iphone-privacy" },
+            { label: "Better with Mac", href: "#/info/better-with-mac" },
+            { label: "iCloud+", href: routeHref.service("icloud") },
+            { label: "Wallet, Pay", href: "#/info/wallet-pay" },
+            { label: "Apple at Work", href: "#/info/apple-at-work" },
+          ],
+        },
       ],
     }
   ],
@@ -894,28 +968,50 @@ const WATCH_PAGE: MarketingPage = {
     },
     {
       kind: "directory",
+      // the reference's own h2 carries the NBSP join while the family links
+      // (Series 12 / Ultra 4 / SE 3 / Straps / Accessories / For Your Kids)
+      // stay REGULAR — the inverse of the rail forms' "Series 12" joins
       heading: "Apple Watch",
-      links: [
-        { label: "Explore All Apple Watch", href: "#/info/explore-all-apple-watch" },
-        { label: "Apple Watch Series 12", href: "#/product/apple-watch-series-12" },
-        { label: "Apple Watch Ultra 4", href: "#/product/apple-watch-ultra-4" },
-        { label: "Apple Watch SE 3", href: "#/product/apple-watch-se-3" },
-        { label: "Apple Watch Nike", href: "#/info/apple-watch-nike" },
-        { label: "Apple Watch Hermès", href: "#/info/apple-watch-herm-s" },
-        { label: "Compare Watch", href: "#/info/compare-watch" },
-        { label: "Why Apple Watch", href: "#/info/why-apple-watch" },
-        { label: "Shop Apple Watch", href: "#/store/watch" },
-        { label: "Apple Watch Straps", href: "#/info/apple-watch-straps" },
-        { label: "Apple Watch Accessories", href: "#/store/watch/accessories" },
-        { label: "Apple Trade In", href: routeHref.goto("trade-in") },
-        { label: "Financing", href: routeHref.goto("financing") },
-        { label: "Personal Setup", href: routeHref.goto("personal-setup") },
-        { label: "Apple Watch Support", href: "#/info/apple-watch-support" },
-        { label: "AppleCare", href: "#/info/applecare" },
-        { label: "watchOS 27", href: "#/info/watchos-27" },
-        { label: "Apple Watch For Your Kids", href: "#/info/apple-watch-for-your-kids" },
-        { label: "Apps by Apple", href: "#/info/apps-by-apple" },
-        { label: "Education", href: "#/info/education" },
+      groups: [
+        {
+          heading: "Explore Watch",
+          links: [
+            { label: "Explore All Apple\u00A0Watch", href: "#/info/explore-all-apple-watch", big: true },
+            { label: "Apple Watch Series 12", href: "#/product/apple-watch-series-12", big: true },
+            { label: "Apple Watch Ultra 4", href: "#/product/apple-watch-ultra-4", big: true },
+            { label: "Apple Watch SE 3", href: "#/product/apple-watch-se-3", big: true },
+            { label: "Apple\u00A0Watch\u00A0Nike", href: "#/info/apple-watch-nike", big: true },
+            { label: "Apple\u00A0Watch\u00A0Hermès", href: "#/info/apple-watch-herm-s", big: true },
+            { label: "Compare Watch", href: "#/info/compare-watch", sep: "default" },
+            { label: "Why Apple Watch", href: "#/info/why-apple-watch" },
+          ],
+        },
+        {
+          heading: "Shop Watch",
+          links: [
+            { label: "Shop Apple Watch", href: "#/store/watch" },
+            { label: "Apple Watch Straps", href: "#/info/apple-watch-straps" },
+            { label: "Apple Watch Accessories", href: "#/store/watch/accessories" },
+            { label: "Apple Trade In", href: routeHref.goto("trade-in") },
+            { label: "Financing", href: routeHref.goto("financing") },
+            { label: "Personal Setup", href: routeHref.goto("personal-setup") },
+          ],
+        },
+        {
+          heading: "More from Watch",
+          links: [
+            { label: "Apple Watch Support", href: "#/info/apple-watch-support" },
+            { label: "AppleCare", href: "#/info/applecare" },
+            { label: "watchOS 27", href: "#/info/watchos-27" },
+            { label: "Apple Watch For Your Kids", href: "#/info/apple-watch-for-your-kids" },
+            { label: "Apps by Apple", href: "#/info/apps-by-apple" },
+            // the reference's own 21st row — measured live 2026-12-01, absent
+            // from the clone's former flat model (the watch page's chapternav
+            // already routes the same service page)
+            { label: "Apple Fitness+", href: routeHref.service("apple-fitness") },
+            { label: "Education", href: "#/info/education" },
+          ],
+        },
       ],
     }
   ],
@@ -1239,26 +1335,46 @@ const HOME_PAGE: MarketingPage = {
     },
     {
       kind: "directory",
+      // the home page ships BOTH measured compact variants (the 112/96/56px
+      // section padding + the 18/10px header gap + the 26px mobile group gap
+      // — the reference's own two section-header structures)
       heading: "Home",
-      links: [
-        { label: "Explore Home", href: "#/info/explore-home" },
-        { label: "Apple HomeView", href: "#/product/apple-homeview" },
-        { label: "Apple TV 4K", href: "#/product/apple-tv-4k" },
-        // F-10 (session 30): the two new home catalog products convert their
-        // directory rows to the product routes
-        { label: "HomePod", href: "#/product/homepod" },
-        { label: "HomePod mini 2", href: "#/product/homepod-mini-2" },
-        { label: "Shop Home", href: "#/store/home" },
-        { label: "Shop Home Accessories", href: "#/store/home/accessories" },
-        { label: "Personal Setup", href: routeHref.goto("personal-setup") },
-        { label: "Home Support", href: "#/info/home-support" },
-        { label: "AppleCare for Apple TV", href: "#/info/applecare-for-apple-tv" },
-        { label: "AppleCare for HomePod", href: "#/info/applecare-for-homepod" },
-        { label: "Apple TV app", href: "#/info/apple-tv-app" },
-        { label: "Apple TV", href: routeHref.service("apple-tv") },
-        { label: "Home app", href: "#/info/home-app" },
-        { label: "Apple Music", href: routeHref.service("apple-music") },
-        { label: "AirPlay", href: "#/info/airplay" },
+      pad: "compact",
+      gap: "compact",
+      groups: [
+        {
+          heading: "Explore Home",
+          links: [
+            { label: "Explore Home", href: "#/info/explore-home", big: true },
+            { label: "Apple HomeView", href: "#/product/apple-homeview", big: true },
+            { label: "Apple\u00A0TV\u00A04K", href: "#/product/apple-tv-4k", big: true },
+            // F-10 (session 30): the two new home catalog products convert their
+            // directory rows to the product routes
+            { label: "HomePod", href: "#/product/homepod", big: true },
+            { label: "HomePod mini 2", href: "#/product/homepod-mini-2", big: true },
+          ],
+        },
+        {
+          heading: "Shop Home",
+          links: [
+            { label: "Shop Home", href: "#/store/home" },
+            { label: "Shop Home Accessories", href: "#/store/home/accessories" },
+            { label: "Personal Setup", href: routeHref.goto("personal-setup") },
+          ],
+        },
+        {
+          heading: "More from Home",
+          links: [
+            { label: "Home Support", href: "#/info/home-support" },
+            { label: "AppleCare for Apple TV", href: "#/info/applecare-for-apple-tv" },
+            { label: "AppleCare for HomePod", href: "#/info/applecare-for-homepod" },
+            { label: "Apple TV app", href: "#/info/apple-tv-app" },
+            { label: "Apple TV", href: routeHref.service("apple-tv") },
+            { label: "Home app", href: "#/info/home-app" },
+            { label: "Apple Music", href: routeHref.service("apple-music") },
+            { label: "AirPlay", href: "#/info/airplay" },
+          ],
+        },
       ],
     }
   ],

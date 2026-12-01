@@ -297,7 +297,12 @@ export const MarketingAccordion = memo(function MarketingAccordion({
   );
 });
 
-/** The closing links directory (the reference's "More from X" strip). */
+/** The closing links directory — the reference's grouped, large-type
+ * "Index" strip (F-21, live census 2026-12-01): a VISIBLE 48px h2 + three
+ * h3-headed group columns of big 28px links, laid out by the measured
+ * breakpoints (3 columns ≥1069px · group 1 full row + groups 2/3 side by
+ * side at 735–1068px · stacked ≤734px — the variant classes carry the
+ * measured per-page compact forms). */
 export const MarketingDirectory = memo(function MarketingDirectory({
   section,
   id,
@@ -306,21 +311,39 @@ export const MarketingDirectory = memo(function MarketingDirectory({
   id: number;
 }) {
   const headingId = `marketing-directory-heading-${id}`;
+  const variant = [
+    section.pad === "compact" ? " marketing-directory-pad-compact" : "",
+    section.gap === "compact" ? " marketing-directory-gap-compact" : "",
+  ].join("");
   return (
-    <section aria-labelledby={headingId} className="marketing-directory">
-      <div className="mx-auto max-w-[1024px] px-[22px]">
+    <section aria-labelledby={headingId} className={`marketing-directory${variant}`}>
+      <div className="mx-auto max-w-[1260px] px-[22px]">
         <h2 id={headingId} className="marketing-directory-header">
           {section.heading}
         </h2>
-        <ul role="list" className="m-0 grid list-none gap-x-8 gap-y-2 p-0 tablet:grid-cols-2 wide:grid-cols-3">
-          {section.links.map((link) => (
-            <li key={`${link.label}-${link.href}`} className="m-0">
-              <a href={link.href} className="marketing-directory-link">
-                {link.label}
-              </a>
-            </li>
+        <div className="marketing-directory-groups">
+          {section.groups.map((group, index) => (
+            <div key={`${group.heading ?? "group"}-${index}`} className="marketing-directory-group">
+              {group.heading ? <h3 className="marketing-directory-group-heading">{group.heading}</h3> : null}
+              <ul role="list" className="marketing-directory-group-list">
+                {group.links.map((link) => (
+                  <li
+                    key={`${link.label}-${link.href}`}
+                    className={[
+                      "marketing-directory-item",
+                      link.big ? "marketing-directory-item-big" : "",
+                      link.sep ? `marketing-directory-item-sep${link.sep === "tall" ? "-tall" : ""}` : "",
+                    ].filter(Boolean).join(" ")}
+                  >
+                    <a href={link.href} className={`marketing-directory-link${link.big ? " marketing-directory-link-big" : ""}`}>
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
-        </ul>
+        </div>
       </div>
     </section>
   );

@@ -202,6 +202,64 @@ ok('store rail two-link cards (F-14)', (await p.locator('.rail-scroller').nth(5)
   const enames = await p.locator('.entertainment-service h2').allTextContents();
   ok('entertainment Fitness+ NBSP + hero bytes (F-20b)', JSON.stringify(enames)===JSON.stringify(['Apple\u00a0TV','Apple Music','Apple Arcade','Apple\u00a0Fitness+','Apple Podcasts']) && ((await p.locator('.entertainment-hero-intro, .entertainment-hero p').first().textContent()) ?? '').includes('Spatial\u00a0Audio'));
 }
+// s41 F-21: the closing-directory corpus — BYTE-EXACT (the reference's
+// grouped, large-type strip: the visible h2, the three h3-headed groups,
+// the full per-group link arrays, and the re-byted NBSP join forms; the
+// iPhone inverse — every link regular, the NBSP only in the group heading)
+{
+  await p.goto(url+'#/mac'); await p.reload(); await p.waitForTimeout(400);
+  const mheads = await p.locator('.marketing-directory-group-heading').allTextContents();
+  const mlinks = await p.evaluate(() => [...document.querySelectorAll('.marketing-directory-group')].map((g) => [...g.querySelectorAll('a')].map((a) => a.textContent)));
+  ok('mac directory groups NBSP + full arrays (F-21)', JSON.stringify(mheads)===JSON.stringify(['Explore Mac','Shop Mac','More from Mac']) && JSON.stringify(mlinks)===JSON.stringify([['Explore All Mac','MacBook Neo','MacBook\u00A0Air','MacBook\u00A0Pro','iMac','Mac\u00A0mini','Mac\u00A0Studio','Displays','Compare Mac','Switch from PC to Mac'],['Shop Mac','Mac Accessories','Apple Trade In','Financing','Personal Setup'],['Mac Support','AppleCare','macOS 27','Apple Intelligence and Siri','Apps by Apple','Apple Creator Studio','Better with iPhone','iCloud+','Mac for Business','Education','Apple at Work']]));
+  await p.goto(url+'#/ipad'); await p.reload(); await p.waitForTimeout(400);
+  const ilinks = await p.evaluate(() => [...document.querySelectorAll('.marketing-directory-group')].map((g) => [...g.querySelectorAll('a')].map((a) => a.textContent)));
+  ok('ipad directory groups NBSP + full arrays (F-21)', JSON.stringify(ilinks)===JSON.stringify([['Explore All iPad','iPad\u00A0Pro','iPad\u00A0Air','iPad','iPad\u00A0mini','Apple\u00A0Pencil','Keyboards','Compare\u00A0iPad'],['Shop iPad','iPad Accessories','Apple Trade In','Financing','Personal Setup'],['iPad Support','AppleCare','iPadOS 27','Apple Intelligence and Siri','Apps by Apple','Apple Creator Studio','iCloud+','Education','Apple at Work']]));
+  await p.goto(url+'#/iphone'); await p.reload(); await p.waitForTimeout(400);
+  const ph = await p.evaluate(() => [...document.querySelectorAll('.marketing-directory-group-heading')].map((h) => h.textContent));
+  const plinks = await p.evaluate(() => [...document.querySelectorAll('.marketing-directory-group')].map((g) => [...g.querySelectorAll('a')].map((a) => a.textContent)));
+  ok('iphone directory heading NBSP + all-regular links (F-21)', JSON.stringify(ph)===JSON.stringify(['Explore\u00A0iPhone','Shop iPhone','More from iPhone']) && JSON.stringify(plinks)===JSON.stringify([['Explore All iPhone','iPhone Duo','iPhone 18 Pro','iPhone Air','iPhone 17','iPhone 17e','iPhone 16','Compare iPhone','Switch from Android'],['Shop iPhone','iPhone Accessories','Apple Trade In','Financing','Personal Setup'],['iPhone Support','AppleCare','iOS 27','Apple Intelligence and Siri','Apps by Apple','iPhone Privacy','Better with Mac','iCloud+','Wallet, Pay','Apple at Work']]));
+  await p.goto(url+'#/watch'); await p.reload(); await p.waitForTimeout(400);
+  const wh2 = await p.locator('.marketing-directory-header').textContent();
+  const wh3 = await p.evaluate(() => [...document.querySelectorAll('.marketing-directory-group-heading')].map((h) => h.textContent));
+  const wfit = await p.evaluate(() => [...document.querySelectorAll('.marketing-directory-group a')].find((a) => a.textContent==='Apple Fitness+')?.getAttribute('href'));
+  ok('watch directory h2 NBSP + Fitness+ row (F-21)', wh2==='Apple\u00A0Watch' && JSON.stringify(wh3)===JSON.stringify(['Explore Watch','Shop Watch','More from Watch']) && wfit==='#/apple-fitness');
+  await p.goto(url+'#/home'); await p.reload(); await p.waitForTimeout(400);
+  const hvariant = await p.evaluate(() => document.querySelector('.marketing-directory')?.className ?? '');
+  const hlinks = await p.evaluate(() => [...document.querySelectorAll('.marketing-directory-group')].map((g) => [...g.querySelectorAll('a')].map((a) => a.textContent)));
+  ok('home directory compact variants + groups (F-21)', hvariant==='marketing-directory marketing-directory-pad-compact marketing-directory-gap-compact' && JSON.stringify(hlinks)===JSON.stringify([['Explore Home','Apple HomeView','Apple\u00A0TV\u00A04K','HomePod','HomePod mini 2'],['Shop Home','Shop Home Accessories','Personal Setup'],['Home Support','AppleCare for Apple TV','AppleCare for HomePod','Apple\u00A0TV app','Apple TV','Home app','Apple Music','AirPlay']]));
+  // the vision page ships NO closing directory (the reference's own shape)
+  await p.goto(url+'#/vision'); await p.reload(); await p.waitForTimeout(400);
+  ok('vision has no closing directory (F-21)', (await p.locator('.marketing-directory').count())===0);
+  // the measured item-level typography split (the second census pass): the
+  // BIG "itemElevated" product rows (28px) vs the SMALL rows (17px) + the
+  // separator gap above the Compare row (30px; iphone's own 31px tall form)
+  await p.goto(url+'#/mac'); await p.reload(); await p.waitForTimeout(400);
+  const mt = await p.evaluate(() => {
+    const sec = document.querySelector('.marketing-directory');
+    const big = sec?.querySelector('.marketing-directory-item-big a');
+    const small = sec?.querySelector('.marketing-directory-item:not(.marketing-directory-item-big) a');
+    const sep = sec?.querySelector('.marketing-directory-item-sep');
+    const bigLi = big?.closest('li');
+    const smallLi = small?.closest('li');
+    const sepPrev = sep?.previousElementSibling;
+    return {
+      bigFs: big ? getComputedStyle(big).fontSize : null,
+      smallFs: small ? getComputedStyle(small).fontSize : null,
+      bigLiMb: bigLi ? getComputedStyle(bigLi).marginBottom : null,
+      smallLiMb: smallLi ? getComputedStyle(smallLi).marginBottom : null,
+      sepGap: sep && sepPrev ? Math.round(sep.getBoundingClientRect().top - sepPrev.getBoundingClientRect().bottom) : null,
+      h3mbs: [...(sec?.querySelectorAll('.marketing-directory-group-heading') ?? [])].map((h) => getComputedStyle(h).marginBottom),
+    };
+  });
+  ok('mac directory big/small split + separator (F-21)', mt.bigFs==='28px' && mt.smallFs==='17px' && mt.bigLiMb==='11px' && mt.smallLiMb==='14px' && mt.sepGap===30 && JSON.stringify(mt.h3mbs)===JSON.stringify(['14px','15px','15px']));
+  await p.goto(url+'#/iphone'); await p.reload(); await p.waitForTimeout(400);
+  const pt = await p.evaluate(() => {
+    const sep = document.querySelector('.marketing-directory-item-sep-tall');
+    const prev = sep?.previousElementSibling;
+    return sep && prev ? Math.round(sep.getBoundingClientRect().top - prev.getBoundingClientRect().bottom) : null;
+  });
+  ok('iphone directory tall 31px separator (F-21)', pt===31);
+}
   // back to the store page — the following F-14 block probes the store
   // page's top band in the flow position (no goto of its own)
   await p.goto(url+'#/store'); await p.reload(); await p.waitForTimeout(400);

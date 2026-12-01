@@ -351,7 +351,7 @@ describe("the NBSP/WJ/U+2011 product-spelling tripwire (the s32 audit's I-4, har
       "Apple Intelligence",
       "Apple Trade\u00A0In",
     ]);
-    expect(labels.length).toBeGreaterThan(3000); // the walk reached every seam incl. the s33/s34/s35 + s39 + s40 extensions (measured 3171 on the s40 tree — the F-20 trade-in footnote's label field; the s39's 3170, the s38's 3140, the s34's 3139, the s35's 3136 and the s37's 3142 never reproduced on their successors — the s35 audit's L-2 precedent: re-measure, don't inherit)
+    expect(labels.length).toBeGreaterThan(3000); // the walk reached every seam incl. the s33/s34/s35 + s39 + s40 + s41 extensions (measured 3172 on the s41 tree — the F-21 watch directory's added "Apple Fitness+" row; the s40's 3171 via the F-20 trade-in footnote's label field; the s39's 3170, the s38's 3140, the s34's 3139, the s35's 3136 and the s37's 3142 never reproduced on their successors — the s35 audit's L-2 precedent: re-measure, don't inherit)
     // S33 (the s33 audit's L-1): the walk's reach is pinned by sentinels that
     // only the extended collector + the missing seam walks can contribute —
     // the marketing line-up's WJ `name` (name-collection), the TV gallery

@@ -631,10 +631,69 @@ body {
 .marketing-accordion-row { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 12px; border: 0; background: transparent; padding: 18px 0; font: 600 19px/1.2 var(--font-display); letter-spacing: -0.008em; color: var(--color-ink); cursor: pointer; }
 .marketing-accordion-chevron { font-size: 22px; font-weight: 400; color: #6e6e73; }
 .marketing-accordion-panel { padding: 0 0 22px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
-.marketing-directory { background: #f5f5f7; margin-top: 72px; padding: 44px 0 56px; }
-.marketing-directory-header { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.marketing-directory-link { font: 400 14px/1.5 var(--font-text); color: #424245; text-decoration: none; }
-.marketing-directory-link:hover { text-decoration: underline; color: var(--color-ink); }
+/* F-21 (s41, live census 2026-12-01): the closing links directory — the
+   reference's grouped, large-type "Index" strip (measured at 1440/834/390
+   on /sg/mac/ + /sg/home/), replacing the former flat small-type strip: a
+   VISIBLE 48px h2 + three h3-headed columns of big 28px links on the
+   reference's own #fafafc band, contiguous with the section above. */
+.marketing-directory { background: #fafafc; padding: 144px 0; }
+.marketing-directory-pad-compact { padding: 112px 0; }
+.marketing-directory-header { margin: 0 0 48px; font: 600 48px/52px var(--font-display); letter-spacing: -0.144px; color: #1d1d1f; }
+.marketing-directory-gap-compact .marketing-directory-header { margin-bottom: 18px; }
+.marketing-directory-groups { display: flex; flex-wrap: wrap; }
+.marketing-directory-group { flex: 0 0 auto; padding-right: 88px; }
+/* the h3's measured 1px quirk: the Explore group's heading sits 14px above
+   its list, the Shop/More-from groups' 15px (the reference's own values) */
+.marketing-directory-group-heading { margin: 0 0 15px; font: 400 17px/21px var(--font-text); color: #6e6e73; }
+.marketing-directory-group:first-child .marketing-directory-group-heading { margin-bottom: 14px; }
+.marketing-directory-group-list { margin: 0; padding: 0; list-style: none; }
+/* the measured item-level typography split: the SMALL rows (17px, mb 14px)
+   + the BIG "itemElevated" rows (28px, mb 11px) + the measured separator
+   gap above the Compare row (30px; the iphone page's own 31px tall form) */
+.marketing-directory-item { margin: 0 0 14px; }
+.marketing-directory-group:first-child .marketing-directory-item:first-child { margin-top: -1px; }
+.marketing-directory-item-big { margin-bottom: 11px; }
+.marketing-directory-item-sep { margin-top: 30px; }
+.marketing-directory-item-sep-tall { margin-top: 31px; }
+.marketing-directory-item:last-child { margin-bottom: 0; }
+.marketing-directory-link { font: 600 17px/21px var(--font-display); letter-spacing: -0.374px; color: #333336; text-decoration: none; }
+.marketing-directory-link-big { font-size: 28px; line-height: 32px; letter-spacing: 0.196px; }
+.marketing-directory-link:hover { color: #000; }
+/* tablet 735–1068: the measured 1+2 layout — group 1 full row, groups 2+3
+   side by side; 40px h2, the small rows keep 17px, 44px column padding, the
+   22px separator form */
+@media (max-width: 1068px) {
+  .marketing-directory { padding: 120px 0; }
+  .marketing-directory-pad-compact { padding: 96px 0; }
+  .marketing-directory-header { margin-bottom: 40px; font-size: 40px; }
+  .marketing-directory-gap-compact .marketing-directory-header { margin-bottom: 10px; }
+  .marketing-directory-group { padding-right: 44px; }
+  .marketing-directory-group:first-child { flex-basis: 100%; padding-right: 0; }
+  .marketing-directory-item { margin: 0 0 14px; }
+  .marketing-directory-item-sep { margin-top: 22px; }
+  .marketing-directory-item-sep-tall { margin-top: 22px; }
+  .marketing-directory-link { font-size: 17px; line-height: 21px; letter-spacing: -0.374px; }
+  .marketing-directory-link-big { font-size: 24px; line-height: 28px; letter-spacing: 0.216px; }
+}
+/* mobile ≤734: the measured stacked column — 32px h2 flush to the groups,
+   14px small rows + 21px big rows, 11px item gaps, 19px separator, the
+   measured group separation (35px, or the 26px compact-gap variant) */
+@media (max-width: 734px) {
+  .marketing-directory { padding: 112px 0; }
+  .marketing-directory-pad-compact { padding: 56px 0; }
+  .marketing-directory-header { margin-bottom: 2px; font-size: 32px; line-height: 36px; letter-spacing: 0.128px; }
+  .marketing-directory-groups { display: block; }
+  .marketing-directory-group { padding-right: 0; }
+  .marketing-directory-group + .marketing-directory-group { margin-top: 35px; }
+  .marketing-directory-gap-compact .marketing-directory-group + .marketing-directory-group { margin-top: 26px; }
+  .marketing-directory-group-heading { margin-bottom: 12px; font-size: 14px; line-height: 18px; }
+  .marketing-directory-group:first-child .marketing-directory-group-heading { margin-bottom: 11px; }
+  .marketing-directory-item { margin: 0 0 11px; }
+  .marketing-directory-item-sep { margin-top: 19px; }
+  .marketing-directory-item-sep-tall { margin-top: 19px; }
+  .marketing-directory-link { font-size: 14px; line-height: 18px; letter-spacing: -0.224px; }
+  .marketing-directory-link-big { font-size: 21px; line-height: 25px; letter-spacing: 0.231px; }
+}
 .marketing-statement { text-align: center; }
 .marketing-statement-headline { font: 600 40px/1.08 var(--font-display); letter-spacing: -0.014em; margin: 0 0 18px; }
 .marketing-statement-copy { margin: 0 auto 14px; max-width: 640px; font: 400 17px/1.5 var(--font-text); color: #424245; }

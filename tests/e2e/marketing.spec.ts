@@ -145,6 +145,39 @@ test("the routing fixes land on their modeled surfaces (S14-7)", async ({ page }
   await expect(airTag.getByRole("link", { name: "Buy" })).toHaveAttribute("href", "#/product/airtag-4-pack?buy");
 });
 
+test("the F-21 closing directories render the measured grouped shapes", async ({ page }) => {
+  // F-21 (s41, live census 2026-12-01): the reference's closing directory is
+  // a grouped, large-type strip — a VISIBLE h2 + three h3-headed group
+  // columns of big links. The NBSP forms are BYTE-EXACT pins
+  // (`textContent()` + `toBe` — getByRole names normalize NBSP→space, the
+  // s38 audit's L-2 lesson).
+  await page.goto("/#/mac");
+  const macDirectory = page.locator("section.marketing-directory");
+  await expect(macDirectory.getByRole("heading", { level: 2, name: "Mac" })).toBeVisible();
+  await expect(macDirectory.getByRole("heading", { level: 3 })).toHaveCount(3);
+  expect(await macDirectory.locator(".marketing-directory-group-heading").nth(0).textContent()).toBe("Explore Mac");
+  expect(await macDirectory.locator(".marketing-directory-group-heading").nth(1).textContent()).toBe("Shop Mac");
+  expect(await macDirectory.locator(".marketing-directory-group-heading").nth(2).textContent()).toBe("More from Mac");
+  // the re-byted family rows ship the reference's own NBSP join forms
+  expect(await macDirectory.getByRole("link", { name: "MacBook Air" }).textContent()).toBe("MacBook\u00A0Air");
+
+  await page.goto("/#/watch");
+  // the reference's own h2 carries the NBSP join while its family links
+  // (Series 12 / Ultra 4 / SE 3) stay regular — the inverse of the rail forms
+  const watchDirectory = page.locator("section.marketing-directory");
+  expect(await watchDirectory.locator(".marketing-directory-header").textContent()).toBe("Apple\u00A0Watch");
+  expect(await watchDirectory.locator(".marketing-directory-group-heading").nth(0).textContent()).toBe("Explore Watch");
+  // the reference's own 21st row — the F-21 census added it (routes to the
+  // service page the watch chapternav already routes)
+  await expect(watchDirectory.getByRole("link", { name: "Apple Fitness+" })).toHaveAttribute("href", "#/apple-fitness");
+
+  await page.goto("/#/iphone");
+  // the reference's inverse: every iphone link stays REGULAR while the group
+  // HEADING carries the NBSP join
+  const iphoneDirectory = page.locator("section.marketing-directory");
+  expect(await iphoneDirectory.locator(".marketing-directory-group-heading").nth(0).textContent()).toBe("Explore\u00A0iPhone");
+});
+
 test("the nav main links route to the marketing pages", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("navigation", { name: "Global" }).getByRole("link", { name: "Mac", exact: true })).toHaveAttribute("href", "#/mac");

@@ -44,7 +44,7 @@ const everyHref = (page: MarketingPage): string[] => {
     } else if (section.kind === "accordion") {
       for (const it of section.items) for (const c of it.ctas) hrefs.push(c.href);
     } else if (section.kind === "directory") {
-      for (const l of section.links) hrefs.push(l.href);
+      for (const group of section.groups) for (const l of group.links) hrefs.push(l.href);
     } else {
       for (const c of section.ctas) hrefs.push(c.href);
     }
@@ -181,22 +181,152 @@ describe("MARKETING_PAGES (the reference's measured /sg/{x}/ marketing pages)", 
   // converted model rows to the product pages; the family rows stay info
   it("routes the watch directory rows to the clone's own product routes (F-9)", () => {
     const directory = sectionsOf(MARKETING_PAGES.watch, "directory")[0];
-    expect(directory.links.find((l) => l.label === "Apple Watch Series 12")?.href).toBe("#/product/apple-watch-series-12");
-    expect(directory.links.find((l) => l.label === "Apple Watch Ultra 4")?.href).toBe("#/product/apple-watch-ultra-4");
-    expect(directory.links.find((l) => l.label === "Apple Watch SE 3")?.href).toBe("#/product/apple-watch-se-3");
-    expect(directory.links.find((l) => l.label === "Apple Watch Nike")?.href).toBe("#/info/apple-watch-nike");
-    expect(directory.links.find((l) => l.label === "Apple Watch Hermès")?.href).toBe("#/info/apple-watch-herm-s");
+    const links = directory.groups.flatMap((g) => g.links);
+    expect(links.find((l) => l.label === "Apple Watch Series 12")?.href).toBe("#/product/apple-watch-series-12");
+    expect(links.find((l) => l.label === "Apple Watch Ultra 4")?.href).toBe("#/product/apple-watch-ultra-4");
+    expect(links.find((l) => l.label === "Apple Watch SE 3")?.href).toBe("#/product/apple-watch-se-3");
+    // F-21: the family rows re-byted to the measured NBSP join forms
+    expect(links.find((l) => l.label === "Apple\u00A0Watch\u00A0Nike")?.href).toBe("#/info/apple-watch-nike");
+    expect(links.find((l) => l.label === "Apple\u00A0Watch\u00A0Hermès")?.href).toBe("#/info/apple-watch-herm-s");
   });
 
   // F-10 (session 30): the home page's closing links directory routes the two
   // converted model rows to the product pages
   it("routes the home directory rows to the clone's own product routes (F-10)", () => {
     const directory = sectionsOf(MARKETING_PAGES.home, "directory")[0];
-    expect(directory.links.find((l) => l.label === "Apple HomeView")?.href).toBe("#/product/apple-homeview");
-    expect(directory.links.find((l) => l.label === "Apple TV 4K")?.href).toBe("#/product/apple-tv-4k");
-    expect(directory.links.find((l) => l.label === "HomePod mini 2")?.href).toBe("#/product/homepod-mini-2");
-    expect(directory.links.find((l) => l.label === "HomePod")?.href).toBe("#/product/homepod");
-    expect(directory.links.find((l) => l.label === "Shop Home")?.href).toBe("#/store/home");
+    const links = directory.groups.flatMap((g) => g.links);
+    expect(links.find((l) => l.label === "Apple HomeView")?.href).toBe("#/product/apple-homeview");
+    // F-21: the row re-byted to the measured NBSP join form
+    expect(links.find((l) => l.label === "Apple\u00A0TV\u00A04K")?.href).toBe("#/product/apple-tv-4k");
+    expect(links.find((l) => l.label === "HomePod mini 2")?.href).toBe("#/product/homepod-mini-2");
+    expect(links.find((l) => l.label === "HomePod")?.href).toBe("#/product/homepod");
+    expect(links.find((l) => l.label === "Shop Home")?.href).toBe("#/store/home");
+  });
+
+  // F-21 (s41, live census 2026-12-01): the closing-directory GROUP shapes —
+  // the D44 caution note ("the census cut at the first 10 links per
+  // directory") paid with the FULL-directory census: the reference ships a
+  // grouped, large-type directory (a VISIBLE 48px h2 + three h3-headed group
+  // columns of 28px links — see the renderer/CSS re-model), not the clone's
+  // former flat one-hidden-heading strip. Pinned per page: the h2 form, the
+  // group headings, the FULL per-group link lists (byte-exact — \u00A0 joins
+  // where the reference ships them), and the measured variant fields.
+  it("F-21: the mac closing directory carries the measured 3-group shape (10/5/11 links)", () => {
+    const directory = sectionsOf(MARKETING_PAGES.mac, "directory")[0];
+    expect(directory.heading).toBe("Mac");
+    expect(directory.groups.map((g) => g.heading)).toEqual(["Explore Mac", "Shop Mac", "More from Mac"]);
+    expect(directory.groups.map((g) => g.links.map((l) => l.label))).toEqual([
+      ["Explore All Mac", "MacBook Neo", "MacBook\u00A0Air", "MacBook\u00A0Pro", "iMac", "Mac\u00A0mini", "Mac\u00A0Studio", "Displays", "Compare Mac", "Switch from PC to Mac"],
+      ["Shop Mac", "Mac Accessories", "Apple Trade In", "Financing", "Personal Setup"],
+      ["Mac Support", "AppleCare", "macOS 27", "Apple Intelligence and Siri", "Apps by Apple", "Apple Creator Studio", "Better with iPhone", "iCloud+", "Mac for Business", "Education", "Apple at Work"],
+    ]);
+    expect(directory.pad).toBeUndefined();
+    expect(directory.gap).toBeUndefined();
+  });
+
+  it("F-21: the ipad closing directory carries the measured 3-group shape (8/5/9 links)", () => {
+    const directory = sectionsOf(MARKETING_PAGES.ipad, "directory")[0];
+    expect(directory.heading).toBe("iPad");
+    expect(directory.groups.map((g) => g.heading)).toEqual(["Explore iPad", "Shop iPad", "More from iPad"]);
+    expect(directory.groups.map((g) => g.links.map((l) => l.label))).toEqual([
+      ["Explore All iPad", "iPad\u00A0Pro", "iPad\u00A0Air", "iPad", "iPad\u00A0mini", "Apple\u00A0Pencil", "Keyboards", "Compare\u00A0iPad"],
+      ["Shop iPad", "iPad Accessories", "Apple Trade In", "Financing", "Personal Setup"],
+      ["iPad Support", "AppleCare", "iPadOS 27", "Apple Intelligence and Siri", "Apps by Apple", "Apple Creator Studio", "iCloud+", "Education", "Apple at Work"],
+    ]);
+    expect(directory.pad).toBeUndefined();
+    expect(directory.gap).toBeUndefined();
+  });
+
+  it("F-21: the iphone closing directory carries the measured 3-group shape (9/5/10 links, the NBSP in the group heading)", () => {
+    const directory = sectionsOf(MARKETING_PAGES.iphone, "directory")[0];
+    expect(directory.heading).toBe("iPhone");
+    // the reference's own inverse: every iphone link stays REGULAR while the
+    // group heading carries the NBSP join
+    expect(directory.groups.map((g) => g.heading)).toEqual(["Explore\u00A0iPhone", "Shop iPhone", "More from iPhone"]);
+    expect(directory.groups.map((g) => g.links.map((l) => l.label))).toEqual([
+      ["Explore All iPhone", "iPhone Duo", "iPhone 18 Pro", "iPhone Air", "iPhone 17", "iPhone 17e", "iPhone 16", "Compare iPhone", "Switch from Android"],
+      ["Shop iPhone", "iPhone Accessories", "Apple Trade In", "Financing", "Personal Setup"],
+      ["iPhone Support", "AppleCare", "iOS 27", "Apple Intelligence and Siri", "Apps by Apple", "iPhone Privacy", "Better with Mac", "iCloud+", "Wallet, Pay", "Apple at Work"],
+    ]);
+    expect(directory.pad).toBeUndefined();
+    expect(directory.gap).toBe("compact");
+  });
+
+  it("F-21: the watch closing directory carries the measured 3-group shape (8/6/7 links, the NBSP h2 + the family links regular)", () => {
+    const directory = sectionsOf(MARKETING_PAGES.watch, "directory")[0];
+    // the reference's own h2 carries the NBSP join while the family links
+    // (Series 12 / Ultra 4 / SE 3 / Straps / Accessories / For Your Kids)
+    // stay REGULAR — the inverse of the rail forms' joins
+    expect(directory.heading).toBe("Apple\u00A0Watch");
+    expect(directory.groups.map((g) => g.heading)).toEqual(["Explore Watch", "Shop Watch", "More from Watch"]);
+    expect(directory.groups.map((g) => g.links.map((l) => l.label))).toEqual([
+      ["Explore All Apple\u00A0Watch", "Apple Watch Series 12", "Apple Watch Ultra 4", "Apple Watch SE 3", "Apple\u00A0Watch\u00A0Nike", "Apple\u00A0Watch\u00A0Hermès", "Compare Watch", "Why Apple\u00A0Watch"],
+      ["Shop Apple\u00A0Watch", "Apple Watch Straps", "Apple Watch Accessories", "Apple Trade In", "Financing", "Personal Setup"],
+      ["Apple\u00A0Watch Support", "AppleCare", "watchOS 27", "Apple Watch For Your Kids", "Apps by Apple", "Apple Fitness+", "Education"],
+    ]);
+    expect(directory.pad).toBeUndefined();
+    expect(directory.gap).toBeUndefined();
+  });
+
+  it("F-21: the home closing directory carries the measured 3-group shape (5/3/8 links, the compact variants)", () => {
+    const directory = sectionsOf(MARKETING_PAGES.home, "directory")[0];
+    expect(directory.heading).toBe("Home");
+    expect(directory.groups.map((g) => g.heading)).toEqual(["Explore Home", "Shop Home", "More from Home"]);
+    expect(directory.groups.map((g) => g.links.map((l) => l.label))).toEqual([
+      ["Explore Home", "Apple HomeView", "Apple\u00A0TV\u00A04K", "HomePod", "HomePod mini 2"],
+      ["Shop Home", "Shop Home Accessories", "Personal Setup"],
+      ["Home Support", "AppleCare for Apple TV", "AppleCare for HomePod", "Apple\u00A0TV app", "Apple TV", "Home app", "Apple Music", "AirPlay"],
+    ]);
+    // the home page ships BOTH measured compact variants (the 112/96/56px
+    // section padding + the 18/10px header gap + the 26px mobile group gap)
+    expect(directory.pad).toBe("compact");
+    expect(directory.gap).toBe("compact");
+  });
+
+  it("F-21: the vision page ships NO closing directory (the reference's own shape — verified live: no Index/index-groups nav)", () => {
+    expect(sectionsOf(MARKETING_PAGES.vision, "directory")).toEqual([]);
+  });
+
+  // F-21 (s41, the second census pass): the reference's own ITEM-LEVEL
+  // typography split, measured per item — the Explore group's product rows
+  // ship the BIG form (the reference's "itemElevated" 28/24/21px scale) while
+  // the Compare row + the utility rows and the ENTIRE Shop/More-from groups
+  // ship the SMALL form (17/17/14px), and the Compare row carries the
+  // measured separator gap above it (30/22/19px per breakpoint — the iphone
+  // page's own 31px desktop form).
+  it("F-21: the mac directory's big/small split + the compare separator (8 big, Compare + Switch small)", () => {
+    const [g0, g1, g2] = sectionsOf(MARKETING_PAGES.mac, "directory")[0].groups;
+    expect(g0.links.map((l) => l.big ?? false)).toEqual([true, true, true, true, true, true, true, true, false, false]);
+    expect(g0.links.map((l) => l.sep)).toEqual([undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, "default", undefined]);
+    expect(g1.links.every((l) => !l.big && l.sep === undefined)).toBe(true);
+    expect(g2.links.every((l) => !l.big && l.sep === undefined)).toBe(true);
+  });
+
+  it("F-21: the ipad directory's big/small split (7 big, Compare small)", () => {
+    const [g0, g1, g2] = sectionsOf(MARKETING_PAGES.ipad, "directory")[0].groups;
+    expect(g0.links.map((l) => l.big ?? false)).toEqual([true, true, true, true, true, true, true, false]);
+    expect(g0.links.map((l) => l.sep)).toEqual([undefined, undefined, undefined, undefined, undefined, undefined, undefined, "default"]);
+    expect(g1.links.every((l) => !l.big)).toBe(true);
+    expect(g2.links.every((l) => !l.big)).toBe(true);
+  });
+
+  it("F-21: the iphone directory's big/small split (7 big) + the TALL 31px compare separator", () => {
+    const [g0] = sectionsOf(MARKETING_PAGES.iphone, "directory")[0].groups;
+    expect(g0.links.map((l) => l.big ?? false)).toEqual([true, true, true, true, true, true, true, false, false]);
+    expect(g0.links.map((l) => l.sep)).toEqual([undefined, undefined, undefined, undefined, undefined, undefined, undefined, "tall", undefined]);
+  });
+
+  it("F-21: the watch directory's big/small split (6 big, Compare + Why small)", () => {
+    const [g0] = sectionsOf(MARKETING_PAGES.watch, "directory")[0].groups;
+    expect(g0.links.map((l) => l.big ?? false)).toEqual([true, true, true, true, true, true, false, false]);
+    expect(g0.links.map((l) => l.sep)).toEqual([undefined, undefined, undefined, undefined, undefined, undefined, "default", undefined]);
+  });
+
+  it("F-21: the home directory ships the big form on every Explore row (no compare row, no separator)", () => {
+    const [g0, g1, g2] = sectionsOf(MARKETING_PAGES.home, "directory")[0].groups;
+    expect(g0.links.every((l) => l.big === true && l.sep === undefined)).toBe(true);
+    expect(g1.links.every((l) => !l.big && l.sep === undefined)).toBe(true);
+    expect(g2.links.every((l) => !l.big && l.sep === undefined)).toBe(true);
   });
 
   it("carries the measured line-up galleries (mac 4 tabs 9/4/3/2; the others single-tab)", () => {
