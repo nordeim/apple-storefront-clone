@@ -8,12 +8,12 @@ description: >
   to it. Covers the architecture, design tokens, the Tailwind v4 trap log, the
   three-tier test suite, the build/SEO posture, and the hard lessons of the 2026-11
   remediation cycle.
-version: 2.32.0
-last_updated: 2026-12-01
+version: 2.33.0
+last_updated: 2026-12-02
 tags: [react, vite, tailwindcss-v4, typescript, spa, e-commerce-clone, e2e-testing, accessibility]
 ---
 
-# apple-storefront-clone — Engineering Skill (v2.31.0)
+# apple-storefront-clone — Engineering Skill (v2.33.0)
 
 > **What this is:** the distilled, codebase-verified engineering reference for
 > the remediated `apple-storefront-clone`. Every number below was measured in
@@ -48,8 +48,8 @@ entertainment/support pages. Philosophy:
 | TypeScript | 5.9.3 | `strict`, `noUnusedLocals/Parameters`, bundler resolution, `@/*` → `src/*` |
 | Vite | 7.3.7 | `react()` + `@tailwindcss/vite` + `viteSingleFile()`; dep scan pinned to `index.html` |
 | Tailwind CSS | 4.1.17 | CSS-first: `@theme` tokens in `src/index.css`; NO JS config; NO PostCSS config |
-| Vitest | 4.1.12 (jsdom 29.1.1) | 23 files / 463 tests (20 seam, 399 cases — incl. the goto-pages spec with its session-15 text-fidelity guard, the entertainment-page spec with its session-16 guard tier, the service-pages spec with its session-17..21 measured models + href round-trips + no-new-slugs guard + the D22-fidelity restoration tier, the store-rails, category-rails, airpods-page, accessories-page, accessories-category-pages and marketing-pages specs with their session-14 text-fidelity guards, the s39 product-display spec (12 tests: the F-19 buy-h1/shelf-label/title-override corpus + the anti-typo normalized-equality guards), the s41 F-21 closing-directory corpus pins (11 tests: the five 3-group shapes with the full byte-exact link arrays + the vision-absence pin + the five per-item big/sep splits with the iphone tall-separator form) + the s42 F-22 home-chapternav corpus pin + the s43 F-23 top-structure corpus pin (the per-page aria forms + the top/gap variant assignments + the coupling guards), and the s33-hardened nbsp-tripwire (10 tests: the NBSP/WJ/U+2011 self-checks + the s37 F-17 + s38 F-18 + s39 F-19 + s40 F-20 alias-coverage self-checks + the s38 blanket alias-value pin + the 3179-label exhaustive walk) — + 3 render-level component specs, 64 cases: the ErrorBoundary + the service sections render family incl. the localnav pills + the scroll interception + the session-30 ProductArt geometry-bounds spec (45 cases — 38 one-per-ArtId (the s36 seam-derived exhaustive set), the s36 coverage pin, the s31 own-transform strengthening + the 6 stroke-extent cases incl. the s33 SVG-default-1/garbage-unset pins)) |
-| Playwright | 1.65.1 | 139 e2e over the production build (101 pins + 38 axe-core a11y scans); Chromium only (WebKit unavailable in the sandbox) |
+| Vitest | 4.1.12 (jsdom 29.1.1) | 24 files / 467 tests (20 seam, 400 cases — incl. the goto-pages spec with its session-15 text-fidelity guard, the entertainment-page spec with its session-16 guard tier, the service-pages spec with its session-17..21 measured models + href round-trips + no-new-slugs guard + the D22-fidelity restoration tier, the store-rails, category-rails, airpods-page, accessories-page, accessories-category-pages and marketing-pages specs with their session-14 text-fidelity guards, the s39 product-display spec (12 tests: the F-19 buy-h1/shelf-label/title-override corpus + the anti-typo normalized-equality guards), the s41 F-21 closing-directory corpus pins (11 tests: the five 3-group shapes with the full byte-exact link arrays + the vision-absence pin + the five per-item big/sep splits with the iphone tall-separator form) + the s42 F-22 home-chapternav corpus pin + the s43 F-23 top-structure corpus pin (the per-page aria forms + the top/gap variant assignments + the coupling guards) + the s44 F-24 chip-family corpus pin (the per-page icon corpus + the watch 2-line label forms + the badge text forms + the home overview family + the iphone 66px icon family), and the s33-hardened nbsp-tripwire (10 tests: the NBSP/WJ/U+2011 self-checks + the s37 F-17 + s38 F-18 + s39 F-19 + s40 F-20 alias-coverage self-checks + the s38 blanket alias-value pin + the 3179-label exhaustive walk) — + 4 render-level component specs, 67 cases: the ErrorBoundary + the service sections render family incl. the localnav pills + the scroll interception + the session-30 ProductArt geometry-bounds spec (45 cases — 38 one-per-ArtId (the s36 seam-derived exhaustive set), the s36 coverage pin, the s31 own-transform strengthening + the 6 stroke-extent cases incl. the s33 SVG-default-1/garbage-unset pins) + the s44 ChapterIcon glyph spec (3 cases: the render contract (aria-hidden, intrinsic size, viewBox) + the exact-sampling bounds + the two-tone palette)) |
+| Playwright | 1.65.1 | 142 e2e over the production build (104 pins + 38 axe-core a11y scans); Chromium only (WebKit unavailable in the sandbox) |
 | axe-core | @axe-core/playwright ^4.14.1 (devDep) | WCAG 2 A+AA scan tier (`tests/e2e/a11y.spec.ts`); nothing ships in the single-file artifact |
 | ESLint | 10.15.0 (typescript-eslint 8.74.0) | Flat config; `skills/**` and `docs/**` ignored |
 | (removed) | — | `clsx`/`tailwind-merge` and the dead `cn()` helper were dropped in session 3 (zero importers) |
@@ -246,10 +246,10 @@ real screen readers (documented Unknown).
 
 ```bash
 npm run lint && npm run typecheck && npm run typecheck:tests   # 0 / clean / clean
-npm run test                       # 23 files / 463 tests
-npm run build                      # dist/index.html ~797.63 kB (CSS 90.6 kB)
-npm run test:e2e                   # 139/139 (101 pins + 38 axe scans)
-npm run test:smoke                 # 210 assertions, 0 console errors
+npm run test                       # 24 files / 467 tests
+npm run build                      # dist/index.html ~810.98 kB (CSS 92.2 kB)
+npm run test:e2e                   # 142/142 (104 pins + 38 axe scans)
+npm run test:smoke                 # 214 assertions, 0 console errors
 npm run sitemap                    # if routes changed: regenerate + re-check the
                                    #   count (590 / 517 info) and idempotency
 ```
@@ -259,7 +259,34 @@ code in the same commit; `git status` clean before the SSH-wrapper push.
 
 ## §12 Lessons Learnt (the 2026-11 remediation cycle)
 
-The session-43 additions (encoded this cycle):
+The session-44 additions (encoded this cycle):
+
+- **A recorded measurement is a claim about the day it was taken — the
+  reference evolves, so re-measure the surface before you model it, even
+  when the record is one cycle old.** The s43-era census recorded the
+  reference's marketing chapternav as "the chips wrap at mobile, no
+  scroll strip"; the F-24 re-census (one cycle later, same breakpoints)
+  measured a single-row horizontal SCROLLER at every breakpoint
+  (scrollW 1377 > clientW 349 at 390, rowCount 1, overflow-x auto). The
+  wrap family landed on the stale record; the F-24 arc corrected both the
+  CSS and the record. The lesson: a measurement's age is itself a risk
+  datum — when a new arc touches a surface an earlier arc already
+  measured, re-verify the load-bearing numbers first (the census is cheap;
+  the wrong family is not).
+- **The same visual concept ships as different DOM families per surface —
+  measure each surface's OWN anatomy, never promote one component family
+  across surfaces.** All six chapternav surfaces carry "an icon above a
+  label," but the reference ships THREE distinct families (the marketing
+  ChapterNav column chips with the badge below the label at 10px; the home
+  overview's centered 116px chips with the badge inside the label at 12px;
+  the store re-family's grid chips at h 92/100 in an inner scroll
+  container) — plus per-page icon heights (iphone's uniform 66) and
+  per-chip badge texts ("New Colours"). One shared component shape would
+  have been wrong on every surface but one; the model carries the family
+  + height + badge-text as measured fields, and the renderer branches on
+  them.
+
+The session-43 additions:
 
 - **A page's own per-page quirks are variant FIELDS, not noise — measure
   the axes, then let the field assignments carry the page-to-page
@@ -1100,9 +1127,9 @@ lockfiles, running app) → IMPLEMENT (small typed test-backed increments) →
 VERIFY (the full gate, browser-verified UI) → DELIVER (atomic conventional
 commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
 
-## Appendix B — project_state (measured 2026-12-01, session 43)
+## Appendix B — project_state (measured 2026-12-02, session 44)
 
-- Unit: **23 files / 463 tests** (20 seam files, 399 cases — cart (+ `bagLineSummary`),
+- Unit: **24 files / 467 tests** (20 seam files, 400 cases — cart (+ `bagLineSummary`),
   catalog, checkout, the per-category flyout content model, home tiles,
   money, router (+ `hasBuyParam` + the per-category accessories view + the six
   D17 marketing routes + the five D18 goto routes), route-title (+ the seven D16
@@ -1118,7 +1145,9 @@ commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
   marketing-pages (the six nav-main models — titles/h1s/chip counts/section-kind
   sequences, the line-up tile counts, the D10 no-measured-price-on-productId
   guard, the D12 buyHref round-trip, the INFO_LABELS set-equality, the
-  parseHash round-trip),
+  parseHash round-trip; the s44 F-24 chip-family corpus pin — the per-page
+  icon corpus + the watch 2-line labels + the badge texts + the home
+  overview family + the iphone 66px icons),
   store-rails (20 tests: the seven measured rails' headers/subheads/cards,
   `railCardHref`, `productPriceLabel`, the F-14 top band + bottom Quick Links
   section + the two-link card sublinks routing to the working goto pages, the
@@ -1170,7 +1199,7 @@ commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
   standalone-cta guard — the service-pages spec grows the D24 model block:
   the plan-table/blocks/plantable/canvas pins, the marked-link pills, the
   10-row FAQ, the 13 footnotes and the de-seed expectation updates)
-- E2e: **139 tests** (home 10 (incl. the S16-1 no-dead-info-links class guard),
+- E2e: **142 tests** (home 10 (incl. the S16-1 no-dead-info-links class guard),
   entertainment 6 (the measured model, the rails, the marquee state machine),
   service-pages 25 (the per-service family: the TV promo/hero/statements, the
   featured 7 + both rails 2×20 with each rail's own first card, the play/pause
@@ -1188,9 +1217,9 @@ commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
   the 70px dark heads; the session-21 D25 page — the iCloud+ light hero +
   plan chips + the promo panel + the mosaic bands + the scroll row + the
   FAQ + the closing art pair),
-  mobile-navigation 11, store-flow 27 (the s24 F-4 seasonal-placement pin + the s25 F-5
+  mobile-navigation 11, store-flow 28 (the s44 F-24 store re-family chip anatomy pin + the s24 F-4 seasonal-placement pin + the s25 F-5
   category-shelf card-set pin + the s26 F-6, s27 F-7, s28 F-8, s29 F-9, s30 F-10 and
-  s31 F-11 full line-up pins join), marketing 13 (the F-22 home chapternav test
+  s31 F-11 full line-up pins join), marketing 15 (the s44 F-24 chip-family anatomy tests — the column chips + the home overview family; the F-22 home chapternav test
   + the vision no-nav pin + the F-23 top-structure test with the per-page aria
   forms + the h1 type-family test at the three breakpoints),
   goto 9 — the session-15 goto pins: the five pages' measured models, the FAQ
@@ -1210,7 +1239,7 @@ commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
   over `vite preview --host 127.0.0.1:4173`; the a11y tier =
   `tests/e2e/a11y.spec.ts` (axe-core WCAG 2 A+AA, two measured-reference
   exclusions documented in the spec header)
-- Smoke: **210 assertions**, `file://dist/index.html`, 0 console errors — the
+- Smoke: **214 assertions**, `file://dist/index.html`, 0 console errors — the
   battery is now JSDoc-typed and covered by `typecheck:tests`; the green
   check counts the FAIL lines too (the session-21 lesson: the fix tree
   shipped two latent smoke FAILs a count-only check missed)
@@ -1266,8 +1295,8 @@ commits to `main`, docs lockstep, evidence labels, deferred-debt honesty).
   promo) — 564 info pages, 612 unchanged again: +1 service −1 info);
   robots.txt rendered by the same seam + generator (one `VITE_SITE_URL` stamps
   both; the value resolves from the shell or a `.env` file via Vite `loadEnv`)
-- Build: `dist/index.html` **797.63 kB / 200.05 kB gzip**; CSS **90,579 characters (90,583 UTF-8 bytes) /
-  1,268 rules** (the s43 F-23 growth: the marketing top band's h1 family + the three variant matrices at the three breakpoints + the chapternav left-aligned wrap family; the s42 F-22 home chapternav chips + the directory gap-matrix correction; the s41 F-21 grouped large-type directory family replaced the flat strip; the session-17 `service-*` family added ~7.5 kB / 100 rules,
+- Build: `dist/index.html` **810.98 kB / 202.75 kB gzip**; CSS **92,199 characters (92,203 UTF-8 bytes) /
+  1,289 rules** (the s43 F-23 growth: the marketing top band's h1 family + the three variant matrices at the three breakpoints + the chapternav left-aligned wrap family; the s42 F-22 home chapternav chips + the directory gap-matrix correction; the s41 F-21 grouped large-type directory family replaced the flat strip; the session-17 `service-*` family added ~7.5 kB / 100 rules,
   the session-18 D22 block ~4 kB / 52 rules, the session-19 D23 families
   ~1.3 kB / 15 rules + the session-21 S21-1/D25 families ~6.3 kB / 84 rules,
   all inside `@layer components` — the smoke guard

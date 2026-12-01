@@ -19,10 +19,10 @@ Apple's proprietary assets were deliberately not copied or hot-linked.
 | Lint | `npm run lint` (ESLint 10 flat config — must exit 0) |
 | Typecheck (app) | `npm run typecheck` |
 | Typecheck (tests + configs) | `npm run typecheck:tests` |
-| Unit tests | `npm run test` (Vitest, jsdom — 23 files / 463 tests) |
+| Unit tests | `npm run test` (Vitest, jsdom — 24 files / 467 tests) |
 | Production build (single file → `dist/index.html`) | `npm run build` |
-| E2E suite (builds + serves `dist/` via `vite preview`) | `npm run test:e2e` (Playwright — 139 tests: 101 pins + 38 axe-core a11y scans) |
-| File-protocol smoke battery | `npm run test:smoke` (210 assertions over `dist/index.html`) |
+| E2E suite (builds + serves `dist/` via `vite preview`) | `npm run test:e2e` (Playwright — 142 tests: 104 pins + 38 axe-core a11y scans) |
+| File-protocol smoke battery | `npm run test:smoke` (214 assertions over `dist/index.html`) |
 | Regenerate `public/sitemap.xml` (590 routes) | `npm run sitemap` |
 | Clean gate order | `npm run lint && npm run typecheck && npm run typecheck:tests && npm run test && npm run build && npm run test:e2e && npm run test:smoke` |
 
@@ -43,9 +43,9 @@ npm run dev          # → http://localhost:5173
 
 ```bash
 npm run typecheck    # clean, no output
-npm run test         # 23 files / 463 tests passed
-npm run build        # dist/index.html (~797.63 kB single file)
-npm run test:e2e     # 139 passed (101 pins + 38 axe a11y scans)
+npm run test         # 24 files / 467 tests passed
+npm run build        # dist/index.html (~810.98 kB single file)
+npm run test:e2e     # 142 passed (104 pins + 38 axe a11y scans)
 ```
 
 Node.js ≥ 20 (verified on Node 24); npm is the package manager and `package-lock.json` is the lockfile.
@@ -234,10 +234,23 @@ and the gap matrix (h1-bottom→chapternav-top: default 52/36/28 · tall 73/57/4
 0/0/0); the chapternav aria-labels are the reference's own per-page forms ("Mac Family of
 products" with the capital F, "iPad family of products", "iPhone family", "Apple Watch
 family of products", "Home family"); and the chapternav chips are LEFT-aligned in the
-band (the centered chip family belongs to the store accessories surface — the marketing
-ul carries its own wrap family that the accessories mobile scroll-strip rule cannot
-reach). The vision page keeps its legacy top — its 34px hero h1 family is the recorded
+band. The vision page keeps its legacy top — its 34px hero h1 family is the recorded
 next-cycle arc.
+
+The chapternav chip VISUAL family (F-24, s44 — the D48 primary, measured live at
+1440/834/390 on all six chapternav surfaces): the reference ships an ICON on every chip
+in three distinct families, and the clone now carries all three — the marketing
+chapternavs ship the reference's column chips (an original SVG silhouette at the
+measured icon aspects — h 64, the iphone page's own uniform 66 — above the 14px/600
+ls −0.224px label, the "New" badge BELOW the label at 10px rgb(182,68,0), a-to-a gap
+40, in a single row that scrolls horizontally at every breakpoint with the ul's 4px
+optical bleed; the watch page's five product chips ship the reference's own 2-line
+"Apple Watch<br>Series 12" labels and its Nike/Straps chips ship the "New Colours"
+badge form); the home chapternav ships the reference's own overview family (centered
+116px chips — 100px at mobile — with the badge INSIDE the label at 12px); and the store
+accessories chapternavs ship the reference's re-family (grid chips with the 64px icon
+— 72px at mobile — in an inner scroll container, left-aligned at the container edge,
+the band at the marcom 1260px width). 28 original two-tone glyphs carry the icon set.
 
 The goto marketing family (session-15, D18) renders the reference's `/sg/shop/{...}` destinations
 the footer and the flyouts link to: `#/trade-in` (the Apple Trade In page — hero + the five
