@@ -99,6 +99,26 @@ export const PRODUCT_EYEBROWS: Readonly<Record<string, string>> = {
   "homepod-mini-2": "NEW",
 };
 
+/** F-19b (s39, live census 2026-12-01): the buy pages' "All models."
+ * shelf card LABEL forms — a third surface with its own measured bytes
+ * (the shelf drops the product page's "with" and joins with NBSPs; the
+ * ipad shelf measured ALL regular — zero drift; every product not listed
+ * measured REGULAR on its shelf). Consumed by categoryProductCards — the
+ * label is display-only: the href/productId/buyHref/price derivations are
+ * unchanged (D12), so no slug or sitemap moves. */
+export const PRODUCT_SHELF_NAMES: Readonly<Record<string, string>> = {
+  "iphone-duo": "iPhone\u00A0Duo",
+  "iphone-18-pro": "iPhone\u00A018\u00A0Pro & iPhone\u00A018\u00A0Pro Max",
+  "iphone-17": "iPhone\u00A017",
+  "iphone-17e": "iPhone\u00A017e",
+  "iphone-16": "iPhone\u00A016",
+  "macbook-pro-proled": "MacBook\u00A0Pro PROLED\u00A0XDR\u00A0Display",
+  "studio-display-xdr": "Studio\u00A0Display XDR",
+  "apple-watch-series-12": "Apple\u00A0Watch Series\u00A012",
+  "apple-vision-pro": "Apple Vision\u00A0Pro",
+  "apple-homeview": "Apple\u00A0HomeView",
+};
+
 /** The measured dark/colored card themes (bg/fg pairs converted from the
  * reference's computed styles; the store-rails colour family, per-page values). */
 const INK_51: StoreRailTheme = { bg: "#333336", fg: "#f5f5f7" };
@@ -167,7 +187,9 @@ const accessoryCard = categoryAccessoryCard;
 function categoryProductCards(category: CategoryId): CategoryRailCard[] {
   return productsByCategory(category).map((product) => ({
     eyebrow: PRODUCT_EYEBROWS[product.id],
-    label: product.name,
+    // F-19b (s39): the shelf label carries the reference's own measured
+    // form (the catalog name unless a PRODUCT_SHELF_NAMES override exists)
+    label: PRODUCT_SHELF_NAMES[product.id] ?? product.name,
     href: routeHref.product(product.id),
     productId: product.id,
     buyHref: routeHref.productBuy(product.id),

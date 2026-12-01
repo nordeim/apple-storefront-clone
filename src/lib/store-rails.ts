@@ -164,6 +164,33 @@ export const PRODUCT_ALIASES: Readonly<Record<string, string>> = {
   // with U+2060 word joiners inside "a⁠n⁠d" and the sizes.
   "MacBook Pro 14″ a⁠n⁠d⁠ 1⁠6⁠″": "macbook-pro-m6",
   "MacBook Pro 14” a⁠n⁠d⁠ ⁠1⁠6⁠”": "macbook-pro-proled",
+  // F-19a (s39, live census 2026-12-01): the product PAGE h1 name forms —
+  // the reference's own per-product NBSP joins ("Buy <name>" on the page,
+  // regular forms in the tab title — both measured; "iPad\u00A0Air"/"iPad\u00A0mini"/
+  // "AirPods\u00A05" above already carry the same forms from the flyout/rail
+  // landings). The WCC entry is DERIVED (the reference has no separate WCC
+  // page — the family's NBSP join carries over).
+  "iPhone\u00A0Air": "iphone-air",
+  "Apple\u00A0Watch SE\u00A03": "apple-watch-se-3",
+  "Apple Watch Herm\u00E8s Series\u00A012": "apple-watch-hermes-series-12",
+  "Apple\u00A0Vision\u00A0Pro": "apple-vision-pro",
+  "Studio\u00A0Display": "studio-display",
+  "Studio\u00A0Display XDR": "studio-display-xdr",
+  "iPhone\u00A017e": "iphone-17e",
+  "iPhone\u00A016": "iphone-16",
+  "AirPods\u00A0Pro\u00A03": "airpods-pro-3",
+  "AirPods\u00A05 with Wireless Charging Case": "airpods-5-with-wireless-charging-case",
+  // the FULL buy-h1 NBSP forms — two joins where the rail/flyout aliases above
+  // carry only one (the reference's own per-surface inconsistency: the h1
+  // joins Apple\u00A0Watch AND Ultra\u00A04 / mini\u00A02, while the rail card joins
+  // only Ultra\u00A04 and the F-18d Green card joins mini\u00A02 with its suffix)
+  "Apple\u00A0Watch Ultra\u00A04": "apple-watch-ultra-4",
+  "HomePod\u00A0mini\u00A02": "homepod-mini-2",
+  // F-19b: the reference's own COMBINED two-Pro shelf card label — the
+  // normalized form is not a canonical name so the detector cannot fire on
+  // it, but the alias keeps findProductId resolving + the blanket value pin
+  // covering it (the single documented normalized-equality exception).
+  "iPhone\u00A018\u00A0Pro & iPhone\u00A018\u00A0Pro Max": "iphone-18-pro",
 };
 
 function findProduct(label: string): Product | undefined {

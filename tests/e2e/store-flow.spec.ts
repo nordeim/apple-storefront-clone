@@ -198,7 +198,11 @@ test.describe("store flow (desktop)", () => {
     await expect(iPhoneCard.locator("a")).toHaveAttribute("href", "#/product/iphone-18-pro");
     await iPhoneCard.locator("a").click();
     await expect(page).toHaveURL(/#\/product\/iphone-18-pro$/);
-    await expect(page.getByRole("heading", { level: 1, name: "iPhone 18 Pro" })).toBeVisible();
+    // F-19a (s39): the product page's h1 carries the reference's own
+    // "Buy <name>" form ("Buy iPhone\u00A018\u00A0Pro" — the byte guarantee
+    // lives in the unit pins + the smoke JSON probes; this is a reachability
+    // pin over a whitespace-normalizing matcher)
+    await expect(page.getByRole("heading", { level: 1, name: "Buy iPhone 18 Pro" })).toBeVisible();
   });
 
   test("the seasonal rail placement matches the re-measured reference (F-4)", async ({ page }) => {
@@ -405,7 +409,7 @@ test.describe("store flow (desktop)", () => {
     await miniCard.getByRole("link", { name: "Buy Mac mini" }).click();
     await expect(page).toHaveURL(/#\/product\/mac-mini\?buy$/);
     await expect(page.locator("#configure-heading")).toBeFocused();
-    await expect(page.getByRole("heading", { level: 1, name: "Mac mini" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Buy Mac mini" })).toBeVisible();
     // the flyout family links re-route to the new product pages (the
     // exact-name rule — the info placeholders de-list)
     await page.goto("/#/mac");

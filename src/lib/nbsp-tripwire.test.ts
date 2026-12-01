@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import { PRODUCTS, getProduct } from "./catalog";
 import { PRODUCT_ALIASES, STORE_PAGE_QUICK_LINKS, STORE_RAILS, STORE_TOP_BAND, findProductId } from "./store-rails";
 import { NAV_LINKS, flyoutSections, FOOTER_GROUPS, INFO_TITLES, LEGAL_LINKS, SEARCH_QUICK_LINKS, STORE_CATEGORY_LABELS, STORE_CHIPS } from "./site-content";
-import { CATEGORY_RAILS, CATEGORY_RAIL_INFO_LABELS } from "./category-rails";
+import { CATEGORY_RAILS, CATEGORY_RAIL_INFO_LABELS, PRODUCT_SHELF_NAMES } from "./category-rails";
+import { PRODUCT_BUY_NAMES } from "./product-display";
 import { ACCESSORIES_CHAPTERNAV, ACCESSORIES_GALLERY, ACCESSORIES_CURATED } from "./accessories-page";
 import { ACCESSORIES_CATEGORY_PAGES, ACCESSORIES_CATEGORY_INFO_LABELS } from "./accessories-category-pages";
 import { MARKETING_PAGES, MARKETING_INFO_LABELS } from "./marketing-pages";
@@ -168,6 +169,35 @@ describe("the NBSP/WJ/U+2011 product-spelling tripwire (the s32 audit's I-4, har
     expect(unAliasedProductSpellings(nbLabels)).toEqual([]);
   });
 
+  it("detector self-check: every F-19 per-product name-form spelling is aliased (the s39 re-model)", () => {
+    // F-19a/b: the NBSP-joined product-page h1 name forms + buy-shelf label
+    // forms that name catalog products each carry a raw-byte alias — the
+    // walk's detector proof that none of them silently info-routes (the
+    // s37 F-17a / s38 F-18 precedents). The combined 18 Pro shelf label's
+    // normalized form is not a canonical name so the detector cannot fire
+    // on it, but the alias keeps findProductId resolving + the blanket
+    // value pin covering it.
+    const nbLabels = [
+      "iPhone\u00A017e",
+      "iPhone\u00A016",
+      "iPhone\u00A0Air",
+      "Studio\u00A0Display",
+      "Studio\u00A0Display XDR",
+      "iPad\u00A0Air",
+      "iPad\u00A0mini",
+      "Apple\u00A0Watch SE\u00A03",
+      "Apple Watch Herm\u00E8s Series\u00A012",
+      "Apple\u00A0Vision\u00A0Pro",
+      "AirPods\u00A05 with Wireless Charging Case",
+      "AirPods\u00A0Pro\u00A03",
+      "iPhone\u00A018\u00A0Pro & iPhone\u00A018\u00A0Pro Max",
+    ];
+    for (const label of nbLabels) {
+      expect(findProductId(label), `un-aliased: ${label}`).toBeDefined();
+    }
+    expect(unAliasedProductSpellings(nbLabels)).toEqual([]);
+  });
+
   it("detector self-check: every F-17 flyout family NBSP spelling is aliased (the s37 re-model)", () => {
     // F-17a/f: the NBSP-joined family labels that name catalog products
     // (mac, ipad, the home flyout's Apple TV 4K, the (RED) rail's fifth
@@ -255,6 +285,15 @@ describe("the NBSP/WJ/U+2011 product-spelling tripwire (the s32 audit's I-4, har
     collectLabels(SEARCH_QUICK_LINKS, labels);
     labels.push(...Object.values(STORE_CATEGORY_LABELS));
     labels.push(...INFO_TITLES.values());
+    // S39 (the s38-cycle audit's walk extension): the F-19 per-product
+    // name-form seams join the walk as flat value pushes — the deep walk
+    // only reads label/name/title/headline object fields, so a
+    // Record<string, string> export is invisible to it. The shelf labels
+    // also reach the pool via CATEGORY_RAILS' cards; this direct push pins
+    // the map exports themselves (a dropped or renamed export fails the
+    // walk, the s35 SHAPE-pin rationale).
+    labels.push(...Object.values(PRODUCT_BUY_NAMES));
+    labels.push(...Object.values(PRODUCT_SHELF_NAMES));
     collectLabels(ACCESSORIES_VALUE_PROPS, labels);
     collectLabels(ACCESSORIES_INDEX_NAV, labels);
     collectLabels(ACCESSORIES_INFO_LABELS, labels);
@@ -293,7 +332,7 @@ describe("the NBSP/WJ/U+2011 product-spelling tripwire (the s32 audit's I-4, har
       "Apple Intelligence",
       "Apple Trade\u00A0In",
     ]);
-    expect(labels.length).toBeGreaterThan(3000); // the walk reached every seam incl. the s33/s34/s35 extensions (measured 3140 on the s38 tree — the two F-18d info-routed labels de-listed when the Green/Orange cards re-routed to products; the s34 comment's 3139, the s35's 3136 and the s37's 3142 never reproduced — the s35 audit's L-2 precedent: re-measure, don't inherit)
+    expect(labels.length).toBeGreaterThan(3000); // the walk reached every seam incl. the s33/s34/s35 + s39 extensions (measured 3170 on the s39 tree — the F-19 pushes added the buy-name/shelf-name map values; the s38's 3140, the s34's 3139, the s35's 3136 and the s37's 3142 never reproduced on their successors — the s35 audit's L-2 precedent: re-measure, don't inherit)
     // S33 (the s33 audit's L-1): the walk's reach is pinned by sentinels that
     // only the extended collector + the missing seam walks can contribute —
     // the marketing line-up's WJ `name` (name-collection), the TV gallery

@@ -136,12 +136,15 @@ describe("CATEGORY_RAILS (the reference's measured category-page shelves)", () =
       "MacBook Neo",
       "MacBook Air",
       "MacBook Pro",
-      "MacBook Pro with PROLED XDR Display",
+      // F-19b (s39, live census 2026-12-01): the reference's own shelf drops
+      // the product page's "with" and joins with NBSPs — a different NAME
+      // form than its own product-page h1 (both measured)
+      "MacBook\u00A0Pro PROLED\u00A0XDR\u00A0Display",
       "iMac",
       "Mac mini",
       "Mac Studio",
       "Studio Display",
-      "Studio Display XDR",
+      "Studio\u00A0Display XDR",
       "Which Mac is right for you?",
     ]);
     // the measured NEW tags land on the three new-model cards
@@ -186,12 +189,15 @@ describe("CATEGORY_RAILS (the reference's measured category-page shelves)", () =
     const first = CATEGORY_RAILS.iphone[0];
     if (!first) throw new Error("iphone first shelf missing");
     expect(first.cards.map((c) => c.label)).toEqual([
-      "iPhone Duo",
-      "iPhone 18 Pro",
+      "iPhone\u00A0Duo",
+      // F-19b (s39): the reference's own COMBINED two-Pro card — its shelf
+      // carries one card for its two Pro models; the clone's single 18 Pro
+      // keeps the measured label (the card routes/buys iphone-18-pro)
+      "iPhone\u00A018\u00A0Pro & iPhone\u00A018\u00A0Pro Max",
       "iPhone Air",
-      "iPhone 17",
-      "iPhone 17e",
-      "iPhone 16",
+      "iPhone\u00A017",
+      "iPhone\u00A017e",
+      "iPhone\u00A016",
       "Which iPhone is right for you?",
       "Explore iPhone accessories.",
     ]);
@@ -216,11 +222,11 @@ describe("CATEGORY_RAILS (the reference's measured category-page shelves)", () =
     const first = CATEGORY_RAILS.watch[0];
     if (!first) throw new Error("watch first shelf missing");
     expect(first.cards.map((c) => c.label)).toEqual([
-      "Apple Watch Series 12",
+      "Apple\u00A0Watch Series\u00A012",
       "Apple Watch Ultra 4",
       "Apple Watch SE 3",
-      "Apple Watch Hermès Series 12",
-      "Apple Watch Hermès Ultra 4",
+      "Apple Watch Herm\u00E8s Series 12",
+      "Apple Watch Herm\u00E8s Ultra 4",
       "Which Apple Watch is right for you?",
       "Explore all Apple Watch accessories.",
     ]);
@@ -245,7 +251,10 @@ describe("CATEGORY_RAILS (the reference's measured category-page shelves)", () =
     const first = CATEGORY_RAILS.home[0];
     if (!first) throw new Error("home first shelf missing");
     expect(first.cards.map((c) => c.label)).toEqual([
-      "Apple HomeView",
+      // F-19b (s39, live census 2026-12-01): the HomeView card's shelf label
+      // carries the NBSP join — the inverse of its own REGULAR product-page
+      // h1 "Buy Apple HomeView" (both measured)
+      "Apple\u00A0HomeView",
       "Apple TV 4K",
       "HomePod mini 2",
       "HomePod",
@@ -360,7 +369,9 @@ describe("CATEGORY_RAILS (the reference's measured category-page shelves)", () =
     const visionFirst = CATEGORY_RAILS.vision[0];
     if (!visionFirst) throw new Error("vision first shelf missing");
     expect(visionFirst.cards.map((c) => c.label)).toEqual([
-      "Apple Vision Pro",
+      // F-19b (s39): Vision REGULAR + only Pro joined on the shelf — the
+      // inverse of the product-page h1's Apple\u00A0Vision\u00A0Pro (both measured)
+      "Apple Vision\u00A0Pro",
       "ZEISS Optical Inserts",
       "Explore all Apple Vision Pro accessories.",
     ]);

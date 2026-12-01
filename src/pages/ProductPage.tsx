@@ -6,6 +6,7 @@ import { PageShell } from "@/components/PageShell";
 import { defaultSelections, describeSelections, unitPrice } from "@/lib/cart";
 import { getCategory, type Product } from "@/lib/catalog";
 import { formatSgd } from "@/lib/money";
+import { buyDisplayName } from "@/lib/product-display";
 import { hasBuyParam, routeHref } from "@/lib/router";
 
 function Configurator({ product }: { product: Product }) {
@@ -125,7 +126,13 @@ export function ProductPage({ product }: { product: Product }) {
       <div className="grid items-start gap-10 wide:grid-cols-[1.15fr_1fr]">
         <ArtPanel product={product} className="aspect-[10/8]" />
         <div>
-          <h1 className="m-0 font-display text-[40px] leading-[1.1] font-semibold tracking-normal tablet:text-5xl">{product.name}</h1>
+          {/* F-19a (s39, live census 2026-12-01): the reference's own product
+              page h1 carries "Buy " + its per-product name form (NBSP joins
+              on the measured products — see product-display.ts); the clone's
+              other name surfaces here (the "Choose your X" configurator head,
+              the "Added X" status) stay on the catalog's canonical regular
+              forms — the clone's own surfaces, no reference counterpart */}
+          <h1 className="m-0 font-display text-[40px] leading-[1.1] font-semibold tracking-normal tablet:text-5xl">Buy {buyDisplayName(product)}</h1>
           <p className="mt-3 mb-0 font-display text-2xl text-[#1d1d1f]">{product.tagline}</p>
           <p className="mt-4 mb-0 text-[17px] text-[#6e6e73]">From {formatSgd(product.basePrice)} (GST included)</p>
           <p className="mt-6 mb-0 text-[17px] leading-relaxed">{product.summary}</p>

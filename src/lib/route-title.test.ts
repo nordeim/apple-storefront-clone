@@ -61,8 +61,23 @@ describe("routeTitle", () => {
     }
   });
 
-  it("titles product pages with the product's catalogue name", () => {
-    expect(routeTitle({ name: "product", id: "iphone-duo" })).toBe(`iPhone Duo - ${SITE}`);
+  it("titles product pages 'Buy <catalogue name>' — with the reference's two measured exceptions (F-19a, s39)", () => {
+    // The reference's own product-page tab titles carry REGULAR forms while
+    // their h1s carry NBSP joins ("Buy iPhone 18 Pro and iPhone 18 Pro Max"
+    // title vs "Buy iPhone\u00A018\u00A0Pro" h1 — the buy-watch title/h1 split
+    // precedent, extended to every product at s39; the byte guarantee of the
+    // h1 side lives in product-display.test.ts).
+    expect(routeTitle({ name: "product", id: "iphone-duo" })).toBe(`Buy iPhone Duo - ${SITE}`);
+    expect(routeTitle({ name: "product", id: "macbook-neo" })).toBe(`Buy MacBook Neo - ${SITE}`);
+    expect(routeTitle({ name: "product", id: "studio-display-xdr" })).toBe(`Buy Studio Display XDR - ${SITE}`);
+    // the two measured structural exceptions: the 18 Pro's own combined
+    // two-model title (the SHOP prefix), the MacBook Pro's Liquid suffix
+    expect(routeTitle({ name: "product", id: "iphone-18-pro" })).toBe(
+      `Shop iPhone 18 Pro and iPhone 18 Pro Max - ${SITE}`,
+    );
+    expect(routeTitle({ name: "product", id: "macbook-pro-m6" })).toBe(
+      `Buy MacBook Pro with Liquid Retina XDR - ${SITE}`,
+    );
   });
 
   it("falls back to 'Product' for an unknown product id", () => {

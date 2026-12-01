@@ -1,4 +1,5 @@
 import { getProduct, type CategoryId } from "./catalog";
+import { productPageTitleBase } from "./product-display";
 import type { GotoPageId, MarketingCategoryId, Route, ServicePageId } from "./router";
 import { SERVICE_PAGES, type ServicePageData } from "./service-pages";
 import { INFO_TITLES } from "./site-content";
@@ -94,8 +95,16 @@ export function routeTitle(route: Route): string {
       return `${GOTO_PAGE_TITLES[route.page]} - ${SITE}`;
     case "service":
       return `${SERVICE_PAGE_TITLES[route.page]} - ${SITE}`;
-    case "product":
-      return `${getProduct(route.id)?.name ?? "Product"} - ${SITE}`;
+    case "product": {
+      // F-19a (s39): the reference's own product-page tab titles carry
+      // REGULAR forms while their h1s carry NBSP joins — the per-product
+      // extension of the watch title/h1 split above, measured on all 32
+      // product pages (the two structural exceptions live in
+      // PRODUCT_TITLE_OVERRIDES: the 18 Pro's combined two-model title with
+      // the SHOP prefix, the MacBook Pro's Liquid suffix).
+      const product = getProduct(route.id);
+      return `${product ? productPageTitleBase(product) : "Product"} - ${SITE}`;
+    }
     case "bag":
       return `Bag - ${SITE}`;
     case "checkout":

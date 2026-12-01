@@ -130,6 +130,56 @@ ok('store rail two-link cards (F-14)', (await p.locator('.rail-scroller').nth(5)
   const diamondFoot = 'From now until 4\u00A0December\u00A02026, Apple will donate US$5 for every purchase made with Apple\u00A0Pay at an Apple Store, in the Apple Store app or on apple.com. Donations are limited to a maximum of three million US dollars (US$3,000,000). The donation goes to Fund for the Global Fund, a US charity, to fight AIDS and help fund critical health\u00A0programmes.';
   ok('store footnotes section renders (F-18i)', footCount===8 && firstFoot==='\u25C8 '+diamondFoot);
 }
+// s39 F-19a: the product-page h1 corpus — BYTE-EXACT (raw textContent
+// equality; getByRole normalizes NBSP→space on both sides, so the byte
+// guarantee cannot live there). The measured per-product forms + the two
+// title exceptions ("Shop iPhone 18 Pro and iPhone 18 Pro Max" / "Buy
+// MacBook Pro with Liquid Retina XDR" — regular titles vs NBSP h1s, the
+// reference's own byte split)
+{
+  await p.goto(url+'#/product/iphone-18-pro'); await p.reload(); await p.waitForTimeout(400);
+  const h1 = await p.locator('h1').textContent();
+  ok('product h1 Buy iPhone 18 Pro NBSP (F-19a)', h1==='Buy iPhone\u00A018\u00A0Pro');
+  ok('product title regular + combined (F-19a)', (await p.title())==='Shop iPhone 18 Pro and iPhone 18 Pro Max - Apple (Singapore)');
+  await p.goto(url+'#/product/apple-vision-pro'); await p.reload(); await p.waitForTimeout(400);
+  const vh1 = await p.locator('h1').textContent();
+  ok('product h1 Buy Apple Vision Pro NBSP (F-19a)', vh1==='Buy Apple\u00A0Vision\u00A0Pro');
+  await p.goto(url+'#/product/macbook-neo'); await p.reload(); await p.waitForTimeout(400);
+  const nh1 = await p.locator('h1').textContent();
+  ok('product h1 Buy MacBook Neo regular (F-19a)', nh1==='Buy MacBook Neo' && (await p.title())==='Buy MacBook Neo - Apple (Singapore)');
+  await p.goto(url+'#/product/apple-homeview'); await p.reload(); await p.waitForTimeout(400);
+  const hh1 = await p.locator('h1').textContent();
+  ok('product h1 Buy Apple HomeView regular (F-19a)', hh1==='Buy Apple HomeView');
+  await p.goto(url+'#/product/macbook-pro-proled'); await p.reload(); await p.waitForTimeout(400);
+  const ph1 = await p.locator('h1').textContent();
+  ok('product h1 PROLED with-form regular (F-19a)', ph1==='Buy MacBook Pro with PROLED XDR Display' && (await p.title())==='Buy MacBook Pro with PROLED XDR Display - Apple (Singapore)');
+}
+// s39 F-19b: the buy-shelf product-name corpus — BYTE-EXACT (the marketing
+// pages' first-shelf labels carry the reference's own NBSP forms; the ipad
+// shelf stays ALL regular — zero drift there, measured)
+{
+  await p.goto(url+'#/store/mac'); await p.reload(); await p.waitForTimeout(400);
+  const mac = await p.locator('.rail-scroller').first().locator('li .rail-card-name').allTextContents();
+  ok('mac shelf NBSP + no-with forms (F-19b)', JSON.stringify(mac)===JSON.stringify(['MacBook Neo','MacBook Air','MacBook Pro','MacBook\u00A0Pro PROLED\u00A0XDR\u00A0Display','iMac','Mac mini','Mac Studio','Studio Display','Studio\u00A0Display XDR','Which Mac is right for you?']));
+  await p.goto(url+'#/store/iphone'); await p.reload(); await p.waitForTimeout(400);
+  const iph = await p.locator('.rail-scroller').first().locator('li .rail-card-name').allTextContents();
+  ok('iphone shelf NBSP + combined-18-Pro forms (F-19b)', JSON.stringify(iph)===JSON.stringify(['iPhone\u00A0Duo','iPhone\u00A018\u00A0Pro & iPhone\u00A018\u00A0Pro Max','iPhone Air','iPhone\u00A017','iPhone\u00A017e','iPhone\u00A016','Which iPhone is right for you?','Explore iPhone accessories.']));
+  await p.goto(url+'#/store/watch'); await p.reload(); await p.waitForTimeout(400);
+  const wch = await p.locator('.rail-scroller').first().locator('li .rail-card-name').allTextContents();
+  ok('watch shelf Series 12 NBSP (F-19b)', JSON.stringify(wch)===JSON.stringify(['Apple\u00A0Watch Series\u00A012','Apple Watch Ultra 4','Apple Watch SE 3','Apple Watch Herm\u00E8s Series 12','Apple Watch Herm\u00E8s Ultra 4','Which Apple Watch is right for you?','Explore all Apple Watch accessories.']));
+  await p.goto(url+'#/store/vision'); await p.reload(); await p.waitForTimeout(400);
+  const vis = await p.locator('.rail-scroller').first().locator('li .rail-card-name').allTextContents();
+  ok('vision shelf Vision-regular Pro-NBSP (F-19b)', JSON.stringify(vis)===JSON.stringify(['Apple Vision\u00A0Pro','ZEISS Optical Inserts','Explore all Apple Vision Pro accessories.']));
+  await p.goto(url+'#/store/home'); await p.reload(); await p.waitForTimeout(400);
+  const hm = await p.locator('.rail-scroller').first().locator('li .rail-card-name').allTextContents();
+  ok('home shelf HomeView NBSP (F-19b)', JSON.stringify(hm)===JSON.stringify(['Apple\u00A0HomeView','Apple TV 4K','HomePod mini 2','HomePod','Explore all smart home accessories.']));
+  await p.goto(url+'#/store/ipad'); await p.reload(); await p.waitForTimeout(400);
+  const ipd = await p.locator('.rail-scroller').first().locator('li .rail-card-name').allTextContents();
+  ok('ipad shelf all-regular (F-19b)', JSON.stringify(ipd)===JSON.stringify(['iPad Pro','iPad Air','iPad','iPad mini','Which iPad is right for you?','Explore all iPad accessories.']));
+  // back to the store page — the following F-14 block probes the store
+  // page's top band in the flow position (no goto of its own)
+  await p.goto(url+'#/store'); await p.reload(); await p.waitForTimeout(400);
+}
 // s34 F-14: the seasonal top band (the old five-label quick-links strip
 // replaced by the reference's right-aligned subhead + two CTAs) and the
 // bottom Quick Links section — NBSP pinned via raw textContent
@@ -153,35 +203,35 @@ ok('vision seasonal shelf card set (F-5)', (await p.locator('.rail-scroller').fi
 await p.goto(url+'#/store/mac'); await p.reload(); await p.waitForTimeout(400);
 ok('mac first shelf full line-up (F-6)', (await p.locator('.rail-scroller').first().locator('li').count())===10 && (await p.locator('.rail-scroller').first().locator('li').filter({hasText:'MacBook Neo'}).count())===1 && (await p.locator('.rail-scroller').first().locator('li').filter({hasText:'Studio Display XDR'}).count())===1);
 await p.goto(url+'#/product/mac-mini'); await p.reload(); await p.waitForTimeout(400);
-ok('new mac-mini product route renders (F-6)', await p.getByRole('heading', {name:'Mac mini', exact:true}).isVisible());
+ok('new mac-mini product route renders (F-6)', await p.getByRole('heading', {name:'Buy Mac mini', exact:true}).isVisible());
 // session-27 F-7: the ipad catalog line-up expansion — the buy-ipad first
 // shelf carries the reference's full six-card line-up, and the new-model
 // product route renders its configurator
 await p.goto(url+'#/store/ipad'); await p.reload(); await p.waitForTimeout(400);
 ok('ipad first shelf full line-up (F-7)', (await p.locator('.rail-scroller').first().locator('li').count())===6 && (await p.locator('.rail-scroller').first().locator('li').filter({hasText:'iPad Pro'}).count())===1 && (await p.locator('.rail-scroller').first().locator('li').filter({hasText:'iPad mini'}).count())===1);
 await p.goto(url+'#/product/ipad-mini'); await p.reload(); await p.waitForTimeout(400);
-ok('new ipad-mini product route renders (F-7)', await p.getByRole('heading', {name:'iPad mini', exact:true}).isVisible());
+ok('new ipad-mini product route renders (F-7)', await p.getByRole('heading', {name:'Buy iPad mini', exact:true}).isVisible());
 // session-28 F-8: the iphone catalog line-up expansion — the buy-iphone first
 // shelf carries the reference's full eight-card line-up, and the new-model
 // product route renders its configurator
 await p.goto(url+'#/store/iphone'); await p.reload(); await p.waitForTimeout(400);
 ok('iphone first shelf full line-up (F-8)', (await p.locator('.rail-scroller').first().locator('li').count())===8 && (await p.locator('.rail-scroller').first().locator('li').filter({hasText:'iPhone Air'}).count())===1 && (await p.locator('.rail-scroller').first().locator('li').filter({hasText:'iPhone 17e'}).count())===1 && (await p.locator('.rail-scroller').first().locator('li').filter({hasText:'iPhone 16'}).count())===1);
 await p.goto(url+'#/product/iphone-17e'); await p.reload(); await p.waitForTimeout(400);
-ok('new iphone-17e product route renders (F-8)', await p.getByRole('heading', {name:'iPhone 17e', exact:true}).isVisible());
+ok('new iphone-17e product route renders (F-8)', await p.getByRole('heading', {name:'Buy iPhone 17e', exact:true}).isVisible());
 // session-29 F-9: the watch catalog line-up expansion — the buy-watch first
 // shelf carries the reference's full seven-card line-up, and the new-model
 // product route renders its configurator
 await p.goto(url+'#/store/watch'); await p.reload(); await p.waitForTimeout(400);
 ok('watch first shelf full line-up (F-9)', (await p.locator('.rail-scroller').first().locator('li').count())===7 && (await p.locator('.rail-scroller').first().locator('li').filter({hasText:'Apple Watch Ultra 4'}).count())===1 && (await p.locator('.rail-scroller').first().locator('li').filter({hasText:'Apple Watch SE 3'}).count())===1 && (await p.locator('.rail-scroller').first().locator('li').filter({hasText:'Apple Watch Hermès Series 12'}).count())===1);
 await p.goto(url+'#/product/apple-watch-se-3'); await p.reload(); await p.waitForTimeout(400);
-ok('new apple-watch-se-3 product route renders (F-9)', await p.getByRole('heading', {name:'Apple Watch SE 3', exact:true}).isVisible());
+ok('new apple-watch-se-3 product route renders (F-9)', await p.getByRole('heading', {name:'Buy Apple Watch SE 3', exact:true}).isVisible());
 // session-30 F-10: the home catalog line-up expansion — the buy-home first
 // shelf carries the reference's full five-card line-up, and the new-model
 // product route renders its configurator
 await p.goto(url+'#/store/home'); await p.reload(); await p.waitForTimeout(400);
 ok('home first shelf full line-up (F-10)', (await p.locator('.rail-scroller').first().locator('li').count())===5 && (await p.locator('.rail-scroller').first().locator('li').filter({hasText:'HomePod mini 2'}).count())===1 && ((await p.locator('.rail-scroller').first().locator('li').filter({hasText:'HomePod'}).count()) - (await p.locator('.rail-scroller').first().locator('li').filter({hasText:'HomePod mini 2'}).count()))===1);
 await p.goto(url+'#/product/homepod-mini-2'); await p.reload(); await p.waitForTimeout(400);
-ok('new homepod-mini-2 product route renders (F-10)', await p.getByRole('heading', {name:'HomePod mini 2', exact:true}).isVisible());
+ok('new homepod-mini-2 product route renders (F-10)', await p.getByRole('heading', {name:'Buy HomePod mini 2', exact:true}).isVisible());
 // session-31 F-11: the airpods catalog line-up expansion — the marketing
 // page's heroes carry the catalog-derived prices with product Buy hrefs, and
 // the three new-model product routes render their configurators
@@ -189,11 +239,11 @@ await p.goto(url+'#/store/airpods'); await p.reload(); await p.waitForTimeout(40
 ok('airpods heroes convert to product configurators (F-11)', (await p.locator('.airpods-hero a[aria-label="Buy AirPods 5"]').getAttribute('href'))==='#/product/airpods-5?buy' && (await p.locator('.airpods-hero a[aria-label="Buy AirPods Max 2"]').getAttribute('href'))==='#/product/airpods-max-2?buy' && (await p.locator('.airpods-hero').filter({hasText:'From S$649'}).count())===1);
 ok('airpods compare columns convert (F-11)', (await p.locator('.airpods-compare-column a[aria-label="Buy AirPods 5"]').getAttribute('href'))==='#/product/airpods-5?buy' && (await p.locator('.airpods-compare-column a[aria-label="Buy AirPods 5 Wireless Charging Case"]').getAttribute('href'))==='#/product/airpods-5-with-wireless-charging-case?buy');
 await p.goto(url+'#/product/airpods-5'); await p.reload(); await p.waitForTimeout(400);
-ok('new airpods-5 product route renders (F-11)', await p.getByRole('heading', {name:'AirPods 5', exact:true}).isVisible());
+ok('new airpods-5 product route renders (F-11)', await p.getByRole('heading', {name:'Buy AirPods 5', exact:true}).isVisible());
 await p.goto(url+'#/product/airpods-5-with-wireless-charging-case'); await p.reload(); await p.waitForTimeout(400);
-ok('new airpods-5-with-wireless-charging-case product route renders (F-11)', await p.getByRole('heading', {name:'AirPods 5 with Wireless Charging Case', exact:true}).isVisible());
+ok('new airpods-5-with-wireless-charging-case product route renders (F-11)', await p.getByRole('heading', {name:'Buy AirPods 5 with Wireless Charging Case', exact:true}).isVisible());
 await p.goto(url+'#/product/airpods-max-2'); await p.reload(); await p.waitForTimeout(400);
-ok('new airpods-max-2 product route renders (F-11)', await p.getByRole('heading', {name:'AirPods Max 2', exact:true}).isVisible() && (await p.locator('label').filter({hasText:'Purple'}).count())===1 && (await p.locator('label').filter({hasText:'Orange'}).count())===1);
+ok('new airpods-max-2 product route renders (F-11)', await p.getByRole('heading', {name:'Buy AirPods Max 2', exact:true}).isVisible() && (await p.locator('label').filter({hasText:'Purple'}).count())===1 && (await p.locator('label').filter({hasText:'Orange'}).count())===1);
 await p.goto(url+'#/store/watch'); await p.reload(); await p.waitForTimeout(400);
 ok('watch shelf service cards (F-2)', (await p.locator('a', {hasText:'Get three months of Apple Fitness+ free'}).first().getAttribute('href'))==='#/apple-fitness' && (await p.locator('a', {hasText:'Get 3 months of Apple Music free with your Apple Watch.'}).first().getAttribute('href'))==='#/apple-music');
 // 404 / hostile routes
