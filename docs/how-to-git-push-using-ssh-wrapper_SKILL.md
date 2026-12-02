@@ -93,6 +93,20 @@ with open(p, "wb") as f:
 os.remove(p)
 print("operator key shredded")
 PY
+
+# 6b. Residue sweep (S45-5): a wrapper run killed before its finally block
+#     (e.g. a timeout kill mid-push) leaves its mkstemp key behind in /tmp —
+#     the shred never ran. Sweep and shred any leftovers every time:
+python3 - <<'PY'
+import glob, os
+for p in glob.glob("/tmp/dbs-push-*"):
+    size = os.path.getsize(p)
+    with open(p, "wb") as f:
+        f.write(os.urandom(size))
+    os.remove(p)
+    print("shredded leftover:", p)
+print("residue after sweep:", glob.glob("/tmp/dbs-push-*"))
+PY
 ```
 
 Expected wrapper output on the real push (v3.1):
