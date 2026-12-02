@@ -116,9 +116,6 @@ export const ACCESSORIES_CHAPTERNAV: readonly AccessoriesChapterChip[] = [
   { label: "Beats", ariaLabel: "Beats - Accessories", href: info("Beats Accessories"), icon: "beats" },
 ];
 
-/** The measured media gallery \u2014 eight themed cards in the scroller family.
- * The Beats 360 card's body is the reference's video caption (the video itself
- * is not reproduced, D1). */
 /** F-25 (live census 2026-12-01/02): the store accessories TOP structure's
  *  gap variant — which measured h1→chapternav-strip matrix the header ships.
  *  The strip gap composes with the chapternav band's own top pad (26px at
@@ -130,13 +127,18 @@ export type AccessoriesTopGap = "default" | "category" | "tight";
 /** The all-accessories page's measured header model: the h1 sits left-aligned
  *  at the marcom band edge (x 90/52/24) in the 80/64/48px family the marketing
  *  top ships, with the right-section (the two specialist links) beside it at
- *  ≥835 and stacked below at mobile (the reference's
+ *  ≥735 (measured live: beside at 735 AND 834) and stacked below at mobile
+ *  (the reference's
  *  .rs-accessories-header-right-section, 17px/400 #06c links). */
-export const ACCESSORIES_HEADER: { gap: "default"; rightSection: readonly StoreTopBandCta[] } = {
+export const ACCESSORIES_HEADER: { h1: "Accessories"; gap: "default"; rightSection: readonly StoreTopBandCta[] } = {
+  h1: "Accessories",
   gap: "default",
   rightSection: SPECIALIST_CTAS,
 };
 
+/** The measured media gallery \u2014 eight themed cards in the scroller family.
+ * The Beats 360 card's body is the reference's video caption (the video itself
+ * is not reproduced, D1). */
 export const ACCESSORIES_GALLERY: { headline: string; cards: readonly AccessoriesGalleryCard[] } = {
   headline: "Say hello to what\u2019s new.",
   cards: [

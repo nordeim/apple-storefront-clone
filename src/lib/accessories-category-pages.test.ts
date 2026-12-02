@@ -250,6 +250,29 @@ describe("ACCESSORIES_CATEGORY_PAGES (the reference's measured /sg/shop/{cat}/ac
     expect(derivedLabels).toContain("AirPods Max 2 - Starlight");
   });
 
+  it("pins the five vision INFO_LABELS NBSP forms byte-exact (F-25, the s45 audit's L-2)", () => {
+    // The vision page's five info-routed labels carry the reference's own
+    // NBSP join inside the h1 part ("Apple Vision⍽Pro Accessories" —
+    // measured live on /sg/shop/vision/accessories). slugify collapses the
+    // NBSP, so the href set-equality and router round-trip guards above are
+    // byte-invariant here — this pin is the only guard on the rendered
+    // info-page titles' bytes.
+    const visionLabels = ACCESSORIES_CATEGORY_INFO_LABELS.filter((l) =>
+      l.label.endsWith("Apple Vision\u00A0Pro Accessories"),
+    );
+    expect(visionLabels.map((l) => l.label)).toEqual([
+      "Apple Vision Pro Essentials - Apple Vision\u00A0Pro Accessories",
+      "Cases & Protection - Apple Vision\u00A0Pro Accessories",
+      "Chargers & Adapters - Apple Vision\u00A0Pro Accessories",
+      "Controllers, Keyboards & Trackpads - Apple Vision\u00A0Pro Accessories",
+      "Headphones - Apple Vision\u00A0Pro Accessories",
+    ]);
+    // and no vision label ships the regular-space form
+    expect(
+      ACCESSORIES_CATEGORY_INFO_LABELS.filter((l) => /Apple Vision Pro Accessories/.test(l.label)),
+    ).toEqual([]);
+  });
+
   it("exposes every info-routed label for the INFO_TITLES derivation (sitemap lockstep)", () => {
     expect(ACCESSORIES_CATEGORY_INFO_LABELS.length).toBeGreaterThan(100);
     for (const { label, href } of ACCESSORIES_CATEGORY_INFO_LABELS) {

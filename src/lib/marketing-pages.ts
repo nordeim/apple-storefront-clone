@@ -34,6 +34,7 @@
  */
 import { routeHref } from "./router";
 import type { ChapterIconId } from "./chapter-icons";
+import type { ValuePropArtId } from "./valueprop-art";
 
 import type { MarketingCategoryId } from "./router";
 
@@ -71,10 +72,21 @@ export interface MarketingLineupTile {
   buyHref: string;
 }
 
-export interface MarketingValuePropRow {
+export interface MarketingValuePropCard {
   title: string;
-  copy: string | null;
-  cta: { label: string; href: string } | null;
+  /** The bold head sentence — the 28px/600 family (24/21px at tablet/mobile). */
+  head: string;
+  /** The description sentence — the 17px/400 family (14px at mobile). */
+  body: string;
+  /** The reference's per-sentence footnote sup marks (e.g. Financing carries
+   *  ** on the body sentence; the Education cards carry * on both). */
+  footnotes: { head: readonly string[]; body: readonly string[] };
+  /** The original scene art id (the clone's own SVG — the standing no-Apple-
+   *  assets deviation, D1). */
+  artId: ValuePropArtId;
+  /** The measured desktop art height — the art region's min-height (the
+   *  bottom-anchored imagery, full card width). */
+  artHeight: number;
 }
 
 export interface MarketingCard {
@@ -95,7 +107,11 @@ export interface MarketingAccordionItem {
 
 export type MarketingSection =
   | { kind: "lineup"; heading: string | null; tabs: readonly { chip: string; tiles: readonly MarketingLineupTile[] }[] }
-  | { kind: "valueprops"; heading: string | null; headCta: { label: string; href: string } | null; rows: readonly MarketingValuePropRow[] }
+  /** cardFamily (measured live 2026-12-02): "pro" — mac/ipad/watch's
+   *  FeatureCardPro anatomy (the title flush at the card edge, y +8) vs
+   *  "feature" — iphone/home's feature-card anatomy (the title indented
+   *  with the copy, y +32). */
+  | { kind: "valueprops"; headingLines: readonly string[]; headCta: { label: string; href: string } | null; cardFamily: "pro" | "feature"; cards: readonly MarketingValuePropCard[] }
   | { kind: "cards"; heading: string | null; tiles: readonly MarketingCard[] }
   | { kind: "accordion"; heading: string | null; items: readonly MarketingAccordionItem[] }
   | {
@@ -368,23 +384,38 @@ const MAC_PAGE: MarketingPage = {
     },
     {
       kind: "valueprops",
-      heading: "Why Apple is the best place to shop Mac.",
+      headingLines: ["Why Apple is the best", "place to shop Mac."],
       headCta: { label: "Shop Mac", href: "#/store/mac" },
-      rows: [
-        { title: "Financing", copy: "Pay 0% interest for up to 24 months.",
-          cta: null },
-        { title: "Education Pricing", copy: "Save on a new Mac with e⁠d⁠u⁠c⁠a⁠t⁠i⁠o⁠n⁠ ⁠p⁠r⁠i⁠c⁠i⁠n⁠g⁠.*",
-          cta: null },
-        { title: "Personal Setup", copy: "Meet your new Mac with Personal Setup.",
-          cta: null },
-        { title: "Customise Your Mac", copy: "Customise your Mac.",
-          cta: null },
-        { title: "Delivery and Pickup", copy: "Free delivery and pickup.",
-          cta: null },
-        { title: "Guided Shopping", copy: "Get help finding what’s right for you.",
-          cta: null },
-        { title: "Apple Store App", copy: "Explore a shopping experience designed a⁠r⁠o⁠u⁠n⁠d⁠ ⁠y⁠o⁠u⁠.",
-          cta: null },
+      cardFamily: "pro",
+      cards: [
+        { title: "Financing",
+          head: "Pay 0% interest for up to 24 months.",
+          body: "With an eligible credit card, you can choose the financing option that works for you.",
+          footnotes: { head: [], body: ["**"] }, artId: "financing", artHeight: 295 },
+        { title: "Education Pricing",
+          head: "Save on a new Mac with e\u2060d\u2060u\u2060c\u2060a\u2060t\u2060i\u2060o\u2060n\u2060 \u2060p\u2060r\u2060i\u2060c\u2060i\u2060n\u2060g\u2060.",
+          body: "Available to college students and\u00A0educators.",
+          footnotes: { head: ["*"], body: ["*"] }, artId: "education", artHeight: 316 },
+        { title: "Personal Setup",
+          head: "Meet your new Mac with Personal\u00A0Setup.",
+          body: "Get one-on-one guidance with data transfer, the latest features and\u00A0more.",
+          footnotes: { head: [], body: [] }, artId: "setup", artHeight: 316 },
+        { title: "Customise Your Mac",
+          head: "Customise your Mac.",
+          body: "Choose your chip, memory, storage, even colour.",
+          footnotes: { head: [], body: [] }, artId: "customise", artHeight: 348 },
+        { title: "Delivery and Pickup",
+          head: "Free delivery and\u00A0pickup.",
+          body: "Get free delivery or pick up at your Apple Store.",
+          footnotes: { head: [], body: [] }, artId: "delivery", artHeight: 348 },
+        { title: "Guided Shopping",
+          head: "Get help finding what\u2019s right for you.",
+          body: "Let us help you find what you need and answer all of your questions, one on one, at an Apple\u00A0Store o\u2060r\u2060 \u2060o\u2060n\u2060l\u2060i\u2060n\u2060e\u2060.",
+          footnotes: { head: [], body: [] }, artId: "guided", artHeight: 295 },
+        { title: "Apple Store App",
+          head: "Explore a shopping experience designed a\u2060r\u2060o\u2060u\u2060n\u2060d\u2060 \u2060y\u2060o\u2060u\u2060.",
+          body: "Use the Apple Store app to get a more personal way t\u2060o\u2060 \u2060s\u2060h\u2060o\u2060p\u2060.",
+          footnotes: { head: [], body: [] }, artId: "store-app", artHeight: 284 },
       ],
     },
     {
@@ -567,25 +598,42 @@ const IPAD_PAGE: MarketingPage = {
     },
     {
       kind: "valueprops",
-      heading: "Why Apple is the best place to buy iPad.",
-      headCta: { label: "Shop iPad", href: "#/store/ipad" },
-      rows: [
-        { title: "Financing", copy: "Pay 0% interest for up to 24 months.",
-          cta: null },
-        { title: "Apple Trade In", copy: "Save up to S$1,880 with Apple Trade In.",
-          cta: null },
-        { title: "Education", copy: "Save on iPad with education pricing.*",
-          cta: null },
-        { title: "Personal Setup", copy: "Meet your new iPad with Personal Setup.",
-          cta: null },
-        { title: "Delivery and Pickup", copy: "Free delivery and pickup.",
-          cta: null },
-        { title: "Engraving", copy: "Personalise your iPad for free.",
-          cta: null },
-        { title: "Guided Shopping", copy: "Shop one on one with a Specialist online.",
-          cta: null },
-        { title: "Apple Store App", copy: "Explore a shopping experience designed around you.",
-          cta: null },
+      headingLines: ["Why Apple is the best", "place to buy iPad."],
+      headCta: null,
+      cardFamily: "pro",
+      cards: [
+        { title: "Financing",
+          head: "Pay 0% interest for up to 24 months.",
+          body: "With an eligible credit card, you can choose the financing option that works for you.",
+          footnotes: { head: [], body: ["**"] }, artId: "financing", artHeight: 295 },
+        { title: "Apple Trade In",
+          head: "Save up to S$1,880 with Apple\u00A0Trade\u00A0In.",
+          body: "Trade in your eligible device for credit via bank transfer towards your next purchase.",
+          footnotes: { head: [], body: ["1"] }, artId: "trade-in", artHeight: 295 },
+        { title: "Education",
+          head: "Save on iPad with education pricing.",
+          body: "College students and educators can save through the Apple\u00A0Store.",
+          footnotes: { head: ["*"], body: ["*"] }, artId: "education", artHeight: 316 },
+        { title: "Personal Setup",
+          head: "Meet your new iPad with Personal Setup.",
+          body: "Jump into online sessions with a Specialist to set up your iPad and discover new features.",
+          footnotes: { head: [], body: [] }, artId: "setup", artHeight: 295 },
+        { title: "Delivery and Pickup",
+          head: "Free delivery and\u00A0pickup.",
+          body: "Get free delivery or pick up at your Apple Store.",
+          footnotes: { head: [], body: [] }, artId: "delivery", artHeight: 348 },
+        { title: "Engraving",
+          head: "Personalise your iPad for\u00A0free.",
+          body: "Engrave your new iPad with a mix\u00A0of emoji, names, initials and\u00A0numbers.",
+          footnotes: { head: [], body: [] }, artId: "engraving", artHeight: 316 },
+        { title: "Guided Shopping",
+          head: "Shop one on one with a Specialist online.",
+          body: "Choose your next iPad with help from a Specialist online.",
+          footnotes: { head: [], body: [] }, artId: "guided", artHeight: 316 },
+        { title: "Apple Store App",
+          head: "Explore a shopping experience designed around\u00A0you.",
+          body: "Use the Apple\u00A0Store app to get a more personal way to shop.",
+          footnotes: { head: [], body: [] }, artId: "store-app", artHeight: 284 },
       ],
     },
     {
@@ -782,40 +830,66 @@ const IPHONE_PAGE: MarketingPage = {
     },
     {
       kind: "valueprops",
-      heading: "Why Apple is the best place to buy iPhone.",
+      headingLines: ["Why Apple is the best", "place to buy iPhone."],
       headCta: { label: "Shop iPhone", href: "#/store/iphone" },
-      rows: [
-        { title: "Apple Trade In", copy: "Save on a new iPhone with a trade‑in.",
-          cta: null },
-        { title: "Financing", copy: "Pay 0% interest for up to 24 months.",
-          cta: null },
-        { title: "Personal Setup", copy: "Meet your new iPhone with Personal Setup.",
-          cta: null },
-        { title: "Delivery and Pickup", copy: "Free delivery and pickup.",
-          cta: null },
-        { title: "Guided Shopping", copy: "Shop one on one with a Specialist online.",
-          cta: null },
-        { title: "Apple Store App", copy: "Explore a shopping experience designed around you.",
-          cta: null },
+      cardFamily: "feature",
+      cards: [
+        { title: "Apple\u00A0Trade\u00A0In",
+          head: "Save on a new iPhone with a trade\u2011in.",
+          body: "Get S$215 to S$1,585 in credit via bank transfer towards iPhone\u00A0Duo or iPhone\u00A018\u00A0Pro when you trade in iPhone\u00A013 or\u00A0higher.",
+          footnotes: { head: [], body: ["*"] }, artId: "trade-in", artHeight: 284 },
+        { title: "Financing",
+          head: "Pay 0% interest for up\u00A0to 24\u00A0months.",
+          body: "With an eligible credit card, you can choose the financing option that works for you.",
+          footnotes: { head: [], body: ["**"] }, artId: "financing", artHeight: 284 },
+        { title: "Personal Setup",
+          head: "Meet your new iPhone with Personal\u00A0Setup.",
+          body: "Jump into online sessions with a Specialist to set up your iPhone and discover new features.",
+          footnotes: { head: [], body: [] }, artId: "setup", artHeight: 284 },
+        { title: "Delivery and Pickup",
+          head: "Free delivery and\u00A0pickup.",
+          body: "Get free delivery or pick up at your Apple\u00A0Store.",
+          footnotes: { head: [], body: [] }, artId: "delivery", artHeight: 284 },
+        { title: "Guided Shopping",
+          head: "Shop one on one with a Specialist online.",
+          body: "Choose your next iPhone with help from a Specialist\u00A0online.",
+          footnotes: { head: [], body: [] }, artId: "guided", artHeight: 284 },
+        { title: "Apple\u00A0Store App",
+          head: "Explore a shopping experience designed around\u00A0you.",
+          body: "Use the app to get a more personal way\u00A0to\u00A0shop.",
+          footnotes: { head: [], body: [] }, artId: "store-app", artHeight: 284 },
       ],
     },
     {
       kind: "valueprops",
-      heading: "Why Apple is the best place to buy iPhone.",
+      headingLines: ["Why Apple is the best", "place to buy iPhone."],
       headCta: { label: "Shop iPhone", href: "#/store/iphone" },
-      rows: [
-        { title: "Apple Trade In", copy: "You can get up to S$515 for your Android smartphone.*",
-          cta: null },
-        { title: "Financing", copy: "Pay 0% interest for up to 24 months.",
-          cta: null },
-        { title: "Personal Setup", copy: "Meet your new iPhone with Personal Setup.",
-          cta: null },
-        { title: "Delivery and Pickup", copy: "Free delivery and pickup.",
-          cta: null },
-        { title: "Guided Shopping", copy: "Shop one on one with a Specialist online.",
-          cta: null },
-        { title: "Apple Store App", copy: "Explore a shopping experience designed around you.",
-          cta: null },
+      cardFamily: "feature",
+      cards: [
+        { title: "Apple\u00A0Trade\u00A0In",
+          head: "You can get up to S$515\u00A0for your Android\u00A0smartphone.",
+          body: "With Apple Trade\u00A0In, you can get credit via bank transfer towards a new iPhone when you trade in your Android\u00A0phone.",
+          footnotes: { head: [], body: ["*"] }, artId: "trade-in", artHeight: 284 },
+        { title: "Financing",
+          head: "Pay 0% interest for up\u00A0to 24\u00A0months.",
+          body: "With an eligible credit card, you can choose the financing option that works for you.",
+          footnotes: { head: [], body: ["**"] }, artId: "financing", artHeight: 284 },
+        { title: "Personal Setup",
+          head: "Meet your new iPhone with Personal\u00A0Setup.",
+          body: "Jump into online sessions with a Specialist to set up your iPhone and discover new features.",
+          footnotes: { head: [], body: [] }, artId: "setup", artHeight: 284 },
+        { title: "Delivery and Pickup",
+          head: "Free delivery and\u00A0pickup.",
+          body: "Get free delivery or pick up at your Apple\u00A0Store.",
+          footnotes: { head: [], body: [] }, artId: "delivery", artHeight: 284 },
+        { title: "Guided Shopping",
+          head: "Shop one on one with a Specialist online.",
+          body: "Choose your next iPhone with help from a Specialist\u00A0online.",
+          footnotes: { head: [], body: [] }, artId: "guided", artHeight: 284 },
+        { title: "Apple\u00A0Store App",
+          head: "Explore a shopping experience designed around\u00A0you.",
+          body: "Use the app to get a more personal way\u00A0to\u00A0shop.",
+          footnotes: { head: [], body: [] }, artId: "store-app", artHeight: 284 },
       ],
     },
     {
@@ -974,23 +1048,38 @@ const WATCH_PAGE: MarketingPage = {
     },
     {
       kind: "valueprops",
-      heading: "Why Apple is the best place to buy Apple Watch.",
-      headCta: { label: "Shop Apple Watch", href: "#/store/watch" },
-      rows: [
-        { title: "Financing", copy: "Pay 0% interest for up to 24 months.",
-          cta: null },
-        { title: "Apple Trade In", copy: "Save on a new Apple Watch with a trade-in.",
-          cta: null },
-        { title: "Education", copy: "Save on Apple Watch1 with e⁠d⁠u⁠c⁠a⁠t⁠i⁠o⁠n⁠ ⁠p⁠r⁠i⁠c⁠i⁠n⁠g⁠.*",
-          cta: null },
-        { title: "Delivery and Pickup", copy: "Fast, free delivery.",
-          cta: null },
-        { title: "Personal Setup", copy: "Join an online Personal Setup session.",
-          cta: null },
-        { title: "Guided Shopping", copy: "Shop one on one with a Specialist.",
-          cta: null },
-        { title: "Apple Store App", copy: "Explore a shopping experience designed around you.",
-          cta: null },
+      headingLines: ["Why Apple is the best", "place to buy Apple\u00A0Watch."],
+      headCta: { label: "Shop Apple\u00A0Watch", href: "#/store/watch" },
+      cardFamily: "pro",
+      cards: [
+        { title: "Financing",
+          head: "Pay 0% interest for up to 24 months.",
+          body: "With an eligible credit card, you can choose the financing option that works for you.",
+          footnotes: { head: [], body: ["**"] }, artId: "financing", artHeight: 316 },
+        { title: "Apple Trade In",
+          head: "Save on a new Apple Watch with a trade-in.",
+          body: "Get up to S$525 towards your next Apple Watch when you trade in an eligible device.",
+          footnotes: { head: [], body: ["1"] }, artId: "trade-in", artHeight: 284 },
+        { title: "Education",
+          head: "Save on Apple\u00A0Watch",
+          body: "College students and educators can save through the Apple\u00A0Store.",
+          footnotes: { head: ["2", "***"], body: ["***"] }, artId: "education", artHeight: 305 },
+        { title: "Delivery and Pickup",
+          head: "Fast, free delivery.",
+          body: "Get free delivery or pick up at your Apple\u00A0Store.",
+          footnotes: { head: [], body: [] }, artId: "delivery", artHeight: 369 },
+        { title: "Personal Setup",
+          head: "Join an online Personal Setup session.",
+          body: "Talk one on one with a Specialist to set up your Apple\u00A0Watch and discover new\u00A0features.",
+          footnotes: { head: [], body: [] }, artId: "setup", artHeight: 316 },
+        { title: "Guided Shopping",
+          head: "Shop one on one with a Specialist.",
+          body: "Online or in a store.",
+          footnotes: { head: [], body: [] }, artId: "guided", artHeight: 358 },
+        { title: "Apple Store App",
+          head: "Explore a shopping experience designed around you.",
+          body: "Use the app for a more personal way to\u00A0shop.",
+          footnotes: { head: [], body: [] }, artId: "store-app", artHeight: 305 },
       ],
     },
     {
@@ -1350,17 +1439,26 @@ const HOME_PAGE: MarketingPage = {
     },
     {
       kind: "valueprops",
-      heading: "Why Apple is the best place to shop Apple Home.",
+      headingLines: ["Why Apple is the best", "place to shop Apple\u00A0Home."],
       headCta: { label: "Shop Apple Home", href: "#/store/home" },
-      rows: [
-        { title: "Guided Shopping", copy: "Shop live with a Specialist.",
-          cta: null },
-        { title: "Personal Setup", copy: "Get your new Apple HomeView set up with help from a Specialist.",
-          cta: null },
-        { title: "Delivery and Pickup", copy: "Free delivery and pickup.",
-          cta: null },
-        { title: "Apple Store App", copy: "Explore a shopping experience designed around you.",
-          cta: null },
+      cardFamily: "feature",
+      cards: [
+        { title: "Guided Shopping",
+          head: "Shop live with a\u00A0Specialist.",
+          body: "Let us help you find what you need and answer all of your questions, one on one, at an Apple\u00A0Store or online.",
+          footnotes: { head: [], body: [] }, artId: "guided", artHeight: 284 },
+        { title: "Personal Setup",
+          head: "Get your new Apple\u00A0HomeView set up with help from a Specialist.",
+          body: "From getting started to the latest features, get tips online in a free one\u2011to\u2011one session.",
+          footnotes: { head: [], body: [] }, artId: "setup", artHeight: 284 },
+        { title: "Delivery and Pickup",
+          head: "Free delivery and pickup.",
+          body: "Get free delivery or pick up at your Apple\u00A0Store.",
+          footnotes: { head: [], body: [] }, artId: "delivery", artHeight: 284 },
+        { title: "Apple\u00A0Store App",
+          head: "Explore a shopping experience designed around you.",
+          body: "Use the Apple\u00A0Store app to get a more personal way to shop.",
+          footnotes: { head: [], body: [] }, artId: "store-app", artHeight: 284 },
       ],
     },
     {

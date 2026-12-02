@@ -1,8 +1,9 @@
-import { memo, useState } from "react";
+import { Fragment, memo, useRef, useState, type CSSProperties } from "react";
 import { getProduct } from "@/lib/catalog";
 import { productPriceLabel } from "@/lib/store-rails";
 import type { MarketingLineupTile, MarketingPage, MarketingSection } from "@/lib/marketing-pages";
 import { ChapterIcon } from "./ChapterIcon";
+import { ValuePropArt } from "./ValuePropArt";
 
 /** The nav-main marketing pages' section family (session-13 D17; measured off
  * apple.com/sg/{mac,ipad,iphone,watch,apple-vision-pro,home}). Every section
@@ -189,9 +190,18 @@ export const LineupGallery = memo(function LineupGallery({
   );
 });
 
-/** The "Why Apple is the best place to shop X." icon-row family. The heading
- * id derives from the page-level section index — a page can carry two
- * valueprops sections (iphone) and a constant id would collide (S14-1). */
+/** The "Why Apple is the best place to shop X." card gallery (F-26, live
+ * census 2026-12-02). The reference ships a horizontal scroll-snap image
+ * card gallery: the h2 in the 48/40/32px band family with the measured
+ * <br>-separated line anatomy, the 17px #06c head CTA right-aligned at the
+ * band edge on the h2's row (stacked below the h2 at mobile), the
+ * single-row scroller (cards 372/344/260 @ gap 20) with the two-sentence
+ * card anatomy (title 17px/600 flush at the card edge; head 28px/600 and
+ * body 17px/400 indented +32; the footnote sups), the bottom-anchored
+ * original scene art (ValuePropArt — the standing imagery deviation), and
+ * the two 36px paddlenav arrows at the band edge. The heading id derives
+ * from the page-level section index — a page can carry two valueprops
+ * sections (iphone) and a constant id would collide (S14-1). */
 export const ValueProps = memo(function ValueProps({
   section,
   id,
@@ -199,33 +209,76 @@ export const ValueProps = memo(function ValueProps({
   section: Extract<MarketingSection, { kind: "valueprops" }>;
   id: number;
 }) {
+  const scroller = useRef<HTMLDivElement>(null);
+  const scrollBy = (direction: 1 | -1) => {
+    const el = scroller.current;
+    if (!el) return;
+    // reduced-motion: the smooth scroll falls back to the instant jump
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollBy({ left: direction * Math.round(el.clientWidth * 0.75), behavior: reduce ? "auto" : "smooth" });
+  };
   return (
-    <section aria-labelledby={`marketing-valueprops-heading-${id}`} className="marketing-section marketing-valueprops">
-      <div className="mx-auto max-w-[1024px] px-[22px]">
-        <h2 id={`marketing-valueprops-heading-${id}`} className="marketing-section-header">
-          {section.heading}
-          {section.headCta ? (
-            <>
-              {" "}
-              <a href={section.headCta.href} className="link-cta">
-                {section.headCta.label}
-              </a>
-            </>
-          ) : null}
+    <section
+      aria-labelledby={`marketing-valueprops-heading-${id}`}
+      className={`marketing-section marketing-valueprops${section.cardFamily === "feature" ? " marketing-valueprops-feature" : ""}`}
+    >
+      <div className="marketing-valueprops-head">
+        <h2 id={`marketing-valueprops-heading-${id}`} className="marketing-valueprops-heading">
+          {section.headingLines.map((line, i) => (
+            <Fragment key={line}>
+              {i > 0 ? <br /> : null}
+              {line}
+            </Fragment>
+          ))}
         </h2>
-        <ul role="list" className="m-0 grid list-none gap-8 p-0 tablet:grid-cols-2 wide:grid-cols-3">
-          {section.rows.map((row) => (
-            <li key={row.title} className="marketing-valueprop">
-              <h3 className="marketing-valueprop-title">{row.title}</h3>
-              {row.copy ? <p className="marketing-valueprop-copy">{row.copy}</p> : null}
-              {row.cta ? (
-                <a href={row.cta.href} className="link-cta">
-                  {row.cta.label}
-                </a>
-              ) : null}
+        {section.headCta ? (
+          <a href={section.headCta.href} className="marketing-valueprops-cta">
+            {section.headCta.label}
+          </a>
+        ) : null}
+      </div>
+      {/* the scrollable region carries keyboard access (tabIndex) + its own
+          name — the a11y contract the clone's other scrollers ship (the
+          AirPods rail + the service plans region) */}
+      <div ref={scroller} className="marketing-valueprops-scroll" role="region" aria-label="Why Apple gallery" tabIndex={0}>
+        <ul role="list" className="marketing-valueprops-list">
+          {section.cards.map((card) => (
+            <li key={card.title} className="marketing-valueprop">
+              <h3 className="marketing-valueprop-title">{card.title}</h3>
+              <p className="marketing-valueprop-head">
+                {card.head}
+                {card.footnotes.head.map((mark) => (
+                  <sup key={mark} className="marketing-valueprop-footnote">
+                    {mark}
+                  </sup>
+                ))}
+              </p>
+              <p className="marketing-valueprop-body">
+                {card.body}
+                {card.footnotes.body.map((mark) => (
+                  <sup key={mark} className="marketing-valueprop-footnote">
+                    {mark}
+                  </sup>
+                ))}
+              </p>
+              <div className="marketing-valueprop-art" style={{ "--art-h": `${card.artHeight}px` } as CSSProperties}>
+                <ValuePropArt id={card.artId} />
+              </div>
             </li>
           ))}
         </ul>
+      </div>
+      <div className="marketing-valueprops-arrows">
+        <button type="button" className="marketing-valueprops-arrow" aria-label="Previous item in Why Apple gallery" onClick={() => scrollBy(-1)}>
+          <svg viewBox="0 0 36 36" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+            <path d="M21,8 L10,18 L21,28" fill="none" stroke="#1d1d1f" strokeWidth="1.5" />
+          </svg>
+        </button>
+        <button type="button" className="marketing-valueprops-arrow" aria-label="Next item in Why Apple gallery" onClick={() => scrollBy(1)}>
+          <svg viewBox="0 0 36 36" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+            <path d="M15,8 L26,18 L15,28" fill="none" stroke="#1d1d1f" strokeWidth="1.5" />
+          </svg>
+        </button>
       </div>
     </section>
   );

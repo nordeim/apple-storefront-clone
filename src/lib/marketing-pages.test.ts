@@ -22,6 +22,11 @@ type SectionOfKind<K extends MarketingSection["kind"]> = Extract<MarketingSectio
 const sectionsOf = <K extends MarketingSection["kind"]>(page: MarketingPage, kind: K): SectionOfKind<K>[] =>
   page.sections.filter((s): s is SectionOfKind<K> => s.kind === kind);
 
+/** The display heading of any section (the F-26 re-shape: the valueprops
+ * sections carry headingLines; every other kind keeps its heading). */
+const headOf = (s: MarketingSection): string | null =>
+  s.kind === "valueprops" ? s.headingLines.join(" ") : s.heading;
+
 const lineupTiles = (page: MarketingPage): MarketingLineupTile[] => {
   const out: MarketingLineupTile[] = [];
   for (const section of sectionsOf(page, "lineup")) {
@@ -38,7 +43,6 @@ const everyHref = (page: MarketingPage): string[] => {
       for (const tab of section.tabs) for (const t of tab.tiles) hrefs.push(t.learnHref, t.buyHref);
     } else if (section.kind === "valueprops") {
       if (section.headCta) hrefs.push(section.headCta.href);
-      for (const r of section.rows) if (r.cta) hrefs.push(r.cta.href);
     } else if (section.kind === "cards") {
       for (const t of section.tiles) for (const c of t.ctas) hrefs.push(c.href);
     } else if (section.kind === "accordion") {
@@ -94,7 +98,7 @@ describe("MARKETING_PAGES (the reference's measured /sg/{x}/ marketing pages)", 
       "statement", "statement", "statement", "statement", "statement", "statement",
       "statement", "statement", "statement", "statement", "statement", "statement", "statement",
     ]);
-    expect(MARKETING_PAGES.vision.sections.map((s) => s.heading)).toEqual([
+    expect(MARKETING_PAGES.vision.sections.map((s) => headOf(s))).toEqual([
       "New powerful M5\u00A0chip and comfortable\u00A0Dual\u00A0Knit\u00A0Band.",
       null,
       "Take a closer\u00A0look.",
@@ -589,9 +593,9 @@ describe("MARKETING_PAGES F-20 name-form corpus (s40, live census 2026-12-01)", 
     expect(sectionsOf(MARKETING_PAGES.mac, "cards")[0].heading).toBe("Switch to Mac.");
     expect(sectionsOf(MARKETING_PAGES.mac, "cards")[2].heading).toBe("Unlock the world of\u00A0Apple.");
     // iphone: "Upgrade to␣iPhone."
-    expect(MARKETING_PAGES.iphone.sections.map((s) => s.heading)).toContain("Upgrade to\u00A0iPhone.");
+    expect(MARKETING_PAGES.iphone.sections.map((s) => headOf(s))).toContain("Upgrade to\u00A0iPhone.");
     // watch: the four NBSP-bearing heads + the final directory band
-    expect(MARKETING_PAGES.watch.sections.map((s) => s.heading)).toEqual([
+    expect(MARKETING_PAGES.watch.sections.map((s) => headOf(s))).toEqual([
       "Explore the line-up.",
       "Why Apple is the best place to buy Apple\u00A0Watch.",
       "Apple\u00A0Watch essentials.",
@@ -601,7 +605,7 @@ describe("MARKETING_PAGES F-20 name-form corpus (s40, live census 2026-12-01)", 
     // vision: the Revolutionary head (the Technology statement's first
     // paragraph pin lives in the statement corpus below)
     // home: the two statement heads
-    expect(MARKETING_PAGES.home.sections.map((s) => s.heading)).toEqual([
+    expect(MARKETING_PAGES.home.sections.map((s) => headOf(s))).toEqual([
       "Explore the lineup.",
       "Why Apple is the best place to shop Apple\u00A0Home.",
       "Get to know Apple\u00A0Home.",
@@ -646,25 +650,25 @@ describe("MARKETING_PAGES F-20 name-form corpus (s40, live census 2026-12-01)", 
     ]);
   });
 
-  it("carries the measured valueprops row titles + continuity accordion heads", () => {
+  it("carries the measured valueprops card titles + continuity accordion heads", () => {
     // iphone: BOTH valueprops sections ship the NBSP-joined feature-card
     // labels (the reference's own forms — the inverse of watch/ipad/mac's
-    // regular rows, measured on the same pass)
+    // regular cards, measured on the same pass)
     const iphoneProps = MARKETING_PAGES.iphone.sections.filter(
       (s): s is Extract<MarketingSection, { kind: "valueprops" }> => s.kind === "valueprops",
     );
     expect(iphoneProps).toHaveLength(2);
     for (const section of iphoneProps) {
-      expect(section.rows.map((r) => r.title)).toContain("Apple\u00A0Trade\u00A0In");
-      expect(section.rows.map((r) => r.title)).toContain("Apple\u00A0Store App");
+      expect(section.cards.map((r) => r.title)).toContain("Apple\u00A0Trade\u00A0In");
+      expect(section.cards.map((r) => r.title)).toContain("Apple\u00A0Store App");
     }
-    // watch/ipad/mac rows stay REGULAR (measured — the inverse of iphone)
-    expect(sectionsOf(MARKETING_PAGES.watch, "valueprops")[0].rows.map((r) => r.title)).toContain("Apple Trade In");
-    expect(sectionsOf(MARKETING_PAGES.watch, "valueprops")[0].rows.map((r) => r.title)).toContain("Apple Store App");
-    expect(sectionsOf(MARKETING_PAGES.mac, "valueprops")[0].rows.map((r) => r.title)).toContain("Apple Store App");
-    expect(sectionsOf(MARKETING_PAGES.ipad, "valueprops")[0].rows.map((r) => r.title)).toContain("Apple Trade In");
+    // watch/ipad/mac cards stay REGULAR (measured — the inverse of iphone)
+    expect(sectionsOf(MARKETING_PAGES.watch, "valueprops")[0].cards.map((r) => r.title)).toContain("Apple Trade In");
+    expect(sectionsOf(MARKETING_PAGES.watch, "valueprops")[0].cards.map((r) => r.title)).toContain("Apple Store App");
+    expect(sectionsOf(MARKETING_PAGES.mac, "valueprops")[0].cards.map((r) => r.title)).toContain("Apple Store App");
+    expect(sectionsOf(MARKETING_PAGES.ipad, "valueprops")[0].cards.map((r) => r.title)).toContain("Apple Trade In");
     // home: the "Apple␣Store App" row (measured NBSP)
-    expect(sectionsOf(MARKETING_PAGES.home, "valueprops")[0].rows.map((r) => r.title)).toContain("Apple\u00A0Store App");
+    expect(sectionsOf(MARKETING_PAGES.home, "valueprops")[0].cards.map((r) => r.title)).toContain("Apple\u00A0Store App");
     // the continuity accordion heads: watch joins both words, mac/iphone
     // join only the product name, ipad stays regular (all measured)
     const accordion = sectionsOf(MARKETING_PAGES.iphone, "accordion")[0];
@@ -794,5 +798,117 @@ describe("MARKETING_PAGES F-20 name-form corpus (s40, live census 2026-12-01)", 
     const statement = sectionsOf(MARKETING_PAGES.home, "statement")[0];
     expect(statement.heading).toBe("Get to know Apple\u00A0Home.");
     expect(statement.paragraphs[0]).toBe("Get to know Apple\u00A0Home.");
+  });
+
+  // ---- F-26: the valueprops card-gallery re-model (live census 2026-12-02) ----
+  // The pins below are written against the F-26 model shape (headingLines +
+  // cards: {title, head, body, footnote, artId, artHeight}); the RED run casts
+  // through unknown so the assertions themselves carry the contract.
+
+  it("carries the measured valueprops heading lines — the five <br> anatomies (F-26)", () => {
+    // The reference's per-page h2 line forms, byte-exact (each entry one
+    // <br>-separated line): the NBSP joins inside "Apple Watch"/"Apple Home"
+    // are the reference's own bytes; the home double-br (large/medium
+    // classes) renders as the same 2-line form at every breakpoint — the
+    // conditional classes are the reference's responsive-break control.
+    const lines = (page: MarketingPage): readonly string[] =>
+      (sectionsOf(page, "valueprops")[0] as unknown as { headingLines: readonly string[] }).headingLines;
+    expect(lines(MARKETING_PAGES.mac)).toEqual(["Why Apple is the best", "place to shop Mac."]);
+    expect(lines(MARKETING_PAGES.ipad)).toEqual(["Why Apple is the best", "place to buy iPad."]);
+    // iphone ships TWO valueprops sections — both carry the same form
+    const iphoneProps = sectionsOf(MARKETING_PAGES.iphone, "valueprops");
+    expect(iphoneProps).toHaveLength(2);
+    for (const section of iphoneProps) {
+      expect((section as unknown as { headingLines: readonly string[] }).headingLines).toEqual([
+        "Why Apple is the best",
+        "place to buy iPhone.",
+      ]);
+    }
+    expect(lines(MARKETING_PAGES.watch)).toEqual(["Why Apple is the best", "place to buy Apple\u00A0Watch."]);
+    expect(lines(MARKETING_PAGES.home)).toEqual(["Why Apple is the best", "place to shop Apple\u00A0Home."]);
+  });
+
+  it("carries the measured valueprops card corpus — titles in order, all five pages (F-26)", () => {
+    const titles = (page: MarketingPage): readonly string[] =>
+      (sectionsOf(page, "valueprops")[0] as unknown as { cards: readonly { title: string }[] }).cards.map(
+        (c) => c.title,
+      );
+    expect(titles(MARKETING_PAGES.mac)).toEqual([
+      "Financing", "Education Pricing", "Personal Setup", "Customise Your Mac",
+      "Delivery and Pickup", "Guided Shopping", "Apple Store App",
+    ]);
+    expect(titles(MARKETING_PAGES.ipad)).toEqual([
+      "Financing", "Apple Trade In", "Education", "Personal Setup",
+      "Delivery and Pickup", "Engraving", "Guided Shopping", "Apple Store App",
+    ]);
+    expect(titles(MARKETING_PAGES.iphone)).toEqual([
+      "Apple\u00A0Trade\u00A0In", "Financing", "Personal Setup",
+      "Delivery and Pickup", "Guided Shopping", "Apple\u00A0Store App",
+    ]);
+    expect(titles(MARKETING_PAGES.watch)).toEqual([
+      "Financing", "Apple Trade In", "Education", "Delivery and Pickup",
+      "Personal Setup", "Guided Shopping", "Apple Store App",
+    ]);
+    expect(titles(MARKETING_PAGES.home)).toEqual([
+      "Guided Shopping", "Personal Setup", "Delivery and Pickup", "Apple\u00A0Store App",
+    ]);
+  });
+
+  it("carries the measured two-sentence card corpus — head + body + footnote bytes (F-26)", () => {
+    // The reference's cards ship the bold head sentence (28px/600) + the
+    // description sentence (17px/400), with the reference's own NBSP/WJ
+    // bytes and the per-sentence footnote sup marks (Financing carries **
+    // on the body; the Education cards carry * on both sentences; watch
+    // Education carries the numbered 2 + *** on the head). Anchor cases per
+    // page — the full corpus ships in the model.
+    const cards = (
+      page: MarketingPage,
+    ): readonly { title: string; head: string; body: string; footnotes: { head: readonly string[]; body: readonly string[] } }[] =>
+      (sectionsOf(page, "valueprops")[0] as unknown as { cards: readonly { title: string; head: string; body: string; footnotes: { head: readonly string[]; body: readonly string[] } }[] }).cards;
+    const byTitle = (page: MarketingPage, title: string) => cards(page).find((c) => c.title === title);
+    // mac: the WJ-joined education head (the reference's own bytes)
+    const macEducation = byTitle(MARKETING_PAGES.mac, "Education Pricing");
+    expect(macEducation?.head).toBe("Save on a new Mac with e\u2060d\u2060u\u2060c\u2060a\u2060t\u2060i\u2060o\u2060n\u2060 \u2060p\u2060r\u2060i\u2060c\u2060i\u2060n\u2060g\u2060.");
+    expect(macEducation?.footnotes).toEqual({ head: ["*"], body: ["*"] });
+    expect(byTitle(MARKETING_PAGES.mac, "Financing")?.footnotes).toEqual({ head: [], body: ["**"] });
+    expect(byTitle(MARKETING_PAGES.mac, "Personal Setup")?.body).toBe(
+      "Get one-on-one guidance with data transfer, the latest features and\u00A0more.",
+    );
+    expect(byTitle(MARKETING_PAGES.mac, "Delivery and Pickup")?.head).toBe("Free delivery and\u00A0pickup.");
+    // watch: the numbered + starred Education head + the 1-marked trade-in body
+    expect(byTitle(MARKETING_PAGES.watch, "Education")?.footnotes).toEqual({ head: ["2", "***"], body: ["***"] });
+    expect(byTitle(MARKETING_PAGES.watch, "Apple Trade In")?.footnotes).toEqual({ head: [], body: ["1"] });
+    expect(byTitle(MARKETING_PAGES.watch, "Delivery and Pickup")?.body).toBe(
+      "Get free delivery or pick up at your Apple\u00A0Store.",
+    );
+    // iphone: the NBSP-joined trade-in head + the non-breaking hyphen
+    expect(byTitle(MARKETING_PAGES.iphone, "Apple\u00A0Trade\u00A0In")?.head).toBe(
+      "Save on a new iPhone with a trade\u2011in.",
+    );
+    expect(byTitle(MARKETING_PAGES.iphone, "Financing")?.footnotes).toEqual({ head: [], body: ["**"] });
+    // ipad: the S$ figures + the engraving NBSP anatomy + the 1-marked trade-in
+    expect(byTitle(MARKETING_PAGES.ipad, "Apple Trade In")?.head).toBe(
+      "Save up to S$1,880 with Apple\u00A0Trade\u00A0In.",
+    );
+    expect(byTitle(MARKETING_PAGES.ipad, "Apple Trade In")?.footnotes).toEqual({ head: [], body: ["1"] });
+    expect(byTitle(MARKETING_PAGES.ipad, "Engraving")?.body).toBe(
+      "Engrave your new iPad with a mix\u00A0of emoji, names, initials and\u00A0numbers.",
+    );
+    // home: the NBSP-joined HomeView head
+    expect(byTitle(MARKETING_PAGES.home, "Personal Setup")?.head).toBe(
+      "Get your new Apple\u00A0HomeView set up with help from a Specialist.",
+    );
+  });
+
+  it("carries the measured headCta presence matrix — ipad ships none (F-26)", () => {
+    // The reference's valueprops head CTA ships on mac/iphone/watch/home
+    // (17px #06c, top-right at the band edge); the ipad page's valueprops
+    // section carries NO CTA (its "Shop iPad" link lives in the next
+    // MarcomSection — measured live 2026-12-02).
+    expect(sectionsOf(MARKETING_PAGES.mac, "valueprops")[0].headCta?.href).toBe("#/store/mac");
+    expect(sectionsOf(MARKETING_PAGES.iphone, "valueprops")[0].headCta?.href).toBe("#/store/iphone");
+    expect(sectionsOf(MARKETING_PAGES.watch, "valueprops")[0].headCta?.label).toBe("Shop Apple\u00A0Watch");
+    expect(sectionsOf(MARKETING_PAGES.home, "valueprops")[0].headCta?.href).toBe("#/store/home");
+    expect(sectionsOf(MARKETING_PAGES.ipad, "valueprops")[0].headCta).toBeNull();
   });
 });

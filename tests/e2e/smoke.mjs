@@ -187,8 +187,10 @@ ok('store rail two-link cards (F-14)', (await p.locator('.rail-scroller').nth(5)
   ok('iphone chapternav NBSP labels (F-20a)', JSON.stringify(ch)===JSON.stringify(['iPhone\u00A0Duo','iPhone\u00A018\u00A0Pro','iPhone\u00A0Air','iPhone\u00A017','iPhone\u00A017e','iPhone\u00A016','Compare','Accessories','Shop\u00A0iPhone','iOS\u00A027']));
   await p.goto(url+'#/watch'); await p.reload(); await p.waitForTimeout(400);
   // getByRole name matching normalizes NBSP, so these pins read the raw
-  // textContent bytes instead (the h2s' exact forms)
-  const wheads = await p.evaluate(() => [...document.querySelectorAll('h2')].map((h) => h.textContent));
+  // textContent bytes instead (the h2s' exact forms — the F-26 valueprops h2s
+  // carry the reference's <br> line anatomy, so the br joins read as the
+  // rendered single space, not the DOM's byte-level "bestplace" join)
+  const wheads = await p.evaluate(() => [...document.querySelectorAll('h2')].map((h) => [...h.childNodes].map((n) => n.nodeName === 'BR' ? ' ' : n.textContent).join('')));
   ok('watch h1 NBSP + heads (F-20a)', (await p.locator('h1').textContent())==='Apple\u00A0Watch' && wheads.includes('Apple\u00A0Watch essentials.') && wheads.includes('Made for each\u00A0other.') && wheads.some((t)=>t.startsWith('Why Apple is the best place to buy Apple\u00A0Watch.')) && !wheads.some((t)=>t.startsWith('Why Apple is the best place to buy Apple Watch.')));
   await p.goto(url+'#/vision'); await p.reload(); await p.waitForTimeout(400);
   const vheads = await p.evaluate(() => [...document.querySelectorAll('h2, h3')].map((h) => h.textContent));
@@ -523,7 +525,7 @@ ok('store rail two-link cards (F-14)', (await p.locator('.rail-scroller').nth(5)
   };
   // F-25 (live census 2026-12-01/02): the store accessories TOP structure — the
   // h1 in the reference's 80/64/48px family at the marcom band edge, the top
-  // matrix 80/80/56, the right-section beside the h1 at ≥835 / stacked below at
+  // matrix 80/80/56, the right-section beside the h1 at ≥735 / stacked below at
   // mobile, the composed gap to the chapternav strip 65/65/53, and the band's
   // own width matrix 1260/730/341. CSS-level pins at all three breakpoints.
   /** @param {import('playwright').ViewportSize} vp @param {string} hash */
@@ -617,6 +619,94 @@ ok('store rail two-link cards (F-14)', (await p.locator('.rail-scroller').nth(5)
     const hT = hm ?? { gap: '', padTop: '', disp: '' };
     ok('the home overview chip band at tablet (the s44 audit L-5)',
       hT.disp==='flex' && hT.gap==='10px' && hT.padTop==='40px', JSON.stringify(hT));
+  }
+  // the s45-audit M-1 pay at the smoke tier: the tablet aside stays BESIDE
+  // the h1 at 834 (re-measured live 2026-12-02 — the reference ships it
+  // beside at 735 AND 834; the stacked form is the mobile breakpoint's own)
+  {
+    const c = await page({ width: 834, height: 1216 });
+    await c.goto(url+'#/store/accessories'); await c.reload(); await c.waitForTimeout(400);
+    const tm = await c.evaluate(() => {
+      const h1 = document.querySelector('.accessories-h1');
+      const aside = document.querySelector('.accessories-header-aside');
+      if (!h1 || !aside) return null;
+      const hr = h1.getBoundingClientRect();
+      const link = aside.querySelector('a');
+      if (!link) return null;
+      const lr = link.getBoundingClientRect();
+      return { hx: Math.round(hr.x), ax: Math.round(lr.x), dy: Math.round(lr.y - hr.y), beside: lr.x > hr.x + 300 && lr.y < hr.y + hr.height };
+    });
+    await c.close();
+    const tT = tm ?? { hx: -1, ax: -1, dy: -1, beside: false };
+    ok('the tablet right-section BESIDE the h1 at 834 (the s45 audit M-1)',
+      tT.beside && tT.dy===5, JSON.stringify(tT));
+  }
+  // F-26 (live census 2026-12-02): the valueprops card-gallery re-model — the
+  // h2 in the 48/40/32px band family with the measured <br> anatomy, the 17px
+  // #06c head CTA (top-right at the band edge on the h2's row; 14px below at
+  // mobile), the single-row scroll-snap gallery (cards 372/344/260 @ gap 20),
+  // the two-sentence card anatomy, and the 36px paddlenav arrows.
+  {
+    /** @param {import('playwright').ViewportSize} vp @param {string} hash */
+    const vpAt = async (vp, hash) => {
+      const c = await page(vp);
+      await c.goto(url + hash); await c.reload(); await c.waitForTimeout(400);
+      const m = await c.evaluate(() => {
+        const sec = document.querySelector('section.marketing-valueprops');
+        if (!sec) return null;
+        const h2 = sec.querySelector('h2');
+        const scroll = sec.querySelector('.marketing-valueprops-scroll');
+        const list = sec.querySelector('.marketing-valueprops-list');
+        const card = sec.querySelector('.marketing-valueprop');
+        const cta = sec.querySelector('.marketing-valueprops-cta');
+        if (!h2 || !scroll || !list || !card) return null;
+        const hcs = getComputedStyle(h2);
+        const title = card.querySelector('.marketing-valueprop-title');
+        const head = card.querySelector('.marketing-valueprop-head');
+        const body = card.querySelector('.marketing-valueprop-body');
+        const scs = getComputedStyle(scroll);
+        const lcs = getComputedStyle(list);
+        const hr = h2.getBoundingClientRect();
+        const cr = card.getBoundingClientRect();
+        const tcs = title ? getComputedStyle(title) : null;
+        const hcs2 = head ? getComputedStyle(head) : null;
+        const bcs = body ? getComputedStyle(body) : null;
+        const tr = title ? title.getBoundingClientRect() : null;
+        return {
+          fs: hcs.fontSize, lh: hcs.lineHeight, ls: hcs.letterSpacing, hx: Math.round(hr.x), brs: h2.querySelectorAll('br').length,
+          ofx: scs.overflowX, snap: scs.scrollSnapType, gap: lcs.columnGap, cw: Math.round(cr.width), cx: Math.round(cr.x),
+          tfs: tcs ? tcs.fontSize : '', tlh: tcs ? tcs.lineHeight : '', tls: tcs ? tcs.letterSpacing : '',
+          hfs: hcs2 ? hcs2.fontSize : '', hlh: hcs2 ? hcs2.lineHeight : '',
+          bfs: bcs ? bcs.fontSize : '', blh: bcs ? bcs.lineHeight : '',
+          tIndent: tr ? Math.round(tr.x - cr.x) : -1,
+          cardCount: sec.querySelectorAll('.marketing-valueprop').length,
+          arrowCount: sec.querySelectorAll('.marketing-valueprops-arrow').length,
+          cta: cta ? { fs: getComputedStyle(cta).fontSize, text: cta.textContent } : /** @type {null} */ (null),
+        };
+      });
+      await c.close();
+      return m;
+    };
+    const d = await vpAt(D, '#/mac');
+    const t = await vpAt(T, '#/mac');
+    const mo = await vpAt(M, '#/mac');
+    const ipadD = await vpAt(D, '#/ipad');
+    const base = { fs: '', lh: '', ls: '', hx: -1, brs: -1, ofx: '', snap: '', gap: '', cw: -1, cx: -1, tfs: '', tlh: '', tls: '', hfs: '', hlh: '', bfs: '', blh: '', tIndent: -1, cardCount: -1, arrowCount: -1, cta: null };
+    const dm = d ?? base, tm2 = t ?? base, mm = mo ?? base, im = ipadD ?? base;
+    ok('the valueprops card-gallery family (F-26, D/T/M)',
+      Boolean(      dm.fs==='48px' && dm.lh==='52.0077px' && dm.ls==='-0.144px' && dm.hx===90 && dm.brs===1 &&
+      dm.ofx==='scroll' && dm.snap==='x mandatory' && dm.gap==='20px' && dm.cw===372 && dm.cx===90 &&
+      dm.tfs==='17px' && dm.tlh==='21.0012px' && dm.tls==='-0.374px' && dm.tIndent===0 &&
+      dm.hfs==='28px' && dm.hlh==='32px' && dm.bfs==='17px' && dm.blh==='21.0012px' &&
+      dm.cardCount===7 && dm.arrowCount===2 && dm.cta && dm.cta.fs==='17px' && dm.cta.text==='Shop Mac' &&
+      tm2.fs==='40px' && tm2.lh==='44px' && tm2.ls==='normal' && tm2.hx===52 && tm2.cw===344 &&
+      tm2.hfs==='24px' && tm2.hlh==='28px' && tm2.tfs==='17px' &&
+      mm.fs==='32px' && mm.lh==='36px' && mm.ls==='0.128px' && mm.hx===24 && mm.cw===260 && mm.cx===24 &&
+      mm.hfs==='21px' && mm.hlh==='25px' && mm.tfs==='14px' && mm.tlh==='18.0008px' && mm.bfs==='14px' &&
+      mm.cta && mm.cta.fs==='14px' &&
+      im.cardCount===8 && im.cta===null,
+      ),
+      JSON.stringify({d: dm, t: tm2, m: mm, ipad: im}));
   }
   const stD = await storeChipAt(D), stM = await storeChipAt(M);
   ok('the store re-chapternav family C (F-24)',

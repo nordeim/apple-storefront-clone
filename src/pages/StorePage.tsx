@@ -88,7 +88,7 @@ export function StorePage({ category, view }: { category?: CategoryId; view?: "a
           links); the per-category pages ship the h1 alone with their own gap
           variants (category 60/60/46, vision tight 51/51/37). */}
       {accessories && (
-        <AccessoriesHeader h1="Accessories" gap={ACCESSORIES_HEADER.gap} rightSection={ACCESSORIES_HEADER.rightSection} />
+        <AccessoriesHeader h1={ACCESSORIES_HEADER.h1} gap={ACCESSORIES_HEADER.gap} rightSection={ACCESSORIES_HEADER.rightSection} />
       )}
       {accessoriesView && categoryAccessories ? (
         <AccessoriesHeader h1={categoryAccessories.h1} gap={categoryAccessories.topGap} />
@@ -99,10 +99,12 @@ export function StorePage({ category, view }: { category?: CategoryId; view?: "a
           page's h1) over the measured chapternav → heroes → compare →
           consider → music sequence (D14). */}
       {airpods && <h1 className="sr-only">AirPods</h1>}
-      {/* The Accessories page is the reference's grid family: the h1 carries
-          the reference's exact "Accessories" (not "Shop Accessories") (D15).
-          The per-category accessories views carry their measured h1s
-          ("Mac Accessories", D16). */}
+      {/* The Accessories page is the reference's grid family: the h1 (now
+          modeled in ACCESSORIES_HEADER — the s45 audit's I-4a) carries the
+          reference's exact "Accessories" (not "Shop Accessories") (D15) and
+          renders in the AccessoriesHeader band above the shell, not from
+          this spot. The per-category accessories views carry their measured
+          h1s ("Mac Accessories", D16). */}
       {/* The store index follows the reference's measured order (F-14, s34):
           the h1 with the seasonal top band right-aligned beside it → the
           chip row → the editorial rails → the bottom Quick Links section;

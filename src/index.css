@@ -560,7 +560,7 @@ body {
    left-aligned at the band edge in the marketing top's own 80/64/48px family
    (the tall/flush mobile form, LH 84/68/52.0077 LS −1.2/−0.576/−0.144); the
    right-section (the two specialist links, 17px/400 #06c) sits beside the h1
-   at ≥835 (right-aligned at the band's right edge, first row 13px under the
+   at ≥735 (measured live 2026-12-02: beside at 735 AND 834 — first row 13px under the
    h1 top desktop / 5px tablet) and stacks below at mobile (18px under the h1
    bottom, 37px row pitch). The gap variants compose with the chapternav
    band's own top pad (26px ≥735 · 18px ≤734) to land the measured h1→strip
@@ -578,14 +578,6 @@ body {
    the mobile 24px gutters (the reference's re-chapternav IS the band; the
    clone's band rides the 1024 shell, so the tablet/mobile widths come from
    the nav's own max-width + the 2px escape from the shell's 22px gutters) */
-@media (max-width: 1068px) {
-  .accessories-chapternav { max-width: 730px; margin-inline: auto; }
-  .accessories-chapternav-items { max-width: none; }
-  .accessories-top { padding-top: 80px; }
-  .accessories-top-content { max-width: 730px; }
-  .accessories-h1 { font-size: 64px; line-height: 68px; letter-spacing: -0.576px; }
-  .accessories-header-aside { padding-top: 5px; }
-}
 .accessories-chapternav { padding: 26px 0 30px; }
 /* F-24: the reference's store band is the marcom 1260px width @ x=90 (not
    the page shell's 1024) — the band escapes the shell at wide viewports
@@ -596,6 +588,15 @@ body {
 }
 .accessories-chapternav-items { overflow-x: auto; scrollbar-width: none; max-width: 1260px; margin-inline: auto; }
 .accessories-chapternav-items::-webkit-scrollbar { display: none; }
+
+@media (max-width: 1068px) {
+  .accessories-chapternav { max-width: 730px; margin-inline: auto; }
+  .accessories-chapternav-items { max-width: none; }
+  .accessories-top { padding-top: 80px; }
+  .accessories-top-content { max-width: 730px; }
+  .accessories-h1 { font-size: 64px; line-height: 68px; letter-spacing: -0.576px; }
+  .accessories-header-aside { padding-top: 5px; }
+}
 .accessories-chapternav-list { display: flex; flex-wrap: nowrap; align-items: flex-start; gap: 40px; margin: 0; padding: 0 3px; list-style: none; }
 .accessories-chapternav .chapternav-chip-store { display: grid; padding: 0; text-decoration: none; white-space: nowrap; }
 .accessories-chapternav .chapternav-icon-store { display: flex; justify-content: center; align-items: flex-end; height: 64px; }
@@ -777,10 +778,67 @@ body {
 .marketing-tile-ctas { display: flex; align-items: center; gap: 18px; margin: 10px 0 0; }
 .marketing-buy-pill { display: inline-block; padding: 9px 20px; border-radius: 980px; background: var(--color-action); color: #fff; font: 400 15px/1.2 var(--font-text); text-decoration: none; }
 .marketing-buy-pill:hover { background: #0077ed; }
-.marketing-valueprops { background: #f5f5f7; }
-.marketing-valueprops { padding-top: 72px; padding-bottom: 24px; }
-.marketing-valueprop-title { margin: 0 0 8px; font: 600 19px/1.2 var(--font-display); letter-spacing: -0.008em; }
-.marketing-valueprop-copy { margin: 0 0 10px; font: 400 15px/1.45 var(--font-text); color: #6e6e73; }
+/* F-26 (live census 2026-12-02): the valueprops card gallery — the
+   reference's horizontal scroll-snap image-card family. The h2 ships the
+   48/40/32px band family with the measured <br> line anatomy at the band
+   edge x 90/52/24; the 17px #06c head CTA right-aligns at the band edge on
+   the h2's row (stacked below the h2 at mobile, 14px); the single-row
+   scroller ships snap x mandatory with the scrollbar hidden; the cards
+   372/344/260 wide at gap 20 carry the two-sentence anatomy (title 17/17/14
+   600, head 28/24/21 600, body 17/17/14 400, the head/body indented
+   +32/+28/+24, the footnote sups) with the bottom-anchored original art;
+   the two 36px paddlenav arrows sit 28px under the gallery bottom,
+   right-aligned at the band edge. */
+.marketing-valueprops { background: #f5f5f7; padding-top: 144px; padding-bottom: 24px; }
+.marketing-valueprops-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; max-width: 1260px; margin-inline: auto; }
+.marketing-valueprops-heading { margin: 0; font: 600 48px/52.0077px var(--font-display); letter-spacing: -0.144px; color: var(--color-ink); }
+.marketing-valueprops-cta { flex: 0 0 auto; font: 400 17px/20px var(--font-text); color: #06c; text-decoration: none; }
+.marketing-valueprops-cta::after { content: " \203A"; }
+.marketing-valueprops-cta:hover { text-decoration: underline; }
+.marketing-valueprops-scroll { overflow-x: scroll; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-padding-left: 90px; scrollbar-width: none; }
+.marketing-valueprops-scroll::-webkit-scrollbar { display: none; }
+.marketing-valueprops-list { display: flex; flex-wrap: nowrap; gap: 20px; margin: 0; padding: 40px 40px 0 90px; list-style: none; }
+.marketing-valueprop { display: flex; flex-direction: column; flex: 0 0 auto; width: 372px; scroll-snap-align: start; }
+.marketing-valueprop-title { margin: 8px 0 0; font: 600 17px/21.0012px var(--font-display); letter-spacing: -0.374px; color: rgba(0, 0, 0, 0.88); }
+.marketing-valueprops-feature .marketing-valueprop-title { margin: 32px 32px 0; }
+.marketing-valueprop-head { margin: 40px 32px 0; font: 600 28px/32px var(--font-display); color: rgba(0, 0, 0, 0.88); }
+.marketing-valueprop-body { margin: 12px 32px 0; font: 400 17px/21.0012px var(--font-text); color: rgba(0, 0, 0, 0.88); }
+.marketing-valueprop-footnote { font-size: 60%; line-height: 0; vertical-align: super; }
+.marketing-valueprop-art { position: relative; flex: 1 1 auto; min-height: var(--art-h, 284px); overflow: hidden; }
+.marketing-valueprop-art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.marketing-valueprops-arrows { display: flex; gap: 20px; justify-content: flex-end; max-width: 1260px; margin-inline: auto; margin-top: 28px; }
+.marketing-valueprops-arrow { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
+.marketing-valueprops-arrow svg { width: 100%; height: 100%; }
+.marketing-valueprops-arrow:hover { background: rgba(0, 0, 0, 0.05); }
+@media (max-width: 1068px) {
+  .marketing-valueprops { padding-top: 120px; }
+  .marketing-valueprops-head { max-width: 730px; }
+  .marketing-valueprops-heading { font-size: 40px; line-height: 44px; letter-spacing: normal; }
+  .marketing-valueprops-cta { font-size: 17px; }
+  .marketing-valueprops-scroll { scroll-padding-left: 52px; }
+  .marketing-valueprops-list { gap: 20px; padding: 33px 40px 0 52px; }
+  .marketing-valueprop { width: 344px; }
+  .marketing-valueprop-head { margin: 36px 28px 0; font-size: 24px; line-height: 28px; }
+  .marketing-valueprop-art { min-height: calc(var(--art-h, 284px) * 0.92); }
+  .marketing-valueprop-body { margin: 12px 28px 0; }
+  .marketing-valueprops-feature .marketing-valueprop-title { margin-inline: 28px; }
+  .marketing-valueprops-arrows { max-width: 730px; }
+}
+@media (max-width: 734px) {
+  .marketing-valueprops { padding-top: 112px; }
+  .marketing-valueprops-head { max-width: none; flex-direction: column; align-items: flex-start; gap: 0; margin-inline: 24px; }
+  .marketing-valueprops-heading { font-size: 32px; line-height: 36px; letter-spacing: 0.128px; }
+  .marketing-valueprops-cta { margin-top: 18px; font-size: 14px; line-height: 16px; }
+  .marketing-valueprops-scroll { scroll-padding-left: 24px; }
+  .marketing-valueprops-list { gap: 20px; padding: 28px 24px 0 24px; }
+  .marketing-valueprop { width: 260px; }
+  .marketing-valueprop-title { margin-top: 5px; font-size: 14px; line-height: 18.0008px; letter-spacing: -0.224px; }
+  .marketing-valueprops-feature .marketing-valueprop-title { margin: 24px 24px 0; }
+  .marketing-valueprop-head { margin: 32px 24px 0; font-size: 21px; line-height: 25px; }
+  .marketing-valueprop-body { margin: 12px 24px 0; font-size: 14px; line-height: 18.0008px; }
+  .marketing-valueprop-art { min-height: calc(var(--art-h, 284px) * 0.85); }
+  .marketing-valueprops-arrows { max-width: none; margin-inline: 24px; }
+}
 .marketing-card { display: flex; flex-direction: column; gap: 8px; background: #f5f5f7; border-radius: 18px; padding: 30px 26px; }
 .marketing-card-headline { margin: 0; font: 600 28px/1.12 var(--font-display); letter-spacing: -0.012em; }
 .marketing-card-copy { margin: 0; font: 400 15px/1.45 var(--font-text); color: #424245; }

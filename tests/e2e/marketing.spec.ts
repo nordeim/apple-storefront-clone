@@ -420,3 +420,162 @@ test("the home chapternav ships the reference's own OVERVIEW chip family (F-24)"
   expect(strip?.scrollable).toBe(true);
   expect(strip?.rows).toBe(1);
 });
+
+test("the valueprops family ships the reference's card-gallery re-model (F-26, live census 2026-12-02)", async ({ page }) => {
+  // The reference's valueprops is a horizontal SCROLL-SNAP image-card
+  // gallery, not the in-shell icon-row grid: the h2 in the 48/40/32px band
+  // family with the measured <br> line anatomy, the 17px #06c head CTA
+  // top-right on the h2's row (below the h2 at mobile), the single-row
+  // scroll-snap gallery (cards 372/344/260 @ gap 20), the two-sentence card
+  // anatomy (title 17px/600 flush at the card edge, head 28px/600, body
+  // 17px/400, both indented +32), the bottom-anchored original art, and the
+  // two 36px paddlenav arrows at the band edge.
+  await page.goto("#/mac");
+  const section = page.locator("section.marketing-valueprops");
+  const h2 = section.locator("h2");
+
+  // the h2 type family + the band edge at the three breakpoints
+  await expect(h2).toHaveCSS("font-size", "48px");
+  await expect(h2).toHaveCSS("font-weight", "600");
+  await expect(h2).toHaveCSS("line-height", "52.0077px");
+  await expect(h2).toHaveCSS("letter-spacing", "-0.144px");
+  // the measured <br> line anatomy: exactly one <br>, two rendered lines
+  expect(await h2.locator("br").count()).toBe(1);
+  const h2Box = await h2.boundingBox();
+  expect(h2Box).not.toBeNull();
+  expect(Math.round(h2Box!.x)).toBe(90);
+  expect(Math.round(h2Box!.height)).toBe(104); // two lines at LH 52.0077
+  await page.setViewportSize({ width: 834, height: 1216 });
+  await expect(h2).toHaveCSS("font-size", "40px");
+  await expect(h2).toHaveCSS("line-height", "44px");
+  await expect(h2).toHaveCSS("letter-spacing", "normal");
+  const h2BoxT = await h2.boundingBox();
+  expect(h2BoxT).not.toBeNull();
+  expect(Math.round(h2BoxT!.x)).toBe(52);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(h2).toHaveCSS("font-size", "32px");
+  await expect(h2).toHaveCSS("line-height", "36px");
+  await expect(h2).toHaveCSS("letter-spacing", "0.128px");
+  const h2BoxM = await h2.boundingBox();
+  expect(h2BoxM).not.toBeNull();
+  expect(Math.round(h2BoxM!.x)).toBe(24);
+  await page.setViewportSize({ width: 1440, height: 900 });
+
+  // the head CTA: 17px #06c, top-right on the h2's row (mobile: below, 14px)
+  const cta = section.locator(".marketing-valueprops-cta");
+  await expect(cta).toHaveText("Shop Mac");
+  await expect(cta).toHaveCSS("font-size", "17px");
+  await expect(cta).toHaveCSS("color", "rgb(0, 102, 204)");
+  const ctaBox = await cta.boundingBox();
+  expect(ctaBox).not.toBeNull();
+  expect(ctaBox!.x).toBeGreaterThan(1150); // right-aligned at the band edge
+  expect(ctaBox!.y).toBeGreaterThan(h2Box!.y); // on the h2's row
+  expect(ctaBox!.y).toBeLessThan(h2Box!.y + h2Box!.height);
+  await expect(cta).toHaveAttribute("href", "#/store/mac");
+  // the ipad page ships NO CTA in its valueprops section (measured — its
+  // "Shop iPad" link lives in the next MarcomSection on the reference)
+  await page.goto("#/ipad");
+  await expect(page.locator("section.marketing-valueprops .marketing-valueprops-cta")).toHaveCount(0);
+
+  // the gallery: the single-row scroll-snap scroller + the card geometry
+  await page.goto("#/mac");
+  const scroll = section.locator(".marketing-valueprops-scroll");
+  await expect(scroll).toHaveCSS("overflow-x", "scroll");
+  await expect(scroll).toHaveCSS("scroll-snap-type", "x mandatory");
+  const list = section.locator(".marketing-valueprops-list");
+  await expect(list).toHaveCSS("column-gap", "20px");
+  const card = section.locator(".marketing-valueprop").first();
+  const cardBox = await card.boundingBox();
+  expect(cardBox).not.toBeNull();
+  expect(Math.round(cardBox!.x)).toBe(90); // first card at the band edge
+  expect(Math.round(cardBox!.width)).toBe(372);
+  const cards = section.locator(".marketing-valueprop");
+  expect(await cards.count()).toBe(7);
+  // uniform card heights (the tallest card sets the row height)
+  const heights = new Set<number>();
+  for (const c of await cards.all()) {
+    const b = await c.boundingBox();
+    if (b) heights.add(Math.round(b.height));
+  }
+  expect(heights.size).toBe(1);
+
+  // the card anatomy: title 17/600 flush at the card edge, head 28/600,
+  // body 17/400 both +32 indented, the footnote sup, the bottom art
+  const title = card.locator(".marketing-valueprop-title");
+  await expect(title).toHaveText("Financing");
+  await expect(title).toHaveCSS("font-size", "17px");
+  await expect(title).toHaveCSS("font-weight", "600");
+  await expect(title).toHaveCSS("line-height", "21.0012px");
+  await expect(title).toHaveCSS("letter-spacing", "-0.374px");
+  const head = card.locator(".marketing-valueprop-head");
+  await expect(head).toHaveText("Pay 0% interest for up to 24 months.");
+  await expect(head).toHaveCSS("font-size", "28px");
+  await expect(head).toHaveCSS("font-weight", "600");
+  await expect(head).toHaveCSS("line-height", "32px");
+  const body = card.locator(".marketing-valueprop-body");
+  await expect(body).toHaveCSS("font-size", "17px");
+  await expect(body).toHaveCSS("font-weight", "400");
+  await expect(body).toHaveCSS("line-height", "21.0012px");
+  await expect(body).toHaveCSS("color", "rgba(0, 0, 0, 0.88)");
+  // the two-sentence corpus with the footnote sup after the body sentence
+  expect(await card.locator(".marketing-valueprop-footnote").textContent()).toBe("**");
+  // the card indents: title at the card edge, head/body indented +32
+  const titleBox = await title.boundingBox();
+  const headBox = await head.boundingBox();
+  expect(Math.round(headBox!.x - cardBox!.x)).toBe(32);
+  expect(Math.round(titleBox!.x - cardBox!.x)).toBe(0);
+  // the original SVG art at the card bottom (the imagery deviation)
+  const art = card.locator(".marketing-valueprop-art");
+  await expect(art.locator("svg")).toHaveCount(1);
+  const artBox = await art.boundingBox();
+  expect(Math.round(artBox!.x - cardBox!.x)).toBe(0);
+  expect(Math.round(artBox!.y + artBox!.height)).toBeLessThanOrEqual(Math.round(cardBox!.y + cardBox!.height) + 1);
+
+  // the tablet/mobile card families: 344/260px cards, the 24/28/21px heads
+  await page.setViewportSize({ width: 834, height: 1216 });
+  const cardBoxT = await card.boundingBox();
+  expect(cardBoxT).not.toBeNull();
+  expect(Math.round(cardBoxT!.width)).toBe(344);
+  await expect(head).toHaveCSS("font-size", "24px");
+  await expect(head).toHaveCSS("line-height", "28px");
+  await expect(title).toHaveCSS("font-size", "17px");
+  await page.setViewportSize({ width: 390, height: 844 });
+  const cardBoxM = await card.boundingBox();
+  expect(cardBoxM).not.toBeNull();
+  expect(Math.round(cardBoxM!.width)).toBe(260);
+  expect(Math.round(cardBoxM!.x)).toBe(24);
+  await expect(head).toHaveCSS("font-size", "21px");
+  await expect(head).toHaveCSS("line-height", "25px");
+  await expect(title).toHaveCSS("font-size", "14px");
+  await expect(body).toHaveCSS("font-size", "14px");
+  // the mobile CTA sits below the h2 (14px #06c)
+  const ctaBoxM = await cta.boundingBox();
+  const h2BoxM2 = await h2.boundingBox();
+  expect(ctaBoxM).not.toBeNull();
+  expect(h2BoxM2).not.toBeNull();
+  expect(ctaBoxM!.y).toBeGreaterThan(h2BoxM2!.y + h2BoxM2!.height);
+  await expect(cta).toHaveCSS("font-size", "14px");
+  await page.setViewportSize({ width: 1440, height: 900 });
+
+  // the paddlenav arrows: 36px targets at the band edge, click scrolls
+  const arrows = section.locator(".marketing-valueprops-arrow");
+  expect(await arrows.count()).toBe(2);
+  const nextArrow = arrows.nth(1);
+  const arrowBox = await nextArrow.boundingBox();
+  expect(arrowBox).not.toBeNull();
+  expect(Math.round(arrowBox!.width)).toBe(36);
+  expect(Math.round(arrowBox!.height)).toBe(36);
+  expect(Math.round(arrowBox!.x + arrowBox!.width)).toBe(1350); // band edge
+  const before = await scroll.evaluate((el) => el.scrollLeft);
+  await nextArrow.click();
+  // the smooth scroll needs a beat to land (reduced-motion ships the instant jump)
+  await page.waitForTimeout(700);
+  const after = await scroll.evaluate((el) => el.scrollLeft);
+  expect(after).toBeGreaterThan(before);
+
+  // the watch page's section-level anatomy: the NBSP-joined CTA label ships
+  // the reference's own bytes (byte-exact via textContent)
+  await page.goto("#/watch");
+  const watchCta = page.locator("section.marketing-valueprops .marketing-valueprops-cta");
+  expect(await watchCta.textContent()).toBe("Shop Apple\u00A0Watch");
+});

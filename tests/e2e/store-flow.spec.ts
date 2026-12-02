@@ -827,13 +827,15 @@ test.describe("store flow (desktop)", () => {
 
   test("the store accessories top structure ships the reference's measured marcom header (F-25, live census 2026-12-01/02)", async ({ page }) => {
     // The reference's /sg/shop/accessories/all header, measured live at
-    // 1440/834/390: the h1 at the marcom band's left edge in the 80/64/48px
-    // family (the marketing top's own type scale, the tall/flush mobile form),
-    // the top matrix gnav-bottom→h1-top 80/80/56, the right-section (the two
-    // specialist links, 17px/400 #06c) beside the h1 at ≥835 and stacked
-    // below at mobile, the composed gap to the chapternav strip 65/65/53,
-    // and the header band's own width matrix 1260 @ x 90 / 730 @ x 52 /
-    // 341 @ x 24.
+    // 1440/834/390 (re-measured 2026-12-02 for the s45 audit's M-1): the h1
+    // at the marcom band's left edge in the 80/64/48px family (the marketing
+    // top's own type scale, the tall/flush mobile form), the top matrix
+    // gnav-bottom→h1-top 80/80/56, the right-section (the two specialist
+    // links, 17px/400 #06c) beside the h1 at ≥735 (the reference ships it
+    // beside at 735 AND 834 — re-measured live; the D49 record's "≥835"
+    // wording was imprecise) and stacked below at mobile, the composed gap to
+    // the chapternav strip 65/65/53, and the header band's own width matrix
+    // 1260 @ x 90 / 730 @ x 52 / 341 @ x 24.
     await page.goto("/#/store/accessories");
     await page.setViewportSize({ width: 1440, height: 900 });
     const h1 = page.locator(".accessories-h1");
@@ -873,6 +875,16 @@ test.describe("store flow (desktop)", () => {
     const navBoxT = await nav.boundingBox();
     expect(Math.round(navBoxT!.x)).toBe(52);
     expect(Math.round(navBoxT!.width)).toBe(730);
+    // the s45-audit M-1 pay — the tablet aside pin (unpinned until now): the
+    // right-section stays BESIDE the h1 at 834 (re-measured live 2026-12-02:
+    // the reference ships it beside at 834 — asideX 475, the first row 5px
+    // below the h1's top — and at 735 too; the stacked form is the mobile
+    // breakpoint's own, ≤734)
+    const h1BoxT = await h1.boundingBox();
+    const chatBoxT = await chat.boundingBox();
+    expect(chatBoxT!.x).toBeGreaterThan(h1BoxT!.x + 300); // beside, right side
+    expect(Math.round(chatBoxT!.y - h1BoxT!.y)).toBe(5); // +5px tablet offset
+    expect(chatBoxT!.y).toBeLessThan(h1BoxT!.y + h1BoxT!.height);
     // mobile: the 48px h1 family, the aside stacked below (18px under the h1),
     // the 24px band gutters, the composed gap 53
     await page.setViewportSize({ width: 390, height: 844 });
@@ -887,9 +899,19 @@ test.describe("store flow (desktop)", () => {
     expect(Math.round(chatBoxM!.y - (h1BoxM!.y + h1BoxM!.height))).toBe(18);
     const navBoxM = await nav.boundingBox();
     expect(Math.round(navBoxM!.x)).toBe(24);
+    // the s45-audit I-1 pay — the mobile band width pin (the clone's own
+    // 342px arithmetic: 390 − 2 × 24px gutters, the nav's 2px escape from
+    // the shell's 22px; the docs' "341" figure is the marketing family's
+    // container convention — this pin pins the runtime width)
+    expect(Math.round(navBoxM!.width)).toBe(342);
     const chipBoxM = await chip.boundingBox();
-    // the second row lands 37px under the first (the reference's row pitch)
-    expect(Math.round(chatBoxM!.y) + 37 + 20 < chipBoxM!.y).toBe(true);
+    // the s45-audit L-5 pay — the row pitch pinned directly (the reference's
+    // two right-section rows land 37px apart, not merely in order)
+    const storeBoxM = await page
+      .locator(".accessories-header-aside")
+      .getByRole("link", { name: "Find an Apple Store" })
+      .boundingBox();
+    expect(Math.round(storeBoxM!.y - chatBoxM!.y)).toBe(37);
     const asideBoxM = await aside.boundingBox();
     expect(Math.round(chipBoxM!.y - (asideBoxM!.y + asideBoxM!.height))).toBe(53);
   });
@@ -912,10 +934,12 @@ test.describe("store flow (desktop)", () => {
     const chip = page.locator(".accessories-chapternav a.chapternav-chip-store").first();
     const chipBox = await chip.boundingBox();
     expect(Math.round(chipBox!.y - (h1Box!.y + h1Box!.height))).toBe(60);
-    // vision: the tighter gap 51 + the NBSP h1 form
+    // vision: the tighter gap 51 + the NBSP h1 form — the s45-audit L-1 pay:
+    // toHaveText normalizes NBSP on both sides (JS \s matches U+00A0), so the
+    // byte pin reads textContent directly instead
     await page.goto("/#/store/vision/accessories");
     const vH1 = page.locator(".accessories-h1");
-    await expect(vH1).toHaveText("Apple Vision\u00A0Pro Accessories");
+    expect(await vH1.evaluate((el) => el.textContent)).toBe("Apple Vision\u00A0Pro Accessories");
     const vBox = await vH1.boundingBox();
     const vChip = page.locator(".accessories-chapternav a.chapternav-chip-store").first();
     expect(Math.round((await vChip.boundingBox())!.y - (vBox!.y + vBox!.height))).toBe(51);

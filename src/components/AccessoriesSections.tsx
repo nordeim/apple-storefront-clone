@@ -258,7 +258,9 @@ export const AccessoriesIndexNav = memo(function AccessoriesIndexNav({
  *  marketing top's own 80/64/48px family (the tall/flush mobile form,
  *  LH 84/68/52.0077 LS −1.2/−0.576/−0.144) left-aligned at the band edge.
  *  The right-section (the two specialist links, 17px/400 #06c) sits beside
- *  the h1 at ≥835 and stacks below it at mobile (18px under the h1 bottom —
+ *  the h1 at ≥735 (re-measured 2026-12-02: the reference ships it beside at
+ *  735 AND 834 — the D49 record's "≥835" was imprecise) and stacks below it
+ *  at mobile (18px under the h1 bottom —
  *  the reference's .rs-accessories-header-right-section). The gap variant
  *  composes with the chapternav band's own top pad to land the measured
  *  strip gap (default 65/65/53 · category 60/60/46 · tight 51/51/37). The
