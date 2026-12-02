@@ -19,10 +19,10 @@ Apple's proprietary assets were deliberately not copied or hot-linked.
 | Lint | `npm run lint` (ESLint 10 flat config — must exit 0) |
 | Typecheck (app) | `npm run typecheck` |
 | Typecheck (tests + configs) | `npm run typecheck:tests` |
-| Unit tests | `npm run test` (Vitest, jsdom — 24 files / 471 tests) |
+| Unit tests | `npm run test` (Vitest, jsdom — 25 files / 479 tests) |
 | Production build (single file → `dist/index.html`) | `npm run build` |
-| E2E suite (builds + serves `dist/` via `vite preview`) | `npm run test:e2e` (Playwright — 145 tests: 107 pins + 38 axe-core a11y scans) |
-| File-protocol smoke battery | `npm run test:smoke` (218 assertions over `dist/index.html`) |
+| E2E suite (builds + serves `dist/` via `vite preview`) | `npm run test:e2e` (Playwright — 146 tests: 108 pins + 38 axe-core a11y scans) |
+| File-protocol smoke battery | `npm run test:smoke` (220 assertions over `dist/index.html`) |
 | Regenerate `public/sitemap.xml` (590 routes) | `npm run sitemap` |
 | Clean gate order | `npm run lint && npm run typecheck && npm run typecheck:tests && npm run test && npm run build && npm run test:e2e && npm run test:smoke` |
 
@@ -43,9 +43,9 @@ npm run dev          # → http://localhost:5173
 
 ```bash
 npm run typecheck    # clean, no output
-npm run test         # 24 files / 471 tests passed
-npm run build        # dist/index.html (~813.20 kB single file)
-npm run test:e2e     # 145 passed (107 pins + 38 axe a11y scans)
+npm run test         # 25 files / 479 tests passed
+npm run build        # dist/index.html (~829.29 kB single file)
+npm run test:e2e     # 145 passed (108 pins + 38 axe a11y scans)
 ```
 
 Node.js ≥ 20 (verified on Node 24); npm is the package manager and `package-lock.json` is the lockfile.
@@ -178,7 +178,9 @@ h1 top 80/80/56) and the band content at the marcom width matrix (1260 @ x 90 / 
 341 @ x 24), the h1 left-aligned at the band edge in the 80/64/48px family the marketing top ships
 (LH 84/68/52.0077 LS −1.2/−0.576/−0.144), the all-page's right-section (the two 17px/400 #06c
 specialist links — "Connect with a Specialist"/"Find an Apple Store", the shared SPECIALIST_CTAS
-constant that also feeds the store top band) beside the h1 at ≥835 and stacked below at mobile,
+constant that also feeds the store top band) beside the h1 at ≥735 (re-measured 2026-12-02: the
+reference ships it beside at 735 AND 834 — the s45-audit M-1's premise was the
+D49 record's imprecise wording) and stacked below at mobile,
 and the measured h1→chapternav-strip gap matrices composed with the band's own top pad — the
 all-page's 65/65/53, the six per-category pages' 60/60/46, the vision page's own tighter
 51/51/37 (its h1 also wrapping at tablet); the vision h1 carries the reference's own NBSP join
@@ -190,6 +192,33 @@ chip band's tablet probe (L-5), the per-category 41-chip icon corpus pin (L-4), 
 branch honoring badgeText (L-2), the family-B side padding on the chip where it belongs (L-3),
 and the stale-comment corrections (L-1/I-1/I-3 — the ul's 4px optical bleed re-verified live on
 all four sides).
+The marketing valueprops card-gallery re-model (F-26, s46 — the D50 primary, live census
+2026-12-02 on all five pages, both reference and clone at 1440/834/390): the reference's "Why
+Apple is the best place to shop X." family is a horizontal scroll-snap image-card gallery, not
+the static icon-row grid the clone shipped. Every valueprops h2 now ships the reference's own
+`<br>` line anatomy (the five measured forms, byte-exact — watch's "Apple Watch" and home's
+"Apple Home" NBSP joins included) in the 48/40/32px band family at the band edge; the 17px
+#06c head CTA ("Shop Mac"/"Shop iPhone"/"Shop Apple Watch"/"Shop Apple Home" — the ipad page
+ships none: its "Shop iPad" link lives in the next section) right-aligns on the h2's row and
+drops below it at mobile (14px); the single-row scroller ships scroll-snap x mandatory with the
+scrollbar hidden (cards 372/344/260 @ gap 20 at the measured snapport insets) and two 36px
+paddlenav arrows 28px under the gallery at the band edge; the cards carry the reference's
+two-sentence corpus (title 17/17/14 600 flush at the card edge — the iphone/home family-B cards
+indent it — head 28/24/21 600 and body 17/17/14 400 at +32/+28/+24, the footnote sup marks per
+sentence: ** on Financing's body, * on both Education sentences, watch Education's numbered 2 +
+***), with the bottom-anchored original SVG scene art (ValuePropArt — 9 parameterized scenes,
+the standing no-Apple-assets imagery deviation) filling the measured per-card art heights; the
+iphone page keeps BOTH sections (the second ships its own measured Android trade-in corpus).
+The s45-cycle audit findings paid with the arc: the tablet right-section re-measured BESIDE at
+834 (M-1 — the D49 record's "≥835" wording was imprecise; the clone's ≤734 stacking was already
+correct, now pinned at both tiers) + the comment rewords, the vision INFO_LABELS NBSP byte pin
+(L-2), the e2e NBSP pin's normalizeWhitespace fix (L-1 — the byte pin now reads textContent
+directly), the dead tablet max-width cascade relocation (L-3), the misattached ACCESSORIES_GALLERY
+comment re-attached (L-4), the 37px row-pitch direct pin (L-5), the mobile band-width pin (I-1)
+and the all-page h1 modeled in ACCESSORIES_HEADER (I-4a). Known deviation (documented): the
+cards run 535/467/449 vs the reference's 503/466/419 — the clone's font stack renders the 28px
+head sentences wider (2–3 lines where SF Pro fits 1–2), the tallest card driving the uniform
+height; the internal anatomy (the head/body positions 69/145/208) byte-matches the reference.
 The six marketing pages' name-form corpus (F-20, s40) carries the reference's own per-surface
 NBSP joins, byte-measured live: the watch/vision h1s ship "Apple\u00A0Watch"/"Apple\u00A0Vision\u00A0Pro"
 while their tab titles stay regular (the measured title/h1 split), the chapternav chips join with

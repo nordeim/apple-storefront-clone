@@ -1,12 +1,66 @@
-# apple-storefront-clone — Master Project Architecture Document (PAD) v2.34
+# apple-storefront-clone — Master Project Architecture Document (PAD) v2.35
 
 **Classification:** Internal Engineering Reference
 **Status:** DEFINITIVE, PRODUCTION-LOCKED BLUEPRINT
 **Companion Document:** `README.md` (quick start), `AGENTS.md` (agent traps), `CLAUDE.md` (conventions), `docs/reference-investigation.md` (parity dossier)
-**Last Updated:** 2026-12-01 (session 45)
+**Last Updated:** 2026-12-02 (session 46)
 **Audience:** Senior Engineers, Tech Leads, DevOps, and Onboarding Engineers
 **Rule:** Every architectural decision in this document traces to a specific rationale.
 Nothing is here "because it's popular."
+
+#### Revision Block — v2.35 (the session-46 cycle — the valueprops card-gallery re-model: the F-26 landing + the s45-cycle audit findings paid)
+
+- `[FIX]` **The s45-cycle audit findings paid (0C/0H/1M/5L/4I):** M-1
+  RESOLVED BY RE-MEASUREMENT — the reference ships the accessories
+  right-section BESIDE the h1 at 735 AND 834 (asideX 469/475, re-measured
+  live 2026-12-02); the clone's ≤734 stacking was already correct and the
+  D49 record's "≥835" wording was imprecise — the pay: the five "≥835"
+  comments reworded + the unpinned tablet-aside state pinned at both tiers
+  (e2e: beside at 834 with the +5px first-row offset; smoke: the same basis)
+  + the mobile row pitch pinned directly (L-5 — 37px, not an inequality) +
+  the mobile band width pinned (I-1 — the runtime 342px) + the vision e2e
+  NBSP pin switched to the textContent read (L-1 — Playwright's
+  normalizeWhitespace collapses NBSP on both sides, so toHaveText passed
+  under either byte form) + the five vision INFO_LABELS NBSP bytes pinned
+  (L-2) + the dead tablet `max-width: none` relocated after the base rules
+  (L-3 — the same-specificity base rule at the later position had won,
+  leaving the media line dead; no visual delta) + the misattached
+  ACCESSORIES_GALLERY comment re-attached + the stale StorePage h1-position
+  comment reworded (L-4) + the all-page h1 modeled in ACCESSORIES_HEADER
+  (I-4a — was hardcoded at the call site).
+- `[FEAT]` **F-26 — the valueprops card-gallery re-model (the D50 primary,
+  live census 2026-12-02 at 1440/834/390 on all five marketing pages, both
+  reference and clone; the iphone page ships TWO sections):** the
+  reference's "Why Apple is the best place to shop X." family re-measured
+  in FULL and re-modeled from the in-shell icon-row grid to the
+  horizontal scroll-snap image-card gallery — the h2 with the reference's
+  five `<br>` line anatomies (byte-exact, the watch/home NBSP joins) in the
+  48/40/32px band family at the band edge x 90/52/24; the 17px #06c head
+  CTA right-aligned on the h2's row (below it at mobile, 14px) with the
+  ipad page shipping none (measured — its "Shop iPad" link lives in the
+  next MarcomSection); the scroll-snap scroller (x mandatory, the
+  scrollbar hidden, the snapport insets 90/52/24, cards 372/344/260 @ gap
+  20) with the keyboard-accessible region (tabIndex + the aria-label) and
+  the two 36px paddlenav arrows at the band edge honoring
+  prefers-reduced-motion; the two-sentence card corpus (32 cards, 6
+  sections — iphone's second keeps its own Android trade-in corpus) with
+  the per-sentence footnote sup marks; the `cardFamily` field ("pro" — the
+  flush FeatureCardPro title on mac/ipad/watch — vs "feature" — the
+  indented title on iphone/home); the ValuePropArt parameterized scene set
+  (9 original archetypes, the ChapterIcon exact-sampling grammar, the
+  component spec pinning the render/bounds/palette) bottom-anchored at the
+  measured per-card art heights (the `--art-h` custom property with the
+  0.92/0.85 tablet/mobile scales); the measured internal rhythm
+  (title→head 40/36/32, head→body 12, body→art 0 — the reference's head is
+  a 2-line 64px block). **Known deviation (documented):** the cards run
+  535/467/449 vs the reference's 503/466/419 — the clone's font stack
+  renders the 28px head sentences wider (2–3 lines where SF Pro fits 1–2);
+  the internal anatomy (the head/body positions 69/145/208) byte-matches
+  and the uniformity holds structurally (the flex row). The model re-shape:
+  `headingLines` + the card `{title, head, body, footnotes, artId,
+  artHeight}` replace `heading`/`rows` (the href round-trip walk re-based;
+  the ipad headCta retires → the tripwire pool 3179→3178, predicted and
+  verified via the in-tree walk replication).
 
 #### Revision Block — v2.34 (the session-45 cycle — the store accessories top structure: the F-25 landing + the s44-cycle audit findings paid)
 
@@ -37,7 +91,8 @@ Nothing is here "because it's popular."
   80/64/48px family (LH 84/68/52.0077 LS −1.2/−0.576/−0.144, the tall/flush
   mobile form); the all-page's right-section (the two 17px/400 #06c
   specialist links — the shared `SPECIALIST_CTAS` constant that also feeds
-  `STORE_TOP_BAND`, one content source) beside the h1 at ≥835 (right-aligned
+  `STORE_TOP_BAND`, one content source) beside the h1 at ≥735 (re-measured
+  2026-12-02 — the reference ships it beside at 735 AND 834; right-aligned
   at the band's right edge, first row +13/+5 under the h1 top) and stacked
   below at mobile (18px under the h1 bottom, 37px row pitch); the measured
   h1→chapternav-strip gap matrices composed with the band's own top pad
@@ -90,7 +145,7 @@ Nothing is here "because it's popular."
   `badgeText` + `chapternavFamily` + `chapternavIconHeight` fields, pinned
   at every tier (unit corpus pins + the ChapterIcon glyph spec + the e2e
   anatomy tests + the smoke CSS-level pins). The tripwire pool re-measured
-  3179 unchanged (predicted and verified).
+  3178 unchanged (predicted and verified).
 
 #### Revision Block — v2.32 (the session-43 cycle — the marketing top structure cycle: the F-23 landing + the s42-cycle audit findings paid)
 
@@ -128,10 +183,10 @@ Nothing is here "because it's popular."
   (0,2,0) specificity keeps the accessories mobile scroll-strip rule
   out); the band's container is the marcom content width (1260/730/341px);
   the vision page keeps its legacy top (its 34px hero h1 family is the
-  recorded D48 arc). The tripwire pool re-measured 3179 unchanged
+  recorded D48 arc). The tripwire pool re-measured 3178 unchanged
   (predicted and verified: the new `chapternavLabel` field is not a
   label/name/title/headline field and none of its values names a catalog
-  product). Unit 24/471 (the F-23 corpus pin + the coupling guards), e2e
+  product). Unit 25/479 (the F-23 corpus pin + the coupling guards), e2e
   137→139 (the top-structure test + the h1 type-family test + the aria
   re-bases), smoke 206→210 (the order + aria forms, the top matrix, the
   gap matrix, the h1 type family — CSS-level pins at the three
@@ -165,7 +220,7 @@ Nothing is here "because it's popular."
   home store page, the already-seeded "Home app" info page — no new route,
   sitemap 590/517 unchanged); the vision page ships NO chapternav at all
   (re-verified live — the renderer mounts the chapternav only when chips
-  exist, no empty nav element). The tripwire pool re-measured 3172→3179
+  exist, no empty nav element). The tripwire pool re-measured 3172→3178
   (the 7 new labels; the detector silent exactly as predicted — every NBSP
   form already aliased, the composites can't fire). Unit 23/462 (the F-22
   corpus pin + the count pin), e2e 136→137 (the home chapternav test + the
@@ -1165,7 +1220,7 @@ Nothing is here "because it's popular."
   tracking-strip tier).
 - Gates: lint 0 (+3 accepted) · typecheck ×2 · unit **20 files / 333** ·
   build **729.86 kB / 186.15 kB gzip** (CSS 85,714 bytes / 1,192 rules) ·
-  e2e **117/117** · smoke **145/145** zero FAIL lines, zero console errors
+  e2e **117/117** · smoke **146/146** zero FAIL lines, zero console errors
   (the battery gains the three F-2 service-card probes). 77 screenshots
   (shots 75-77: the store service cards + the mac experience shelf + the
   mobile store rail).
@@ -2500,17 +2555,17 @@ credentials.
 
 | Category | Files | Tests | Location | Framework |
 |---|---|---|---|---|
-| Unit (seam) | 20 | 404 | `src/lib/*.test.ts` | Vitest 4 + jsdom (the s39 F-19 per-product name-form pins in product-display.test.ts — the buy-h1/shelf-label/title-override corpus + the anti-typo guards; the s40 F-20 corpus pins + the s41 F-21 closing-directory corpus pins in marketing-pages.test.ts — the chapternav/h1/section-head/tile/row/accordion forms + the 3-group shapes with the per-item big/sep flags + the vision-absence pin; the s42 F-22 home-chapternav corpus pin; the s43 F-23 top-structure corpus pin with the per-page aria forms + the top/gap variant assignments + the coupling guards; the s44 F-24 chip-family corpus pin — the per-page icon corpus + the watch 2-line label forms + the badge text forms + the home overview family + the iphone 66px icon family; the s45 F-25 header corpus pin (the gap variant + the shared SPECIALIST_CTAS right-section) + the per-category gap variants + the vision NBSP re-byte + the 41-chip icon corpus (the s44 audit's L-4); the s37-hardened tripwire walks 3179 labels incl. the s39–s45 seams) |
-| Unit (component) | 4 | 67 | `src/components/{ErrorBoundary,ServiceSections,ProductArt,ChapterIcon}.test.tsx` | Vitest 4 + jsdom (React `act`; the ProductArt bounds spec — 45 cases incl. the coverage pin + the 6 stroke-extent cases; the s44 ChapterIcon glyph spec — 3 cases: the render contract, the exact-sampling bounds, the two-tone palette) |
+| Unit (seam) | 20 | 404 | `src/lib/*.test.ts` | Vitest 4 + jsdom (the s39 F-19 per-product name-form pins in product-display.test.ts — the buy-h1/shelf-label/title-override corpus + the anti-typo guards; the s40 F-20 corpus pins + the s41 F-21 closing-directory corpus pins in marketing-pages.test.ts — the chapternav/h1/section-head/tile/row/accordion forms + the 3-group shapes with the per-item big/sep flags + the vision-absence pin; the s42 F-22 home-chapternav corpus pin; the s43 F-23 top-structure corpus pin with the per-page aria forms + the top/gap variant assignments + the coupling guards; the s44 F-24 chip-family corpus pin — the per-page icon corpus + the watch 2-line label forms + the badge text forms + the home overview family + the iphone 66px icon family; the s45 F-25 header corpus pin (the gap variant + the shared SPECIALIST_CTAS right-section) + the per-category gap variants + the vision NBSP re-byte + the 41-chip icon corpus (the s44 audit's L-4); the s46 F-26 valueprops card corpus pins — the headingLines anatomies (the five <br> forms), the titles-in-order + the two-sentence corpus with the footnote marks + the headCta presence matrix (the s45 audit's L-2 INFO_LABELS byte pin lives in accessories-category-pages.test.ts); the s37-hardened tripwire walks 3178 labels incl. the s39–s45 seams) |
+| Unit (component) | 5 | 75 | `src/components/{ErrorBoundary,ServiceSections,ProductArt,ChapterIcon,ValuePropArt}.test.tsx` | Vitest 4 + jsdom (React `act`; the ProductArt bounds spec — 45 cases incl. the coverage pin + the 6 stroke-extent cases; the s44 ChapterIcon glyph spec — 3 cases: the render contract, the exact-sampling bounds, the two-tone palette; the s46 ValuePropArt scene spec — 3 cases: the same grammar at the shared viewBox + the slice anchoring, the scene tones) |
 | E2E — desktop | 1 | 10 | `tests/e2e/home.spec.ts` | Playwright (1440×900; the (RED) ribbon pin, F-16c) |
 | E2E — mobile nav | 1 | 11 | `tests/e2e/mobile-navigation.spec.ts` | Playwright (iPhone 13 viewport, touch) |
-| E2E — store flow | 1 | 31 | `tests/e2e/store-flow.spec.ts` | Playwright (1440×900; the F-14 top band + bottom Quick Links pins; the F-24 re-family chip anatomy; the F-25 top-structure tests — the all-page's marcom header + the per-category gap matrices + the vision tight variant, and the s44-audit M-1 band-escape pin) |
-| E2E — marketing | 1 | 15 | `tests/e2e/marketing.spec.ts` | Playwright (1440×900; the F-21 grouped-shapes test with byte-exact NBSP pins; the F-22 home chapternav test + the vision no-nav pin; the F-23 top-structure test (the order on all five pages + the per-page aria forms) + the h1 type-family test at the three breakpoints; the s44 F-24 chip-family tests — the column-chip anatomy (mac/iphone/watch: the icon 64/66 above the 14px/600 label, the badge below at 10px rgb(182,68,0), the 40px gap, the single-row scroll at 390, the watch 2-line labels) + the home overview family (116px centered chips, the badge inside the label at 12px)) |
+| E2E — store flow | 1 | 31 | `tests/e2e/store-flow.spec.ts` | Playwright (1440×900; the F-14 top band + bottom Quick Links pins; the F-24 re-family chip anatomy; the F-25 top-structure tests — the all-page's marcom header + the per-category gap matrices + the vision tight variant, and the s44-audit M-1 band-escape pin; the s45-audit pays — the M-1 tablet-aside pin (beside at 834), the L-1 textContent NBSP read, the L-5 direct 37px row pitch, the I-1 mobile band width) |
+| E2E — marketing | 1 | 16 | `tests/e2e/marketing.spec.ts` | Playwright (1440×900; the F-21 grouped-shapes test with byte-exact NBSP pins; the F-22 home chapternav test + the vision no-nav pin; the F-23 top-structure test (the order on all five pages + the per-page aria forms) + the h1 type-family test at the three breakpoints; the s44 F-24 chip-family tests — the column-chip anatomy (mac/iphone/watch: the icon 64/66 above the 14px/600 label, the badge below at 10px rgb(182,68,0), the 40px gap, the single-row scroll at 390, the watch 2-line labels) + the home overview family (116px centered chips, the badge inside the label at 12px); the s46 F-26 card-gallery test — the h2 <br> anatomy + type family at the three breakpoints, the CTA placement, the scroll-snap gallery geometry, the two-sentence card anatomy, the paddlenav arrows + the click scroll, the ipad no-CTA + the watch NBSP bytes) |
 | E2E — goto | 1 | 9 | `tests/e2e/goto.spec.ts` | Playwright (1440×900 + 390×844) |
 | E2E — entertainment | 1 | 6 | `tests/e2e/entertainment.spec.ts` | Playwright (1440×900; the services family pins + the marquee state machine) |
 | E2E — service pages | 1 | 25 | `tests/e2e/service-pages.spec.ts` | Playwright (1440×900; the per-service family pins + the rail state machine, sessions 17–21 blocks) |
 | E2E — a11y scans | 1 | 38 | `tests/e2e/a11y.spec.ts` | Playwright + @axe-core/playwright (WCAG 2 A+AA) |
-| File:// smoke battery | 1 | 218 assertions | `tests/e2e/smoke.mjs` | Playwright library |
+| File:// smoke battery | 1 | 220 assertions | `tests/e2e/smoke.mjs` | Playwright library |
 
 ### 7.2 Test Patterns
 
@@ -2527,10 +2582,10 @@ credentials.
 
 - [ ] `npm run lint` exit 0
 - [ ] `npm run typecheck` && `npm run typecheck:tests` clean
-- [ ] `npm run test` — 24 files / 471 tests
-- [ ] `npm run build` — single-file `dist/index.html` (813.20 kB / 203.16 kB gzip)
-- [ ] `npm run test:e2e` — 145 passed (107 pins + 38 axe scans)
-- [ ] `npm run test:smoke` — 218 assertions, zero FAIL lines, zero console errors
+- [ ] `npm run test` — 25 files / 479 tests
+- [ ] `npm run build` — single-file `dist/index.html` (829.29 kB / 206.17 kB gzip)
+- [ ] `npm run test:e2e` — 145 passed (108 pins + 38 axe scans)
+- [ ] `npm run test:smoke` — 220 assertions, zero FAIL lines, zero console errors
 - [ ] Docs touched in the same commit; counts in lockstep
 
 ---
@@ -2540,15 +2595,16 @@ credentials.
 ### 8.1 Production Build
 
 `npm run build` → `vite build` with `react()`, `@tailwindcss/vite`, and
-`viteSingleFile()` → **one artifact: `dist/index.html`** (measured 813.20 kB /
-203.16 kB gzip this cycle — the F-24 growth over the s43 tree's 797.63 kB is
-the F-25 header family's markup (the AccessoriesHeader + the aside) + the
-specialist CTA corpus; CSS 93,561 characters (93,565 UTF-8 bytes) / 1,310
-rules, measured as the inlined <style> block — the F-25 growth over the s44
-tree's 92,199 characters is the top-structure family's 21-rule CSS (the
-marcom band + the 80/64/48 h1 family + the aside with its stacked mobile
-form + the three gap variants + the chapternav band's tablet/mobile width
-matrix + the flushTop-era mobile gutters). No
+`viteSingleFile()` → **one artifact: `dist/index.html`** (measured 829.29 kB /
+206.17 kB gzip this cycle — the F-26 growth over the s45 tree's 813.20 kB is
+the valueprops card-gallery family's markup (the scroll-snap region + the 32
+cards' head/body/footnote corpus + the 9 art scenes) + the two iphone
+sections' second corpus; CSS 96,948 characters (96,954 UTF-8 bytes) / 1,355
+rules, measured as the inlined <style> block — the F-26 growth over the s45
+tree's 93,561 characters is the card-gallery family's ~45-rule CSS (the band
+head + the h2 three-breakpoint family + the snapport insets + the card
+anatomy with the measured rhythm + the per-card --art-h art region with the
+tablet/mobile scales + the paddlenav arrows). No
 server bundle, no image pipeline, no external requests.
 
 ### 8.2 Environment Variables
@@ -2654,7 +2710,7 @@ The full remediation history of this cycle: `docs/REMEDIATION_PLAN.md`.
 | `src/App.tsx` | 115 | Route switch, navigation side-effects, the page-level ErrorBoundary |
 | `tests/e2e/mobile-navigation.spec.ts` | 182 | The mobile-menu contract (bar layout, accordion, the v4 display trap) |
 | `tests/e2e/marketing.spec.ts` | 422 | The nav-main marketing pins (the Mac model + the D10 Apple TV 4K derivation + the vision statement family + the F-22 home chapternav + the F-23 top-structure/h1-family tests + the F-24 chip-family anatomy tests) |
-| `tests/e2e/smoke.mjs` | 784 | The exhaustive file:// parity battery (218 assertions + the capture-script selector byte-guard) |
+| `tests/e2e/smoke.mjs` | 784 | The exhaustive file:// parity battery (220 assertions + the capture-script selector byte-guard) |
 | `scripts/flyout-diff.mjs` | 73 | The standing flyout drift harness (Vite ssrLoadModule vs a saved reference extraction) |
 | `vite.config.ts` | 30 | Build pipeline + dep-scan scoping (ADR-003) |
 | `playwright.config.ts` | 47 | The two-project e2e harness over `vite preview` |

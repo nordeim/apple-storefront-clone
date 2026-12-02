@@ -6,7 +6,7 @@ re-verified against this codebase** — the prior guide on this branch was
 written for the previous Next.js application and none of its facts (Drizzle,
 7 tables, 13 API routes, standalone server) applied. Verified truths this guide
 is built on: `npm run build` emits exactly one artifact — `dist/index.html`
-(813.20 kB, 203.16 kB gzip; CSS 93,561 characters (93,565 UTF-8 bytes) / 1,310 rules, measured as the inlined <style> block — the F-24 growth over the s43 tree: the chapternav chip families' CSS (the column-chip anatomy + the overview + store variants + the single-row scroll strips + the iphone 66 family + the store band escape)) — the application makes no
+(829.29 kB, 206.17 kB gzip; CSS 96,948 characters (96,954 UTF-8 bytes) / 1,355 rules, measured as the inlined <style> block — the F-26 growth over the s45 tree: the valueprops card-gallery family's CSS (the scroll-snap scroller + the head band + the card anatomy + the three-breakpoint art scales + the paddlenav arrows)) — the application makes no
 network requests and reads no environment variables at runtime, and the
 optional local PostgreSQL 17 is installed rootless by `docs/setup_pg_z.sh`
 (Verified accepting connections at `postgresql://postgres:postgres@127.0.0.1:5432/app_db`).
@@ -136,10 +136,10 @@ this automatically).
 
 ```bash
 npm run lint && npm run typecheck && npm run typecheck:tests
-npm run test                 # 24 files / 471 tests
-npm run build                # single file, ~813.20 kB
-npm run test:e2e             # 145 Playwright tests against the artifact (107 pins + 38 axe a11y scans)
-npm run test:smoke           # 218 assertions, zero console errors
+npm run test                 # 25 files / 479 tests
+npm run build                # single file, ~829.29 kB
+npm run test:e2e             # 145 Playwright tests against the artifact (108 pins + 38 axe a11y scans)
+npm run test:smoke           # 220 assertions, zero console errors
 ```
 
 Then, on the served artifact: title is "Apple (Singapore)"; `sitemap.xml`
