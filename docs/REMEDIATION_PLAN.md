@@ -4947,3 +4947,178 @@ worklog / docs/session_78.md) → atomic commits + the SSH-wrapper push.
 - The carried copy-corpus candidates (the statement copies, the (RED)
   content gaps, the visuallyhidden compare labels, the remaining sections'
   container widths).
+
+## S46 — the valueprops card-gallery re-model (the D50 primary), live census 2026-12-02
+
+The D50-recorded primary candidate, re-measured in FULL before the plan (the
+standing s44 lesson — a recorded measurement is a claim about the day it was
+taken): both reference and clone at 1440/834/390 on all five marketing pages
+(mac/ipad/iphone/watch/home — iphone ships TWO identical sections). The
+discovery: the reference's valueprops family is a horizontal SCROLL-SNAP image
+card gallery, not the static icon-row grid the clone ships.
+
+### The measured reference state (all Verified live 2026-12-02)
+
+**The h2 — the five `<br>` anatomies, byte-exact:**
+- mac: `<span>Why Apple is the best<br>place to shop Mac.</span>`
+- ipad: `<span>Why Apple is the best<br>place to buy iPad.</span>`
+- iphone (×2): `Why Apple is the best<br>place to buy iPhone.` (no span)
+- watch: `<span>Why Apple is the best <br>place to buy Apple&nbsp;Watch.</span>`
+  (space before the br + the NBSP join inside "Apple Watch")
+- home: `Why Apple is the best <br class="large"><br class="medium"> place to
+  shop Apple&nbsp;Home.` (space + two classed brs + space + the NBSP join)
+
+**The h2 typography:** 48px/600 LH 52.0077 LS −0.144 (≥1069) · 40px/600
+LH 44 LS normal (735–1068) · 32px/600 LH 36 LS +0.128 (≤734) — at the marcom
+band edge x 90/52/24, w 945/547/341 (mac @ d; iphone/home ship w 630 @ d).
+
+**The section:** bg #f5f5f7 · padding-top 144/120/112 (d/t/m) · the h2 sits
+gnav→h1-style 324/332/338 below the gnav (y 368/376/386 at gnavBottom
+44/44/48) · the h2→gallery gap 40 (d) / 33 (t).
+
+**The head CTA** ("Shop Mac"/"Shop iPhone"/"Shop Apple Watch"/"Shop Apple
+Home" — the ipad page's valueprops section ships NO CTA; its "Shop iPad" link
+lives in the NEXT MarcomSection): 17px/400 #06c at d/t — right-aligned at the
+band edge on the h2's second line (d x 1198–1261 y 447 · t x 693 y 35); at
+mobile BELOW the h2 (x 24, +18 under the h2 bottom, 14px #06c).
+
+**The gallery:** a single-row horizontal scroll — the scroll DIV carries
+`overflow-x: scroll` + `scroll-snap-type: x mandatory` (the scrollbar hidden),
+the ul gap 20px full-bleed, the cards starting at the band edge. Card widths
+372 (d) / 344 (t) / 260 (m). The paddlenav arrows: two 36×36 buttons
+("Previous/Next item, Why Apple gallery") 28px below the gallery bottom,
+right-aligned at the band edge (d x 1258/1314 · t 690/746 · m 274/330).
+
+**The card anatomy — two families:**
+- Family A (mac/ipad/watch — FeatureCardPro): H3 title 17/17/14px · 600 ·
+  LH 21.0012/21.0012/18.0008 · LS −0.374/−0.374/−0.224 · flush at the card
+  edge (x +0) · y +8/+7/+5; the head sentence 28/24/21px · 600 · LH 32/28/25 ·
+  LS 0/+0.216/+0.231 · x +32/+28/+24; the body sentence 17/17/14px · 400 ·
+  same LH/LS as the title · color rgba(0,0,0,0.88) · x +32/+28/+24; the IMG
+  bottom-anchored at the card edge (x +0), w = card w, h per card (measured
+  284–369 @ d), radius 0.
+- Family B (iphone/home — feature-card): the same three text blocks ALL
+  indented x +32/+28/+24 (title included, y +32), img w 372 h 284, the
+  footnote sup links attached to the sentence ends (*, **, *** per card).
+
+**The card corpus (32 cards, titles + head + body sentences all measured):**
+- mac (7): Financing · Education Pricing · Personal Setup · Customise Your
+  Mac · Delivery and Pickup · Guided Shopping · Apple Store App.
+- ipad (8): Financing · Apple Trade In · Education · Personal Setup ·
+  Delivery and Pickup · Engraving · Guided Shopping · Apple Store App.
+- iphone (6, ×2 sections): Apple NBSP Trade NBSP In · Financing · Personal
+  Setup · Delivery and Pickup · Guided Shopping · Apple NBSP Store App.
+- watch (7): Financing · Apple Trade In · Education · Delivery and Pickup ·
+  Personal Setup · Guided Shopping · Apple Store App.
+- home (4): Guided Shopping · Personal Setup · Delivery and Pickup ·
+  Apple NBSP Store App.
+The head/body sentence corpus (with the reference's NBSP joins and the
+word-joiner anatomy in "e⁠d⁠u⁠c⁠a⁠t⁠i⁠o⁠n⁠ ⁠p⁠r⁠i⁠c⁠i⁠n⁠g⁠") is recorded in the
+census JSON and ships in the model byte-exact.
+
+### The clone's gaps (all Verified on the current tree)
+
+1. The h2 ships the in-shell 40px/1.08 family @ x 230 — the 48/40/32 band
+   family, the five `<br>` anatomies and the band edge are missing.
+2. The head CTA renders inline in the h2 ("...shop Mac. Shop Mac") — the
+   reference's top-right/below placement is missing.
+3. The gallery is a wrapped grid (1/2/3 columns) — the single-row scroll-snap
+   gallery, the arrows and the card anatomy are missing.
+4. No card art (the reference ships a photo per card; the clone ships
+   original SVG art per the standing deviation D-imagery).
+5. The rows ship title+copy icon-rows — the head/body sentence corpus, the
+   per-card measured art heights and the footnote sups are missing.
+6. The section pad-top is 72/24 (the reference's 144/120/112 + the composed
+   h2→gallery gap 40/33).
+
+### The s45-cycle audit pays (0C/0H/1M/5L/4I, this session's read-only subagent)
+
+- **M-1 RESOLVED BY RE-MEASUREMENT (the census refutes the premise):** the
+  reference ships the right-section BESIDE the h1 at 735 AND 834 (asideX
+  469/475, stacked:false) — the clone's ≤734 stacking breakpoint matches the
+  reference. The D49 record's "≥835" wording was imprecise (measured only at
+  834/390, never between). The pay: reword the five "≥835" comments to the
+  measured ≥735 behavior + ADD the unpinned tablet-aside pin (e2e + smoke at
+  834: beside, x 475, +5px first-row offset).
+- L-1: the e2e vision NBSP pin is ineffective (Playwright's
+  normalizeWhitespace collapses NBSP) — assert via page.evaluate textContent.
+- L-2: the 5 INFO_LABELS vision NBSP re-bytes unpinned — pin the bytes.
+- L-3: the dead tablet `max-width: none` (cascade-order) — move the ≤1068
+  chapternav block after the base rules.
+- L-4: the misattached ACCESSORIES_GALLERY doc comment + the stale StorePage
+  h1-position comment — re-attach/reword.
+- L-5: the 37px mobile row pitch asserted as an inequality — pin the pitch
+  directly.
+- I-1: the 341 @ x 24 mobile band width — pin navW at 390.
+- I-4a: the all-page h1 "Accessories" hardcoded at the call site — model it
+  in ACCESSORIES_HEADER.
+
+### The F-26 plan (TDD, RED first)
+
+**S46-1 (RED — the pins):**
+- Unit `marketing-pages.test.ts`: the F-26 model pins — the headingLines
+  anatomy per page (byte-exact), the card corpus per page (titles in order +
+  the head/body sentences with the NBSP/word-joiner bytes + the footnote
+  marks), the headCta presence matrix (mac/iphone/watch/home ship it, ipad
+  does not), the L-2 pay (the INFO_LABELS vision NBSP byte pin).
+- E2E `marketing.spec.ts`: the F-26 structure test — the h2 family + the
+  `<br>` line anatomy at the three breakpoints, the CTA placement (beside
+  ≥735 / below at mobile), the gallery geometry (the single row, the card
+  widths 372/344/260, the gap 20, the scroll-snap container, the hidden
+  scrollbar), the card anatomy (the title/head/body fonts + the indents), the
+  arrows' geometry + the click-scroll behavior, the ipad no-CTA state.
+- E2E `store-flow.spec.ts`: the M-1 pay — the 834 tablet-aside pin (beside,
+  x 475); the L-1 pay — the vision h1 NBSP via page.evaluate; the L-5 pay —
+  the 37px row-pitch direct pin; the I-1 pay — the mobile navW pin.
+- Smoke: the CSS-level pins (the .marketing-valueprops family at the three
+  breakpoints — the h2 family, the band padding, the scroll container, the
+  card fonts, the arrows) + the M-1/L-5/I-1 CSS-level bases.
+
+**S46-2 (GREEN — the implementation):**
+- `src/lib/marketing-pages.ts`: the valueprops model re-shape —
+  `headingLines: string[]` (the five measured forms), the row becomes the
+  card `{ title, head, body, footnote, artId, artHeight }`, the headCta
+  stays `{ label, href }` (ipad: null); the href round-trip walk updated.
+- `src/components/ValuePropArt.tsx`: the new parameterized original-SVG art
+  family (the standing imagery deviation — no Apple assets): 9 scene
+  archetypes (financing, trade-in, education, setup, delivery, guided
+  shopping, store app, engraving, customise) × per-card palettes, exact
+  command-path grammar per the ChapterIcon precedent.
+- `src/components/MarketingSections.tsx`: the ValueProps renderer re-model —
+  the full-width section, the h2 with the headingLines `<br>` rendering, the
+  CTA top-right/below, the scroll-snap gallery (ul + the snap container),
+  the card anatomy per family field, the paddlenav arrows (click-scroll,
+  reduced-motion honored, aria-labels per the reference).
+- CSS `src/index.css` (@layer components): the `.marketing-valueprops` family
+  re-model — the pad-tops 144/120/112, the h2→gallery gap 40/33, the band
+  edge x 90/52/24, the h2 48/40/32 family, the scroll container (overflow-x
+  scroll + snap x mandatory + the hidden scrollbar), the card fonts (the
+  measured matrices), the arrows 36×36 at the band edge.
+- The audit pays: M-1 (the comment rewords + the 834 pins), L-1, L-2, L-3,
+  L-4, L-5, I-1, I-4a.
+
+**S46-3..S46-6 (gate, screenshots, docs, commit, push):** the full gate
+(lint · typecheck ×2 · unit · build · e2e · smoke · sitemap idempotence —
+no new route) → the tripwire pool re-measured (prediction: it GROWS by the
+new label fields that join the walk — the head/body sentences carry NBSP
+joins; re-measure, do not guess) → the mobile-nav standing verification
+re-run → the F-26 surfaces verified live against the reference's measured
+matrices → the 99 screenshots re-captured → .env.example re-verified → the
+docs lockstep sweep (README / AGENTS / CLAUDE / DEPLOYMENT / PAD / SKILL /
+the D50 row / worklog / docs/session_80.md) → atomic commits + the
+SSH-wrapper push.
+
+### The recorded D51 deferrals (measured, not landed this arc)
+
+- The vision page's own top structure (re-measured this census: the 34px/600
+  LH 50 LS −0.374 h1 at y 808/785/800, gnavBottom 114/114/183 — the h1 sits
+  deep in the hero-led page, mobile centered; the hero-copy div pads + the
+  hero art region above).
+- The store index's own top (re-measured: the h1 "Store" 80/80/48 family, y
+  182/182/259, x 140 @ d beside the seasonal band / x 22 at t/m).
+- The store nav bands' internal anatomy (the all-page strip 92/92/100 vs
+  the per-category 102/102/114 mac · 120/120/132 vision) + the gallery top
+  offset (still unmeasured).
+- The mobile overview line-box form + the carried copy-corpus candidates
+  (the statement copies, the (RED) content gaps, the visuallyhidden compare
+  labels, the remaining sections' container widths).
